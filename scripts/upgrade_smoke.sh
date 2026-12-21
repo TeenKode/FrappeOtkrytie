@@ -73,7 +73,10 @@ dc cp "backend:/home/frappe/frappe-bench/$backup/." "$work/backup"
 read_archive() {
   local paths
   mapfile -t paths < <(find "$work/backup" -maxdepth 1 -type f -name "$1" -printf '%f\n')
-  [[ ${#paths[@]} == 1 && -s "$work/backup/${paths[0]}" ]]
+  if [[ ${#paths[@]} != 1 || ! -s "$work/backup/${paths[0]}" ]]; then
+    echo "Expected exactly one nonempty backup archive: $1" >&2
+    return 1
+  fi
   printf '%s' "${paths[0]}"
 }
 sql=$(read_archive '*-database.sql.gz')

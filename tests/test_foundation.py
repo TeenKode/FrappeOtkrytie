@@ -18,6 +18,10 @@ class FoundationTests(unittest.TestCase):
                 self.assertTrue({"otkrytie/hooks.py", "otkrytie/modules.txt", "otkrytie/patches.txt",
                                  "otkrytie/locale/ru.po", "otkrytie/otkrytie/__init__.py"} <= set(z.namelist()))
                 self.assertEqual(z.read("otkrytie/modules.txt").decode().strip(), "Otkrytie")
+                metadata = next(name for name in z.namelist() if name.endswith("/METADATA"))
+                self.assertIn(b"License-Expression: GPL-3.0-only", z.read(metadata))
+                license_path = next(name for name in z.namelist() if name.endswith("/licenses/LICENSE"))
+                self.assertEqual(z.read(license_path), (ROOT / "LICENSE").read_bytes())
 
     def test_catalog_compiles_and_leaves_shared_hr_terms_alone(self):
         with (ROOT / "otkrytie/locale/ru.po").open("rb") as src:

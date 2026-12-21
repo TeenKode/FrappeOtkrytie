@@ -47,10 +47,15 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/browser-venv"
           "$RUNNER_TEMP/browser-venv/bin/pip" install playwright==1.56.0
           echo "$RUNNER_TEMP/browser-venv/bin" >> "$GITHUB_PATH"
-      - name: Build, install and check exact preview image
+      - name: Load the pre-reviewed immutable image archive from private staging
+        env:
+          STAGED_IMAGE_URL: ${{ secrets.OTKRYTIE_STAGE_ARCHIVE_URL }}
+          STAGED_IMAGE_SHA256: ${{ vars.OTKRYTIE_STAGE_ARCHIVE_SHA256 }}
+          APPROVED_IMAGE_ID: ${{ vars.OTKRYTIE_APPROVED_IMAGE_ID }}
+        run: bash scripts/load_staged_preview.sh
+      - name: Accept exactly the loaded preview image; never rebuild it
         id: verified
         run: |
-          bash scripts/build_image.sh .upstream otkrytie:release
           bash scripts/smoke.sh .upstream otkrytie:release
           bash scripts/build_image.sh .upstream otkrytie:baseline --baseline
           bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:release

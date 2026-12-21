@@ -1,7 +1,6 @@
 {
   "status": "blocked",
   "blockers": [
-    "The owner has not selected a license for the original extension.",
     "Corresponding source and notices for the complete binary image have not been verified."
   ],
   "approval": null

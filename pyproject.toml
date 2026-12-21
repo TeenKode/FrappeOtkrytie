@@ -4,6 +4,8 @@ description = "School-specific extensions for Frappe Education"
 authors = [{ name = "FrappeOtkrytie contributors" }]
 requires-python = ">=3.14,<3.15"
 readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 dynamic = ["version"]
 
 [build-system]

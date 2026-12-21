@@ -14,9 +14,16 @@ frappe.connect()
 frappe.set_user("Administrator")
 
 
+def exactly_one(doctype, filters):
+    names = frappe.get_all(doctype, filters=filters, pluck="name", limit=2)
+    if len(names) != 1:
+        raise AssertionError(f"Expected exactly one synthetic {doctype} record, got {len(names)}")
+    return frappe.get_doc(doctype, names[0])
+
+
 def state():
-    student = frappe.get_doc("Student", {"first_name": "Synthetic", "last_name": "Upgrade Student"})
-    guardian = frappe.get_doc("Guardian", {"guardian_name": "Synthetic Upgrade Guardian"})
+    student = exactly_one("Student", {"first_name": "Synthetic", "last_name": "Upgrade Student"})
+    guardian = exactly_one("Guardian", {"guardian_name": "Synthetic Upgrade Guardian"})
     result = {
         "student_id": student.name,
         "guardian_id": guardian.name,
@@ -25,7 +32,7 @@ def state():
         "attachments": {},
     }
     for private in (0, 1):
-        doc = frappe.get_doc("File", {
+        doc = exactly_one("File", {
             "attached_to_doctype": "Student",
             "attached_to_name": student.name,
             "is_private": private,
