@@ -22,3 +22,13 @@ class PrintParityTests(unittest.TestCase):
         with patch.dict(sys.modules, {"pypdf": SimpleNamespace(PdfReader=lambda _: reader)}):
             with self.assertRaisesRegex(AssertionError, "portrait A4"):
                 validate_pdf("synthetic", "application/pdf", b"%PDF-1.4")
+
+
+    def test_silent_fallback_to_legacy_is_rejected_for_explicit_chrome(self):
+        page = SimpleNamespace(mediabox=SimpleNamespace(width=595, height=842))
+        page.extract_text = lambda: "Синтетический Представитель PDF-CI-83 PDFQTLEGACY83"
+        reader = SimpleNamespace(pages=[page], metadata=None)
+        with patch.dict(sys.modules, {"pypdf": SimpleNamespace(PdfReader=lambda _: reader)}):
+            validate_pdf("stored-legacy-wkhtmltopdf", "application/pdf", b"%PDF-1.4")
+            with self.assertRaisesRegex(AssertionError, "PDFCHROMEMODERN83"):
+                validate_pdf("explicit-stock-chrome", "application/pdf", b"%PDF-1.4")

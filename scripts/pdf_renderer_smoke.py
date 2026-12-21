@@ -11,6 +11,26 @@ SITE = "school-smoke.localhost"
 FORMAT = "Synthetic PDF Compatibility"
 SYNTHETIC_NAME = "Синтетический Представитель PDF-CI-83"
 EXPECTED_WORDS = ("Синтетический", "Представитель", "PDF-CI-83")
+MARKERS = {
+    "stored-legacy-wkhtmltopdf": "PDFQTLEGACY83",
+    "explicit-stock-chrome": "PDFCHROMEMODERN83",
+}
+# Qt WebKit 4.8 does not support CSS Grid; current Chromium does. These tokens
+# prove real rendering changed, not merely that the API accepted an engine string.
+COMPATIBILITY_TEMPLATE = """
+<style>
+.pdf-modern-probe { display: none; }
+@supports (display: grid) {
+  .pdf-legacy-probe { display: none; }
+  .pdf-modern-probe { display: block; }
+}
+</style>
+<article>
+  <h1>PDF compatibility</h1><p>{{ doc.guardian_name }}</p>
+  <p class="pdf-legacy-probe">PDFQTLEGACY83</p>
+  <p class="pdf-modern-probe">PDFCHROMEMODERN83</p>
+</article>
+"""
 
 
 def render_attempts():
@@ -37,6 +57,11 @@ def validate_pdf(label, content_type, content):
     text = re.sub(r"\s+", " ", unicodedata.normalize("NFC", page.extract_text() or ""))
     if not all(word in text for word in EXPECTED_WORDS):
         raise AssertionError(f"{label}: document text missing, extracted synthetic sample: {text[:250]!r}")
+    expected_marker = MARKERS.get(label)
+    if expected_marker:
+        seen = [marker for marker in MARKERS.values() if marker in text]
+        if seen != [expected_marker]:
+            raise AssertionError(f"{label}: expected only renderer marker {expected_marker!r}, saw {seen!r}")
     return width, height, (reader.metadata and reader.metadata.producer) or "not recorded"
 
 
@@ -65,7 +90,7 @@ def main():
             "custom_format": 1,
             "print_format_type": "Jinja",
             "pdf_generator": "wkhtmltopdf",
-            "html": "<article><h1>PDF compatibility</h1><p>{{ doc.guardian_name }}</p></article>",
+            "html": COMPATIBILITY_TEMPLATE,
         }).insert()
         # Renderer asset URLs refer to the actual nginx service, not a loopback alias.
         # Set only this new CI site's address, leaving all Print Settings untouched.
