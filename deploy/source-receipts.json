@@ -1,0 +1,377 @@
+{
+  "components": {
+    "deb-source:bash@5.2.37-2": {
+      "downloads": [
+        {
+          "file": "bash_5.2.37-2.debian.tar.xz",
+          "sha256": "42e03ef523258b61fa765b8c9719d7bf461f2a274260d07fbe45ca7e4627923a",
+          "url": "https://snapshot.debian.org/file/a1af1bbde88b868738d336b2804dbbe72cebe648"
+        },
+        {
+          "file": "bash_5.2.37-2.dsc",
+          "sha256": "7e5f6d5a26093e812f8841d5cf3245054102e86986017d8edd859417b03707f9",
+          "url": "https://snapshot.debian.org/file/d32750d217c43dabc3b63b1d6431071e6cd506dc"
+        },
+        {
+          "file": "bash_5.2.37.orig.tar.xz",
+          "sha256": "370704c9c859f4060b7df19055e43bb9b5fa09d887699cf6ba87885c5485d36a",
+          "url": "https://snapshot.debian.org/file/cf4da6fb3798f10b9510ab13fc69a5a9bf75e86e"
+        }
+      ],
+      "evidence": "Debian .dsc SHA-256 checked"
+    },
+    "deb-source:coreutils@9.7-3": {
+      "downloads": [
+        {
+          "file": "coreutils_9.7-3.debian.tar.xz",
+          "sha256": "483f77876a080577f63da1d004cc1cf17d16df65d6925aefdd3294c6101eccfb",
+          "url": "https://snapshot.debian.org/file/850e25c476de51e09af13540425ec42669d0a210"
+        },
+        {
+          "file": "coreutils_9.7-3.dsc",
+          "sha256": "c3a207e3aaad165765c7a6fab89045f5fd20035fea6830b9f9ebbb92ebfbff89",
+          "url": "https://snapshot.debian.org/file/8cab01ea1c688c66c5b76274f92f6a36d27aba71"
+        },
+        {
+          "file": "coreutils_9.7.orig.tar.xz",
+          "sha256": "e8bb26ad0293f9b5a1fc43fb42ba970e312c66ce92c1b0b16713d7500db251bf",
+          "url": "https://snapshot.debian.org/file/920791e12e7471479565a066e116a087edcc0df9"
+        },
+        {
+          "file": "coreutils_9.7.orig.tar.xz.asc",
+          "sha256": "5070e9428bd372a7fa1f66b395b81092bb40c98f9f56a2e2bc55c47fd387e901",
+          "url": "https://snapshot.debian.org/file/10ba8173099a993fdb9cac8a7a3042b455ce54f5"
+        }
+      ],
+      "evidence": "Debian .dsc SHA-256 checked"
+    },
+    "deb-source:dpkg@1.22.22": {
+      "downloads": [
+        {
+          "file": "dpkg_1.22.22.dsc",
+          "sha256": "fc481d9b87cd4416cd55673cc1fa716b57480a6b23253ac0d87c1abbfad4c964",
+          "url": "https://snapshot.debian.org/file/e0dbbfa6400dc9a838176b4e046b7a57ce844c85"
+        },
+        {
+          "file": "dpkg_1.22.22.tar.xz",
+          "sha256": "d5ea9f132deec8030b50ab2a02ade2b49f0c7a195805a302c8301156fe833a57",
+          "url": "https://snapshot.debian.org/file/3f562f6937e1df756e7275a303914f0efaa3c377"
+        }
+      ],
+      "evidence": "Debian .dsc SHA-256 checked"
+    },
+    "deb-source:git@1:2.47.3-0+deb13u1": {
+      "downloads": [
+        {
+          "file": "git_2.47.3-0+deb13u1.debian.tar.xz",
+          "sha256": "db44b90ab928d41959f5945a49fcaa101385a4bd085b118b5fd40162a0a84066",
+          "url": "https://snapshot.debian.org/file/7242067a7c86f70fbd239d3d479a855b0ce320b9"
+        },
+        {
+          "file": "git_2.47.3-0+deb13u1.dsc",
+          "sha256": "41ee783af84774dfab31ff6af54a07f70513dd09914e2d622626f4dfecae0a86",
+          "url": "https://snapshot.debian.org/file/ee3209ec18d30a2cd71330998debf84c51431edc"
+        },
+        {
+          "file": "git_2.47.3.orig.tar.xz",
+          "sha256": "9c2eb1250781b3e5bfef098572d07fdf132d67e6c065e4307332ade9819a1501",
+          "url": "https://snapshot.debian.org/file/408774745b5dadeddcf1e7223201927123e504ea"
+        }
+      ],
+      "evidence": "Debian .dsc SHA-256 checked"
+    },
+    "deb-source:glibc@2.41-12+deb13u6": {
+      "downloads": [
+        {
+          "file": "glibc_2.41-12+deb13u6.debian.tar.xz",
+          "sha256": "04dbed3792de0b90cef921e4c52720f62b1706703943dc3883d8249ecc2bf1e0",
+          "url": "https://snapshot.debian.org/file/0bc4720b33c8edb9e65023a2805bc31f3a0a229b"
+        },
+        {
+          "file": "glibc_2.41-12+deb13u6.dsc",
+          "sha256": "9d517f8d3de5e02723cae4a72cecb6716c12124650a1a5b64512cea6b5193bb3",
+          "url": "https://snapshot.debian.org/file/9bae0830cb14b92e7fd1003ffd67caaa9ae68f3c"
+        },
+        {
+          "file": "glibc_2.41.orig.tar.xz",
+          "sha256": "f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998",
+          "url": "https://snapshot.debian.org/file/ecf54de179ba3fb468949af843c8270979e53cc8"
+        }
+      ],
+      "evidence": "Debian .dsc SHA-256 checked"
+    },
+    "deb-source:gnupg2@2.4.7-21+deb13u1": {
+      "downloads": [
+        {
+          "file": "gnupg2_2.4.7-21+deb13u1.debian.tar.xz",
+          "sha256": "3941a8a537e258f6216ad1c1b9ecb255dfc286e5d03eb39805e536de4a448856",
+          "url": "https://snapshot.debian.org/file/0b53a1ba3ba2f246bc24287841b89f85d9636aa6"
+        },
+        {
+          "file": "gnupg2_2.4.7-21+deb13u1.dsc",
+          "sha256": "30a96cd2d26a57f6796507bf8f083825734d4081e3c5f922d2b99bb2bf671212",
+          "url": "https://snapshot.debian.org/file/c12b0da813d757e0fe40fdb89c2cda16d2b94b21"
+        },
+        {
+          "file": "gnupg2_2.4.7.orig.tar.bz2",
+          "sha256": "7b24706e4da7e0e3b06ca068231027401f238102c41c909631349dcc3b85eb46",
+          "url": "https://snapshot.debian.org/file/2d510a1a7294f2f9ef3f2e280c93c3ad9b0cdb68"
+        },
+        {
+          "file": "gnupg2_2.4.7.orig.tar.bz2.asc",
+          "sha256": "cec7da75dab60e3e2f6bf92ed1174126a1e5a1cc5e448f9e004a23be2dd227f6",
+          "url": "https://snapshot.debian.org/file/7453e18066fa028a1daafc2d9924453c17665452"
+        }
+      ],
+      "evidence": "Debian .dsc SHA-256 checked"
+    },
+    "deb-source:wkhtmltox@1:0.12.6.1-3.bookworm": {
+      "downloads": [
+        {
+          "file": "packaging-62d53ca8f746455432bfc238d7d767505269eb7b.tar.gz",
+          "sha256": "865bf6d68172381d33152735d00e4870b2f0b5b5819ec08d8cb0b98d32f36e42",
+          "url": "https://codeload.github.com/wkhtmltopdf/packaging/tar.gz/62d53ca8f746455432bfc238d7d767505269eb7b"
+        },
+        {
+          "file": "wkhtmltopdf-c61ecdeed13b8e001f77c4a2b4050d0c732e9e72.tar.gz",
+          "sha256": "a11fed09bf1160800da2b587e642899c49ced7c94cb134dbf716e8c3f8dc6d4e",
+          "url": "https://codeload.github.com/wkhtmltopdf/wkhtmltopdf/tar.gz/c61ecdeed13b8e001f77c4a2b4050d0c732e9e72"
+        },
+        {
+          "file": "qt-c8a847338fac96fed89f40116d88468440891099.tar.gz",
+          "sha256": "ff7fea38505003518b4c8919c00f4668ff7d73b551f4e4f590851d16981631f2",
+          "url": "https://codeload.github.com/wkhtmltopdf/qt/tar.gz/c8a847338fac96fed89f40116d88468440891099"
+        }
+      ],
+      "evidence": "Candidate upstream source only; historic build/relinking not verified"
+    },
+    "pkg:npm/lightningcss-linux-x64-gnu@1.32.0": {
+      "downloads": [
+        {
+          "file": "lightningcss-1.32.0.tar.gz",
+          "sha256": "b9451f8a7bb1a9cf0cd905af3a23db2e963a6c3171a9272633e5fd03f2842198",
+          "url": "https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/7f8a861bdee476fe90c89a8badeb3fd33a99c51a"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:npm/lightningcss-linux-x64-gnu@1.33.0": {
+      "downloads": [
+        {
+          "file": "lightningcss-1.33.0.tar.gz",
+          "sha256": "ab377f42f5aa2f7f85058408ab45dbd03caa65fe6c00f4fdc32b9611c4e51bb4",
+          "url": "https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/1d680fa14e9a089c92dc0929f869d6757ae91c30"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:npm/lightningcss-linux-x64-musl@1.32.0": {
+      "downloads": [
+        {
+          "file": "lightningcss-1.32.0.tar.gz",
+          "sha256": "b9451f8a7bb1a9cf0cd905af3a23db2e963a6c3171a9272633e5fd03f2842198",
+          "url": "https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/7f8a861bdee476fe90c89a8badeb3fd33a99c51a"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:npm/lightningcss-linux-x64-musl@1.33.0": {
+      "downloads": [
+        {
+          "file": "lightningcss-1.33.0.tar.gz",
+          "sha256": "ab377f42f5aa2f7f85058408ab45dbd03caa65fe6c00f4fdc32b9611c4e51bb4",
+          "url": "https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/1d680fa14e9a089c92dc0929f869d6757ae91c30"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:npm/lightningcss@1.32.0": {
+      "downloads": [
+        {
+          "file": "lightningcss-1.32.0.tar.gz",
+          "sha256": "b9451f8a7bb1a9cf0cd905af3a23db2e963a6c3171a9272633e5fd03f2842198",
+          "url": "https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/7f8a861bdee476fe90c89a8badeb3fd33a99c51a"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:npm/lightningcss@1.33.0": {
+      "downloads": [
+        {
+          "file": "lightningcss-1.33.0.tar.gz",
+          "sha256": "ab377f42f5aa2f7f85058408ab45dbd03caa65fe6c00f4fdc32b9611c4e51bb4",
+          "url": "https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/1d680fa14e9a089c92dc0929f869d6757ae91c30"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:npm/occt-import-js@0.0.23": {
+      "downloads": [
+        {
+          "file": "occt-import-js-0.0.23.tar.gz",
+          "sha256": "2bd3799b2ac56cbf3f0df6300a51c8890e137bd001462702b356f621e33ff192",
+          "url": "https://codeload.github.com/kovacsv/occt-import-js/tar.gz/c2148e54b456b571238d35cac037d304053d64b2"
+        },
+        {
+          "file": "occt-gitlink.tar.gz",
+          "sha256": "2715d89a1bc44dfd34dab88f729c445ea93f6b57d6539b0c89614a80ae144a6c",
+          "url": "https://codeload.github.com/Open-Cascade-SAS/OCCT/tar.gz/d2abb6d844231cb8f29be6894440874a4700e4a5"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:npm/qz-tray@2.2.3": {
+      "downloads": [
+        {
+          "file": "qz-tray-2.2.3.tar.gz",
+          "sha256": "b6a212867eda597ac6ee3e97bcae0f4409118a5f8fb186a6e34dfa92694f399e",
+          "url": "https://codeload.github.com/qzind/tray/tar.gz/5ec959f98ae845d07ef75e18a4074e1218465595"
+        }
+      ],
+      "evidence": "Pinned upstream Git archive downloaded; linkage and bundled inputs still need review"
+    },
+    "pkg:pypi/bidict@0.24.1": {
+      "downloads": [
+        {
+          "file": "bidict-0.24.1.tar.gz",
+          "sha256": "4dca6c17f0b01700e9f24359daa5ebabf7be022d99f4cb2a257b6af2a5076c88",
+          "url": "https://files.pythonhosted.org/packages/a8/f2/8d2dd8276ca05e1f5157b6a0d34efb2f585f47a0fbed61e8aad04b221f0b/bidict-0.24.1.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/certifi@2026.11.20": {
+      "downloads": [
+        {
+          "file": "certifi-2026.11.20.tar.gz",
+          "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+          "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/chardet@5.2.0": {
+      "downloads": [
+        {
+          "file": "chardet-5.2.0.tar.gz",
+          "sha256": "1b3b6ff479a8c414bc3fa2c0852995695c4a026dcd6d0633b2dd092ca39c1cf7",
+          "url": "https://files.pythonhosted.org/packages/f3/0d/f7b6ab21ec75897ed80c17d79b15951a719226b9fababf1e40ea74d69079/chardet-5.2.0.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/cssutils@2.11.1": {
+      "downloads": [
+        {
+          "file": "cssutils-2.11.1.tar.gz",
+          "sha256": "0563a76513b6af6eebbe788c3bf3d01c920e46b3f90c8416738c5cfc773ff8e2",
+          "url": "https://files.pythonhosted.org/packages/33/9f/329d26121fe165be44b1dfff21aa0dc348f04633931f1d20ed6cf448a236/cssutils-2.11.1.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/frappe-bench@5.32.0": {
+      "downloads": [
+        {
+          "file": "frappe_bench-5.32.0.tar.gz",
+          "sha256": "48278ae8590b70ff20a55db82342ffbcb692ccfb0819bd3aa71f70b01ef47393",
+          "url": "https://files.pythonhosted.org/packages/78/77/2f82cf69a0b18dc2f13b98524ade861ea210244e8722b125b208fd349836/frappe_bench-5.32.0.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/ldap3@2.9.1": {
+      "downloads": [
+        {
+          "file": "ldap3-2.9.1.tar.gz",
+          "sha256": "f3e7fc4718e3f09dda568b57100095e0ce58633bcabbed8667ce3f8fbaa4229f",
+          "url": "https://files.pythonhosted.org/packages/43/ac/96bd5464e3edbc61595d0d69989f5d9969ae411866427b2500a8e5b812c0/ldap3-2.9.1.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/num2words@0.5.14": {
+      "downloads": [
+        {
+          "file": "num2words-0.5.14.tar.gz",
+          "sha256": "b066ec18e56b6616a3b38086b5747daafbaa8868b226a36127e0451c0cf379c6",
+          "url": "https://files.pythonhosted.org/packages/f6/58/ad645bd38b4b648eb2fc2ba1b909398e54eb0cbb6a7dbd2b4953e38c9621/num2words-0.5.14.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/orjson@3.11.9": {
+      "downloads": [
+        {
+          "file": "orjson-3.11.9.tar.gz",
+          "sha256": "4fef17e1f8722c11587a6ef18e35902450221da0028e65dbaaa543619e68e48f",
+          "url": "https://files.pythonhosted.org/packages/7e/0c/964746fcafbd16f8ff53219ad9f6b412b34f345c75f384ad434ceaadb538/orjson-3.11.9.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/psycopg2-binary@2.9.13": {
+      "downloads": [
+        {
+          "file": "psycopg2_binary-2.9.13.tar.gz",
+          "sha256": "e324ecf60f952d21dd11413b8bbed0951bbd99579a06fd06f28bfc37737cd373",
+          "url": "https://files.pythonhosted.org/packages/ed/76/7b4383014be0fcc6c1c0e24292845a14e1672cf17fca62ca0a2bd5f4563d/psycopg2_binary-2.9.13.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/pycountry@24.6.1": {
+      "downloads": [
+        {
+          "file": "pycountry-24.6.1.tar.gz",
+          "sha256": "b61b3faccea67f87d10c1f2b0fc0be714409e8fcdcc1315613174f6466c10221",
+          "url": "https://files.pythonhosted.org/packages/76/57/c389fa68c50590881a75b7883eeb3dc15e9e73a0fdc001cdd45c13290c92/pycountry-24.6.1.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/pyphen@0.19.0": {
+      "downloads": [
+        {
+          "file": "pyphen-0.19.0.tar.gz",
+          "sha256": "6b20a4f6eb676f9ead6b76cca883a158f67dd99b167b0d05afffcc8085b03d55",
+          "url": "https://files.pythonhosted.org/packages/41/1c/0d844a2bb7f33ac2d180efe6766a5151935e458bd19a175b8301bbf65f75/pyphen-0.19.0.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/python-stdnum@2.2": {
+      "downloads": [
+        {
+          "file": "python_stdnum-2.2.tar.gz",
+          "sha256": "e95fcfa858a703d4a40130cb3eaac133c60d8808a7f3c98efeedac968c2479b9",
+          "url": "https://files.pythonhosted.org/packages/15/7f/96c2b9de6024353177dc6139c33730d5ac25877bc33215515d6b95b84555/python_stdnum-2.2.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/tqdm@4.70.2": {
+      "downloads": [
+        {
+          "file": "tqdm-4.70.2.tar.gz",
+          "sha256": "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c",
+          "url": "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    },
+    "pkg:pypi/unidecode@1.4.0": {
+      "downloads": [
+        {
+          "file": "Unidecode-1.4.0.tar.gz",
+          "sha256": "ce35985008338b676573023acc382d62c264f307c8f7963733405add37ea2b23",
+          "url": "https://files.pythonhosted.org/packages/94/7d/a8a765761bbc0c836e397a2e48d498305a865b70a8600fd7a942e85dcf63/Unidecode-1.4.0.tar.gz"
+        }
+      ],
+      "evidence": "PyPI sdist hash checked; bundled wheel native inputs not attested"
+    }
+  },
+  "original_config_id": "sha256:0a62dbfaf4ceaf2404a9deb79826d4c199a4659473db6efdd1078fa973af292a",
+  "original_inventory_revision": "9f90c769e4ab9dfa4c38f508906b26f00bd9872e",
+  "scope": "partial-source-retrieval-receipts-not-approval"
+}
