@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+from urllib.parse import unquote
 
 if __package__:
     from .inventory_sources import source_rows
@@ -23,7 +24,7 @@ def classify_relationships(spdx):
     shipped native payload. Conversely lack of a file mapping is not absence.
     """
     files = {item["SPDXID"]: item["fileName"].removeprefix("./").lstrip("/") for item in spdx["files"]}
-    related = defaultdict(lambda: {"owned": set(), "manifest": set()})
+    related = defaultdict(lambda: {"owned": set(), "evidence": set()})
     for rel in spdx["relationships"]:
         file_name = files.get(rel["relatedSpdxElement"])
         if file_name is None:
@@ -33,7 +34,7 @@ def classify_relationships(spdx):
         if kind == "CONTAINS":
             related[key]["owned"].add(file_name)
         elif kind == "OTHER" and "evident-by" in rel.get("comment", ""):
-            related[key]["manifest"].add(file_name)
+            related[key]["evidence"].add(file_name)
     return related
 
 
@@ -41,7 +42,7 @@ def collect(spdx, native):
     related = classify_relationships(spdx)
     native_by_file = {r["path"].lstrip("/"): r["kind"] for r in native}
     packages = defaultdict(lambda: {"records": 0, "spdx_identifiers": set(), "licenses": set(),
-                                   "manifests": set(), "mapped_nonmetadata": set(), "native_members": set()})
+                                   "evidence_files": set(), "mapped_nonmetadata": set(), "native_members": set()})
     for pkg in spdx["packages"]:
         purls = sorted({ref["referenceLocator"] for ref in pkg.get("externalRefs", [])
                         if ref.get("referenceType") == "purl"})
@@ -55,13 +56,14 @@ def collect(spdx, native):
         evidence = related[pkg["SPDXID"]]
         owned = evidence["owned"]
         x["mapped_nonmetadata"].update(path for path in owned if PurePosixPath(path).name not in META)
-        x["manifests"].update(evidence["manifest"])
+        x["evidence_files"].update(evidence["evidence"])
         x["native_members"].update(path for path in owned if path in native_by_file)
         # For npm payload, a manifest beside an actual native file is corroboration;
         # do not attribute files in a nested dependency's node_modules to the parent.
         if key.startswith("pkg:npm/"):
-            for loc in evidence["manifest"]:
-                if PurePosixPath(loc).name != "package.json":
+            npm_name = unquote(key.removeprefix("pkg:npm/").rsplit("@", 1)[0])
+            for loc in evidence["evidence"]:
+                if not loc.endswith(f"/node_modules/{npm_name}/package.json"):
                     continue
                 prefix = str(PurePosixPath(loc).parent) + "/"
                 x["native_members"].update(path for path in native_by_file
@@ -73,17 +75,28 @@ def collect(spdx, native):
         signal = ("reciprocal-term-observed" if any(RECIPROCAL.search(l) for l in licenses)
                   else "unasserted" if any(l in KNOWN_LICENSE_UNCERTAIN for l in licenses)
                   else "other-metadata-license")
-        if unit["native_members"]:
+        manifest_paths = {x for x in unit["evidence_files"] if PurePosixPath(x).name in META}
+        native_references = unit["evidence_files"] & native_by_file.keys()
+        if key.startswith("pkg:oci/"):
+            runtime = "aggregate-image-scope"
+            signal = "aggregate-not-a-license-decision"
+        elif unit["native_members"]:
             runtime = "observed-native"
         elif unit["mapped_nonmetadata"]:
             runtime = "mapped-nonmetadata-files"
-        elif unit["manifests"]:
+        elif native_references:
+            runtime = "embedded-native-evidence"
+        elif manifest_paths:
             runtime = "manifest-evidence-only"
+        elif unit["evidence_files"]:
+            runtime = "other-file-evidence-only"
         else:
             runtime = "unmapped-sbom-record"
         results.append({"unit": key, "raw_spdx_records": unit["records"], "runtime_evidence": runtime,
                         "license_signal": signal, "licenses": licenses,
-                        "manifest_paths": sorted(unit["manifests"]),
+                        "manifest_paths": sorted(manifest_paths),
+                        "binary_evidence_paths": sorted(native_references),
+                        "other_evidence_paths": sorted(unit["evidence_files"] - manifest_paths - native_references),
                         "native_paths": sorted(unit["native_members"]),
                         "mapped_nonmetadata_count": len(unit["mapped_nonmetadata"])})
     return results
@@ -125,15 +138,21 @@ def main():
     receipts = match_receipts(packages, dpkg_sources, json.loads(a.receipts.read_text()))
     with (a.inventory / "runtime.spdx.json").open("rb") as src:
         stamp = {"image": image, "spdx_sha256": hashlib.file_digest(src, "sha256").hexdigest()}
+    directly_mapped = {path for x in packages if x["runtime_evidence"] != "aggregate-image-scope"
+                       for path in x["native_paths"]}
     result = {**stamp, "status": "not-cleared",
               "summary": {"raw_spdx_records": len(data["packages"]), "unique_runtime_units": len(packages),
                           "duplicate_records": len(data["packages"])-len(packages),
                           "deb_source_units": len(dpkg_sources), "native_files_scanned": len(native["files"]),
                           "matching_partial_receipts": len(receipts["matched_retrieval_receipts"]),
+                          "native_files_mapped_outside_image_aggregate": len(directly_mapped),
+                          "native_files_without_direct_package_mapping": sum(
+                              1 for r in native["files"] if r["path"].lstrip("/") not in directly_mapped),
                           "runtime_evidence": Counter(x["runtime_evidence"] for x in packages),
                           "license_signals": Counter(x["license_signal"] for x in packages)},
               "limits": [
                   "Unmapped/manifest-only does not mean unused, absent or exempt from conditions.",
+                  "An embedded-native-evidence record points at a host binary; it is not a separate verified executable or a clearance.",
                   "Native scan covers selected accessible runtime directories and named extensions, not nested bundles.",
                   "No archive/relinking coverage or distribution clearance is asserted."
               ]}

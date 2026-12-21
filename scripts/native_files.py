@@ -8,13 +8,18 @@ import sys
 
 
 def classify_byte_prefix(fd):
-    data = fd.read(4)
+    header = fd.read(64)
+    data = header[:4]
     if data == b"\x7fELF":
         return "ELF"
     if data == b"\x00asm":
         return "wasm"
-    if data.startswith(b"MZ"):
-        return "PE"
+    if data.startswith(b"MZ") and len(header) == 64:
+        pe_offset = int.from_bytes(header[60:64], "little")
+        if pe_offset >= 64:
+            fd.seek(pe_offset)
+            if fd.read(4) == b"PE\0\0":
+                return "PE"
     return None
 
 
