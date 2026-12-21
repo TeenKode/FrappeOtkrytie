@@ -56,7 +56,9 @@ jobs:
           path: ${{ runner.temp }}/runtime-inventory/
           if-no-files-found: error
           retention-days: 14
-      - name: Test clean site, migrate, check native locales, log in via Desk
+      - name: Test clean site, native locales, Desk and both stock PDF routes
+        env:
+          PRINT_COMPAT_SMOKE: 1
         run: bash scripts/smoke.sh .upstream otkrytie:smoke
       - name: Build locked four-app baseline (shares official build layers)
         run: bash scripts/build_image.sh .upstream otkrytie:baseline --baseline
