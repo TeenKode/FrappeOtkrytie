@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# Synthetic four-app adoption, repeat migrate, and restore original data on a second bench.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+upstream=$(cd "${1:?pinned frappe_docker checkout}" && pwd)
+previous=${2:-otkrytie:baseline}
+candidate=${3:-otkrytie:smoke}
+lock_value() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["images"][sys.argv[2]])' "$root/deploy/stack.lock.json" "$1"; }
+expected=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["frappe_docker"])' "$root/deploy/stack.lock.json")
+test "$(git -C "$upstream" rev-parse HEAD)" = "$expected"
+revision=$(git -C "$root" rev-parse HEAD)
+for image in "$previous" "$candidate"; do
+  test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")" = "$revision"
+done
+test "$previous" != "$candidate"
+work=$(mktemp -d)
+project=otkrytie-upgrade-$(python3 -c 'import secrets;print(secrets.token_hex(8))')
+export COMPOSE_PARALLEL_LIMIT=1 ERPNEXT_VERSION=unused PULL_POLICY=never
+export DB_PASSWORD=$(python3 -c 'import secrets;print(secrets.token_hex(24))')
+admin=$(python3 -c 'import secrets;print(secrets.token_hex(24))')
+site=existing-smoke.localhost
+restore=rollback-smoke.localhost
+cat >"$work/pins.yaml" <<EOF
+services:
+  db:
+    image: $(lock_value mariadb)
+  redis-cache:
+    image: $(lock_value redis)
+  redis-queue:
+    image: $(lock_value redis)
+EOF
+compose() {
+  docker compose --env-file /dev/null -p "$1" -f "$upstream/compose.yaml" \
+    -f "$upstream/overrides/compose.mariadb.yaml" -f "$upstream/overrides/compose.redis.yaml" \
+    -f "$work/pins.yaml" "${@:2}"
+}
+dc() { compose "$project" "$@"; }
+rc() { compose "$project-rollback" "$@"; }
+use_image() { export CUSTOM_IMAGE=${1%:*} CUSTOM_TAG=${1##*:}; }
+cleanup() {
+  dc down -v --remove-orphans || true
+  rc down -v --remove-orphans || true
+  rm -rf -- "$work"
+}
+trap cleanup EXIT
+bench() { dc exec -T backend bench --site "$site" "$@"; }
+fixture() {
+  dc exec -T backend env/bin/python - "$site" "$1" <"$root/scripts/upgrade_fixture.py" |
+    sed -n 's/^OTKRYTIE_FIXTURE //p'
+}
+apps=(backend frontend websocket queue-short queue-long scheduler)
+use_image "$previous"
+docker run --rm --network none --entrypoint bash "$previous" -c 'test ! -d apps/otkrytie'
+dc up -d db redis-cache redis-queue
+dc run --rm configurator
+dc run --no-deps --rm backend bench new-site "$site" --db-root-password "$DB_PASSWORD" --admin-password "$admin" --mariadb-user-host-login-scope='%'
+dc run --no-deps --rm backend bench --site "$site" install-app erpnext education hrms
+ARGS='[{"language":"English","country":"United States","currency":"USD","timezone":"UTC","company_name":"Synthetic Upgrade School","company_abbr":"SUS","chart_of_accounts":"Standard","fy_start_date":"2026-01-01","fy_end_date":"2026-12-31","enable_telemetry":0}]'
+dc run --no-deps --rm backend bench --site "$site" execute frappe.desk.page.setup_wizard.setup_wizard.setup_complete --args "$ARGS"
+dc up -d
+before=$(fixture seed)
+[[ -n $before ]]
+db_container=$(dc ps -q db)
+site_volume=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")
+[[ -n $db_container && -n $site_volume ]]
+bench set-maintenance-mode on
+dc stop queue-short queue-long scheduler
+backup="sites/$site/private/backups/candidate"
+dc exec -T backend mkdir "$backup"
+bench backup --with-files --ignore-backup-conf --backup-path "/home/frappe/frappe-bench/$backup"
+mkdir "$work/backup"
+dc cp "backend:/home/frappe/frappe-bench/$backup/." "$work/backup"
+read_archive() {
+  local paths
+  mapfile -t paths < <(find "$work/backup" -maxdepth 1 -type f -name "$1" -printf '%f\n')
+  [[ ${#paths[@]} == 1 && -s "$work/backup/${paths[0]}" ]]
+  printf '%s' "${paths[0]}"
+}
+sql=$(read_archive '*-database.sql.gz')
+public=$(read_archive "*-${site//./_}-files.tar*")
+# Frappe public and private archives have distinct suffixes; check file integrity as well.
+private=$(read_archive '*-private-files.tar*')
+gzip -t "$work/backup/$sql"
+tar tf "$work/backup/$public" >/dev/null
+tar tf "$work/backup/$private" >/dev/null
+chmod a+rX "$work/backup" "$work/backup/"*
+echo "Four-app site and attachment backup verified"
+use_image "$candidate"
+dc stop "${apps[@]}"
+dc run --rm --no-deps configurator
+dc up -d --no-deps --force-recreate backend
+test "$(dc ps -q db)" = "$db_container"
+test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")" = "$site_volume"
+test "$(fixture old)" = "$before"
+bench install-app otkrytie
+for i in 1 2; do
+  bench migrate
+  bench execute otkrytie.checks.verify_site
+  test "$(fixture updated)" = "$before"
+done
+dc up -d --no-deps "${apps[@]:1}"
+bench set-maintenance-mode off
+candidate_id=$(docker image inspect -f '{{.Id}}' "$candidate")
+for service in "${apps[@]}"; do
+  test "$(docker inspect -f '{{.Image}}' "$(dc ps -q "$service")")" = "$candidate_id"
+done
+echo "Existing site, record identities, relations and attachment hashes survived both migrations"
+
+use_image "$previous"
+rc up -d db redis-cache redis-queue
+rc run --rm configurator
+rc run --no-deps --rm backend bench new-site "$restore" --db-root-password "$DB_PASSWORD" --admin-password "$admin" --mariadb-user-host-login-scope='%'
+rc run --no-deps --rm -v "$work/backup:/opt/rollback:ro" backend \
+  bench --site "$restore" restore "/opt/rollback/$sql" --db-root-password "$DB_PASSWORD" \
+       --with-public-files "/opt/rollback/$public" --with-private-files "/opt/rollback/$private"
+rc up -d --no-deps backend
+after=$(rc exec -T backend env/bin/python - "$restore" old <"$root/scripts/upgrade_fixture.py" |
+  sed -n 's/^OTKRYTIE_FIXTURE //p')
+test "$after" = "$before"
+echo "Verified restoration to a separate old-image Compose project"

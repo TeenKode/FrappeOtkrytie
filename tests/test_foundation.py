@@ -57,3 +57,25 @@ class FoundationTests(unittest.TestCase):
             once("hook hook", "hook", "new")
         with self.assertRaises(ValueError):
             render("not an official recipe", LOCK)
+
+
+    def test_preview_gate_is_blocked_and_tags_are_explicit(self):
+        from scripts.release_gate import tag_for, validate_approval
+        from otkrytie import __version__
+        self.assertEqual(tag_for(__version__), "v0.1.0-dev.1")
+        with self.assertRaises(ValueError):
+            tag_for("0.1.0")
+        with self.assertRaises(ValueError):
+            validate_approval({"status": "blocked"}, "a" * 40, tag_for(__version__), "a" * 40)
+        t = tag_for(__version__)
+        a = {"tag": t, "source_url":
+             f"https://github.com/TeenKode/FrappeOtkrytie/releases/download/{t}/corresponding-source.tar.gz",
+             "source_sha256": "a" * 64, "original_code_licensed": True,
+             "complete_image_notices_reviewed": True, "durable_source_access_reviewed": True}
+        record = {"status": "approved", "approval": a}
+        with self.assertRaises(ValueError):
+            validate_approval(record, "a" * 40, t, "b" * 40)
+        self.assertEqual(validate_approval(record, "a" * 40, t, "a" * 40), a)
+        a["complete_image_notices_reviewed"] = "true"
+        with self.assertRaises(ValueError):
+            validate_approval(record, "a" * 40, t, "a" * 40)

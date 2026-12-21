@@ -4,12 +4,15 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 upstream=${1:?path to the pinned official frappe_docker checkout}
 image=${2:-otkrytie:smoke}
+opts=()
+if [[ ${3-} == "--baseline" ]]; then opts=(--baseline); elif [[ -n ${3-} ]]; then exit 2; fi
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-python3 "$root/scripts/prepare_build.py" "$upstream" "$work/ctx"
+python3 "$root/scripts/prepare_build.py" "$upstream" "$work/ctx" "${opts[@]}"
 tag=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["apps"]["frappe"]["tag"])' "$root/deploy/stack.lock.json")
 revision=$(git -C "$root" rev-parse HEAD)
 docker buildx build --platform linux/amd64 --load --tag "$image" \
+  --label "org.opencontainers.image.source=https://github.com/TeenKode/FrappeOtkrytie" \
   --label "org.opencontainers.image.revision=$revision" \
   --build-arg "CACHE_BUST=$(sha256sum "$root/deploy/stack.lock.json" | cut -d" " -f1)" \
   --build-arg "FRAPPE_BRANCH=$tag" \

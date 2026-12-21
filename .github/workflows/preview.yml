@@ -1,0 +1,78 @@
+name: Otkrytie tagged preview
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Exact preview tag to run (choose the same tag in 'Use workflow from')
+        required: true
+        type: string
+
+concurrency:
+  group: otkrytie-registry-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'TeenKode/FrappeOtkrytie' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    # Configure this environment with required reviewers and tagged release branches.
+    environment: preview-distribution
+    outputs:
+      preview-image: ${{ steps.promote.outputs.preview-image }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require distribution clearance before any registry access
+        env:
+          PREVIEW_TAG: ${{ inputs.tag }}
+          OTKRYTIE_APPROVED_RELEASE_SHA: ${{ vars.OTKRYTIE_APPROVED_RELEASE_SHA }}
+        run: python3 scripts/release_gate.py --tag "$PREVIEW_TAG"
+      - name: Resolve official recipe lock
+        id: lock
+        run: echo "ref=$(jq -er .frappe_docker deploy/stack.lock.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: frappe/frappe_docker
+          ref: ${{ steps.lock.outputs.ref }}
+          path: .upstream
+          persist-credentials: false
+      - name: Install browser test driver
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser-venv"
+          "$RUNNER_TEMP/browser-venv/bin/pip" install playwright==1.56.0
+          echo "$RUNNER_TEMP/browser-venv/bin" >> "$GITHUB_PATH"
+      - name: Build, install and check exact preview image
+        id: verified
+        run: |
+          bash scripts/build_image.sh .upstream otkrytie:release
+          bash scripts/smoke.sh .upstream otkrytie:release
+          bash scripts/build_image.sh .upstream otkrytie:baseline --baseline
+          bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:release
+          echo "id=$(docker image inspect -f '{{.Id}}' otkrytie:release)" >> "$GITHUB_OUTPUT"
+      - name: Tag and push the exact tested image
+        id: promote
+        env:
+          PREVIEW_TAG: ${{ inputs.tag }}
+          VERIFIED_IMAGE_ID: ${{ steps.verified.outputs.id }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/promote_preview.sh
+
+  verify-anonymous-pull:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Verify public digest from a fresh runner, without registry credentials
+        env:
+          PREVIEW_IMAGE: ${{ needs.publish.outputs.preview-image }}
+        run: |
+          [[ "$PREVIEW_IMAGE" =~ ^ghcr\.io/teenkode/frappeotkrytie@sha256:[0-9a-f]{64}$ ]]
+          docker pull "$PREVIEW_IMAGE"
+          printf 'Verified public preview: `%s`\n' "$PREVIEW_IMAGE" >> "$GITHUB_STEP_SUMMARY"

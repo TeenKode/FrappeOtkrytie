@@ -1,0 +1,71 @@
+"""Synthetic CI fixture. The caller pipes this script into a private Compose bench."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+import frappe
+
+site, action = sys.argv[1:3]
+if site not in {"existing-smoke.localhost", "rollback-smoke.localhost"}:
+    raise SystemExit("Only disposable CI site names are accepted.")
+frappe.init(site=site, sites_path="sites")
+frappe.connect()
+frappe.set_user("Administrator")
+
+
+def state():
+    student = frappe.get_doc("Student", {"first_name": "Synthetic", "last_name": "Upgrade Student"})
+    guardian = frappe.get_doc("Guardian", {"guardian_name": "Synthetic Upgrade Guardian"})
+    result = {
+        "student_id": student.name,
+        "guardian_id": guardian.name,
+        "relations": [(r.guardian, r.relation) for r in student.guardians],
+        "student_note": student.get("student_mobile_number"),
+        "attachments": {},
+    }
+    for private in (0, 1):
+        doc = frappe.get_doc("File", {
+            "attached_to_doctype": "Student",
+            "attached_to_name": student.name,
+            "is_private": private,
+            "file_name": f"upgrade-fixture-{private}.txt",
+        })
+        content = Path(frappe.get_site_path(doc.file_url.lstrip("/"))).read_bytes() if private else Path(
+            frappe.get_site_path("public", doc.file_url.lstrip("/"))).read_bytes()
+        expected = f"Synthetic school attachment {private}. No personal data.\n".encode()
+        if content != expected:
+            raise AssertionError("Unexpected fixture attachment content")
+        result["attachments"][str(private)] = [doc.name, doc.file_url, hashlib.sha256(content).hexdigest()]
+    return result
+
+
+try:
+    installed = set(frappe.get_installed_apps())
+    expected = {"frappe", "erpnext", "education", "hrms"}
+    if action == "updated":
+        expected.add("otkrytie")
+    if installed != expected:
+        raise AssertionError(f"Unexpected installed apps for {action}: {sorted(installed)}")
+
+    if action == "seed":
+        guardian = frappe.get_doc({
+            "doctype": "Guardian", "guardian_name": "Synthetic Upgrade Guardian"
+        }).insert()
+        student = frappe.get_doc({
+            "doctype": "Student", "first_name": "Synthetic", "last_name": "Upgrade Student",
+            "student_mobile_number": "0000000000",
+            "guardians": [{"guardian": guardian.name, "relation": "Parent"}],
+        }).insert()
+        for private in (0, 1):
+            frappe.get_doc({
+                "doctype": "File", "file_name": f"upgrade-fixture-{private}.txt", "is_private": private,
+                "attached_to_doctype": "Student", "attached_to_name": student.name,
+                "content": f"Synthetic school attachment {private}. No personal data.\n",
+            }).insert()
+        frappe.db.commit()
+    elif action not in {"old", "updated"}:
+        raise AssertionError("Unknown fixture action")
+    print("OTKRYTIE_FIXTURE " + json.dumps(state(), ensure_ascii=True, sort_keys=True))
+finally:
+    frappe.destroy()

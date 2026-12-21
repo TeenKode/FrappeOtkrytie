@@ -26,7 +26,7 @@ def once(source, before, after):
     return source.replace(before, after, 1)
 
 
-def render(source, lock):
+def render(source, lock, *, baseline=False):
     for name in ("build", "base"):
         image = lock["images"][name]
         if not re.fullmatch(rf"frappe/{name}@sha256:[0-9a-f]{{64}}", image):
@@ -41,6 +41,9 @@ def render(source, lock):
     # Reject a moved release tag before deleting upstream Git metadata.
     marker = "find apps -mindepth 1"
     source = once(source, marker, " && \\\n    ".join(checks) + " && \\\n    " + marker)
+    source = once(source, 'USER root\n# Keep the frontend in sync', 'USER root\nCOPY notices/ /usr/share/doc/frappe-otkrytie/\n# Keep the frontend in sync')
+    if baseline:
+        return source
     # Bench normally clones apps. Make a local, credential-free repository from
     # the exact candidate's source instead of looking up a moving PR branch.
     marker = "FROM " + lock["images"]["base"] + " AS backend"
@@ -64,6 +67,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("upstream", type=Path, help="official frappe_docker Git checkout")
     p.add_argument("out", type=Path, help="new temporary output directory")
+    p.add_argument("--baseline", action="store_true", help="build only the locked four upstream apps")
     args = p.parse_args()
     upstream_rev = git(args.upstream, "rev-parse", "HEAD").decode().strip()
     if upstream_rev != LOCK["frappe_docker"]:
@@ -72,9 +76,18 @@ def main():
     dst.mkdir(parents=True, exist_ok=False)
     export(args.upstream, upstream_rev, dst / "docker", "images/layered/Containerfile", "resources/core")
     rev = git(ROOT, "rev-parse", "HEAD").decode().strip()
-    export(ROOT, rev, dst / "school", "README.md", "pyproject.toml", "otkrytie")
+    notices = dst / "docker/notices"
+    notices.mkdir()
+    (notices / "frappe_docker.LICENSE").write_bytes(git(args.upstream, "show", f"{upstream_rev}:LICENSE"))
+    (notices / "THIRD_PARTY_NOTICES.md").write_bytes(git(ROOT, "show", f"{rev}:THIRD_PARTY_NOTICES.md"))
+    paths = ["README.md", "pyproject.toml", "otkrytie"]
+    if git(ROOT, "ls-tree", "--name-only", rev, "--", "LICENSE").strip():
+        paths.append("LICENSE")
+        if not args.baseline:
+            (notices / "LICENSE").write_bytes(git(ROOT, "show", f"{rev}:LICENSE"))
+    export(ROOT, rev, dst / "school", *paths)
     path = dst / "docker/images/layered/Containerfile"
-    path.write_text(render(path.read_text(), LOCK))
+    path.write_text(render(path.read_text(), LOCK, baseline=args.baseline))
     apps = LOCK["apps"]
     (dst / "apps.json").write_text(json.dumps([
         {"url": f"https://github.com/frappe/{name}", "branch": apps[name]["tag"]}

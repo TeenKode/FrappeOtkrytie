@@ -37,8 +37,12 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python scripts/prepare_build.py .upstream "$RUNNER_TEMP/recipe-test"
-          bash -n scripts/build_image.sh && bash -n scripts/smoke.sh
+          for script in scripts/*.sh; do bash -n "$script"; done
       - name: Build one local amd64 candidate (no registry credentials or push)
         run: bash scripts/build_image.sh .upstream otkrytie:smoke
       - name: Test clean site, migrate, check native locales, log in via Desk
         run: bash scripts/smoke.sh .upstream otkrytie:smoke
+      - name: Build locked four-app baseline (shares official build layers)
+        run: bash scripts/build_image.sh .upstream otkrytie:baseline --baseline
+      - name: Verify adoption of existing site and isolated old-image restore
+        run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:smoke
