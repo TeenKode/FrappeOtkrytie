@@ -1,4 +1,8 @@
 from io import BytesIO
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.native_files import classify_byte_prefix
@@ -52,3 +56,41 @@ class SourceScopeTests(unittest.TestCase):
         self.assertEqual(matched["status"], "not-cleared")
         self.assertEqual(matched["unmatched_prior_receipts"], ["pkg:pypi/test@1"])
         self.assertEqual(set(matched["matched_retrieval_receipts"]), {"pkg:pypi/test@2", "deb-source:bash@5.2"})
+
+
+    def test_vendor_shell_path_executes_under_nounset(self):
+        root = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as td:
+            staging = Path(td)
+            utils = staging / "bin"
+            utils.mkdir()
+            fixtures = {
+                "docker": """#!/bin/sh
+case "$1" in
+  create) echo 'fixture-cid' ;;
+  cp) printf '%s' 'synthetic-not-vendor-bytes' > "$3" ;;
+  run) echo '1:0.12.6.1-3.bookworm' ;;
+  rm) exit 0 ;;
+  *) exit 4 ;;
+esac
+""",
+                "readelf": """#!/bin/sh
+printf 'fixture (NEEDED) shared library [libc.so.6]\n'
+""",
+            }
+            for exe, body in fixtures.items():
+                path = utils / exe
+                path.write_text(body)
+                path.chmod(0o700)
+            out = staging / "report"
+            subprocess.run(
+                ["bash", str(root / "scripts/vendor_qt_audit.sh"), "fixture:image", str(out)],
+                cwd=root, check=True, env={**os.environ, "PATH": f"{utils}{os.pathsep}{os.environ['PATH']}"},
+            )
+            report = dict(line.split("=", 1) for line in (out / "vendor-review.txt").read_text().splitlines())
+            self.assertEqual(report["status"], "review-required")
+            self.assertEqual(report["installed_vendor_version"], "1:0.12.6.1-3.bookworm")
+            self.assertEqual(report["vendor_executable_sha256_matched"], "false")
+            self.assertEqual(report["vendor_library_sha256_matched"], "false")
+            self.assertEqual(report["dynamic_qt_dependency_observed"], "false")
+            self.assertEqual(report["relinking_materials_reviewed"], "false")

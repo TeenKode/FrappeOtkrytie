@@ -22,11 +22,17 @@ vendor=$(docker run --rm --network none --read-only --entrypoint dpkg-query "$im
 {
   echo "status=review-required"
   echo "installed_vendor_version=$vendor"
-  if [[ "$vendor" == "$APPROVED_REFERENCE" ]] && grep -Fxq \
+  if [[ "$vendor" == "$UPSTREAM_REFERENCE" ]] && grep -Fxq \
     'eafc8a76b3e9912d20fb358f3296362fde76030fcaeec1cefcef30bc0db81e4b  wkhtmltopdf' "$out/native-sha256.txt"; then
     echo 'vendor_executable_sha256_matched=true'
   else
     echo 'vendor_executable_sha256_matched=false'
+  fi
+  if [[ "$vendor" == "$UPSTREAM_REFERENCE" ]] && grep -Fxq \
+    '6701725cffb185f407f440e6ee1352a3cb11ee2dd135a2810bc6bf1643a06a80  libwkhtmltox.so.0.12.6' "$out/native-sha256.txt"; then
+    echo 'vendor_library_sha256_matched=true'
+  else
+    echo 'vendor_library_sha256_matched=false'
   fi
   if grep -Fiq 'libQt' "$out/"*needed.txt; then
     echo 'dynamic_qt_dependency_observed=true'
