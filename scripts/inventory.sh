@@ -24,6 +24,11 @@ python3 "$root/scripts/inventory_sources.py" "$out/debian-binary-source.tsv" >"$
 SYFT_CHECK_FOR_APP_UPDATE=false "${SYFT:-syft}" scan "docker:$image" \
   -o "spdx-json=$out/runtime.spdx.json"
 test "$(jq -er '.packages | length' "$out/runtime.spdx.json")" -gt 10
+# Inspect the sealed image; no site directories, secrets, or application entry point.
+docker run --rm -i --network none --read-only --entrypoint python3 "$image" \
+  -B - "$sid" "$revision" <"$root/scripts/native_files.py" >"$out/native-files.json"
+bash "$root/scripts/vendor_qt_audit.sh" "$image" "$out/vendor-qt"
+python3 "$root/scripts/source_scope.py" "$out" --out "$out/source-scope" --receipts "$root/deploy/source-receipts.json"
 test "$(docker image inspect -f '{{.Id}}' "$image")" = "$sid"
 printf 'Runtime components: %s; Debian binary rows: %s\n' \
   "$(jq -er '.packages | length' "$out/runtime.spdx.json")" \
