@@ -49,13 +49,16 @@ try:
         raise AssertionError(f"Unexpected installed apps for {action}: {sorted(installed)}")
 
     if action == "seed":
+        # Do not create a portal account or send a welcome email from this synthetic site.
+        frappe.db.set_single_value("Education Settings", "user_creation_skip", 1)
         guardian = frappe.get_doc({
             "doctype": "Guardian", "guardian_name": "Synthetic Upgrade Guardian"
         }).insert()
         student = frappe.get_doc({
             "doctype": "Student", "first_name": "Synthetic", "last_name": "Upgrade Student",
-            "student_mobile_number": "0000000000",
-            "guardians": [{"guardian": guardian.name, "relation": "Parent"}],
+            "student_email_id": "synthetic.upgrade@example.invalid",
+            "student_mobile_number": "+12025550142",
+            "guardians": [{"guardian": guardian.name, "guardian_name": guardian.guardian_name, "relation": "Others"}],
         }).insert()
         for private in (0, 1):
             frappe.get_doc({

@@ -1,11 +1,11 @@
 """Fail closed unless a single exact preview has approved public distribution evidence."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
-import tempfile
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,12 +38,10 @@ def validate_approval(record, revision, tag, approved_revision):
 
 def verify_download(approval):
     # No credentials here: anonymous recipients must be able to retrieve sources.
-    with tempfile.TemporaryFile() as staged, urlopen(approval["source_url"], timeout=60) as src:
-        import hashlib
+    with urlopen(approval["source_url"], timeout=60) as src:
         digest = hashlib.sha256()
         while data := src.read(1024 * 1024):
             digest.update(data)
-            staged.write(data)
         if digest.hexdigest() != approval["source_sha256"]:
             raise ValueError("Corresponding-source asset failed digest verification")
 

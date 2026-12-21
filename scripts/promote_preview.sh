@@ -5,7 +5,9 @@ tag=${PREVIEW_TAG:?}
 [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+-dev\.[1-9][0-9]*$ ]]
 image=ghcr.io/teenkode/frappeotkrytie
 dest="$image:$tag"
-test "$(docker image inspect -f '{{.Id}}' otkrytie:release)" = "${VERIFIED_IMAGE_ID:?}"
+# Source review must pertain to this exact image, not merely the same Git revision.
+test "${VERIFIED_IMAGE_ID:?}" = "${OTKRYTIE_APPROVED_IMAGE_ID:?Missing exact binary review}"
+test "$(docker image inspect -f '{{.Id}}' otkrytie:release)" = "$VERIFIED_IMAGE_ID"
 test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' otkrytie:release)" = "${GITHUB_SHA:?}"
 work=$(mktemp -d)
 export DOCKER_CONFIG="$work/auth"
@@ -22,7 +24,7 @@ if ! grep -Ei 'manifest unknown|not found' "$work/existing"; then
   exit 1
 fi
 docker tag otkrytie:release "$dest"
-docker push "$dest" | tee "$work/push"
+docker push --platform linux/amd64 "$dest" | tee "$work/push"
 digest=$(grep -Eo 'digest: sha256:[0-9a-f]{64}' "$work/push" | tail -1 | awk '{print $2}')
 [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
 test "$(docker buildx imagetools inspect --raw "$image@$digest" | jq -er .config.digest)" = "$VERIFIED_IMAGE_ID"

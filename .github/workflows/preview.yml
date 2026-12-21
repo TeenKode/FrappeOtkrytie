@@ -60,6 +60,7 @@ jobs:
         env:
           PREVIEW_TAG: ${{ inputs.tag }}
           VERIFIED_IMAGE_ID: ${{ steps.verified.outputs.id }}
+          OTKRYTIE_APPROVED_IMAGE_ID: ${{ vars.OTKRYTIE_APPROVED_IMAGE_ID }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/promote_preview.sh
 
