@@ -18,6 +18,10 @@ project=otkrytie-upgrade-$(python3 -c 'import secrets;print(secrets.token_hex(8)
 export COMPOSE_PARALLEL_LIMIT=1 ERPNEXT_VERSION=unused PULL_POLICY=never
 export DB_PASSWORD=$(python3 -c 'import secrets;print(secrets.token_hex(24))')
 admin=$(python3 -c 'import secrets;print(secrets.token_hex(24))')
+db_site_password=$(python3 -c 'import secrets;print(secrets.token_hex(24))')
+if [[ ${GITHUB_ACTIONS:-false} == true ]]; then
+  printf '::add-mask::%s\n' "$DB_PASSWORD" "$admin" "$db_site_password"
+fi
 site=existing-smoke.localhost
 restore=rollback-smoke.localhost
 cat >"$work/pins.yaml" <<EOF
@@ -53,7 +57,7 @@ use_image "$previous"
 docker run --rm --network none --entrypoint bash "$previous" -c 'test ! -d apps/otkrytie'
 dc up -d db redis-cache redis-queue
 dc run --rm configurator
-dc run --no-deps --rm backend bench new-site "$site" --db-root-password "$DB_PASSWORD" --admin-password "$admin" --mariadb-user-host-login-scope='%'
+dc run --no-deps --rm backend bench new-site "$site" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
 dc run --no-deps --rm backend bench --site "$site" install-app erpnext education hrms
 ARGS='[{"language":"English","country":"United States","currency":"USD","timezone":"UTC","company_name":"Synthetic Upgrade School","company_abbr":"SUS","chart_of_accounts":"Standard","fy_start_date":"2026-01-01","fy_end_date":"2026-12-31","enable_telemetry":0}]'
 dc run --no-deps --rm backend bench --site "$site" execute frappe.desk.page.setup_wizard.setup_wizard.setup_complete --args "$ARGS"
@@ -67,7 +71,8 @@ bench set-maintenance-mode on
 dc stop queue-short queue-long scheduler
 backup="sites/$site/private/backups/candidate"
 dc exec -T backend mkdir "$backup"
-bench backup --with-files --ignore-backup-conf --backup-path "/home/frappe/frappe-bench/$backup"
+# Frappe hides the exception detail without verbose. These are disposable, masked CI credentials.
+bench backup --with-files --ignore-backup-conf --verbose --backup-path "/home/frappe/frappe-bench/$backup"
 mkdir "$work/backup"
 dc cp "backend:/home/frappe/frappe-bench/$backup/." "$work/backup"
 read_archive() {
@@ -112,7 +117,7 @@ echo "Existing site, record identities, relations and attachment hashes survived
 use_image "$previous"
 rc up -d db redis-cache redis-queue
 rc run --rm configurator
-rc run --no-deps --rm backend bench new-site "$restore" --db-root-password "$DB_PASSWORD" --admin-password "$admin" --mariadb-user-host-login-scope='%'
+rc run --no-deps --rm backend bench new-site "$restore" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
 rc run --no-deps --rm -v "$work/backup:/opt/rollback:ro" backend \
   bench --site "$restore" restore "/opt/rollback/$sql" --db-root-password "$DB_PASSWORD" \
        --with-public-files "/opt/rollback/$public" --with-private-files "/opt/rollback/$private"
