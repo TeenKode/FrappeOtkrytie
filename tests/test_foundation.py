@@ -83,3 +83,19 @@ class FoundationTests(unittest.TestCase):
         a["complete_image_notices_reviewed"] = "true"
         with self.assertRaises(ValueError):
             validate_approval(record, "a" * 40, t, "a" * 40)
+
+
+    def test_debian_source_index_deduplicates_exact_sources_and_versions(self):
+        from scripts.inventory_sources import source_rows
+        with TemporaryDirectory() as d:
+            f = Path(d, "dpkg.tsv")
+            f.write_text("liba:amd64\t1:2.3-4+b1\tpkg-a\t1:2.3-4\n"
+                         "a-bin\t1:2.3-4+b1\tpkg-a\t1:2.3-4\n"
+                         "other\t5.1\tother\t5.1\n")
+            self.assertEqual(list(source_rows(f)), [
+                ("other", "5.1", "https://snapshot.debian.org/package/other/5.1/"),
+                ("pkg-a", "1:2.3-4", "https://snapshot.debian.org/package/pkg-a/1%3A2.3-4/"),
+            ])
+            f.write_text("unknown\t1\t\t\n")
+            with self.assertRaises(ValueError):
+                list(source_rows(f))

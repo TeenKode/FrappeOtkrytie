@@ -40,6 +40,22 @@ jobs:
           for script in scripts/*.sh; do bash -n "$script"; done
       - name: Build one local amd64 candidate (no registry credentials or push)
         run: bash scripts/build_image.sh .upstream otkrytie:smoke
+      - name: Record exact candidate SBOM and Debian source index (not the binary image)
+        run: |
+          mkdir "$RUNNER_TEMP/syft"
+          asset=syft_1.58.0_linux_amd64.tar.gz
+          cd "$RUNNER_TEMP/syft"
+          curl -fsSL --retry 2 -o "$asset" "https://github.com/anchore/syft/releases/download/v1.58.0/$asset"
+          echo "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8  $asset" | sha256sum -c -
+          tar xf "$asset" syft
+          cd "$GITHUB_WORKSPACE"
+          SYFT="$RUNNER_TEMP/syft/syft" bash scripts/inventory.sh otkrytie:smoke "$RUNNER_TEMP/runtime-inventory"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: runtime-inventory
+          path: ${{ runner.temp }}/runtime-inventory/
+          if-no-files-found: error
+          retention-days: 14
       - name: Test clean site, migrate, check native locales, log in via Desk
         run: bash scripts/smoke.sh .upstream otkrytie:smoke
       - name: Build locked four-app baseline (shares official build layers)
