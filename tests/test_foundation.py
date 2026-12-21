@@ -1,0 +1,59 @@
+import gettext
+import io
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+import zipfile
+
+from babel.messages import mofile, pofile
+from flit_core import buildapi
+from scripts.prepare_build import LOCK, ROOT, once, render
+
+
+class FoundationTests(unittest.TestCase):
+    def test_wheel_contains_native_resources(self):
+        with TemporaryDirectory() as d:
+            wheel = Path(d, buildapi.build_wheel(d))
+            with zipfile.ZipFile(wheel) as z:
+                self.assertTrue({"otkrytie/hooks.py", "otkrytie/modules.txt", "otkrytie/patches.txt",
+                                 "otkrytie/locale/ru.po", "otkrytie/otkrytie/__init__.py"} <= set(z.namelist()))
+                self.assertEqual(z.read("otkrytie/modules.txt").decode().strip(), "Otkrytie")
+
+    def test_catalog_compiles_and_leaves_shared_hr_terms_alone(self):
+        with (ROOT / "otkrytie/locale/ru.po").open("rb") as src:
+            catalog = pofile.read_po(src, abort_invalid=True)
+        self.assertEqual(str(catalog.locale), "ru")
+        self.assertEqual(list(catalog.check()), [])
+        self.assertFalse(any(m.fuzzy for m in catalog if m.id))
+        self.assertGreaterEqual(len(catalog), 4)
+        mo = io.BytesIO()
+        mofile.write_mo(mo, catalog)
+        ru = gettext.GNUTranslations(io.BytesIO(mo.getvalue()))
+        self.assertEqual(ru.gettext("Student Email Address"), "Электронная почта обучающегося")
+        self.assertEqual(ru.pgettext("Student", "Joining Date"), "Дата зачисления")
+        self.assertEqual(ru.pgettext("Student", "Date of Leaving"), "Дата выбытия")
+        self.assertEqual(ru.pgettext("Employee", "Joining Date"), "Joining Date")
+        for shared in ("Joining Date", "Date of Leaving", "Employee", "Designation"):
+            self.assertEqual(ru.gettext(shared), shared)
+
+    def test_lock_versions_agree(self):
+        import tomllib
+        from otkrytie import hooks
+        metadata = tomllib.loads((ROOT / "pyproject.toml").read_text())
+        self.assertEqual(set(LOCK["apps"]), set(metadata["tool"]["bench"]["frappe-dependencies"]))
+        self.assertEqual(["erpnext", "education", "hrms"], hooks.required_apps)
+        self.assertEqual(hooks.app_name, metadata["project"]["name"])
+        self.assertEqual(hooks.app_name, "otkrytie")
+        for pin in LOCK["apps"].values():
+            self.assertRegex(pin["tag"], r"^v16\.\d+\.\d+$")
+            self.assertRegex(pin["commit"], r"^[0-9a-f]{40}$")
+        for image in LOCK["images"].values():
+            self.assertRegex(image, r"@sha256:[0-9a-f]{64}$")
+
+    def test_upstream_drift_is_an_error(self):
+        with self.assertRaises(ValueError):
+            once("not our template", "expected hook", "new")
+        with self.assertRaises(ValueError):
+            once("hook hook", "hook", "new")
+        with self.assertRaises(ValueError):
+            render("not an official recipe", LOCK)

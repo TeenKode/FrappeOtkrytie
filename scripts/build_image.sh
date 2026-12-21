@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Standalone; build a local candidate only. Optional runner cache remains local.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+upstream=${1:?path to the pinned official frappe_docker checkout}
+image=${2:-otkrytie:smoke}
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+python3 "$root/scripts/prepare_build.py" "$upstream" "$work/ctx"
+tag=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["apps"]["frappe"]["tag"])' "$root/deploy/stack.lock.json")
+revision=$(git -C "$root" rev-parse HEAD)
+docker buildx build --platform linux/amd64 --load --tag "$image" \
+  --label "org.opencontainers.image.revision=$revision" \
+  --build-arg "CACHE_BUST=$(sha256sum "$root/deploy/stack.lock.json" | cut -d" " -f1)" \
+  --build-arg "FRAPPE_BRANCH=$tag" \
+  --build-context "school=$work/ctx/school" \
+  --secret "id=apps_json,src=$work/ctx/apps.json" \
+  -f "$work/ctx/docker/images/layered/Containerfile" "$work/ctx/docker"

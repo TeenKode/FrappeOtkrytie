@@ -1,0 +1,27 @@
+{
+  "frappe_docker": "632dc485163f444c053b75e0195b99503ad84b8b",
+  "images": {
+    "build": "frappe/build@sha256:9b8d709df33fa812d3e10fbcd5661ccb4b2115cfeeddff8373bc348779670922",
+    "base": "frappe/base@sha256:c9a67fdbcfdf88b94cfa2b6918892cd11baf6647563089c9954b6a576f9db583",
+    "mariadb": "mariadb@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+    "redis": "redis@sha256:5624857f9a20b7d187dcf8d14b2aa7a5e4bf853ffb8658ceb83b6dfa74d6ab22"
+  },
+  "apps": {
+    "frappe": {
+      "tag": "v16.67.1",
+      "commit": "ecba56a120e6b251d74146d4f7727887222973db"
+    },
+    "erpnext": {
+      "tag": "v16.64.0",
+      "commit": "d22758970c61af330a666f1e2720eb8ed78750c4"
+    },
+    "education": {
+      "tag": "v16.0.1",
+      "commit": "ab3794da21dfd145825293319f89c746811a15cd"
+    },
+    "hrms": {
+      "tag": "v16.61.0",
+      "commit": "89e50d1d9ab6c6e9cc843f38d47b910baf6e88ba"
+    }
+  }
+}
