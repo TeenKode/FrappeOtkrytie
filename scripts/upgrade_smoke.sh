@@ -69,8 +69,9 @@ site_volume=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/fr
 [[ -n $db_container && -n $site_volume ]]
 bench set-maintenance-mode on
 dc stop queue-short queue-long scheduler
-backup="sites/$site/private/backups/candidate"
-dc exec -T backend mkdir "$backup"
+# Frappe's backup retention treats directories within private/backups as expired files.
+backup="sites/$site/private/otkrytie-upgrade-backup"
+dc exec -T backend mkdir -m 700 "$backup"
 # Frappe hides the exception detail without verbose. These are disposable, masked CI credentials.
 bench backup --with-files --ignore-backup-conf --verbose --backup-path "/home/frappe/frappe-bench/$backup"
 mkdir "$work/backup"
