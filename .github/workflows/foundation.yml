@@ -55,7 +55,7 @@ jobs:
           tar xf "$asset" syft
       - name: Verify clean site, candidate inventory and four-app baseline
         env:
-          SERIAL_REFERENCE: ${{ inputs.serial_reference || false }}
+          SERIAL_REFERENCE: 'true' # Temporary full-control benchmark; restore PR default before merge.
           SYFT: ${{ runner.temp }}/syft/syft
         run: bash scripts/foundation_checks.sh .upstream
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
