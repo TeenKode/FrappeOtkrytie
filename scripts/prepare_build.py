@@ -1,5 +1,6 @@
 """Render a digest-pinned variant of the official layered recipe. No network or pushes."""
 import argparse
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -24,6 +25,21 @@ def once(source, before, after):
     if source.count(before) != 1:
         raise ValueError(f"Unexpected upstream recipe: {before!r}")
     return source.replace(before, after, 1)
+
+
+def bench_inputs(lock):
+    """Only pinned inputs to the upstream build, never site or school application state."""
+    return [{"url": f"https://github.com/frappe/{name}", "branch": lock["apps"][name]["tag"]}
+            for name in ("erpnext", "education", "hrms")]
+
+
+def bench_key(lock, manifest, platform):
+    # BuildKit excludes the contents of secret mounts. Include the actual generated
+    # public manifest, not a parallel list of assumed URLs/branches.
+    data = {"schema": 1, "recipe": lock["frappe_docker"], "platform": platform,
+            "frappe_url": "https://github.com/frappe/frappe", "apps_json": manifest,
+            "apps": lock["apps"], "build": lock["images"]["build"], "base": lock["images"]["base"]}
+    return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def render(source, lock, *, baseline=False):
@@ -67,6 +83,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("upstream", type=Path, help="official frappe_docker Git checkout")
     p.add_argument("out", type=Path, help="new temporary output directory")
+    p.add_argument("--platform", default="linux/amd64", choices=["linux/amd64"])
     p.add_argument("--baseline", action="store_true", help="build only the locked four upstream apps")
     args = p.parse_args()
     upstream_rev = git(args.upstream, "rev-parse", "HEAD").decode().strip()
@@ -88,11 +105,9 @@ def main():
     export(ROOT, rev, dst / "school", *paths)
     path = dst / "docker/images/layered/Containerfile"
     path.write_text(render(path.read_text(), LOCK, baseline=args.baseline))
-    apps = LOCK["apps"]
-    (dst / "apps.json").write_text(json.dumps([
-        {"url": f"https://github.com/frappe/{name}", "branch": apps[name]["tag"]}
-        for name in ("erpnext", "education", "hrms")
-    ]))
+    manifest = bench_inputs(LOCK)
+    (dst / "apps.json").write_text(json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\n")
+    (dst / "bench-key").write_text(bench_key(LOCK, manifest, args.platform) + "\n")
     print(f"School source: {rev}; official recipe: {upstream_rev}")
 
 
