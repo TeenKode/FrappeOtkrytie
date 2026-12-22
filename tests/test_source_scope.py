@@ -42,6 +42,8 @@ class SourceScopeTests(unittest.TestCase):
         self.assertEqual(classify_byte_prefix(BytesIO(b"\x7fELF")), "ELF")
         self.assertEqual(classify_byte_prefix(BytesIO(b"\x00asm")), "wasm")
         self.assertIsNone(classify_byte_prefix(BytesIO(b".wasm text")))
+        self.assertIsNone(classify_byte_prefix(BytesIO(b"MZ" + bytes(62))))
+        self.assertEqual(classify_byte_prefix(BytesIO(b"MZ"+bytes(58)+(64).to_bytes(4,"little")+b"PE\0\0")), "PE")
 
 
     def test_receipts_bind_versions_without_claiming_clearance(self):
@@ -94,3 +96,29 @@ printf 'fixture (NEEDED) shared library [libc.so.6]\n'
             self.assertEqual(report["vendor_library_sha256_matched"], "false")
             self.assertEqual(report["dynamic_qt_dependency_observed"], "false")
             self.assertEqual(report["relinking_materials_reviewed"], "false")
+
+
+    def test_oci_parent_and_embedded_evidence_do_not_become_owning_packages(self):
+        doc = {"packages": [
+                    {"name": "image", "SPDXID": "C", "externalRefs": [
+                        {"referenceType": "purl", "referenceLocator": "pkg:oci/image@sha256:0"}]},
+                    {"name": "embedded", "SPDXID": "P", "externalRefs": [
+                        {"referenceType": "purl", "referenceLocator": "pkg:cargo/embedded@1.0"}]},
+                    {"name": "nvm", "SPDXID": "N", "externalRefs": [
+                        {"referenceType": "purl", "referenceLocator": "pkg:npm/nvm@1"}]},
+                ], "files": [{"SPDXID": "F", "fileName": "/usr/local/bin/uv"},
+                             {"SPDXID": "M", "fileName": "/home/frappe/.nvm/package.json"}],
+                "relationships": [
+                    {"relationshipType": "CONTAINS", "spdxElementId": "C", "relatedSpdxElement": "F"},
+                    {"relationshipType": "OTHER", "comment": "evident-by: binary",
+                     "spdxElementId": "P", "relatedSpdxElement": "F"},
+                    {"relationshipType": "OTHER", "comment": "evident-by: metadata",
+                     "spdxElementId": "N", "relatedSpdxElement": "M"},
+                ]}
+        packages = collect(doc, [{"path": "/usr/local/bin/uv", "kind": "ELF"},
+                                 {"path": "/home/frappe/.nvm/versions/node/v1/bin/node", "kind": "ELF"}])
+        by_name = {r["unit"]: r for r in packages}
+        self.assertEqual(by_name["pkg:oci/image@sha256:0"]["runtime_evidence"], "aggregate-image-scope")
+        self.assertEqual(by_name["pkg:cargo/embedded@1.0"]["runtime_evidence"], "embedded-native-evidence")
+        self.assertEqual(by_name["pkg:cargo/embedded@1.0"]["native_paths"], [])
+        self.assertEqual(by_name["pkg:npm/nvm@1"]["runtime_evidence"], "manifest-evidence-only")
