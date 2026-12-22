@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "approved": true,
+  "version": "0.1.0.dev1",
+  "tag": "app-v0.1.0-dev.1",
+  "source_revision": "465ec7a97960112ea3d84f97c14aa71040831543",
+  "audited_head": "4226875c5e1bd431a683132ea8bc1dd305460ae2",
+  "workflow_run_id": 50941654178,
+  "workflow_attempt": 1,
+  "artifact_id": 17500485736,
+  "artifact_sha256": "9295421655a84dfbf0956efdea11c17731a365822ed02d4532731db3e7a18de4",
+  "files": {
+    "SHA256SUMS": "a254b31db2946f1d56a1062c4aba1834b4df2a02238e66cbb3caf575afdd1761",
+    "otkrytie-0.1.0.dev1-py3-none-any.whl": "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5",
+    "otkrytie-0.1.0.dev1.tar.gz": "b4fc1d6b2d282bc4760cbcd390925e8f21e0f5e58f9d0a487e960e10d57db46d"
+  }
+}
