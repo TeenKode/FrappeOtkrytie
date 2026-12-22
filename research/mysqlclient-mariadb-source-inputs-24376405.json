@@ -1,0 +1,42 @@
+{
+  "scope": "Source-input receipt only. Locally built native extension bytes differ across synthetic builds; exact compiler/build/input capture plus reproducibility or matching staged candidate still required.",
+  "exact_image_config_id": "sha256:48505a63f18f6a24a9090db9efc7c89c3eece09a239e10f78defe5c36fec21c0",
+  "inventory_artifact": 17493274391,
+  "python": "3.14",
+  "mysqlclient_version": "2.2.7",
+  "debian_source_version": "1:11.8.9+ds-0+deb13u1",
+  "observed_binary_sha256": {
+    "earlier_inventory_17491883673": "629442192e1523ecd9301ef33dc4968177f8b1c1e0ffed1046dbaf7230a9ef06",
+    "exact_inventory_17493274391": "5067360f065d78df38c95c26d6bbf6de4b82870643182816846efe6f8434cfc8"
+  },
+  "archives": [
+    {
+      "verification": "published PyPI SHA-256",
+      "file": "mysqlclient-2.2.7.tar.gz",
+      "sha256": "24ae22b59416d5fcce7e99c9d37548350b4565baac82f95e149cac6ce4163845",
+      "bytes": 91383,
+      "url": "https://files.pythonhosted.org/packages/61/68/810093cb579daae426794bbd9d88aa830fae296e85172d18cb0f0e5dd4bc/mysqlclient-2.2.7.tar.gz"
+    },
+    {
+      "verification": "official Debian pool .dsc (archive signature not independently verified)",
+      "file": "mariadb_11.8.9+ds-0+deb13u1.dsc",
+      "sha256": "3d188344bc24715a9e8ac8b5b79e37eda4846d81b8a6148a67f11f73c45ac76c",
+      "bytes": 5448,
+      "url": "https://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2Bds-0%2Bdeb13u1.dsc"
+    },
+    {
+      "verification": "size and SHA-256 from official Debian .dsc",
+      "file": "mariadb_11.8.9+ds.orig.tar.xz",
+      "sha256": "af102b8ca599d764b74788a95ce14b737b17441811fea6e49392cf2890d2dc28",
+      "bytes": 42060036,
+      "url": "https://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2Bds.orig.tar.xz"
+    },
+    {
+      "verification": "size and SHA-256 from official Debian .dsc",
+      "file": "mariadb_11.8.9+ds-0+deb13u1.debian.tar.xz",
+      "sha256": "d435b4eb8957b6bd9c42f44280cadb65d663386144d89a1f5b1856e01ed010db",
+      "bytes": 291352,
+      "url": "https://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2Bds-0%2Bdeb13u1.debian.tar.xz"
+    }
+  ]
+}
