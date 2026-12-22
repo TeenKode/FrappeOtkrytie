@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from education_locale_browser import verify_native_education
+
 url, language = sys.argv[1:]
 if urlsplit(url).hostname != "127.0.0.1" or language not in {"en", "ru"}:
     raise SystemExit("Expected a disposable loopback endpoint and en/ru")
@@ -44,5 +46,6 @@ with sync_playwright() as driver:
                     return form?.doctype === dt && label?.isConnected && label.textContent.trim() === text;
                 }""", arg=[dt, field, expected])
                 print(f"{language}: {dt}.{field} = {expected}", flush=True)
+        verify_native_education(page, language)
     finally:
         browser.close()

@@ -1,0 +1,191 @@
+surface	reference	kind	source	coverage	russian
+Education Workspace	Absent Student Report	links	Absent Student Report	missing	—
+Education Workspace	Academic Term	links	Academic Term	otkrytie	Учебный период
+Education Workspace	Academic Year	links	Academic Year	otkrytie	Учебный год
+Education Workspace	Academics	links	Academics	missing	—
+Education Workspace	Admissions	links	Admissions	missing	—
+Education Workspace	Article	links	Article	missing	—
+Education Workspace	Assessment	links	Assessment	missing	—
+Education Workspace	Assessment Criteria	links	Assessment Criteria	missing	—
+Education Workspace	Assessment Group	links	Assessment Group	missing	—
+Education Workspace	Assessment Plan	links	Assessment Plan	missing	—
+Education Workspace	Assessment Plan Status	links	Assessment Plan Status	missing	—
+Education Workspace	Assessment Reports	links	Assessment Reports	missing	—
+Education Workspace	Assessment Result	links	Assessment Result	missing	—
+Education Workspace	Assessment Result Tool	links	Assessment Result Tool	missing	—
+Education Workspace	Attendance	links	Attendance	hrms	Присутствие
+Education Workspace	Attendance Reports	links	Attendance Reports	missing	—
+Education Workspace	Content Masters	links	Content Masters	missing	—
+Education Workspace	Course	links	Course	hrms	Курс
+Education Workspace	Course	shortcuts	Course	hrms	Курс
+Education Workspace	Course Activity	links	Course Activity	missing	—
+Education Workspace	Course Enrollment	links	Course Enrollment	otkrytie	Зачисление на курс
+Education Workspace	Course Schedule	links	Course Schedule	missing	—
+Education Workspace	Course Scheduling Tool	links	Course Scheduling Tool	missing	—
+Education Workspace	Course Scheduling Tool	shortcuts	Course Scheduling Tool	missing	—
+Education Workspace	Course wise Assessment Report	links	Course wise Assessment Report	missing	—
+Education Workspace	Education Settings	links	Education Settings	missing	—
+Education Workspace	Fee Category	links	Fee Category	missing	—
+Education Workspace	Fee Management	links	Fee Management	missing	—
+Education Workspace	Fee Reports	links	Fee Reports	missing	—
+Education Workspace	Fee Structure	links	Fee Structure	missing	—
+Education Workspace	Fees	links	Fees	erpnext	Сборы
+Education Workspace	Final Assessment Grades	links	Final Assessment Grades	missing	—
+Education Workspace	Grading Scale	links	Grading Scale	missing	—
+Education Workspace	Guardian	links	Guardian	otkrytie	Законный представитель
+Education Workspace	Instructor	links	Instructor	missing	—
+Education Workspace	Instructor	shortcuts	Instructor	missing	—
+Education Workspace	Other Reports	links	Other Reports	erpnext	Другие отчеты
+Education Workspace	Program	links	Program	missing	—
+Education Workspace	Program	shortcuts	Program	missing	—
+Education Workspace	Program Enrollment	links	Program Enrollment	otkrytie	Зачисление на программу
+Education Workspace	Program Enrollment Tool	links	Program Enrollment	otkrytie	Зачисление на программу
+Education Workspace	Program wise Fee Collection	links	Program wise Fee Collection	missing	—
+Education Workspace	Quiz	links	Quiz	missing	—
+Education Workspace	Room	links	Room	missing	—
+Education Workspace	Sales Invoice	links	Sales Invoice	erpnext	Счет на продажу
+Education Workspace	Sales Invoice	shortcuts	Sales Invoice	erpnext	Счет на продажу
+Education Workspace	Sales Order	links	Sales Order	erpnext	Сделка
+Education Workspace	Settings	links	Settings	frappe	Настройки
+Education Workspace	Setup	links	Setup	frappe	Настраивать
+Education Workspace	Student	links	Student	otkrytie	Обучающийся
+Education Workspace	Student	shortcuts	Student	otkrytie	Обучающийся
+Education Workspace	Student Admission	links	Student Admission	otkrytie	Приём обучающихся
+Education Workspace	Student Applicant	links	Student Applicant	otkrytie	Поступающий
+Education Workspace	Student Attendance	links	Student Attendance	missing	—
+Education Workspace	Student Attendance Tool	links	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
+Education Workspace	Student Attendance Tool	shortcuts	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
+Education Workspace	Student Batch Name	links	Student Batch Name	otkrytie	Учебный поток
+Education Workspace	Student Batch-Wise Attendance	links	Student Batch-Wise Attendance	missing	—
+Education Workspace	Student Category	links	Student Category	otkrytie	Категория обучающегося
+Education Workspace	Student Fee Collection	links	Student Fee Collection	missing	—
+Education Workspace	Student Group	links	Student Group	otkrytie	Учебная группа
+Education Workspace	Student Group Creation Tool	links	Student Group Creation Tool	otkrytie	Создание учебных групп
+Education Workspace	Student Leave Application	links	Student Leave Application	missing	—
+Education Workspace	Student Log	links	Student Log	otkrytie	Журнал записей об обучающихся
+Education Workspace	Student Management	links	Student Management	otkrytie	Учёт обучающихся
+Education Workspace	Student Monthly Attendance Sheet	links	Student Monthly Attendance Sheet	missing	—
+Education Workspace	Student Monthly Attendance Sheet	shortcuts	Student Monthly Attendance Sheet	missing	—
+Education Workspace	Student Report Generation Tool	links	Student Report Generation Tool	missing	—
+Education Workspace	Student and Guardian Contact Details	links	Student and Guardian Contact Details	missing	—
+Education Workspace	Tools	links	Tools	missing	—
+Education Workspace	Topic	links	Topic	frappe	Тема
+Education Workspace	Video	links	Video	erpnext	Видео
+Guardian	alternate_number	label	Alternate Number	otkrytie	Дополнительный телефон
+Guardian	date_of_birth	label	Date of Birth	erpnext	Дата рождения
+Guardian	designation	label	Designation	otkrytie	Должность
+Guardian	education	label	Education	erpnext	Образование
+Guardian	email_address	label	Email Address	frappe	E-mail адрес
+Guardian	guardian_name	label	Guardian Name	otkrytie	ФИО законного представителя
+Guardian	image	label	Image	frappe	Изображение
+Guardian	interests	label	Interests	frappe	Интересы
+Guardian	mobile_number	label	Mobile Number	frappe	Мобильный номер
+Guardian	occupation	label	Occupation	otkrytie	Род занятий
+Guardian	section_break_13	label	Guardian Of 	missing	—
+Guardian	section_break_8	label	Guardian Interests	otkrytie	Интересы законного представителя
+Guardian	students	label	Students	otkrytie	Обучающиеся
+Guardian	user	label	User Id	frappe	Идентификатор пользователя
+Guardian	work_address	label	Work Address	otkrytie	Рабочий адрес
+Guardian Student	student	label	Student	otkrytie	Обучающийся
+Guardian Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Program Enrollment	academic_term	label	Academic Term	otkrytie	Учебный период
+Program Enrollment	academic_year	label	Academic Year	otkrytie	Учебный год
+Program Enrollment	amended_from	label	Amended From	frappe	Изменено с
+Program Enrollment	boarding_student	label	Boarding Student	otkrytie	Проживает в интернате
+Program Enrollment	connections_tab	label	Connections	frappe	Связи
+Program Enrollment	courses	label	Courses	otkrytie	Курсы
+Program Enrollment	enrolled_courses	label	Enrolled courses	otkrytie	Курсы, на которые зачислен обучающийся
+Program Enrollment	enrollment_date	label	Enrollment Date	otkrytie	Дата зачисления на программу
+Program Enrollment	fees	label	Fees	erpnext	Сборы
+Program Enrollment	fees_tab	label	Fees	erpnext	Сборы
+Program Enrollment	image	label	Image	frappe	Изображение
+Program Enrollment	program	label	Program	otkrytie	Образовательная программа
+Program Enrollment	school_house	label	School House	missing	—
+Program Enrollment	student	label	Student	otkrytie	Обучающийся
+Program Enrollment	student_batch_name	label	Student Batch	otkrytie	Учебный поток
+Program Enrollment	student_category	label	Student Category	otkrytie	Категория обучающегося
+Program Enrollment	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student	address_line_1	label	Address Line 1	frappe	Адрес (1-я строка)
+Student	address_line_2	label	Address Line 2	frappe	Адрес (2-я строка)
+Student	address_tab	label	Address	frappe	Адрес
+Student	blood_group	label	Blood Group	erpnext	Группа крови
+Student	blood_group	option	A+	code	A+
+Student	blood_group	option	A-	code	A-
+Student	blood_group	option	AB+	code	AB+
+Student	blood_group	option	AB-	code	AB-
+Student	blood_group	option	B+	code	B+
+Student	blood_group	option	B-	code	B-
+Student	blood_group	option	O+	code	O+
+Student	blood_group	option	O-	code	O-
+Student	city	label	City	frappe	Город
+Student	connections_tab	label	Connections	frappe	Связи
+Student	country	label	Country	frappe	Страна
+Student	customer	label	Customer	erpnext	Клиент
+Student	customer_details_section	label	Customer Details	erpnext	Данные клиента
+Student	customer_details_tab	label	Customer Details	erpnext	Данные клиента
+Student	customer_group	label	Customer Group	erpnext	Группа клиентов
+Student	date_of_birth	label	Date of Birth	erpnext	Дата рождения
+Student	date_of_leaving	label	Date of Leaving	otkrytie	Дата выбытия
+Student	enabled	label	Enabled	frappe	Включено
+Student	exit_tab	label	Exit	otkrytie	Выбытие
+Student	first_name	label	First Name	frappe	Имя
+Student	gender	label	Gender	frappe	Пол
+Student	guardians	label	Guardians	otkrytie	Законные представители
+Student	image	label	Image	frappe	Изображение
+Student	joining_date	label	Joining Date	otkrytie	Дата зачисления
+Student	last_name	label	Last Name	frappe	Фамилия
+Student	leaving_certificate_number	label	Leaving Certificate Number	otkrytie	Номер справки о выбытии
+Student	middle_name	label	Middle Name	frappe	Отчество
+Student	naming_series	label	Naming Series	frappe	Серия названий
+Student	naming_series	option	EDU-STU-.YYYY.-	code	EDU-STU-.YYYY.-
+Student	nationality	label	Nationality	missing	—
+Student	pincode	label	Pincode	otkrytie	Почтовый индекс
+Student	reason_for_leaving	label	Reason For Leaving	otkrytie	Причина выбытия
+Student	relations_tab	label	Relations	otkrytie	Семья
+Student	section_break_18	label	Guardian Details	otkrytie	Сведения о законных представителях
+Student	section_break_20	label	Sibling Details	otkrytie	Сведения о братьях и сёстрах
+Student	section_break_7	label	Personal Details	erpnext	Личные данные
+Student	siblings	label	Siblings	otkrytie	Братья и сёстры
+Student	state	label	State	otkrytie	Регион
+Student	student_applicant	label	Student Applicant	otkrytie	Поступающий
+Student	student_email_id	label	Student Email Address	otkrytie	Электронная почта обучающегося
+Student	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
+Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student	user	label	User ID	frappe	Идентификатор пользователя
+Student Group	academic_term	label	Academic Term	otkrytie	Учебный период
+Student Group	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Group	batch	label	Batch	otkrytie	Учебный поток
+Student Group	course	label	Course	hrms	Курс
+Student Group	disabled	label	Disabled	frappe	Отключено
+Student Group	get_students	label	Get Students	otkrytie	Заполнить список обучающихся
+Student Group	group_based_on	label	Group Based on	otkrytie	Принцип формирования группы
+Student Group	group_based_on	option	Activity	otkrytie	Занятие
+Student Group	group_based_on	option	Batch	otkrytie	Учебный поток
+Student Group	group_based_on	option	Course	hrms	Курс
+Student Group	instructors	label	Instructors	otkrytie	Преподаватели
+Student Group	max_strength	label	Max Strength	otkrytie	Максимальное число обучающихся
+Student Group	program	label	Program	otkrytie	Образовательная программа
+Student Group	section_break_12	label	Instructors	otkrytie	Преподаватели
+Student Group	section_break_6	label	Students	otkrytie	Обучающиеся
+Student Group	student_category	label	Student Category	otkrytie	Категория обучающегося
+Student Group	student_group.py	message	Cannot enroll more than {0} students for this student group.	otkrytie	Превышена максимальная численность группы: {0}.
+Student Group	student_group.py	message	Duplicate roll number for student {0}	otkrytie	У обучающегося {0} номер в списке совпадает с номером другого участника группы.
+Student Group	student_group.py	message	Max strength cannot be less than zero.	missing	—
+Student Group	student_group.py	message	No students found	otkrytie	Обучающиеся не найдены
+Student Group	student_group.py	message	Please select Course	missing	—
+Student Group	student_group.py	message	Please select Program	missing	—
+Student Group	student_group.py	message	{0} - {1} is inactive student	otkrytie	Обучающийся {1} (номер в списке: {0}) неактивен.
+Student Group	student_group.py	message	{0} - {1} is not enrolled in the Batch {2}	otkrytie	Обучающийся {1} (номер в списке: {0}) не зачислен в поток {2}.
+Student Group	student_group.py	message	{0} - {1} is not enrolled in the Course {2}	otkrytie	Обучающийся {1} (номер в списке: {0}) не зачислен на курс {2}.
+Student Group	student_group_name	label	Student Group Name	otkrytie	Название учебной группы
+Student Group	students	label	Students	otkrytie	Обучающиеся
+Student Group Student	active	label	Active	frappe	Активен
+Student Group Student	group_roll_number	label	Group Roll Number	otkrytie	Номер в списке группы
+Student Group Student	student	label	Student	otkrytie	Обучающийся
+Student Group Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student Guardian	guardian	label	Guardian	otkrytie	Законный представитель
+Student Guardian	guardian_name	label	Guardian Name	otkrytie	ФИО законного представителя
+Student Guardian	relation	label	Relation	otkrytie	Кем приходится ребёнку
+Student Guardian	relation	option	Father	otkrytie	Отец
+Student Guardian	relation	option	Mother	otkrytie	Мать
+Student Guardian	relation	option	Others	otkrytie	Другое
