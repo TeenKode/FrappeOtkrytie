@@ -1,0 +1,4 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+WORKDIR /home/frappe/frappe-bench
+RUN --mount=type=bind,source=input,target=/opt/otkrytie-input,readonly     sh /opt/otkrytie-input/install-wheel.sh
