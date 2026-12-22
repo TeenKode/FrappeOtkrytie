@@ -1,6 +1,7 @@
 import csv
 import gettext
 import io
+import re
 from string import Formatter
 import unittest
 
@@ -35,9 +36,11 @@ class EducationLocaleTests(unittest.TestCase):
                        "code", "EDU-STU-.YYYY.-"), self.rows)
         represented = set()
         for surface, ref, kind, src, origin, ru in self.rows:
-            self.assertIn(origin, {"frappe", "erpnext", "education", "hrms", "otkrytie", "code", "missing"})
+            self.assertIn(origin, {"frappe", "erpnext", "education", "hrms", "otkrytie", "code", "internal", "unwrapped", "inactive", "missing"})
             if origin == "missing":
                 self.assertEqual(ru, "—")
+            if origin in {"code", "internal", "unwrapped", "inactive"}:
+                self.assertEqual(ru, src)
             if origin != "otkrytie":
                 continue
             ctx = surface if kind in {"label", "option"} else None
@@ -58,6 +61,10 @@ class EducationLocaleTests(unittest.TestCase):
             ("Program Enrollment", "Program"): "Образовательная программа",
             ("Student Group", "Batch"): "Учебный поток", ("Student Group", "Activity"): "Занятие",
             ("Student Guardian", "Relation"): "Кем приходится ребёнку",
+            ("Student Attendance Tool", "Batch"): "Учебный поток",
+            ("Student Attendance", "Leave"): "Отсутствие по заявлению",
+            ("Student Attendance", "Absent"): "Отсутствует",
+            ("Program Enrollment Tool", "Program"): "Образовательная программа",
         }
         for (ctx, source), russian in expected.items():
             with self.subTest(ctx=ctx, source=source):
@@ -73,6 +80,7 @@ class EducationLocaleTests(unittest.TestCase):
                 continue
             with self.subTest(source=m.id, context=m.context):
                 self.assertEqual(slots(m.id), slots(m.string))
+                self.assertEqual(re.findall(r"<[^>]+>", m.id), re.findall(r"<[^>]+>", m.string))
                 if slots(m.id):
                     self.assertIn("python-brace-format", m.flags)
                     patterns.add(m.id)
@@ -86,6 +94,18 @@ class EducationLocaleTests(unittest.TestCase):
                      if section == "Education Workspace" and kind == "links" and key == "Program Enrollment"}
         self.assertEqual(workspace, {("Program Enrollment", "Зачисление на программу"),
                                      ("Program Enrollment Tool", "Зачисление на программу")})
+
+    def test_operation_keys_remain_distinct_from_internal_identifiers(self):
+        self.assertIn(("Education Sidebar", "Program Enrollment Tool", "sidebar",
+                       "Program Enrollment Tool", "otkrytie", "Массовое зачисление"), self.rows)
+        self.assertIn(("Student Attendance", "naming_series", "option", "EDU-ATT-.YYYY.-",
+                       "code", "EDU-ATT-.YYYY.-"), self.rows)
+        self.assertIn(("Student Attendance Tool", "students_html", "label", "Students HTML",
+                       "internal", "Students HTML"), self.rows)
+        self.assertIn(("Student Attendance Tool", "student_attendance_tool.js", "literal", "Fetching...",
+                       "unwrapped", "Fetching..."), self.rows)
+        for key in ("students_html", "EDU-ATT-.YYYY.-", "Fetching...", "/desk/program-enrollment-tool"):
+            self.assertIsNone(self.catalog.get(key))
 
 if __name__ == "__main__":
     unittest.main()

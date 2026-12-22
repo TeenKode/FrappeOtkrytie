@@ -6,6 +6,7 @@ import csv
 import io
 import json
 from pathlib import Path
+import re
 import sys
 
 from babel.messages import pofile
@@ -13,11 +14,23 @@ from babel.messages import pofile
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "docs" / "education-locale.tsv"
 DOCTYPES = ("Student", "Guardian", "Program Enrollment", "Student Group",
-            "Student Guardian", "Guardian Student", "Student Group Student")
+            "Student Guardian", "Guardian Student", "Student Group Student",
+            "Student Batch Name", "Program Enrollment Tool", "Program Enrollment Tool Student",
+            "Student Group Creation Tool", "Student Group Creation Tool Course", "Student Attendance Tool",
+            "Student Attendance")
+OPERATIONS_TOOLS = ("Program Enrollment Tool", "Student Group Creation Tool", "Student Attendance Tool")
+PY_MESSAGES = ("Student Group", "Program Enrollment Tool", "Student Group Creation Tool",
+               "Student Attendance")
+# Deliberately limited to literal gettext calls in the three pinned client controllers.
+JS_GETTEXT = re.compile(r"""(?<![\w.])__\(\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*(?=[,)])""")
 APPS = ("frappe", "erpnext", "education", "hrms")
 COLUMNS = ("surface", "reference", "kind", "source", "coverage", "russian")
-# Upstream Select values ending in +/- here are internationally used blood-group codes.
-CODED_FIELDS = {("Student", "blood_group"), ("Student", "naming_series")}
+# Do not treat identifier patterns, international codes or empty rendering anchors
+# as staff-facing English words. The raw enum storage values are never renamed.
+CODED_FIELDS = {("Student", "blood_group"), ("Student", "naming_series"),
+                ("Student Attendance", "naming_series")}
+# Known visible strings with no gettext call; these cannot be fixed in an app PO.
+UNWRAPPED = ("Student Attendance Tool", "student_attendance_tool.js", "Fetching...")
 
 
 def read_catalogs(apps_dir):
@@ -43,18 +56,34 @@ def read_catalogs(apps_dir):
     return merged
 
 
+def doctype_source(education, dt, suffix):
+    slug = dt.lower().replace(" ", "_")
+    return education / "education/doctype" / slug / (slug + suffix)
+
+
+def python_gettext(tree):
+    return {node.args[0].value for node in ast.walk(tree)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+            and node.func.id == "_" and node.args and isinstance(node.args[0], ast.Constant)
+            and isinstance(node.args[0].value, str)}
+
+
 def native_sources(education):
     for dt in DOCTYPES:
-        slug = dt.lower().replace(" ", "_")
-        fields = json.loads((education / "education/doctype" / slug / (slug + ".json")).read_text())["fields"]
-        for f in fields:
+        doctype = json.loads(doctype_source(education, dt, ".json").read_text())
+        if not doctype.get("istable"):
+            yield dt, "DocType.name", "title", dt, None, None
+        for f in doctype["fields"]:
             field = f["fieldname"]
             if label := f.get("label"):
-                yield dt, field, "label", label, dt, False
+                # Frappe ControlHTML renders the container without a DocField label.
+                treatment = "internal" if f["fieldtype"] == "HTML" else None
+                yield dt, field, "label", label, dt, treatment
             if f["fieldtype"] == "Select":
                 for option in f.get("options", "").splitlines():
                     if option:
-                        yield dt, field, "option", option, dt, (dt, field) in CODED_FIELDS
+                        treatment = "code" if (dt, field) in CODED_FIELDS else None
+                        yield dt, field, "option", option, dt, treatment
     ws = json.loads((education / "education/workspace/education/education.json").read_text())
     for section in ("shortcuts", "links"):
         # One row per distinct visible label / technical destination pair. Do not
@@ -62,22 +91,42 @@ def native_sources(education):
         pairs = {(r.get("link_to") or r.get("report_ref_doctype") or r["label"], r["label"])
                  for r in ws[section]}
         for reference, label in pairs:
-            yield "Education Workspace", reference, section, label, None, False
-    module = education / "education/doctype/student_group/student_group.py"
-    messages = {node.args[0].value for node in ast.walk(ast.parse(module.read_text()))
-                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-                and node.func.id == "_" and node.args and isinstance(node.args[0], ast.Constant)
-                and isinstance(node.args[0].value, str)}
-    for msg in messages:
-        yield "Student Group", "student_group.py", "message", msg, None, False
+            yield "Education Workspace", reference, section, label, None, None
+
+    sidebar = json.loads((education / "workspace_sidebar/education.json").read_text())
+    for item in sidebar["items"]:
+        if label := item.get("label"):
+            yield "Education Sidebar", item.get("link_to") or label, "sidebar", label, None, None
+
+    for dt in PY_MESSAGES:
+        module = doctype_source(education, dt, ".py")
+        source = ast.parse(module.read_text())
+        inactive = set()
+        if dt == "Student Attendance" and not any(
+            isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "validate_date" for node in ast.walk(source)
+        ):
+            for node in ast.walk(source):
+                if isinstance(node, ast.FunctionDef) and node.name == "validate_date":
+                    inactive = python_gettext(node)
+                    break
+        for msg in python_gettext(source):
+            yield dt, module.name, "message", msg, None, "inactive" if msg in inactive else None
+    for dt in OPERATIONS_TOOLS:
+        module = doctype_source(education, dt, ".js")
+        for msg in {ast.literal_eval(m.group(1)) for m in JS_GETTEXT.finditer(module.read_text())}:
+            yield dt, module.name, "message", msg, None, None
+    dt, filename, raw = UNWRAPPED
+    if raw in doctype_source(education, dt, ".js").read_text():
+        yield dt, filename, "literal", raw, None, "unwrapped"
 
 
 def inventory(apps_dir):
     merged = read_catalogs(apps_dir)
     rows = []
-    for surface, reference, kind, msg, ctx, coded in native_sources(apps_dir / "education/education"):
+    for surface, reference, kind, msg, ctx, treatment in native_sources(apps_dir / "education/education"):
         hits = merged.get((msg, ctx)) or merged.get((msg, None))
-        origin, value = ("code", msg) if coded else hits or ("missing", "—")
+        origin, value = (treatment, msg) if treatment else hits or ("missing", "—")
         rows.append((surface, reference, kind, msg, origin, value))
     return sorted(rows)
 
