@@ -7,8 +7,10 @@ previous=${2:-otkrytie:baseline}
 candidate=${3:-otkrytie:smoke}
 mode=${4-}
 installed_overlay=${5-}
+cli_dev1_overlay=${6-}
 [[ -z $mode || $mode == --app-overlay ]]
 [[ -z $installed_overlay || $mode == --app-overlay ]]
+[[ -z $cli_dev1_overlay || -n $installed_overlay ]]
 restore_image=$previous
 installed_state=old
 app_version=$(PYTHONPATH="$root/scripts" python3 -c 'from build_app_package import version; print(version())')
@@ -20,18 +22,41 @@ for image in "$previous" "$candidate"; do
   test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")" = "$revision"
 done
 test "$previous" != "$candidate"
+plan_value() {
+  python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"
+}
+assert_published_overlay() {
+  local selected_plan=$1 image=$2 expected_source expected_wheel
+  expected_source=$(plan_value source_revision <<< "$selected_plan")
+  expected_wheel=$(plan_value wheel_sha256 <<< "$selected_plan")
+  test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")" = "$expected_source"
+  test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.wheel-sha256" }}' "$image")" = "$expected_wheel"
+  test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$image")" = "$base_id"
+}
 if [[ -n $installed_overlay ]]; then
-  test "$app_version" = 0.1.0.dev2
+  plan=$(python3 "$root/scripts/installed_release_plan.py" "$app_version")
+  installed_version=$(plan_value previous_version <<< "$plan")
   test "$installed_overlay" != "$candidate"
   base_id=$(docker image inspect -f '{{.Id}}' "$previous")
-  for image in "$installed_overlay" "$candidate"; do
-    test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$image")" = "$base_id"
-  done
+  assert_published_overlay "$plan" "$installed_overlay"
+  test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$candidate")" = "$base_id"
+  if [[ $app_version == 0.1.0.dev3 ]]; then
+    test -n "$cli_dev1_overlay"
+    test "$cli_dev1_overlay" != "$installed_overlay"
+    test "$cli_dev1_overlay" != "$candidate"
+    cli_plan=$(python3 "$root/scripts/installed_release_plan.py" 0.1.0.dev2)
+    cli_installed_version=$(plan_value previous_version <<< "$cli_plan")
+    assert_published_overlay "$cli_plan" "$cli_dev1_overlay"
+  else
+    test -z "$cli_dev1_overlay"
+  fi
   restore_image=$installed_overlay
   installed_state=updated
 fi
 work=$(mktemp -d)
 project=otkrytie-upgrade-$(python3 -c 'import secrets;print(secrets.token_hex(8))')
+cli_project=otkrytie-upgrade-$(python3 -c 'import secrets;print(secrets.token_hex(8))')-rollback
+cli_started=
 export COMPOSE_PARALLEL_LIMIT=1 ERPNEXT_VERSION=unused PULL_POLICY=never
 export DB_PASSWORD=$(python3 -c 'import secrets;print(secrets.token_hex(24))')
 admin=$(python3 -c 'import secrets;print(secrets.token_hex(24))')
@@ -66,10 +91,12 @@ compose() {
 }
 dc() { compose "$project" "$@"; }
 rc() { compose "$project-rollback" "$@"; }
+cli_compose() { compose "$cli_project" "$@"; }
 use_image() { export CUSTOM_IMAGE=${1%:*} CUSTOM_TAG=${1##*:}; }
 cleanup() {
   dc down -v --remove-orphans || true
   rc down -v --remove-orphans || true
+  if [[ -n $cli_started ]]; then cli_compose down -v --remove-orphans || true; fi
   rm -rf -- "$work"
 }
 trap cleanup EXIT
@@ -84,19 +111,25 @@ assert otkrytie.__version__ == version("otkrytie") == sys.argv[1]
 print(f"Active app runtime and distribution version: {sys.argv[1]}")
 ' "$version"
 }
-fixture() {
-  dc exec -T backend env/bin/python - "$site" "$1" <"$root/scripts/upgrade_fixture.py" |
+fixture_at() {
+  local compose_fn=$1 fixture_site=$2 action=$3
+  "$compose_fn" exec -T backend env/bin/python - "$fixture_site" "$action" <"$root/scripts/upgrade_fixture.py" |
     sed -n 's/^OTKRYTIE_FIXTURE //p'
+}
+fixture() { fixture_at dc "$site" "$1"; }
+prepare_stock_site() {
+  local compose_fn=$1 fixture_site=$2
+  local args='[{"language":"English","country":"United States","currency":"USD","timezone":"UTC","company_name":"Synthetic Upgrade School","company_abbr":"SUS","chart_of_accounts":"Standard","fy_start_date":"2026-01-01","fy_end_date":"2026-12-31","enable_telemetry":0}]'
+  "$compose_fn" up -d db redis-cache redis-queue
+  "$compose_fn" run --rm configurator
+  "$compose_fn" run --no-deps --rm backend bench new-site "$fixture_site" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
+  "$compose_fn" run --no-deps --rm backend bench --site "$fixture_site" install-app erpnext education hrms
+  "$compose_fn" run --no-deps --rm backend bench --site "$fixture_site" execute frappe.desk.page.setup_wizard.setup_wizard.setup_complete --args "$args"
 }
 apps=(backend frontend websocket queue-short queue-long scheduler)
 use_image "$previous"
 docker run --rm --network none --entrypoint bash "$previous" -c 'test ! -d apps/otkrytie'
-dc up -d db redis-cache redis-queue
-dc run --rm configurator
-dc run --no-deps --rm backend bench new-site "$site" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
-dc run --no-deps --rm backend bench --site "$site" install-app erpnext education hrms
-ARGS='[{"language":"English","country":"United States","currency":"USD","timezone":"UTC","company_name":"Synthetic Upgrade School","company_abbr":"SUS","chart_of_accounts":"Standard","fy_start_date":"2026-01-01","fy_end_date":"2026-12-31","enable_telemetry":0}]'
-dc run --no-deps --rm backend bench --site "$site" execute frappe.desk.page.setup_wizard.setup_wizard.setup_complete --args "$ARGS"
+prepare_stock_site dc "$site"
 dc up -d
 before=$(fixture seed)
 [[ -n $before ]]
@@ -118,7 +151,7 @@ if [[ -n $installed_overlay ]]; then
   dc up -d --no-deps --force-recreate backend
   bench install-app otkrytie
   bench migrate
-  assert_runtime_version dc 0.1.0.dev1
+  assert_runtime_version dc "$installed_version"
   test "$(fixture updated)" = "$before"
   old_mo=$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
   test -n "$old_mo"
@@ -182,7 +215,7 @@ fi
 if [[ -n $installed_overlay ]]; then
   assert_runtime_version dc "$app_version"
   test "$old_mo" != "$image_mo"
-  echo "Installed dev1 site opened on dev2 with the same database and with fresh baked locale; no install-app."
+  echo "Installed $installed_version site opened on $app_version with the same database and with fresh baked locale; no install-app."
 else
   bench install-app otkrytie
 fi
@@ -242,13 +275,33 @@ after=$(rc exec -T backend env/bin/python - "$restore" "$installed_state" <"$roo
   sed -n 's/^OTKRYTIE_FIXTURE //p')
 test "$after" = "$before"
 if [[ -n $installed_overlay ]]; then
-  assert_runtime_version rc 0.1.0.dev1
+  assert_runtime_version rc "$installed_version"
   test "$(rc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$old_mo"
-  echo "Verified installed dev1 backup on a separate Compose project with the original dev1 wheel and locale."
-  # Exercise the actual admin command on the restored disposable dev1 site.
-  # This is independent of both initial adoption and the manually scripted upgrade above.
+  echo "Verified installed $installed_version backup on a separate Compose project with the original wheel and locale."
   if [[ $app_version == 0.1.0.dev2 ]]; then
+    # Preserve the #13 public dev1 → dev2 updater path on the dev1 rollback project.
     bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$project-rollback" "$restore" "$previous" "$installed_overlay"
+  else
+    # The preceding rollback is dev2. Never open that database under dev1.
+    # Seed a separate stock site and install exact published dev1 before the
+    # unchanged real CLI exercises dev1 → published dev2.
+    test -n "$cli_dev1_overlay"
+    cli_started=1
+    use_image "$previous"
+    prepare_stock_site cli_compose "$restore"
+    cli_compose up -d --no-deps backend
+    cli_before=$(fixture_at cli_compose "$restore" seed)
+    test -n "$cli_before"
+    cli_compose stop backend
+    use_image "$cli_dev1_overlay"
+    cli_compose run --rm --no-deps configurator
+    cli_compose up -d --no-deps --force-recreate backend
+    cli_compose exec -T backend bench --site "$restore" install-app otkrytie
+    cli_compose exec -T backend bench --site "$restore" migrate
+    assert_runtime_version cli_compose "$cli_installed_version"
+    test "$(fixture_at cli_compose "$restore" updated)" = "$cli_before"
+    bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$cli_project" "$restore" "$previous" "$cli_dev1_overlay"
+    test "$(fixture_at cli_compose "$restore" updated)" = "$cli_before"
   fi
 else
   echo "Verified restoration to a separate old-image Compose project"
