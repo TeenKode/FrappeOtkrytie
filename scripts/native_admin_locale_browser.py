@@ -197,3 +197,39 @@ def verify_native_admin(page, language):
     assert page.evaluate("() => cur_frm.fields_dict.assigned_to.df.options") == "applicable_for"
     print(f"{language}: native notifications, Print Settings, document naming tab and holiday assignment verified.",
           flush=True)
+
+    # Verify the next tranche through real native visible fields. All remain
+    # drafts; no permission, form, project, applicant, or email is persisted.
+    def tab(field, en=None, ru=None):
+        item = page.locator(f'.page-container:visible [role="tab"][data-fieldname="{field}"]')
+        expect(item).to_be_visible()
+        if en is not None:
+            expect(item).to_have_text(term(en, ru))
+        item.click()
+        expect(item).to_have_class(re.compile(r"\bactive\b"))
+
+    open_current("Web Form")
+    tab("settings_tab")
+    label("key_required", "Key required", "Требуется ключ")
+    expect(expand_section("form_settings_section", "button_label")).to_have_text(term("Submission", "Отправка"))
+    assert page.evaluate("() => cur_frm.fields_dict.doc_type.df.options") == "DocType"
+    assert page.evaluate("() => cur_frm.doc.__islocal && !Number(cur_frm.doc.published || 0)")
+
+    open_current("Project")
+    tab("details_tab")
+    label("expected_start_date", "Expected Start date", "Плановая дата начала")
+    label("expected_end_date", "Expected End date", "Плановая дата завершения")
+    assert page.evaluate("() => cur_frm.fields_dict.company.df.options") == "Company"
+    tab("monitor_progress_tab", "Progress updates", "Сведения о ходе работ")
+    label("collect_progress", "Email users for progress updates", "Запрашивать ход работ по почте")
+    assert not page.evaluate("() => Number(cur_frm.doc.collect_progress || 0)")
+
+    open_current("Job Offer")
+    tab("role_and_joining_tab", "Role & Joining", "Должность и начало работы")
+    label("offer_valid_till", "Offer Valid Till", "Предложение действительно до")
+    assert page.evaluate("() => cur_frm.doc.status") == "Draft"
+    assert page.evaluate("() => cur_frm.fields_dict.status.df.options.split('\\n').includes('Ready to Send')")
+    tab("employment_policy_tab", "Employment Policy", "Условия работы")
+    label("notice_number_of_days", "Notice Period (Days)", "Срок предупреждения, дней")
+    print(f"{language}: native Web Form settings, ERPNext Project dates and HRMS offer terms verified.",
+          flush=True)

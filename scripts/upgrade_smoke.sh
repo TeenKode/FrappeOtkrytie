@@ -40,7 +40,9 @@ if [[ -n $installed_overlay ]]; then
   base_id=$(docker image inspect -f '{{.Id}}' "$previous")
   assert_published_overlay "$plan" "$installed_overlay"
   test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$candidate")" = "$base_id"
-  if [[ $app_version == 0.1.0.dev3 || $app_version == 0.1.0.dev4 ]]; then
+  # The exact already-installed plan above rejects unknown versions. Dev2
+  # can use its own dev1 rollback; later candidates need a separate CLI bench.
+  if [[ $app_version != 0.1.0.dev2 ]]; then
     test -n "$cli_dev1_overlay"
     test "$cli_dev1_overlay" != "$installed_overlay"
     test "$cli_dev1_overlay" != "$candidate"
@@ -282,7 +284,7 @@ if [[ -n $installed_overlay ]]; then
     # Preserve the #13 public dev1 → dev2 updater path on the dev1 rollback project.
     bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$project-rollback" "$restore" "$previous" "$installed_overlay"
   else
-    # The preceding rollback is dev2 or dev3. Never open that database under dev1.
+    # The preceding rollback is newer than dev1. Never open that database under dev1.
     # Seed a separate stock site and install exact published dev1 before the
     # real CLI exercises already-published releases, never the candidate.
     test -n "$cli_dev1_overlay"

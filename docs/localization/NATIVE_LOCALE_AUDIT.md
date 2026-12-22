@@ -38,7 +38,7 @@ git show 37a6868511683ec138ce390953653d381dff3772:otkrytie/locale/ru.po > "$work
 "$work/test-env/bin/python" scripts/native_locale_audit.py "$work" \
   --local-po "$work/original-ru.po" --check-summary docs/localization/native-locale-baseline.json
 "$work/test-env/bin/python" scripts/native_locale_audit.py "$work" \
-  --check-summary docs/localization/native-locale-school-operations.json \
+  --classify-technical --check-summary docs/localization/native-locale-common-native-work.json \
   --rows "$work/native-locale-occurrences.tsv"
 ```
 
@@ -271,4 +271,14 @@ upstream-коммитах. В наборе из 22 437 мест не измен�
 перевода из 22 437, не считая нейтральные и динамические кандидаты.
 Для точного повторения исторического снимка передавайте в
 `--local-po` каталог из соответствующего исторического состояния;
-команда выше проверяет текущий каталог.
+команда выше проверяет текущий каталог по схеме 2.
+
+
+## Классификация технических идентификаторов и следующий пакет
+
+[Схема 2](TECHNICAL_IDENTIFIERS.md) отдельно учитывает 598 имён
+часовых поясов, 98 ключей региональных планов счетов, 5 известных
+названий продуктов и 3 отношения сторон. Переклассификация не дала ни
+одного нового перевода. [Следующий пакет](COMMON_NATIVE_WORK_LOCALE.md)
+закрывает 196 из 1 411 кандидатов в уточнённом объёме; остаётся
+1 215 из 21 736 видимых мест, а динамические строки проверяются отдельно.

@@ -33,7 +33,7 @@ build_predecessor() {
   curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 \
     "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$prior_release/$prior_wheel" -o "$dir/$prior_wheel"
   printf '%s  %s\n' "$prior_sha" "$prior_wheel" | (cd "$dir"; sha256sum --check --strict)
-  # The dev3 predecessor also pins the public sdist. The wheel alone feeds
+  # The newer predecessor fixtures also pin the public sdist. The wheel alone feeds
   # Docker; the exact pinned Git revision supplies its original build recipe.
   if jq -e 'has("source_archive")' <<< "$plan" >/dev/null; then
     archive=$(plan_value source_archive)
@@ -55,7 +55,7 @@ build_predecessor() {
 prior_tag="otkrytie:installed-predecessor-$nonce"
 build_predecessor "$candidate_version" "$prior_tag"
 cli_tag=""
-if [[ $candidate_version == 0.1.0.dev3 || $candidate_version == 0.1.0.dev4 ]]; then
+if [[ $candidate_version != 0.1.0.dev2 ]]; then
   # Keep the public CLI canary independent from the unpublished candidate.
   # It starts from dev1 and can follow only actual published releases.
   cli_tag="otkrytie:published-dev1-cli-$nonce"

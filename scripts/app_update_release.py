@@ -23,6 +23,12 @@ HISTORICAL = {
         "wheel": "b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728",
         "sums": "0a6390f44762fa82eda545755fdee8d62ad38c9884543f05084b1c316d8d6660",
     },
+    "0.1.0.dev4": {
+        "tag": "app-v0.1.0-dev.4", "activation": "1f3b1d840e6b3346aa655dd8ea78ef74377f0929",
+        "source": "2109a99826ea5eb22dd787e3509dc8c4b2a733b5",
+        "wheel": "573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a",
+        "sums": "73d64b83b6e512eaead9d40d6686b4c341ef1f95189e4ea7d07212a214af2adf",
+    },
 }
 MANIFEST = "deploy/app-only/release-approved.json"
 ROOT = Path(__file__).resolve().parents[1]

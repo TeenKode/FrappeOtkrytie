@@ -11,12 +11,18 @@ PO = ROOT / "otkrytie" / "locale" / "ru.po"
 SNAPSHOT = ROOT / "docs" / "localization" / "frappe-admin-locale.tsv"
 BUSINESS_SNAPSHOT = ROOT / "docs" / "localization" / "organization-hr-locale.tsv"
 OPERATIONS_SNAPSHOT = ROOT / "docs" / "localization" / "school-operations-locale.tsv"
-OPERATIONS_MARKER = "Otkrytie school operations"
+COMMON_WORK_SNAPSHOT = ROOT / "docs" / "localization" / "common-native-work-locale.tsv"
+PROFILE_MARKERS = {
+    "school-operations": "Otkrytie school operations",
+    "common-native-work": "Otkrytie common native work",
+}
 PROFILES = {
     "frappe-admin": (("frappe/",), {"frappe"}, SNAPSHOT),
     "organization-hr": (("erpnext/", "hrms/"), {"erpnext", "hrms"}, BUSINESS_SNAPSHOT),
     "school-operations": (("frappe/", "erpnext/", "hrms/"),
                           {"frappe", "erpnext", "hrms"}, OPERATIONS_SNAPSHOT),
+    "common-native-work": (("frappe/", "erpnext/", "hrms/"),
+                           {"frappe", "erpnext", "hrms"}, COMMON_WORK_SNAPSHOT),
 }
 COLUMNS = ("path", "reference", "disposition", "source", "context", "catalog_context", "russian")
 DISPOSITIONS = {"visible_metadata", "code_candidate"}
@@ -28,9 +34,14 @@ def catalog_keys(po=PO, profile="frappe-admin"):
     # contextual admin/HR entries already have their own independent guard.
     with po.open("rb") as f:
         catalog = pofile.read_po(f, abort_invalid=True)
+    def selected(message):
+        markers = set(message.auto_comments).intersection(PROFILE_MARKERS.values())
+        marker = PROFILE_MARKERS.get(profile)
+        return markers == ({marker} if marker else set())
+
     return {(m.context or "", m.id): m.string for m in catalog
             if m.id and isinstance(m.id, str) and m.string and not m.fuzzy
-            and (OPERATIONS_MARKER in m.auto_comments) == (profile == "school-operations")
+            and selected(m)
             and any(path.startswith(prefixes) for path, _ in m.locations)}
 
 
