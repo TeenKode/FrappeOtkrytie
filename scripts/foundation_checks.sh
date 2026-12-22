@@ -5,6 +5,21 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 upstream=${1:?pinned official frappe_docker checkout}
 : "${RUNNER_TEMP:?private CI scratch directory}"
+image=${2:-otkrytie:smoke}
+case ${3-} in
+  '') reuse_baseline=false ;;
+  --reuse-baseline) reuse_baseline=true ;;
+  *) echo 'Unknown foundation build mode' >&2; exit 2 ;;
+esac
+[[ $image =~ ^[a-z0-9][a-z0-9_-]*:[A-Za-z0-9_][A-Za-z0-9_.-]*$ ]] || exit 2
+if [[ $reuse_baseline == true ]]; then
+  base_id=$(docker image inspect -f '{{.Id}}' otkrytie:baseline)
+  [[ $base_id =~ ^sha256:[0-9a-f]{64}$ ]]
+  test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$image")" = "$base_id"
+  wheel_hash=$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.wheel-sha256" }}' "$image")
+  [[ $wheel_hash =~ ^[0-9a-f]{64}$ ]]
+  printf 'Foundation candidate: %s (base=%s, wheel=%s)\n' "$image" "$base_id" "$wheel_hash"
+fi
 mode=${SERIAL_REFERENCE:-false}
 case "$mode" in true|false) ;; *) echo 'Invalid serial_reference' >&2; exit 2;; esac
 
@@ -18,13 +33,18 @@ timed() {
   return "$status"
 }
 inventory() {
-  timed inventory bash "$root/scripts/inventory.sh" otkrytie:smoke "$RUNNER_TEMP/runtime-inventory" || return "$?"
+  timed inventory bash "$root/scripts/inventory.sh" "$image" "$RUNNER_TEMP/runtime-inventory" || return "$?"
   # Keep valid inventory available for diagnosing a separate clean-site/baseline
   # failure. Do not archive partial input if the inventory itself did not pass.
   if [[ -n ${GITHUB_OUTPUT:-} ]]; then printf 'inventory_ok=true\n' >>"$GITHUB_OUTPUT"; fi
 }
-clean() { timed clean-site bash "$root/scripts/smoke.sh" "$upstream" otkrytie:smoke; }
-baseline() { timed baseline bash "$root/scripts/build_image.sh" "$upstream" otkrytie:baseline --baseline; }
+clean() { timed clean-site bash "$root/scripts/smoke.sh" "$upstream" "$image"; }
+baseline() {
+  # The normal workflow has already built and pinned the base of the candidate.
+  if [[ $reuse_baseline == false ]]; then
+    timed baseline bash "$root/scripts/build_image.sh" "$upstream" otkrytie:baseline --baseline
+  fi
+}
 
 # Give each lane its own process group. Forward cancellation to all its children
 # (bench, browser, docker compose) and wait for the scripts' EXIT cleanup traps.
@@ -52,8 +72,8 @@ inventory_lane() { inventory && baseline; }
 if [[ $mode == true ]]; then
   (lane serial_lane) & pids+=("$!")
 else
-  # Do not run the two largest temporary disk users (Syft and baseline export)
-  # together. The independent clean site may continue while the baseline builds.
+  # In two-image reference mode, keep Syft and baseline export serial so they
+  # cannot contend directly. Normal runs only share the clean site and Syft.
   (lane clean) & pids+=("$!")
   (lane inventory_lane) & pids+=("$!")
 fi
