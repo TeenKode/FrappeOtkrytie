@@ -35,7 +35,14 @@ def run(*args, data=None):
         # Show only operation, not data, credentials or untrusted error output.
         op = next((x for x in ("ready-for-migration", "migrate", "backup", "restore", "buildx", "verify_site")
                    if x in args), args[1] if len(args) > 1 else args[0])
-        raise RuntimeError(f"{Path(str(args[0])).name} {op}: exit {p.returncode}")
+        # Emit only a closed vocabulary of useful failure classes, never
+        # database passwords, arbitrary stdout/stderr, records or SQL.
+        known=("No space left on device","Permission denied","Connection refused","Access denied",
+               "ModuleNotFoundError","FileNotFoundError","OperationalError","TimeoutError","JSONDecodeError")
+        hint=next((x for x in known if x in (p.stdout + p.stderr)),"")
+        if "new-site" in args: op="isolated bench new-site"
+        elif "otkrytie.checks.verify_site" in args: op="verify_site"
+        raise RuntimeError(f"{Path(str(args[0])).name} {op}: exit {p.returncode}" + (" ("+hint+")" if hint else ""))
     return p.stdout.strip()
 
 
@@ -214,6 +221,18 @@ class Stack:
         return data, proposed
 
 
+def oneoff_versions(output):
+    # The official image's entrypoint writes this banner to stdout before
+    # exec'ing Bench. Only accept its known banner and one complete JSON reply.
+    lines = output.strip().splitlines()
+    if lines and lines[0] == "Linking fresh assets to volume...":
+        lines = lines[1:]
+    require(len(lines) == 1, "Unexpected output before or after one-off Bench verification")
+    obj = json.loads(lines[0])
+    require(isinstance(obj, dict) and isinstance(obj.get("versions"), dict), "Missing one-off Bench versions")
+    return obj["versions"]
+
+
 def verify_candidate(new, base, release, wheel_hash):
     labels = new["Config"]["Labels"]
     require(labels.get(PREFIX + "base-image-id") == base["Id"], "Candidate base-image label differs")
@@ -262,7 +281,8 @@ def verify_stopped(name, row, drained_dispatcher=False):
     # backend, frontend, cron or a differently configured process.
     commands = {"scheduler":["bench","schedule"],
                 "websocket":["node",BENCH + "/apps/frappe/socketio.js"]}
-    require(code == 137 and drained_dispatcher and name in commands and row["Config"]["Cmd"] == commands[name],
+    require(code == 137 and drained_dispatcher and name in commands and row["Config"]["Cmd"] == commands[name]
+            and row["Config"]["Entrypoint"] == ["/usr/local/bin/entrypoint.sh"],
             f"{name}: did not stop gracefully (exit {code}); migration is blocked")
     print(f"{name}: idle native dispatcher stopped after Docker grace period; checking queues again",flush=True)
 
@@ -389,7 +409,8 @@ def transact(s, versions, state, a, src, dist, plan):
         stop(("backend",))
         docker("start",prev["backend"])
         phase(t, "backup")
-        files, _ = archive(docker, prev["backend"], s.site, dest, image_sha, inputs)
+        files, _ = archive(docker, prev["backend"], s.site, dest, image_sha, inputs,
+                           inputs[-1] if len(inputs) > len(s.files) else None)
         rehearse(docker, prev["backend"], old, rows["db"]["Image"], rows["redis-queue"]["Image"],
                  s.site, dest, files, live_versions)
         phase(t, "verified")
@@ -405,7 +426,7 @@ def transact(s, versions, state, a, src, dist, plan):
             return s.dc("run", "--rm", "-T", "--no-deps", "--pull", "never", "backend", *cmd)
         once("grep", "-Fx", "otkrytie", "sites/apps.txt")
         once("bench", "--site", s.site, "migrate")
-        checked = json.loads(once("bench","--site",s.site,"execute","otkrytie.checks.verify_site"))["versions"]
+        checked = oneoff_versions(once("bench","--site",s.site,"execute","otkrytie.checks.verify_site"))
         require(checked == dict(versions, otkrytie=ver), "Migrated app/version verification failed")
         phase(t, "validated")
         # Restore the prior app services under maintenance; cron is held until validation.
@@ -413,7 +434,8 @@ def transact(s, versions, state, a, src, dist, plan):
         bring_up = ("up","-d","--no-deps","--no-build","--pull","never","--force-recreate")
         s.dc(*bring_up, "backend")
         require(json.loads(s.bench("execute","otkrytie.checks.verify_site"))["versions"] == checked, "Backend verification failed")
-        if len(appnames)>1: s.dc(*bring_up,*[n for n in appnames if n != "backend"])
+        for name in appnames:
+            if name != "backend": s.dc(*bring_up,name)
         restored = s.running()
         require(all(restored[n]["Id"] == rows[n]["Id"] for n in INFRA), "Database or Redis was recreated")
         require(all(restored[n]["Image"] == image_id for n in appnames) and

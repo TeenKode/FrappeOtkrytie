@@ -72,7 +72,23 @@ def archive_images(d, dest, images):
     return sha(path)
 
 
-def archive(d, be, site, dest, image_sha, config_files):
+def copy_inputs(config_files, env_input, destination):
+    # An explicit .env can intentionally be empty. It is data nonetheless:
+    # preserve it, verify bytes against the source, and exempt *only* its
+    # copied path from the generic nonempty check. Never exempt a payload.
+    empty = set()
+    for i, path in enumerate(config_files):
+        copy = destination / f"compose-input-{i}"
+        require(path.is_file() and not path.is_symlink(), "Compose input missing or replaced")
+        shutil.copyfile(path, copy)
+        require(sha(copy) == sha(path), "Copied Compose/environment input differs from source")
+        if copy.stat().st_size == 0:
+            require(path == env_input and path.stat().st_size == 0, "Empty non-environment Compose input")
+            empty.add(copy)
+    return empty
+
+
+def archive(d, be, site, dest, image_sha, config_files, env_input=None):
     payload = dest / "backup"
     payload.mkdir(mode=0o700)
     loc = d("exec", be, "mktemp", "-d", "/tmp/otkrytie-backup.XXXXXXXX")
@@ -83,11 +99,12 @@ def archive(d, be, site, dest, image_sha, config_files):
     conf.mkdir(mode=0o700)
     for path in (f"sites/{site}/site_config.json", "sites/common_site_config.json"):
         d("cp", f"{be}:/home/frappe/frappe-bench/{path}", conf / Path(path).name)
-    for i, path in enumerate(config_files):
-        shutil.copyfile(path, conf / f"compose-input-{i}")
+    empty = copy_inputs(config_files, env_input, conf)
     files = [p for p in dest.rglob("*") if p.is_file()]
     for p in files: os.chmod(p,0o600)
-    require(all(not p.is_symlink() and p.stat().st_size > 0 for p in files), "Missing or empty backup file")
+    for p in files:
+        require(not p.is_symlink() and (p.stat().st_size > 0 or p in empty),
+                "Missing/empty required backup component: " + str(p.relative_to(dest)))
     hashes = {str(p.relative_to(dest)): (image_sha if p.name == "retained-images.tar" else sha(p)) for p in files}
     (dest / "checksums.json").write_text(json.dumps(hashes, indent=2))
     for p in files + [dest / "checksums.json"]:
@@ -131,6 +148,9 @@ def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions):
             raise RuntimeError("Isolated MariaDB did not initialize")
         def exe(*args):
             return d("exec", app, *args)
+        # Use the official configurator's installed-code inventory only in this
+        # throwaway bench. Never copy live routing, credentials or volume paths.
+        exe("sh", "-ec", "ls -1 apps > sites/apps.txt; grep -Fx otkrytie sites/apps.txt")
         for key, value in (("db_host", "db"), ("redis_cache", "redis://redis:6379/0"),
                            ("redis_queue", "redis://redis:6379/1"), ("redis_socketio", "redis://redis:6379/2")):
             exe("bench", "set-config", "-g", key, value)
@@ -145,7 +165,10 @@ def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions):
         exe("mkdir", "-m", "700", "/tmp/rehearsal")
         for name in (sql, pub, priv):
             d("cp", payload / name, f"{app}:/tmp/rehearsal/{name}")
-        d("exec", "-u", "root", app, "chown", "-R", "frappe:frappe", "/tmp/rehearsal")
+        uid, gid = exe("id","-u"), exe("id","-g")
+        require(re.fullmatch(r"[1-9][0-9]*",uid) and re.fullmatch(r"[0-9]+",gid),
+                "Expected the unprivileged user of the old app image")
+        d("exec", "-u", "root", app, "chown", "-R", uid+":"+gid, "/tmp/rehearsal")
         # Feed sensitive keys only on stdin. Restore can decrypt its private
         # disposable copies; it never writes to the independent backup media.
         script = """import json,sys,os,subprocess,pathlib
@@ -156,6 +179,10 @@ cfg=json.loads(p.read_text()); cfg.update(keys); p.write_text(json.dumps(cfg))
 env=dict(os.environ,FRAPPE_BACKUP_ENCRYPTION_KEY=keys.get("backup_encryption_key",""))
 subprocess.run(["bench","--site",site,"restore","/tmp/rehearsal/"+sql,"--db-root-password",pw,
  "--non-interactive","--with-public-files","/tmp/rehearsal/"+pub,"--with-private-files","/tmp/rehearsal/"+priv],check=True,env=env)
+# Restore only site keys again if the native restore regenerated site config.
+# Never import live database/Redis endpoints; check the effective site keys.
+cfg=json.loads(p.read_text()); cfg.update(keys); p.write_text(json.dumps(cfg))
+if any(json.loads(p.read_text()).get(k)!=v for k,v in keys.items()): raise RuntimeError("Restored keys differ")
 """
         d("exec", "-i", app, "env/bin/python", "-c", script, testsite, sql, pub, priv, password,
           data=json.dumps(safe_keys))
@@ -164,6 +191,12 @@ subprocess.run(["bench","--site",site,"restore","/tmp/rehearsal/"+sql,"--db-root
         require(actual["versions"] == versions and json.loads(exe("env/bin/python", "-c", FINGERPRINT, testsite)) == pre,
                 "Restored site has different app versions, file content or record counts; not migrating")
     finally:
+        stuck = []
         for cid in reversed(ids):
-            subprocess.run(["docker", "rm", "-f", "-v", cid], check=True, stdout=subprocess.DEVNULL)
-        d("network", "rm", net_id)
+            if subprocess.run(["docker", "rm", "-f", "-v", cid], stdout=subprocess.DEVNULL).returncode:
+                stuck.append(cid)
+        try:
+            d("network", "rm", net_id)
+        except RuntimeError:
+            stuck.append(net)
+        require(not stuck, "Isolated restoration cleanup incomplete (migration blocked): " + ", ".join(stuck))

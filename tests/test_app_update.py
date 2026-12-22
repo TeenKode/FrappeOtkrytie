@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import app_update as cli
 from app_update_release import relation
-from app_update_backup import backup_destination
+from app_update_backup import backup_destination, copy_inputs, archive, rehearse, FINGERPRINT
 
 
 class UpdateTests(unittest.TestCase):
@@ -118,7 +118,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_forced_dispatcher_stop_only_after_drain_and_with_exact_command(self):
         def row(cmd, code=137, oom=False):
-            return {"Config":{"Cmd":cmd},"State":{"Status":"exited","ExitCode":code,"OOMKilled":oom,"Error":""}}
+            return {"Config":{"Cmd":cmd,"Entrypoint":["/usr/local/bin/entrypoint.sh"]},"State":{"Status":"exited","ExitCode":code,"OOMKilled":oom,"Error":""}}
         cli.verify_stopped("scheduler",row(["bench","schedule"]),True)
         cli.verify_stopped("websocket",row(["node",cli.BENCH+"/apps/frappe/socketio.js"]),True)
         cli.verify_stopped("cron",row(["daemon"],143))
@@ -129,3 +129,83 @@ class UpdateTests(unittest.TestCase):
             ("scheduler",row(["bench","schedule"],1),True)):
             with self.subTest(n=n,r=r,drained=drained),self.assertRaises(ValueError):
                 cli.verify_stopped(n,r,drained)
+
+    def test_only_verified_empty_env_input_can_be_empty(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t); source=root/"compose.yml"; source.write_text("services: {}")
+            env=root/"empty.env"; env.touch()
+            dest=root/"saved"; dest.mkdir()
+            self.assertEqual(copy_inputs([source,env],env,dest),{dest/"compose-input-1"})
+            self.assertEqual((dest/"compose-input-0").read_bytes(),source.read_bytes())
+            self.assertEqual((dest/"compose-input-1").read_bytes(),b"")
+            with self.assertRaisesRegex(ValueError,"non-environment"):
+                copy_inputs([source,env],None,dest)
+            source.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError,"non-environment"):
+                copy_inputs([source,env],env,dest)
+
+    def test_oneoff_versions_handles_only_official_banner_and_one_reply(self):
+        obj='{"versions": {"otkrytie": "0.1.0.dev2"}}'
+        banner="Linking fresh assets to volume..."
+        self.assertEqual(cli.oneoff_versions(banner+"\n"+obj),cli.oneoff_versions(obj))
+        for bad in ("",banner,banner+"\npart",obj+"\n"+obj,"Unknown entrypoint\n"+obj,'{"bad": 1}'):
+            with self.subTest(bad=bad),self.assertRaises(ValueError):
+                cli.oneoff_versions(bad)
+
+    def test_noop_refuses_same_version_with_different_bits(self):
+        h="a"*64; rev="b"*40; v="0.1.0.dev2"; upstream={"frappe":"16"}
+        a={"files":{f"otkrytie-{v}-py3-none-any.whl":h},"source_revision":rev,"version":v}
+        labels={cli.PREFIX+"wheel-sha256":h,"org.opencontainers.image.revision":rev}
+        state=({}, "old", "id", labels, "base", "tag", dict(upstream,otkrytie=v), "sites")
+        s=MagicMock()
+        cli.transact(s,upstream,state,a,None,None,False)
+        self.assertEqual(s.mock_calls,[])
+        labels[cli.PREFIX+"wheel-sha256"]="c"*64
+        with self.assertRaisesRegex(ValueError,"different"):
+            cli.transact(s,upstream,state,a,None,None,False)
+
+    def test_archive_and_isolated_restore_contract(self):
+        # Exercise archive selection, zero-size rejection and isolation with
+        # actual files. Docker/Bench are faked here; hosted CI runs the real DB.
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"compose.yml"; source.write_text("services: {}")
+            env=root/"empty.env"; env.touch()
+            def trial(name,empty_sql=False,mismatch=False):
+                dest=root/name; dest.mkdir(); (dest/"recovery.json").write_text("{}")
+                (dest/"retained-images.tar").write_bytes(b"synthetic archived images")
+                wanted={"frappe":"16","otkrytie":"0.1.0.dev1"}
+                names=("fixture-database.sql.gz","fixture-files.tar","fixture-private-files.tar")
+                seen=[]; calls=[]
+                def d(*args, data=None):
+                    calls.append(args)
+                    if "mktemp" in args: return "/tmp/otkrytie-backup.ABCDef12"
+                    if args[0]=="cp":
+                        if args[1]=="live:/tmp/otkrytie-backup.ABCDef12/.":
+                            for n in names: (args[2]/n).write_bytes(b"" if empty_sql and n==names[0] else b"synthetic")
+                        elif str(args[1]).startswith("live:/"):
+                            args[2].write_text(json.dumps({"db_host":"should-not-be-used","encryption_key":"synthetic-only"}))
+                        return ""
+                    if FINGERPRINT in args: return json.dumps(["changed" if mismatch and args[1]!="live" else "same",[1,2,3,4]])
+                    if args[:2]==("network","create"): self.assertIn("--internal",args); return "private-net"
+                    if args[0]=="run":
+                        self.assertNotIn("-v",args); self.assertNotIn("-p",args); self.assertIn("--network",args)
+                        return args[args.index("--network-alias")+1]+"-container"
+                    if args[:2]==("exec","-i"):
+                        self.assertEqual(args[2],"bench-container"); seen.append(json.loads(data)); return ""
+                    if "otkrytie.checks.verify_site" in args: return json.dumps({"versions":wanted})
+                    if args[-2:]==("id","-u"): return "1000"
+                    if args[-2:]==("id","-g"): return "0"
+                    return ""
+                files, hashes=archive(d,"live","fixture.localhost",dest,"synthetic-image-sha",[source,env],env)
+                self.assertIn("config/compose-input-1", hashes)
+                with patch("app_update_backup.subprocess.run",return_value=MagicMock(returncode=0)) as process:
+                    rehearse(d,"live","old-image","db-image","redis-image","fixture.localhost",dest,files,wanted)
+                    self.assertEqual([c.args[0][-1] for c in process.call_args_list if c.args[0][1]=="rm"],
+                                     ["bench-container","redis-container","db-container"])
+                self.assertEqual(seen,[{"encryption_key":"synthetic-only"}])
+                self.assertIn(("network","rm","private-net"),calls)
+            trial("ok")
+            with self.assertRaisesRegex(ValueError,"empty required backup"):
+                trial("bad-dump",empty_sql=True)
+            with self.assertRaisesRegex(ValueError,"Restored site has different"):
+                trial("bad-restore",mismatch=True)
