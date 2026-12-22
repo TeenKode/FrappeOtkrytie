@@ -3,6 +3,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
+import textwrap
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
@@ -144,3 +146,143 @@ class AppReleaseGuardTests(unittest.TestCase):
                     self.assertNotIn("--method POST", trace.read_text())
                     self.assertNotIn("/releases/download/", trace.read_text())
                     self.assertEqual(len(trace.read_text().splitlines()), 1 if case == "release" else 2)
+
+    def test_publisher_checks_anonymous_bytes_before_authenticated_pages(self):
+        # Run the actual guard and Bash publisher. Mock all network commands and
+        # Git so no live repository, token, or HTTP fixture is required.
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            record, dist, _ = synthetic(root)
+            cfg = root / "approval.json"
+            cfg.write_text(json.dumps(record))
+            bin_dir = root / "bin"
+            bin_dir.mkdir()
+            mock = textwrap.dedent(r"""
+                import json
+                import os
+                from pathlib import Path
+                import sys
+                from urllib.parse import parse_qs, urlparse
+
+                args = sys.argv[1:]
+                name = Path(sys.argv[0]).name
+                state = os.environ
+                case = state["CASE"]
+                cfg = json.loads(Path(state["FAKE_APPROVAL"]).read_text())
+                out = Path(state["FAKE_DIST"])
+                tag, source = cfg["tag"], cfg["source_revision"]
+                token = "Authorization: Bearer " + state["GH_TOKEN"]
+                repo = state["GITHUB_REPOSITORY"]
+                assets = [
+                    {"id": index, "name": key, "size": (out / key).stat().st_size,
+                     "state": "uploaded", "digest": "sha256:" + digest}
+                    for index, (key, digest) in enumerate(cfg["files"].items(), 1)
+                ]
+
+                def trace(action):
+                    with Path(state["TRACE"]).open("a") as f:
+                        f.write(action + "\n")
+
+                def send(x):
+                    print(json.dumps(x))
+
+                if name == "git":
+                    if args[-2:] == ["rev-parse", "HEAD"]:
+                        print(state["GITHUB_SHA"])
+                    elif "merge-base" not in args:
+                        raise SystemExit(31)
+                elif name == "gh":
+                    if "--paginate" in args and any(x.endswith("/releases?per_page=100") for x in args):
+                        pass
+                    elif "--paginate" in args and any(x.endswith("/releases/89/assets?per_page=100") for x in args):
+                        send(assets)
+                    elif "--method" in args:
+                        method = args[args.index("--method") + 1]
+                        if method == "POST" and f"repos/{repo}/git/refs" in args:
+                            send({"ref": f"refs/tags/{tag}", "object": {"type": "commit", "sha": source}})
+                        elif method == "POST" and f"repos/{repo}/releases" in args:
+                            send({"tag_name": tag, "draft": True, "prerelease": True, "id": 89})
+                        elif method == "PATCH" and f"repos/{repo}/releases/89" in args:
+                            trace("published")
+                            send({"tag_name": tag, "draft": False, "prerelease": True, "id": 89})
+                        else:
+                            raise SystemExit(32)
+                    elif f"repos/{repo}/git/ref/tags/{tag}" in args:
+                        print(source)
+                    else:
+                        raise SystemExit(33)
+                elif name == "curl":
+                    url = urlparse(next(x for x in args if x.startswith("https://")))
+                    path = url.path
+                    query = parse_qs(url.query)
+                    target = Path(args[args.index("-o") + 1]) if "-o" in args else None
+                    if url.hostname == "uploads.github.com":
+                        assert token in args
+                        item = next(a for a in assets if a["name"] == query["name"][0])
+                        send(item)
+                    elif url.hostname == "api.github.com" and "/git/ref/tags/" in path:
+                        assert token in args
+                        print("404", end="")
+                    elif url.hostname == "api.github.com" and path.endswith("/releases/89/assets"):
+                        # The test double models GitHub's public quota. No
+                        # unauthenticated listing or authenticated redirect.
+                        if token not in args or any("L" in x[1:] for x in args if x.startswith("-") and not x.startswith("--")):
+                            raise SystemExit(22)
+                        page = int(query["page"][0])
+                        trace(f"metadata:{page}")
+                        if case == "metadata-error":
+                            raise SystemExit(22)
+                        items = assets[(page - 1) * 2 : page * 2]
+                        if case == "extra-asset" and page == 2:
+                            items.append({"id": 51, "name": "image.tar"})
+                        target.write_text(json.dumps(items))
+                    elif url.hostname == "api.github.com" and "/releases/assets/" in path:
+                        assert token in args
+                        item = next(a for a in assets if a["id"] == int(path.rsplit("/", 1)[1]))
+                        target.write_bytes((out / item["name"]).read_bytes())
+                    elif url.hostname == "github.com" and f"/releases/download/{tag}/" in path:
+                        assert not any(x.startswith("Authorization:") for x in args) and "-q" in args
+                        file = path.rsplit("/", 1)[1]
+                        trace("anonymous:" + file)
+                        raw = (out / file).read_bytes()
+                        target.write_bytes(b"wrong bytes" if case == "corrupt-download" and file.endswith(".whl") else raw)
+                    else:
+                        raise SystemExit(34)
+                else:
+                    raise SystemExit(35)
+            """).lstrip()
+            for command in ("git", "gh", "curl"):
+                wrapper = bin_dir / command
+                wrapper.write_text(f"#!{sys.executable}\n" + mock)
+                wrapper.chmod(0o700)
+            for case in ("success", "corrupt-download", "extra-asset", "metadata-error"):
+                with self.subTest(case=case):
+                    trace = root / case
+                    env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", CASE=case,
+                               TRACE=str(trace), FAKE_APPROVAL=str(cfg), FAKE_DIST=str(dist),
+                               GH_TOKEN="synthetic-test-token", GITHUB_ACTIONS="true", GITHUB_REPOSITORY=REPO,
+                               GITHUB_REF="refs/heads/main", GITHUB_EVENT_NAME="push", GITHUB_SHA="c"*40)
+                    result = subprocess.run(
+                        ["bash", str(ROOT / "scripts/publish_app_preview.sh"), str(cfg), str(dist)],
+                        env=env, capture_output=True, text=True, timeout=15)
+                    actions = trace.read_text().splitlines()
+                    self.assertEqual(
+                        actions[:4],
+                        ["published", "anonymous:otkrytie-0.1.0.dev1-py3-none-any.whl",
+                         "anonymous:otkrytie-0.1.0.dev1.tar.gz", "anonymous:SHA256SUMS"],
+                    )
+                    if case == "success":
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(actions[4:], ["metadata:1", "metadata:2"])
+                        self.assertIn("Verified public app-only preview:", result.stdout)
+                    else:
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertNotIn("Verified public app-only preview:", result.stdout)
+                        if case == "corrupt-download":
+                            self.assertEqual(actions[4:], [])
+                            self.assertIn("Package digest differs", result.stderr)
+                        elif case == "extra-asset":
+                            self.assertEqual(actions[4:], ["metadata:1", "metadata:2", "metadata:3"])
+                            self.assertIn("Unexpected extra or missing", result.stderr)
+                        else:
+                            self.assertEqual(actions[4:], ["metadata:1"])

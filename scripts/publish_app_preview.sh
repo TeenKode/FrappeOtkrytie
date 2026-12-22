@@ -61,19 +61,23 @@ jq -e --arg t "$tag" --argjson id "$id" '.id==$id and .tag_name==$t and .draft==
 for file in "${files[@]}"; do
   # Clean anonymous HTTPS reads: do not send the publishing token.
   for attempt in {1..8}; do
-    if curl -fsSL --proto '=https' --proto-redir '=https' --max-time 20 \
+    if curl -q -fsSL --proto '=https' --proto-redir '=https' --max-time 20 \
       "https://github.com/$repo/releases/download/$tag/$file" -o "$work/anonymous/$file"; then break; fi
     if [[ $attempt == 8 ]]; then exit 1; fi
     sleep 3
   done
 done
 python3 "$root/scripts/app_release_guard.py" payloads "$record" "$work/anonymous"
-# Fetch every public asset page anonymously. The small page size exercises
-# pagination on an ordinary three-file app release as well as on excess files.
+# The independent anonymous payload checks above establish public download
+# access. Use the existing repository token only for the full API enumeration
+# of the published assets: shared runner IPs can receive an anonymous HTTP 403.
+# Do not follow redirects with this token; it's sent only to api.github.com.
+# A small page size exercises pagination for the ordinary three-file release.
 public_pages=()
 for page in {1..4}; do
   path="$work/public-assets-$page.json"
-  curl -fsS --proto '=https' --retry 2 --retry-all-errors --max-time 20     "$api/releases/$id/assets?per_page=2&page=$page" -o "$path"
+  curl -q -fsS --proto '=https' --retry 2 --retry-all-errors --max-time 20 -H "${auth[0]}" \
+    "$api/releases/$id/assets?per_page=2&page=$page" -o "$path"
   entries=$(jq -er 'if type=="array" then length else error("Expected release asset array") end' "$path")
   public_pages+=("$path")
   if (( entries < 2 )); then break; fi
