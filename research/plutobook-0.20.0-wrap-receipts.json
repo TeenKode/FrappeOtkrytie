@@ -1,0 +1,67 @@
+{
+  "scope": "PlutoBook v0.20.0 tagged recipe inputs; not evidence that published vendor wheel used that exact source or that all sources/notice requirements are met.",
+  "commit": "8df624e11bd55d8e4f276ebf559335aa29fb926c",
+  "source_format": "Exact source and patch archive bytes compared to their SHA-256 from upstream locked .wrap files",
+  "local_recipe_patch": {
+    "file": "subprojects/packagefiles/cairo-fix-font-options-leaks.patch",
+    "bytes": 1136,
+    "sha256": "77818c5156254e76c0f765693fa4594897c98ac6fe5af9fa2b1e69051bb39e2b"
+  },
+  "archives": [
+    {
+      "wrap": "cairo",
+      "kind": "source",
+      "status": "verified",
+      "file": "cairo-1.18.4.tar.xz",
+      "sha256": "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb",
+      "bytes": 32578804,
+      "url": "https://www.cairographics.org/releases/cairo-1.18.4.tar.xz"
+    },
+    {
+      "wrap": "freetype2",
+      "kind": "source",
+      "status": "verified",
+      "file": "freetype-2.14.3.tar.xz",
+      "sha256": "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f",
+      "bytes": 2670220,
+      "url": "https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz"
+    },
+    {
+      "wrap": "fontconfig",
+      "kind": "source",
+      "status": "verified",
+      "file": "fontconfig-2.18.3.tar.xz",
+      "sha256": "4f7b554a38cdf78c033f666c8871f3749e14a094f65a07f630c91ed0b43d35e3",
+      "bytes": 1172016,
+      "url": "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.3/fontconfig-2.18.3.tar.xz"
+    },
+    {
+      "wrap": "harfbuzz",
+      "kind": "source",
+      "status": "verified",
+      "file": "harfbuzz-13.0.1.tar.xz",
+      "sha256": "3553d943401c34ab9b8c75f35cdb8452ca660233b0e9d4a22395ce5245484bd7",
+      "bytes": 19426688,
+      "url": "https://github.com/harfbuzz/harfbuzz/releases/download/13.0.1/harfbuzz-13.0.1.tar.xz"
+    },
+    {
+      "wrap": "expat",
+      "kind": "source",
+      "status": "verified",
+      "file": "expat-2.8.2.tar.xz",
+      "sha256": "3ad89b8588e6644bd4e49981480d48b21289eebbcd4f0a1a4afb1c29f99b6ab4",
+      "bytes": 515504,
+      "url": "https://github.com/libexpat/libexpat/releases/download/R_2_8_2/expat-2.8.2.tar.xz"
+    },
+    {
+      "wrap": "expat",
+      "kind": "patch",
+      "status": "verified",
+      "file": "expat_2.8.2-1_patch.zip",
+      "sha256": "3d4ec67cce3ced0388f0c4b4c62b27d8059dcb520a7d49cf317cd8d4d5b44fb1",
+      "bytes": 4833,
+      "url": "https://wrapdb.mesonbuild.com/v2/expat_2.8.2-1/get_patch"
+    }
+  ],
+  "bytes": 56368065
+}
