@@ -40,7 +40,9 @@ def seed(password):
 
     cases = {}
     for lang in ("ru", "en"):
-        user_name = f"secretary-smoke-{lang}@example.invalid"
+        # Stock User rejects .invalid during a normal login-capable insert.
+        # This reserved synthetic domain still never receives mail.
+        user_name = f"secretary-smoke-{lang}@example.test"
         user = add("User", email=user_name, first_name="Synthetic Secretary",
                    last_name=lang.upper(), language=lang, enabled=1, send_welcome_email=0,
                    user_type="System User", roles=[{"role": ROLE}])

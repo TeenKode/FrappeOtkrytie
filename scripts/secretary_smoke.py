@@ -39,7 +39,8 @@ def verify(browser, url, lang, data, password):
         response = page.goto("/desk", wait_until="domcontentloaded")
         if response is None or not response.ok:
             raise RuntimeError("Native Desk not available to the ordinary secretary")
-        page.wait_for_function("() => !!frappe.boot?.sysdefaults?.setup_complete && !!frappe.csrf_token")
+        page.wait_for_function("""() => !!window.frappe?.boot?.sysdefaults?.setup_complete
+            && !!frappe.csrf_token && Array.isArray(frappe.user_roles)""")
         assert page.evaluate("() => frappe.boot.lang") == lang
         roles = set(page.evaluate("() => frappe.user_roles"))
         assert "Academics User" in roles
@@ -137,7 +138,7 @@ def main():
         raise SystemExit("Secretary browser accepts only a private high-port loopback endpoint")
     data = json.loads(os.environ["SMOKE_SECRETARY_FIXTURE"])
     for lang, case in data["cases"].items():
-        if lang not in ("ru", "en") or case["user"] != f"secretary-smoke-{lang}@example.invalid":
+        if lang not in ("ru", "en") or case["user"] != f"secretary-smoke-{lang}@example.test":
             raise SystemExit("Refusing non-synthetic credentials")
     if set(data["cases"]) != {"ru", "en"} or not data["program"].startswith("Synthetic Secretary "):
         raise SystemExit("Not the synthetic clean-site fixture")
