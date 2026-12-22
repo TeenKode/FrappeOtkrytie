@@ -1,0 +1,79 @@
+name: Publish verified Otkrytie app preview
+on:
+  push:
+    branches: [main]
+    paths: [deploy/app-only/release-approved.json]
+permissions: {}
+concurrency:
+  group: otkrytie-app-preview-publication
+  cancel-in-progress: false
+jobs:
+  verify-app:
+    if: github.repository == 'TeenKode/FrappeOtkrytie' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify approved source tree and retrieve exact green app artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          a=deploy/app-only/release-approved.json
+          d="$RUNNER_TEMP/app-verification"
+          mkdir "$d"
+          python3 scripts/app_release_guard.py validate "$a"
+          source=$(jq -er .source_revision "$a")
+          tested=$(jq -er .audited_head "$a")
+          run=$(jq -er .workflow_run_id "$a")
+          attempt=$(jq -er .workflow_attempt "$a")
+          artifact=$(jq -er .artifact_id "$a")
+          git merge-base --is-ancestor "$source" "$GITHUB_SHA"
+          if ! git cat-file -e "$tested^{commit}"; then git fetch --no-tags origin "$tested"; fi
+          test "$(git rev-parse "$source^{tree}")" = "$(git rev-parse "$tested^{tree}")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$d/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/$attempt/jobs?per_page=100" > "$d/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$d/artifact.json"
+          python3 scripts/app_release_guard.py actions "$a" "$d/run.json" "$d/jobs.json" "$d/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$d/inspected.zip"
+          git worktree add --detach "$d/source" "$source"
+      - name: Rebuild exact approved source and compare all tested payload bytes
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/app-verification"
+          python3.12 -m venv "$d/venv"
+          "$d/venv/bin/pip" install --only-binary=:all: --require-hashes -r deploy/app-only/release-build-requirements.txt
+          (cd "$d/source" && "$d/venv/bin/python" scripts/build_app_package.py "$d/matched")
+          python3 scripts/app_release_guard.py compare deploy/app-only/release-approved.json "$d/matched" "$d/inspected.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-app-publish-inputs
+          path: ${{ runner.temp }}/app-verification/matched/
+          if-no-files-found: error
+          retention-days: 3
+  publish-app:
+    needs: verify-app
+    if: github.repository == 'TeenKode/FrappeOtkrytie' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: exact-app-publish-inputs
+          path: ${{ runner.temp }}/verified-app
+      - name: Publish verified app artifacts only, and read back anonymously
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish_app_preview.sh deploy/app-only/release-approved.json "$RUNNER_TEMP/verified-app"
