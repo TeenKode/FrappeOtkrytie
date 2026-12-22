@@ -218,6 +218,10 @@ def verify_native_education(page, language):
     new_form("Student Applicant")
     label("application_date", "Application Date", "Дата подачи заявления")
     label("program", "Program", "Образовательная программа")
+    assert page.evaluate("""() => {
+        const df = cur_frm.fields_dict.program.df;
+        return [df.fieldtype, df.options];
+    }""") == ["Link", "Program"]
     # This status is readonly and has no value on a new applicant; preserve
     # the stock field label/context and options without simulating a save.
     applicant_status = page.evaluate(r"""() => {
@@ -490,7 +494,19 @@ def verify_native_education(page, language):
             portal_label = portal.locator(f'.web-form [data-fieldname="{field}"]:visible .control-label').first
             expect(portal_label).to_be_visible()
             expect(portal_label).to_have_text(term(english, russian))
-        assert portal.evaluate("() => frappe.web_form.fields_dict.program.df.options") == "Program"
+        # Pinned Web Form converts Link to Autocomplete and supplies the
+        # eligible record IDs, not the Desk control's DocType name.
+        programs = portal.request.get("/api/resource/Program", params={
+            "fields": '["name"]', "limit_page_length": 0,
+        })
+        assert programs.ok
+        ids = sorted(record["name"] for record in programs.json()["data"])
+        autocomplete = portal.evaluate("""() => {
+            const control = frappe.web_form.fields_dict.program;
+            return [control.df.fieldtype, control.df.fieldname,
+                control.get_data().map(option => option.value).sort()];
+        }""")
+        assert autocomplete == ["Autocomplete", "program", ids], autocomplete
     finally:
         portal.close()
     print(f"{language}: native content and public applicant labels render; raw routes and controls unchanged.",
