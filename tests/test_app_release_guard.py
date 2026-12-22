@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from scripts.app_release_guard import ARTIFACT, REPO, REQUIRED_STEPS, WORKFLOW, approval, check_actions, check_asset_listing, compare_artifact
+from scripts.app_release_guard import ARTIFACT, REPO, REQUIRED_STEPS, UPGRADE_STEP, WORKFLOW, approval, check_actions, check_asset_listing, compare_artifact
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,6 +71,17 @@ class AppReleaseGuardTests(unittest.TestCase):
                 check_actions(a, run, jobs, dict(artifact, id=62))
             with self.assertRaisesRegex(ValueError, "same-repo PR"):
                 check_actions(a, dict(run, run_attempt=3), jobs, artifact)
+            # A new package must prove the already-installed app path too,
+            # not only four-app -> first install adoption.
+            a["version"] = "0.1.0.dev2"
+            with self.assertRaisesRegex(ValueError, "Installed-version upgrade/rollback"):
+                check_actions(a, run, jobs, artifact)
+            upgrade = {"name": UPGRADE_STEP, "conclusion": "skipped"}
+            steps.append(upgrade)
+            with self.assertRaisesRegex(ValueError, "Installed-version upgrade/rollback"):
+                check_actions(a, run, jobs, artifact)
+            upgrade["conclusion"] = "success"
+            check_actions(a, run, jobs, artifact)
             steps[0]["conclusion"] = "skipped"
             with self.assertRaisesRegex(ValueError, "did not run"):
                 check_actions(a, run, jobs, artifact)

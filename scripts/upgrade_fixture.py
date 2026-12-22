@@ -48,11 +48,11 @@ def state():
 
 
 try:
-    installed = set(frappe.get_installed_apps())
+    installed = frappe.get_installed_apps()
     expected = {"frappe", "erpnext", "education", "hrms"}
     if action == "updated":
         expected.add("otkrytie")
-    if installed != expected:
+    if len(installed) != len(expected) or set(installed) != expected:
         raise AssertionError(f"Unexpected installed apps for {action}: {sorted(installed)}")
 
     if action == "seed":

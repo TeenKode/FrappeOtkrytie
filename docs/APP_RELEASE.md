@@ -1,9 +1,11 @@
 # App-only GitHub Preview gate
 
 This gate is inert until an independently reviewed, authorized
-`deploy/app-only/release-approved.json` is added to **main**. It cannot be
-dispatched from a branch and does not create or release any OCI image. Keep the
-app-only tag (`app-v0.1.0-dev.1`) separate from the full-OCI preview tag.
+`deploy/app-only/release-approved.json` is added or replaced on **main**.
+Changing the runtime package version alone does not start publication.
+It cannot be dispatched from a branch and does not create or release any OCI
+image. Keep each app-only tag (for example, `app-v0.1.0-dev.2`) separate from
+the matching full-OCI preview tag and from already published versions.
 
 Before activating, review the exact green foundation check and inspect the
 `tested-otkrytie-app-only` artifact. Approve only the verified app source tree.
@@ -18,8 +20,9 @@ path):
 - `files` = map from the exact wheel basename, source archive basename and `SHA256SUMS` to their bare SHA-256s. Verify against the downloaded app artifact before approval.
 
 The read-only job verifies the exact same-repository successful PR run, the
-explicit native app overlay/recreate/restore step, the app artifact identity,
-and all three byte sequences from a fresh deterministic rebuild. The
+explicit native app overlay/recreate/restore step and, after dev1, a successful
+upgrade of an already installed application with isolated rollback. It checks
+the app artifact identity and all three byte sequences from a fresh deterministic rebuild. The
 publication job alone can write repository contents. It checks both existing
 drafts/releases and the exact Git ref, then atomically creates a new tag on the
 checked source commit. It uploads the three small files to a draft, downloads

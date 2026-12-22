@@ -78,6 +78,8 @@ jobs:
           bash scripts/build_app_overlay.sh "$original" "$wheel" "$digest" otkrytie:app-only
       - name: Verify adding only otkrytie, recreated RU/EN, and isolated old-image restore
         run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
+      - name: Verify already installed Otkrytie version upgrade and rollback
+        run: bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
       - name: Retain tested app-only packages (not a full image or release)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
