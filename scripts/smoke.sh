@@ -70,3 +70,9 @@ for lang in ru en; do
   "${dc[@]}" exec -T backend bench --site "$site" clear-cache
   SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
 done
+# Test print compatibility only on this disposable site and only when explicitly selected.
+if [[ ${PRINT_COMPAT_SMOKE:-0} == 1 ]]; then
+  if [[ ${GITHUB_ACTIONS:-false} == true ]]; then printf '::add-mask::%s\n' "$admin"; fi
+  "${dc[@]}" exec -T -e "SMOKE_SITE=$site" -e "SMOKE_ADMIN_PASSWORD=$admin" backend \
+    env/bin/python - <"$root/scripts/pdf_renderer_smoke.py"
+fi
