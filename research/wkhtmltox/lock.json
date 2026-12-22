@@ -1,0 +1,12 @@
+{
+  "packaging": "62d53ca8f746455432bfc238d7d767505269eb7b",
+  "wkhtmltopdf": "c61ecdeed13b8e001f77c4a2b4050d0c732e9e72",
+  "qt": "c8a847338fac96fed89f40116d88468440891099",
+  "debian": "debian@sha256:33fc44453a598baa52b37ff6508fda79efcf6a2accca7c211eb59251ced5c300",
+  "fpm": "wkhtmltopdf/fpm@sha256:08ac905d1ce6a3ec51cbe06284d9ab2666a3bcb4661b91d8119c613674969122",
+  "snapshot": "20261221T000000Z",
+  "inrelease": {
+    "bookworm": "77737fa4b34f2693e982cc9ee35736816c35a7778fc2d326cc1bbf5b301fe1aa",
+    "bookworm-security": "365365f8d3471a339ed1f9e839237be00f5765bf6bdefcf1c2557b16a17c75d5"
+  }
+}

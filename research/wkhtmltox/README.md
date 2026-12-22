@@ -1,0 +1,7 @@
+# Isolated source-build experiment, not a release
+
+The pinned app commit has VERSION 0.12.6.1 and the exact Qt gitlink; the official 0.12.6.1-3 packaging tag and target are reused. This builds a **new** package with explicit compiler-image/apt/FPM inputs, not a claim of historical vendor binary equality. The official [Snapshot Debian](https://snapshot.debian.org/) InRelease bytes are pinned and apt still validates their Debian signatures. No updater or application fork is introduced.
+
+The original source pass checks the package version, installed executable SHA-256 and a native A4 Cyrillic PDF. The second pass changes only Qt's raw PDF producer string, retaining the original build tree; it must produce a different QtGui archive and application executable, unchanged application object hashes, new producer marker and usable PDF. The altered binary is never installed in the Frappe test. The final step uses the unaltered source-built replacement on a disposable site and runs the existing standard print smoke without changing print settings.
+
+The branch workflow uses a hosted runner only. It publishes **text evidence only** (not PDFs, binaries, images or objects), and never publishes to GHCR. The consumed object trees are temporary. This does not assemble or approve corresponding source for the final image: required install/relink and full-file source access/notice materials remain subject to review.

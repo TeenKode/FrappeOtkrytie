@@ -1,0 +1,42 @@
+name: Isolated Qt source and relink experiment
+on:
+  push:
+    branches: [research/wkhtmltox-source-build]
+    paths:
+      - .github/workflows/wkhtmltox-source-experiment.yml
+      - research/wkhtmltox/**
+permissions:
+  contents: read
+concurrency:
+  group: isolated-wkhtmltox-source-experiment
+  cancel-in-progress: false
+jobs:
+  build-relink:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Preflight disposable amd64 Docker runner
+        run: bash research/wkhtmltox/run.sh preflight
+      - name: Install hash-pinned inspection tools
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/qt-venv"
+          "$RUNNER_TEMP/qt-venv/bin/pip" install --only-binary=:all: --require-hashes -r research/wkhtmltox/inspect-requirements.txt
+          echo "$RUNNER_TEMP/qt-venv/bin" >> "$GITHUB_PATH"
+      - name: Check out exact vendor source and pin signed inputs
+        run: bash research/wkhtmltox/run.sh prepare
+      - name: Build original package and prove native A4 Cyrillic
+        run: bash research/wkhtmltox/run.sh original
+      - name: Rebuild altered Qt and check that unchanged application objects relink
+        run: bash research/wkhtmltox/run.sh relink
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wkhtmltox-text-evidence-only
+          path: ${{ runner.temp }}/wkhtml-research-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Stock Frappe legacy HTTP route on unmodified source build
+        run: bash research/wkhtmltox/run.sh frappe
