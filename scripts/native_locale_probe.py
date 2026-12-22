@@ -30,8 +30,20 @@ def verify_native_admin_candidate(page, language):
         })""", [doctype, docname])
         page.wait_for_function("dt => window.cur_frm?.doctype === dt", arg=doctype)
 
+    def expand_section(section, representative_field):
+        form_section = page.locator(
+            f'.page-container:visible .form-section[data-fieldname="{section}"]:visible'
+        ).first
+        head = form_section.locator(".section-head").first
+        expect(head).to_be_visible()
+        if not control(representative_field).is_visible():
+            head.click()
+        expect(control(representative_field)).to_be_visible()
+        return head
+
     open_current("User", "Administrator")
     page.get_by_role("tab", name=term("Settings", "Настройки"), exact=True).click()
+    expand_section("navigation_settings_section", "dock_mode")
     label("dock_mode", "Dock", "Панель навигации")
     help_text("dock_mode", "Pinned sits beside the sidebar. Floating slides in from the left edge.",
               "Закреплённая панель находится рядом с боковым меню, выдвижная появляется слева.")
@@ -42,19 +54,18 @@ def verify_native_admin_candidate(page, language):
     label("show_my_space", "Show My Space", "Показывать «Моё пространство»")
     help_text("show_my_space", "Add a link to your own private workspaces in the user menu.",
               "Добавляет в меню пользователя ссылку на его личные рабочие пространства.")
-    report = page.locator(".page-container:visible .section-head").filter(
-        has_text=term("Report Settings", "Настройки отчётов")).first
-    expect(report).to_be_visible()
-    if not control("report_split_view").is_visible():
-        report.click()
+    report = expand_section("report_settings_section", "report_split_view")
+    expect(report).to_have_text(term("Report Settings", "Настройки отчётов"))
     label("report_split_view", "Split view in reports", "Боковая панель в отчётах")
     help_text("report_split_view", "Open linked documents in a side panel instead of navigating away from the report.",
               "Открывает связанные документы в боковой панели, не закрывая отчёт.")
+    print(f"{language}: localized native User settings and unchanged Select values verified.", flush=True)
 
     for dt in ("Department", "Shift Assignment"):
         open_current(dt)
         label("company", "Company", "Организация")
         assert page.evaluate("() => cur_frm.fields_dict.company.df.options") == "Company"
+        print(f"{language}: native {dt}.company label and original Company Link target verified.", flush=True)
     open_current("Employee Onboarding")
     label("boarding_status", "Boarding Status", "Статус адаптации сотрудника")
 
