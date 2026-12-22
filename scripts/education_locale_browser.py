@@ -19,11 +19,30 @@ def verify_native_education(page, language):
         })""", dt)
         page.wait_for_function("dt => window.cur_frm?.doctype === dt", arg=dt)
 
+    def open_single(dt):
+        page.evaluate("dt => frappe.set_route('Form', dt, dt)", dt)
+        page.wait_for_function("""dt => {
+            const frm = window.cur_frm;
+            return frm?.doctype === dt && frm.doc?.name === dt;
+        }""", arg=dt)
+
+    def control(field):
+        return page.locator(f'.page-container:visible .frappe-control[data-fieldname="{field}"]:visible').first
+
+    def select(field, options):
+        choices = control(field).locator("select")
+        expect(choices).to_be_visible()
+        for raw, russian in options:
+            expect(choices.locator(f'option[value="{raw}"]')).to_have_text(term(raw, russian))
+        return choices
+
+    def button(field, english, russian):
+        action = control(field).get_by_role("button", name=term(english, russian), exact=True)
+        expect(action).to_be_visible()
+
     def label(field, english, russian):
         # Restrict to the active form: Desk may keep earlier forms mounted.
-        actual = page.locator(
-            f'.page-container:visible .frappe-control[data-fieldname="{field}"]:visible .control-label'
-        ).first
+        actual = control(field).locator(".control-label, .label-area").first
         expect(actual).to_be_visible()
         expect(actual).to_have_text(term(english, russian))
 
@@ -76,4 +95,45 @@ def verify_native_education(page, language):
         actual = page.evaluate("([key, context]) => __(key, null, context)", [en, ctx])
         assert actual == term(en, ru), (en, ctx, language, actual)
     print(f"{language}: native Education workspace → group list, four forms, Select values and HR/ERP isolation OK.",
+          flush=True)
+
+    open_single("Program Enrollment Tool")
+    label("get_students_from", "Get Students From", "Источник списка обучающихся")
+    sources = select("get_students_from", (("Student Applicant", "Поступающий"),
+                                           ("Program Enrollment", "Зачисление на программу")))
+    button("get_students", "Get Students", "Заполнить список обучающихся")
+    button("enroll_students", "Enroll Students", "Зачислить обучающихся")
+    sources.select_option("Student Applicant")
+    comment = term('Only the Student Applicant with the status "Approved" will be selected in the table below.',
+                   'В список попадут только поступающие с утверждённой заявкой.')
+    expect(page.locator(".page-container:visible").get_by_text(comment, exact=True)).to_be_visible()
+    sources.select_option("Program Enrollment")
+    label("new_program", "New Program", "Программа зачисления")
+    label("new_academic_year", "New Academic Year", "Учебный год зачисления")
+    page.wait_for_function("() => cur_frm.doc.get_students_from === 'Program Enrollment'")
+
+    open_single("Student Group Creation Tool")
+    button("get_courses", "Get Courses", "Заполнить список курсов")
+    expect(page.locator(".page-container:visible .primary-action").filter(
+        has_text=term("Create Student Groups", "Создать учебные группы")).first).to_be_visible()
+    label("separate_groups", "Separate course based Group for every Batch",
+          "Создать отдельную группу по курсу для каждого потока")
+
+    open_single("Student Attendance Tool")
+    label("based_on", "Based On", "Как отметить посещаемость")
+    based_on = select("based_on", (("Student Group", "Учебная группа"),
+                                  ("Course Schedule", "Расписание занятий")))
+    based_on.select_option("Course Schedule")
+    label("course_schedule", "Course Schedule", "Расписание занятий")
+    based_on.select_option("Student Group")
+    select("group_based_on", (("Batch", "Учебный поток"), ("Course", "Курс"), ("Activity", "Занятие")))
+    page.wait_for_function("() => cur_frm.doc.based_on === 'Student Group'")
+
+    new_form("Student Attendance")
+    statuses = select("status", (("Present", "Присутствует"), ("Absent", "Отсутствует"),
+                                 ("Leave", "Отсутствие по заявлению")))
+    statuses.select_option("Leave")
+    page.wait_for_function("() => cur_frm.doc.status === 'Leave'")
+    assert page.evaluate("() => __('Leave', null, 'Employee')") == term("Leave", "Отпуск")
+    print(f"{language}: native bulk enrollment, group creation, attendance tool and attendance status labels OK.",
           flush=True)

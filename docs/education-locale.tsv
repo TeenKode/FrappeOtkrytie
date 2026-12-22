@@ -1,8 +1,66 @@
 surface	reference	kind	source	coverage	russian
-Education Workspace	Absent Student Report	links	Absent Student Report	missing	—
+Education Sidebar	Absent Student Report	sidebar	Absent Student Report	otkrytie	Отсутствующие обучающиеся
+Education Sidebar	Academic Term	sidebar	Academic Term	otkrytie	Учебный период
+Education Sidebar	Academic Year	sidebar	Academic Year	otkrytie	Учебный год
+Education Sidebar	Academics	sidebar	Academics	otkrytie	Учебный процесс
+Education Sidebar	Admissions	sidebar	Admissions	missing	—
+Education Sidebar	Assessment	sidebar	Assessment	missing	—
+Education Sidebar	Assessment Criteria	sidebar	Assessment Criteria	missing	—
+Education Sidebar	Assessment Group	sidebar	Assessment Group	missing	—
+Education Sidebar	Assessment Plan	sidebar	Assessment Plan	missing	—
+Education Sidebar	Assessment Plan Status	sidebar	Assessment Plan Status	missing	—
+Education Sidebar	Assessment Result	sidebar	Assessment Result	missing	—
+Education Sidebar	Assessment Result Tool	sidebar	Assessment Result Tool	missing	—
+Education Sidebar	Attendance	sidebar	Attendance	hrms	Присутствие
+Education Sidebar	Course	sidebar	Course	hrms	Курс
+Education Sidebar	Course Activity	sidebar	Course Activity	missing	—
+Education Sidebar	Course Enrollment	sidebar	Course Enrollment	otkrytie	Зачисление на курс
+Education Sidebar	Course Schedule	sidebar	Course Schedule	otkrytie	Расписание занятий
+Education Sidebar	Course Scheduling Tool	sidebar	Course Scheduling Tool	missing	—
+Education Sidebar	Course wise Assessment Report	sidebar	Course wise Assessment Report	missing	—
+Education Sidebar	Education	sidebar	Home	frappe	Главная
+Education Sidebar	Education Settings	sidebar	Settings	frappe	Настройки
+Education Sidebar	Fee Category	sidebar	Fee Category	missing	—
+Education Sidebar	Fee Management	sidebar	Fee Management	missing	—
+Education Sidebar	Fee Schedule	sidebar	Fee Schedule	missing	—
+Education Sidebar	Fee Structure	sidebar	Fee Structure	missing	—
+Education Sidebar	Fees	sidebar	Fees	erpnext	Сборы
+Education Sidebar	Final Assessment Grades	sidebar	Final Assessment Grades	missing	—
+Education Sidebar	Grading Scale	sidebar	Grading Scale	missing	—
+Education Sidebar	Guardian	sidebar	Guardian	otkrytie	Законный представитель
+Education Sidebar	Instructor	sidebar	Instructor	missing	—
+Education Sidebar	Program	sidebar	Program	missing	—
+Education Sidebar	Program Enrollment	sidebar	Program Enrollment	otkrytie	Зачисление на программу
+Education Sidebar	Program Enrollment Tool	sidebar	Program Enrollment Tool	otkrytie	Массовое зачисление
+Education Sidebar	Program wise Fee Collection	sidebar	Program wise Fee Collection	missing	—
+Education Sidebar	Reports	sidebar	Reports	frappe	Отчеты
+Education Sidebar	Room	sidebar	Room	missing	—
+Education Sidebar	Sales Invoice	sidebar	Sales Invoice	erpnext	Счет на продажу
+Education Sidebar	Sales Order	sidebar	Sales Order	erpnext	Сделка
+Education Sidebar	Setup	sidebar	Setup	frappe	Настраивать
+Education Sidebar	Student	sidebar	Student	otkrytie	Обучающийся
+Education Sidebar	Student Admission	sidebar	Student Admission	otkrytie	Приём обучающихся
+Education Sidebar	Student Applicant	sidebar	Student Applicant	otkrytie	Поступающий
+Education Sidebar	Student Attendance	sidebar	Student Attendance	otkrytie	Посещаемость обучающихся
+Education Sidebar	Student Attendance Tool	sidebar	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
+Education Sidebar	Student Batch Name	sidebar	Student Batch Name	otkrytie	Учебный поток
+Education Sidebar	Student Batch-Wise Attendance	sidebar	Student Batch-Wise Attendance	otkrytie	Посещаемость по учебным потокам
+Education Sidebar	Student Category	sidebar	Student Category	otkrytie	Категория обучающегося
+Education Sidebar	Student Fee Collection	sidebar	Student Fee Collection	missing	—
+Education Sidebar	Student Group	sidebar	Student Group	otkrytie	Учебная группа
+Education Sidebar	Student Group Creation Tool	sidebar	Student Group Creation Tool	otkrytie	Создание учебных групп
+Education Sidebar	Student Leave Application	sidebar	Student Leave Application	otkrytie	Заявление об отсутствии обучающегося
+Education Sidebar	Student Log	sidebar	Student Log	otkrytie	Журнал записей об обучающихся
+Education Sidebar	Student Management	sidebar	Student Management	otkrytie	Учёт обучающихся
+Education Sidebar	Student Monthly Attendance Sheet	sidebar	Student Monthly Attendance Sheet	otkrytie	Табель посещаемости за месяц
+Education Sidebar	Student Report Generation Tool	sidebar	Student Report Generation Tool	missing	—
+Education Sidebar	Student and Guardian Contact Details	sidebar	Student and Guardian Contact Details	otkrytie	Контакты обучающихся и представителей
+Education Sidebar	Tools	sidebar	Tools	otkrytie	Инструменты
+Education Sidebar	Topic	sidebar	Topic	frappe	Тема
+Education Workspace	Absent Student Report	links	Absent Student Report	otkrytie	Отсутствующие обучающиеся
 Education Workspace	Academic Term	links	Academic Term	otkrytie	Учебный период
 Education Workspace	Academic Year	links	Academic Year	otkrytie	Учебный год
-Education Workspace	Academics	links	Academics	missing	—
+Education Workspace	Academics	links	Academics	otkrytie	Учебный процесс
 Education Workspace	Admissions	links	Admissions	missing	—
 Education Workspace	Article	links	Article	missing	—
 Education Workspace	Assessment	links	Assessment	missing	—
@@ -14,13 +72,13 @@ Education Workspace	Assessment Reports	links	Assessment Reports	missing	—
 Education Workspace	Assessment Result	links	Assessment Result	missing	—
 Education Workspace	Assessment Result Tool	links	Assessment Result Tool	missing	—
 Education Workspace	Attendance	links	Attendance	hrms	Присутствие
-Education Workspace	Attendance Reports	links	Attendance Reports	missing	—
+Education Workspace	Attendance Reports	links	Attendance Reports	otkrytie	Отчёты о посещаемости
 Education Workspace	Content Masters	links	Content Masters	missing	—
 Education Workspace	Course	links	Course	hrms	Курс
 Education Workspace	Course	shortcuts	Course	hrms	Курс
 Education Workspace	Course Activity	links	Course Activity	missing	—
 Education Workspace	Course Enrollment	links	Course Enrollment	otkrytie	Зачисление на курс
-Education Workspace	Course Schedule	links	Course Schedule	missing	—
+Education Workspace	Course Schedule	links	Course Schedule	otkrytie	Расписание занятий
 Education Workspace	Course Scheduling Tool	links	Course Scheduling Tool	missing	—
 Education Workspace	Course Scheduling Tool	shortcuts	Course Scheduling Tool	missing	—
 Education Workspace	Course wise Assessment Report	links	Course wise Assessment Report	missing	—
@@ -52,25 +110,26 @@ Education Workspace	Student	links	Student	otkrytie	Обучающийся
 Education Workspace	Student	shortcuts	Student	otkrytie	Обучающийся
 Education Workspace	Student Admission	links	Student Admission	otkrytie	Приём обучающихся
 Education Workspace	Student Applicant	links	Student Applicant	otkrytie	Поступающий
-Education Workspace	Student Attendance	links	Student Attendance	missing	—
+Education Workspace	Student Attendance	links	Student Attendance	otkrytie	Посещаемость обучающихся
 Education Workspace	Student Attendance Tool	links	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
 Education Workspace	Student Attendance Tool	shortcuts	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
 Education Workspace	Student Batch Name	links	Student Batch Name	otkrytie	Учебный поток
-Education Workspace	Student Batch-Wise Attendance	links	Student Batch-Wise Attendance	missing	—
+Education Workspace	Student Batch-Wise Attendance	links	Student Batch-Wise Attendance	otkrytie	Посещаемость по учебным потокам
 Education Workspace	Student Category	links	Student Category	otkrytie	Категория обучающегося
 Education Workspace	Student Fee Collection	links	Student Fee Collection	missing	—
 Education Workspace	Student Group	links	Student Group	otkrytie	Учебная группа
 Education Workspace	Student Group Creation Tool	links	Student Group Creation Tool	otkrytie	Создание учебных групп
-Education Workspace	Student Leave Application	links	Student Leave Application	missing	—
+Education Workspace	Student Leave Application	links	Student Leave Application	otkrytie	Заявление об отсутствии обучающегося
 Education Workspace	Student Log	links	Student Log	otkrytie	Журнал записей об обучающихся
 Education Workspace	Student Management	links	Student Management	otkrytie	Учёт обучающихся
-Education Workspace	Student Monthly Attendance Sheet	links	Student Monthly Attendance Sheet	missing	—
-Education Workspace	Student Monthly Attendance Sheet	shortcuts	Student Monthly Attendance Sheet	missing	—
+Education Workspace	Student Monthly Attendance Sheet	links	Student Monthly Attendance Sheet	otkrytie	Табель посещаемости за месяц
+Education Workspace	Student Monthly Attendance Sheet	shortcuts	Student Monthly Attendance Sheet	otkrytie	Табель посещаемости за месяц
 Education Workspace	Student Report Generation Tool	links	Student Report Generation Tool	missing	—
-Education Workspace	Student and Guardian Contact Details	links	Student and Guardian Contact Details	missing	—
-Education Workspace	Tools	links	Tools	missing	—
+Education Workspace	Student and Guardian Contact Details	links	Student and Guardian Contact Details	otkrytie	Контакты обучающихся и представителей
+Education Workspace	Tools	links	Tools	otkrytie	Инструменты
 Education Workspace	Topic	links	Topic	frappe	Тема
 Education Workspace	Video	links	Video	erpnext	Видео
+Guardian	DocType.name	title	Guardian	otkrytie	Законный представитель
 Guardian	alternate_number	label	Alternate Number	otkrytie	Дополнительный телефон
 Guardian	date_of_birth	label	Date of Birth	erpnext	Дата рождения
 Guardian	designation	label	Designation	otkrytie	Должность
@@ -88,6 +147,7 @@ Guardian	user	label	User Id	frappe	Идентификатор пользоват
 Guardian	work_address	label	Work Address	otkrytie	Рабочий адрес
 Guardian Student	student	label	Student	otkrytie	Обучающийся
 Guardian Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Program Enrollment	DocType.name	title	Program Enrollment	otkrytie	Зачисление на программу
 Program Enrollment	academic_term	label	Academic Term	otkrytie	Учебный период
 Program Enrollment	academic_year	label	Academic Year	otkrytie	Учебный год
 Program Enrollment	amended_from	label	Amended From	frappe	Изменено с
@@ -105,6 +165,36 @@ Program Enrollment	student	label	Student	otkrytie	Обучающийся
 Program Enrollment	student_batch_name	label	Student Batch	otkrytie	Учебный поток
 Program Enrollment	student_category	label	Student Category	otkrytie	Категория обучающегося
 Program Enrollment	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Program Enrollment Tool	DocType.name	title	Program Enrollment Tool	otkrytie	Массовое зачисление
+Program Enrollment Tool	academic_term	label	Academic Term	otkrytie	Учебный период
+Program Enrollment Tool	academic_year	label	Academic Year	otkrytie	Учебный год
+Program Enrollment Tool	enroll_students	label	Enroll Students	otkrytie	Зачислить обучающихся
+Program Enrollment Tool	enrollment_date	label	Enrollment Date	otkrytie	Дата зачисления
+Program Enrollment Tool	get_students	label	Get Students	otkrytie	Заполнить список обучающихся
+Program Enrollment Tool	get_students_from	label	Get Students From	otkrytie	Источник списка обучающихся
+Program Enrollment Tool	get_students_from	option	Program Enrollment	otkrytie	Зачисление на программу
+Program Enrollment Tool	get_students_from	option	Student Applicant	otkrytie	Поступающий
+Program Enrollment Tool	new_academic_term	label	New Academic Term	otkrytie	Учебный период зачисления
+Program Enrollment Tool	new_academic_year	label	New Academic Year	otkrytie	Учебный год зачисления
+Program Enrollment Tool	new_program	label	New Program	otkrytie	Программа зачисления
+Program Enrollment Tool	new_student_batch	label	New Student Batch	otkrytie	Поток зачисления
+Program Enrollment Tool	program	label	Program	otkrytie	Образовательная программа
+Program Enrollment Tool	program_enrollment_tool.js	message	Enrolling students	otkrytie	Зачисление обучающихся
+Program Enrollment Tool	program_enrollment_tool.js	message	"Only the Student Applicant with the status ""Approved"" will be selected in the table below."	otkrytie	В список попадут только поступающие с утверждённой заявкой.
+Program Enrollment Tool	program_enrollment_tool.py	message	Mandatory field - Academic Year	otkrytie	Укажите учебный год.
+Program Enrollment Tool	program_enrollment_tool.py	message	Mandatory field - Get Students From	otkrytie	Укажите источник списка обучающихся.
+Program Enrollment Tool	program_enrollment_tool.py	message	Mandatory field - Program	otkrytie	Укажите образовательную программу.
+Program Enrollment Tool	program_enrollment_tool.py	message	No students Found	otkrytie	Обучающиеся не найдены
+Program Enrollment Tool	program_enrollment_tool.py	message	{0} Students have been enrolled	otkrytie	Число зачисленных обучающихся: {0}.
+Program Enrollment Tool	section_break_7	label	Enrollment Details	otkrytie	Параметры зачисления
+Program Enrollment Tool	student_batch	label	Student Batch	otkrytie	Учебный поток
+Program Enrollment Tool	students	label	Students	otkrytie	Обучающиеся
+Program Enrollment Tool Student	student	label	Student	otkrytie	Обучающийся
+Program Enrollment Tool Student	student_applicant	label	Student Applicant	otkrytie	Поступающий
+Program Enrollment Tool Student	student_batch_name	label	Student Batch Name	otkrytie	Учебный поток
+Program Enrollment Tool Student	student_category	label	Student Category	otkrytie	Категория обучающегося
+Program Enrollment Tool Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student	DocType.name	title	Student	otkrytie	Обучающийся
 Student	address_line_1	label	Address Line 1	frappe	Адрес (1-я строка)
 Student	address_line_2	label	Address Line 2	frappe	Адрес (2-я строка)
 Student	address_tab	label	Address	frappe	Адрес
@@ -152,6 +242,57 @@ Student	student_email_id	label	Student Email Address	otkrytie	Электронн
 Student	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
 Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
 Student	user	label	User ID	frappe	Идентификатор пользователя
+Student Attendance	DocType.name	title	Student Attendance	otkrytie	Посещаемость обучающихся
+Student Attendance	amended_from	label	Amended From	frappe	Изменено с
+Student Attendance	course_schedule	label	Course Schedule	otkrytie	Расписание занятий
+Student Attendance	date	label	Date	frappe	Дата
+Student Attendance	leave_application	label	Leave Application	otkrytie	Заявление об отсутствии
+Student Attendance	link_nvfk	label	Program	otkrytie	Образовательная программа
+Student Attendance	naming_series	label	Series	frappe	Идентификатор документа
+Student Attendance	naming_series	option	EDU-ATT-.YYYY.-	code	EDU-ATT-.YYYY.-
+Student Attendance	status	label	Status	frappe	Статус
+Student Attendance	status	option	Absent	otkrytie	Отсутствует
+Student Attendance	status	option	Leave	otkrytie	Отсутствие по заявлению
+Student Attendance	status	option	Present	otkrytie	Присутствует
+Student Attendance	student	label	Student	otkrytie	Обучающийся
+Student Attendance	student_attendance.py	message	Attendance cannot be marked for future dates.	inactive	Attendance cannot be marked for future dates.
+Student Attendance	student_attendance.py	message	Attendance cannot be marked for {0} as it is a holiday.	otkrytie	Нельзя отметить посещаемость за {0}: это неучебный день.
+Student Attendance	student_attendance.py	message	Attendance cannot be marked outside of Academic Year {0}	inactive	Attendance cannot be marked outside of Academic Year {0}
+Student Attendance	student_attendance.py	message	Duplicate Entry	frappe	Дублировать запись
+Student Attendance	student_attendance.py	message	Mandatory Fields	missing	—
+Student Attendance	student_attendance.py	message	Please set a default Holiday List for Company {0}	erpnext	Пожалуйста, установите список праздников по умолчанию для компании {0}
+Student Attendance	student_attendance.py	message	Student Attendance record {0} already exists against the Student {1}	otkrytie	Для обучающегося {1} уже есть запись посещаемости {0}.
+Student Attendance	student_attendance.py	message	Student {0}: {1} does not belong to Student Group {2}	otkrytie	Обучающийся {0}: {1} не входит в учебную группу {2}.
+Student Attendance	student_attendance.py	message	{0} or {1} is mandatory	missing	—
+Student Attendance	student_group	label	Student Group	otkrytie	Учебная группа
+Student Attendance	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
+Student Attendance	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student Attendance Tool	DocType.name	title	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
+Student Attendance Tool	academic_term	label	Academic Term	otkrytie	Учебный период
+Student Attendance Tool	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Attendance Tool	attendance	label	Attendance	otkrytie	Посещаемость
+Student Attendance Tool	based_on	label	Based On	otkrytie	Как отметить посещаемость
+Student Attendance Tool	based_on	option	Course Schedule	otkrytie	Расписание занятий
+Student Attendance Tool	based_on	option	Student Group	otkrytie	Учебная группа
+Student Attendance Tool	course_schedule	label	Course Schedule	otkrytie	Расписание занятий
+Student Attendance Tool	date	label	Date	frappe	Дата
+Student Attendance Tool	group_based_on	label	Group Based On	otkrytie	Принцип формирования группы
+Student Attendance Tool	group_based_on	option	Activity	otkrytie	Занятие
+Student Attendance Tool	group_based_on	option	Batch	otkrytie	Учебный поток
+Student Attendance Tool	group_based_on	option	Course	hrms	Курс
+Student Attendance Tool	student_attendance_tool.js	literal	Fetching...	unwrapped	Fetching...
+Student Attendance Tool	student_attendance_tool.js	message	Cannot mark attendance for future dates.	otkrytie	Нельзя отметить посещаемость за будущую дату.
+Student Attendance Tool	student_attendance_tool.js	message	Check all	otkrytie	Отметить всех
+Student Attendance Tool	student_attendance_tool.js	message	Do you want to update attendance? <br> Present: {0} <br> Absent: {1}	otkrytie	Обновить посещаемость? <br> Присутствуют: {0} <br> Отсутствуют: {1}
+Student Attendance Tool	student_attendance_tool.js	message	Mark Attendance	hrms	Отметить посещаемость
+Student Attendance Tool	student_attendance_tool.js	message	Marking attendance	otkrytie	Сохранение посещаемости
+Student Attendance Tool	student_attendance_tool.js	message	No Students in	otkrytie	Нет обучающихся в группе:
+Student Attendance Tool	student_attendance_tool.js	message	Uncheck all	otkrytie	Снять все отметки
+Student Attendance Tool	student_group	label	Student Group	otkrytie	Учебная группа
+Student Attendance Tool	students_html	label	Students HTML	internal	Students HTML
+Student Batch Name	DocType.name	title	Student Batch Name	otkrytie	Учебный поток
+Student Batch Name	batch_name	label	Batch Name	otkrytie	Название учебного потока
+Student Group	DocType.name	title	Student Group	otkrytie	Учебная группа
 Student Group	academic_term	label	Academic Term	otkrytie	Учебный период
 Student Group	academic_year	label	Academic Year	otkrytie	Учебный год
 Student Group	batch	label	Batch	otkrytie	Учебный поток
@@ -170,7 +311,7 @@ Student Group	section_break_6	label	Students	otkrytie	Обучающиеся
 Student Group	student_category	label	Student Category	otkrytie	Категория обучающегося
 Student Group	student_group.py	message	Cannot enroll more than {0} students for this student group.	otkrytie	Превышена максимальная численность группы: {0}.
 Student Group	student_group.py	message	Duplicate roll number for student {0}	otkrytie	У обучающегося {0} номер в списке совпадает с номером другого участника группы.
-Student Group	student_group.py	message	Max strength cannot be less than zero.	missing	—
+Student Group	student_group.py	message	Max strength cannot be less than zero.	otkrytie	Максимальное число обучающихся не может быть отрицательным.
 Student Group	student_group.py	message	No students found	otkrytie	Обучающиеся не найдены
 Student Group	student_group.py	message	Please select Course	missing	—
 Student Group	student_group.py	message	Please select Program	missing	—
@@ -179,6 +320,28 @@ Student Group	student_group.py	message	{0} - {1} is not enrolled in the Batch {2
 Student Group	student_group.py	message	{0} - {1} is not enrolled in the Course {2}	otkrytie	Обучающийся {1} (номер в списке: {0}) не зачислен на курс {2}.
 Student Group	student_group_name	label	Student Group Name	otkrytie	Название учебной группы
 Student Group	students	label	Students	otkrytie	Обучающиеся
+Student Group Creation Tool	DocType.name	title	Student Group Creation Tool	otkrytie	Создание учебных групп
+Student Group Creation Tool	academic_term	label	Academic Term	otkrytie	Учебный период
+Student Group Creation Tool	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Group Creation Tool	courses	label	Courses	otkrytie	Курсы
+Student Group Creation Tool	get_courses	label	Get Courses	otkrytie	Заполнить список курсов
+Student Group Creation Tool	program	label	Program	otkrytie	Образовательная программа
+Student Group Creation Tool	separate_groups	label	Separate course based Group for every Batch	otkrytie	Создать отдельную группу по курсу для каждого потока
+Student Group Creation Tool	student_group_creation_tool.js	message	Create Student Groups	otkrytie	Создать учебные группы
+Student Group Creation Tool	student_group_creation_tool.js	message	Creating student groups	otkrytie	Создание учебных групп
+Student Group Creation Tool	student_group_creation_tool.py	message	Batch is mandatory in row {0}	otkrytie	Укажите учебный поток в строке {0}.
+Student Group Creation Tool	student_group_creation_tool.py	message	Course is mandatory in row {0}	otkrytie	Укажите курс в строке {0}.
+Student Group Creation Tool	student_group_creation_tool.py	message	No Student Groups created.	otkrytie	Нет групп для создания.
+Student Group Creation Tool	student_group_creation_tool.py	message	Student Group Name is mandatory in row {0}	otkrytie	Укажите название учебной группы в строке {0}.
+Student Group Creation Tool	student_group_creation_tool.py	message	{0} Student Groups created.	otkrytie	Число созданных учебных групп: {0}.
+Student Group Creation Tool Course	batch	label	Batch	otkrytie	Учебный поток
+Student Group Creation Tool Course	course	label	Course	hrms	Курс
+Student Group Creation Tool Course	course_code	label	Course Code	otkrytie	Код курса
+Student Group Creation Tool Course	group_based_on	label	Group Based On	otkrytie	Принцип формирования группы
+Student Group Creation Tool Course	group_based_on	option	Batch	otkrytie	Учебный поток
+Student Group Creation Tool Course	group_based_on	option	Course	hrms	Курс
+Student Group Creation Tool Course	max_strength	label	Max Strength	otkrytie	Максимальное число обучающихся
+Student Group Creation Tool Course	student_group_name	label	Student Group Name	otkrytie	Название учебной группы
 Student Group Student	active	label	Active	frappe	Активен
 Student Group Student	group_roll_number	label	Group Roll Number	otkrytie	Номер в списке группы
 Student Group Student	student	label	Student	otkrytie	Обучающийся

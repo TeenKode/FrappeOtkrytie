@@ -306,3 +306,312 @@ msgstr "У обучающегося {0} номер в списке совпад�
 #: education/education/doctype/student_group/student_group.py
 msgid "No students found"
 msgstr "Обучающиеся не найдены"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Academics"
+msgstr "Учебный процесс"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Tools"
+msgstr "Инструменты"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.json
+#: education/education/doctype/student_attendance/student_attendance.json
+msgid "Course Schedule"
+msgstr "Расписание занятий"
+
+#: education/education/workspace/education/education.json
+msgid "Attendance Reports"
+msgstr "Отчёты о посещаемости"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Absent Student Report"
+msgstr "Отсутствующие обучающиеся"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+#: education/education/doctype/student_attendance/student_attendance.json
+msgid "Student Attendance"
+msgstr "Посещаемость обучающихся"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+#: education/education/doctype/student_attendance/student_attendance.json
+msgid "Student Leave Application"
+msgstr "Заявление об отсутствии обучающегося"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Student Monthly Attendance Sheet"
+msgstr "Табель посещаемости за месяц"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Student Batch-Wise Attendance"
+msgstr "Посещаемость по учебным потокам"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgid "Program Enrollment Tool"
+msgstr "Массовое зачисление"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Student and Guardian Contact Details"
+msgstr "Контакты обучающихся и представителей"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "Get Students From"
+msgstr "Источник списка обучающихся"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "Get Students"
+msgstr "Заполнить список обучающихся"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "Enrollment Details"
+msgstr "Параметры зачисления"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "New Program"
+msgstr "Программа зачисления"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "New Student Batch"
+msgstr "Поток зачисления"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "Enroll Students"
+msgstr "Зачислить обучающихся"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "New Academic Year"
+msgstr "Учебный год зачисления"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "New Academic Term"
+msgstr "Учебный период зачисления"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.json
+msgctxt "Program Enrollment Tool"
+msgid "Enrollment Date"
+msgstr "Дата зачисления"
+
+#: education/education/doctype/student_batch_name/student_batch_name.json
+msgctxt "Student Batch Name"
+msgid "Batch Name"
+msgstr "Название учебного потока"
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.json
+msgctxt "Student Group Creation Tool"
+msgid "Get Courses"
+msgstr "Заполнить список курсов"
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.json
+msgctxt "Student Group Creation Tool"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.json
+msgctxt "Student Group Creation Tool"
+msgid "Separate course based Group for every Batch"
+msgstr "Создать отдельную группу по курсу для каждого потока"
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.json
+msgctxt "Student Group Creation Tool"
+msgid "Courses"
+msgstr "Курсы"
+
+#: education/education/doctype/student_group_creation_tool_course/student_group_creation_tool_course.json
+msgctxt "Student Group Creation Tool Course"
+msgid "Group Based On"
+msgstr "Принцип формирования группы"
+
+#: education/education/doctype/student_group_creation_tool_course/student_group_creation_tool_course.json
+msgctxt "Student Group Creation Tool Course"
+msgid "Batch"
+msgstr "Учебный поток"
+
+#: education/education/doctype/student_group_creation_tool_course/student_group_creation_tool_course.json
+msgctxt "Student Group Creation Tool Course"
+msgid "Course Code"
+msgstr "Код курса"
+
+#: education/education/doctype/student_group_creation_tool_course/student_group_creation_tool_course.json
+msgctxt "Student Group Creation Tool Course"
+msgid "Max Strength"
+msgstr "Максимальное число обучающихся"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.json
+msgctxt "Student Attendance Tool"
+msgid "Based On"
+msgstr "Как отметить посещаемость"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.json
+msgctxt "Student Attendance Tool"
+msgid "Group Based On"
+msgstr "Принцип формирования группы"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.json
+msgctxt "Student Attendance Tool"
+msgid "Batch"
+msgstr "Учебный поток"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.json
+msgctxt "Student Attendance Tool"
+msgid "Activity"
+msgstr "Занятие"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.json
+msgctxt "Student Attendance Tool"
+msgid "Attendance"
+msgstr "Посещаемость"
+
+#: education/education/doctype/student_attendance/student_attendance.json
+msgctxt "Student Attendance"
+msgid "Present"
+msgstr "Присутствует"
+
+#: education/education/doctype/student_attendance/student_attendance.json
+msgctxt "Student Attendance"
+msgid "Absent"
+msgstr "Отсутствует"
+
+#: education/education/doctype/student_attendance/student_attendance.json
+msgctxt "Student Attendance"
+msgid "Leave"
+msgstr "Отсутствие по заявлению"
+
+#: education/education/doctype/student_attendance/student_attendance.json
+msgctxt "Student Attendance"
+msgid "Leave Application"
+msgstr "Заявление об отсутствии"
+
+#: education/education/doctype/student_attendance/student_attendance.json
+msgctxt "Student Attendance"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.js
+msgid "Enrolling students"
+msgstr "Зачисление обучающихся"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.js
+msgid "Only the Student Applicant with the status \"Approved\" will be selected in the table below."
+msgstr "В список попадут только поступающие с утверждённой заявкой."
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.py
+msgid "Mandatory field - Get Students From"
+msgstr "Укажите источник списка обучающихся."
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.py
+msgid "Mandatory field - Program"
+msgstr "Укажите образовательную программу."
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.py
+msgid "Mandatory field - Academic Year"
+msgstr "Укажите учебный год."
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.py
+msgid "No students Found"
+msgstr "Обучающиеся не найдены"
+
+#: education/education/doctype/program_enrollment_tool/program_enrollment_tool.py
+#, python-brace-format
+msgid "{0} Students have been enrolled"
+msgstr "Число зачисленных обучающихся: {0}."
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.js
+msgid "Create Student Groups"
+msgstr "Создать учебные группы"
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.js
+msgid "Creating student groups"
+msgstr "Создание учебных групп"
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.py
+msgid "No Student Groups created."
+msgstr "Нет групп для создания."
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.py
+#, python-brace-format
+msgid "Student Group Name is mandatory in row {0}"
+msgstr "Укажите название учебной группы в строке {0}."
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.py
+#, python-brace-format
+msgid "Course is mandatory in row {0}"
+msgstr "Укажите курс в строке {0}."
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.py
+#, python-brace-format
+msgid "Batch is mandatory in row {0}"
+msgstr "Укажите учебный поток в строке {0}."
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.py
+#, python-brace-format
+msgid "{0} Student Groups created."
+msgstr "Число созданных учебных групп: {0}."
+
+#: education/education/doctype/student_group/student_group.py
+msgid "Max strength cannot be less than zero."
+msgstr "Максимальное число обучающихся не может быть отрицательным."
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.js
+msgid "Cannot mark attendance for future dates."
+msgstr "Нельзя отметить посещаемость за будущую дату."
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.js
+msgid "Check all"
+msgstr "Отметить всех"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.js
+msgid "Uncheck all"
+msgstr "Снять все отметки"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.js
+msgid "Marking attendance"
+msgstr "Сохранение посещаемости"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.js
+#, python-brace-format
+msgid "Do you want to update attendance? <br> Present: {0} <br> Absent: {1}"
+msgstr "Обновить посещаемость? <br> Присутствуют: {0} <br> Отсутствуют: {1}"
+
+#: education/education/doctype/student_attendance_tool/student_attendance_tool.js
+msgid "No Students in"
+msgstr "Нет обучающихся в группе:"
+
+#: education/education/doctype/student_attendance/student_attendance.py
+#, python-brace-format
+msgid "Student {0}: {1} does not belong to Student Group {2}"
+msgstr "Обучающийся {0}: {1} не входит в учебную группу {2}."
+
+#: education/education/doctype/student_attendance/student_attendance.py
+#, python-brace-format
+msgid "Student Attendance record {0} already exists against the Student {1}"
+msgstr "Для обучающегося {1} уже есть запись посещаемости {0}."
+
+#: education/education/doctype/student_attendance/student_attendance.py
+#, python-brace-format
+msgid "Attendance cannot be marked for {0} as it is a holiday."
+msgstr "Нельзя отметить посещаемость за {0}: это неучебный день."
