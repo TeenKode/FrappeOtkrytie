@@ -60,11 +60,11 @@ done < /tmp/otkrytie-inrelease.sha256
     dockerfile = docker / "Dockerfile.debian"
     d = replace_once(dockerfile.read_text(), "FROM ${from}\n", """FROM ${from}
 COPY otkrytie-snapshot.list /tmp/otkrytie-snapshot.list
-COPY otkrytie-snapshot-ca.pem /tmp/otkrytie-snapshot-ca.pem
+COPY --chmod=0444 otkrytie-snapshot-ca.pem /tmp/otkrytie-snapshot-ca.pem
 COPY otkrytie-inrelease.sha256 /tmp/otkrytie-inrelease.sha256
 COPY otkrytie-check-snapshot.sh /tmp/otkrytie-check-snapshot.sh
 RUN rm -f /etc/apt/sources.list /etc/apt/sources.list.d/* \\
-    && cp /tmp/otkrytie-snapshot.list /etc/apt/sources.list \\
+    && install -m 0644 /tmp/otkrytie-snapshot.list /etc/apt/sources.list \\
     && printf 'Acquire::https::CaInfo "/tmp/otkrytie-snapshot-ca.pem";\\nAcquire::Retries "3";\\n' > /etc/apt/apt.conf.d/99otkrytie-snapshot
 """)
     d = replace_once(d, "RUN apt-get update && apt-get install",
