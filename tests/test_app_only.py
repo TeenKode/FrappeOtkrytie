@@ -22,6 +22,8 @@ class AppOnlyTests(unittest.TestCase):
                     self.assertLess(os.stat(p).st_size, 1_000_000)
             with ZipFile(out / "one" / f"otkrytie-{version()}-py3-none-any.whl") as wheel:
                 self.assertIn("otkrytie/locale/ru.po", wheel.namelist())
+                metadata = next(name for name in wheel.namelist() if name.endswith(".dist-info/METADATA"))
+                self.assertIn(f"Version: {version()}".encode(), wheel.read(metadata).splitlines())
                 self.assertNotIn("frappe/__init__.py", wheel.namelist())
 
     def test_overlay_gate_keeps_base_layers_and_versions(self):

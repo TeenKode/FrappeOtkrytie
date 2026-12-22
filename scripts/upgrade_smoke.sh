@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# Synthetic four-app adoption, repeat migrate, and restore original data on a second bench.
+# Synthetic adoption or installed app upgrade; repeat migrate and restore on a second bench.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 upstream=$(cd "${1:?pinned frappe_docker checkout}" && pwd)
 previous=${2:-otkrytie:baseline}
 candidate=${3:-otkrytie:smoke}
 mode=${4-}
+installed_overlay=${5-}
 [[ -z $mode || $mode == --app-overlay ]]
+[[ -z $installed_overlay || $mode == --app-overlay ]]
+restore_image=$previous
+installed_state=old
+app_version=$(PYTHONPATH="$root/scripts" python3 -c 'from build_app_package import version; print(version())')
 lock_value() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["images"][sys.argv[2]])' "$root/deploy/stack.lock.json" "$1"; }
 expected=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["frappe_docker"])' "$root/deploy/stack.lock.json")
 test "$(git -C "$upstream" rev-parse HEAD)" = "$expected"
@@ -15,6 +20,16 @@ for image in "$previous" "$candidate"; do
   test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")" = "$revision"
 done
 test "$previous" != "$candidate"
+if [[ -n $installed_overlay ]]; then
+  test "$app_version" = 0.1.0.dev2
+  test "$installed_overlay" != "$candidate"
+  base_id=$(docker image inspect -f '{{.Id}}' "$previous")
+  for image in "$installed_overlay" "$candidate"; do
+    test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$image")" = "$base_id"
+  done
+  restore_image=$installed_overlay
+  installed_state=updated
+fi
 work=$(mktemp -d)
 project=otkrytie-upgrade-$(python3 -c 'import secrets;print(secrets.token_hex(8))')
 export COMPOSE_PARALLEL_LIMIT=1 ERPNEXT_VERSION=unused PULL_POLICY=never
@@ -59,6 +74,16 @@ cleanup() {
 }
 trap cleanup EXIT
 bench() { dc exec -T backend bench --site "$site" "$@"; }
+assert_runtime_version() {
+  local compose_fn=$1 version=$2
+  "$compose_fn" exec -T backend env/bin/python -c '
+from importlib.metadata import version
+import sys
+import otkrytie
+assert otkrytie.__version__ == version("otkrytie") == sys.argv[1]
+print(f"Active app runtime and distribution version: {sys.argv[1]}")
+' "$version"
+}
 fixture() {
   dc exec -T backend env/bin/python - "$site" "$1" <"$root/scripts/upgrade_fixture.py" |
     sed -n 's/^OTKRYTIE_FIXTURE //p'
@@ -84,6 +109,20 @@ site_volume=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/fr
 [[ -n $db_container && -n $site_volume ]]
 bench set-maintenance-mode on
 dc stop queue-short queue-long scheduler
+if [[ -n $installed_overlay ]]; then
+  # Establish the old app registration on this disposable site before taking
+  # the upgrade backup. The candidate path below must never install it again.
+  dc stop "${apps[@]}"
+  use_image "$installed_overlay"
+  dc run --rm --no-deps configurator
+  dc up -d --no-deps --force-recreate backend
+  bench install-app otkrytie
+  bench migrate
+  assert_runtime_version dc 0.1.0.dev1
+  test "$(fixture updated)" = "$before"
+  old_mo=$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
+  test -n "$old_mo"
+fi
 # Frappe's backup retention treats directories within private/backups as expired files.
 backup="sites/$site/private/otkrytie-upgrade-backup"
 dc exec -T backend mkdir -m 700 "$backup"
@@ -108,7 +147,7 @@ gzip -t "$work/backup/$sql"
 tar tf "$work/backup/$public" >/dev/null
 tar tf "$work/backup/$private" >/dev/null
 chmod a+rX "$work/backup" "$work/backup/"*
-echo "Four-app site and attachment backup verified"
+echo "Before-upgrade database and attachment backup verified"
 use_image "$candidate"
 if [[ $mode == --app-overlay ]]; then
   dc config --format json | python3 -c '
@@ -130,7 +169,7 @@ if [[ $mode == --app-overlay ]]; then
 fi
 test "$(dc ps -q db)" = "$db_container"
 test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")" = "$site_volume"
-test "$(fixture old)" = "$before"
+test "$(fixture "$installed_state")" = "$before"
 if [[ $mode == --app-overlay ]]; then
   dc exec -T backend grep -Fx otkrytie sites/apps.txt
   image_mo=$(docker run --rm --network none --entrypoint sha256sum "$candidate"     /home/frappe/frappe-bench/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
@@ -138,10 +177,15 @@ if [[ $mode == --app-overlay ]]; then
   test "$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$image_mo"
   dc exec -T backend bench version --format json > "$work/live-after.json"
   docker image inspect -f '{{json .RootFS.Layers}}' "$previous" "$candidate" > "$work/overlay-layers.jsonl"
-  v=$(PYTHONPATH="$root/scripts" python3 -c 'from build_app_package import version; print(version())')
-  python3 "$root/scripts/verify_app_overlay.py" "$work/live-before.json" "$work/live-after.json" "$work/overlay-layers.jsonl" "$v"
+  python3 "$root/scripts/verify_app_overlay.py" "$work/live-before.json" "$work/live-after.json" "$work/overlay-layers.jsonl" "$app_version"
 fi
-bench install-app otkrytie
+if [[ -n $installed_overlay ]]; then
+  assert_runtime_version dc "$app_version"
+  test "$old_mo" != "$image_mo"
+  echo "Installed dev1 site opened on dev2 with the same database and with fresh baked locale; no install-app."
+else
+  bench install-app otkrytie
+fi
 for i in 1 2; do
   bench migrate
   bench execute otkrytie.checks.verify_site
@@ -186,7 +230,7 @@ if [[ $mode == --app-overlay ]]; then
   done
 fi
 
-use_image "$previous"
+use_image "$restore_image"
 rc up -d db redis-cache redis-queue
 rc run --rm configurator
 rc run --no-deps --rm backend bench new-site "$restore" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
@@ -194,7 +238,13 @@ rc run --no-deps --rm -v "$work/backup:/opt/rollback:ro" backend \
   bench --site "$restore" restore "/opt/rollback/$sql" --db-root-password "$DB_PASSWORD" \
        --with-public-files "/opt/rollback/$public" --with-private-files "/opt/rollback/$private"
 rc up -d --no-deps backend
-after=$(rc exec -T backend env/bin/python - "$restore" old <"$root/scripts/upgrade_fixture.py" |
+after=$(rc exec -T backend env/bin/python - "$restore" "$installed_state" <"$root/scripts/upgrade_fixture.py" |
   sed -n 's/^OTKRYTIE_FIXTURE //p')
 test "$after" = "$before"
-echo "Verified restoration to a separate old-image Compose project"
+if [[ -n $installed_overlay ]]; then
+  assert_runtime_version rc 0.1.0.dev1
+  test "$(rc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$old_mo"
+  echo "Verified installed dev1 backup on a separate Compose project with the original dev1 wheel and locale."
+else
+  echo "Verified restoration to a separate old-image Compose project"
+fi

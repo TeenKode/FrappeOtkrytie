@@ -16,6 +16,7 @@ REQUIRED_STEPS = {
     "Verify adding only otkrytie, recreated RU/EN, and isolated old-image restore",
     "Retain tested app-only packages (not a full image or release)",
 }
+UPGRADE_STEP = "Verify already installed Otkrytie version upgrade and rollback"
 MAX_ARCHIVE = 3_000_000
 MAX_FILE = 1_000_000
 
@@ -61,6 +62,8 @@ def check_actions(a, run, jobs, artifact):
     require(len(candidates) == 1 and candidates[0].get("conclusion") == "success", "Missing successful foundation job")
     success = {s["name"] for s in candidates[0].get("steps", []) if s.get("conclusion") == "success"}
     require(REQUIRED_STEPS <= success, "App-only acceptance or tested-package retention did not run successfully")
+    if a["version"] != "0.1.0.dev1":
+        require(UPGRADE_STEP in success, "Installed-version upgrade/rollback did not run successfully")
     own_run = artifact.get("workflow_run", {})
     size = artifact.get("size_in_bytes")
     require(artifact.get("id") == a["artifact_id"] and artifact.get("name") == ARTIFACT

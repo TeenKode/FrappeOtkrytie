@@ -26,6 +26,8 @@ class FoundationTests(unittest.TestCase):
     def test_catalog_compiles_and_leaves_shared_hr_terms_alone(self):
         with (ROOT / "otkrytie/locale/ru.po").open("rb") as src:
             catalog = pofile.read_po(src, abort_invalid=True)
+        from otkrytie import __version__
+        self.assertIn(("Project-Id-Version", f"Otkrytie {__version__}"), catalog.mime_headers)
         self.assertEqual(str(catalog.locale), "ru")
         self.assertEqual(list(catalog.check()), [])
         self.assertFalse(any(m.fuzzy for m in catalog if m.id))
@@ -66,7 +68,9 @@ class FoundationTests(unittest.TestCase):
     def test_preview_gate_is_blocked_and_tags_are_explicit(self):
         from scripts.release_gate import tag_for, validate_approval
         from otkrytie import __version__
-        self.assertEqual(tag_for(__version__), "v0.1.0-dev.1")
+        self.assertEqual(tag_for("0.1.0.dev1"), "v0.1.0-dev.1")
+        self.assertEqual(tag_for("0.1.0.dev2"), "v0.1.0-dev.2")
+        self.assertRegex(tag_for(__version__), r"^v\d+\.\d+\.\d+-dev\.\d+$")
         with self.assertRaises(ValueError):
             tag_for("0.1.0")
         with self.assertRaises(ValueError):
