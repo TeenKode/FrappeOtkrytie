@@ -124,13 +124,17 @@ fi
 dc stop "${apps[@]}"
 dc run --rm --no-deps configurator
 dc up -d --no-deps --force-recreate backend
+if [[ $mode == --app-overlay ]]; then
+  test -z "$(dc ps --status running -q frontend websocket queue-short queue-long scheduler)"
+fi
 test "$(dc ps -q db)" = "$db_container"
 test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")" = "$site_volume"
 test "$(fixture old)" = "$before"
 if [[ $mode == --app-overlay ]]; then
   dc exec -T backend grep -Fx otkrytie sites/apps.txt
-  dc exec -T backend bench compile-po-to-mo --app otkrytie --locale ru --force
-  dc exec -T backend test -s sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo
+  image_mo=$(docker run --rm --network none --entrypoint sha256sum "$candidate"     /home/frappe/frappe-bench/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
+  test "$(dc exec -T backend readlink sites/assets)" = /home/frappe/frappe-bench/assets
+  test "$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$image_mo"
   dc exec -T backend bench version --format json > "$work/live-after.json"
   docker image inspect -f '{{json .RootFS.Layers}}' "$previous" "$candidate" > "$work/overlay-layers.jsonl"
   v=$(PYTHONPATH="$root/scripts" python3 -c 'from build_app_package import version; print(version())')
@@ -142,7 +146,20 @@ for i in 1 2; do
   bench execute otkrytie.checks.verify_site
   test "$(fixture updated)" = "$before"
 done
-dc up -d --no-deps "${apps[@]:1}"
+if [[ $mode == --app-overlay ]]; then
+  test -z "$(dc ps --status running -q frontend websocket queue-short queue-long scheduler)"
+  candidate_backend=$(dc ps -q backend)
+  dc up -d --no-deps --force-recreate "${apps[@]}"
+  test "$(dc ps -q backend)" != "$candidate_backend"
+  test "$(dc ps -q db)" = "$db_container"
+  test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")" = "$site_volume"
+  test "$(dc exec -T backend readlink sites/assets)" = /home/frappe/frappe-bench/assets
+  test "$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$image_mo"
+  test "$(fixture updated)" = "$before"
+  echo "Baked app catalogue, existing site and records survived service recreation without recompiling."
+else
+  dc up -d --no-deps "${apps[@]:1}"
+fi
 bench set-maintenance-mode off
 candidate_id=$(docker image inspect -f '{{.Id}}' "$candidate")
 for service in "${apps[@]}"; do

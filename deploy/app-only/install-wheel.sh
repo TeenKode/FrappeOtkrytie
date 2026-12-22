@@ -4,6 +4,8 @@ set -eu
 test "$(id -un)" = frappe
 test "$(pwd)" = /home/frappe/frappe-bench
 test ! -e apps/otkrytie
+test -d assets && test ! -L assets
+test ! -e sites/assets && test ! -L sites/assets
 test -x env/bin/python
 for app in frappe erpnext education hrms; do
   test -d "apps/$app"
@@ -31,3 +33,10 @@ PY
 # This is the image's disposable bench seed. Official Compose configurator
 # repeats this step on the actual sites volume when the new image is selected.
 ls -1 apps > sites/apps.txt
+# The official layered runtime moves assets out of the declared sites volume.
+# Use its expected layout for compilation, then let its entrypoint recreate
+# the link at runtime. The MO survives any container/volume recreation.
+ln -s "$PWD/assets" sites/assets
+trap 'rm -f sites/assets' EXIT
+bench compile-po-to-mo --app otkrytie --locale ru --force
+test -s "$PWD/assets/locale/ru/LC_MESSAGES/otkrytie.mo"

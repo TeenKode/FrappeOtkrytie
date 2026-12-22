@@ -15,14 +15,39 @@ version=$(PYTHONPATH="$root/scripts" python3 -c 'from build_app_package import v
 expected="otkrytie-$version-py3-none-any.whl"
 test "${wheel##*/}" = "$expected"
 test "$(sha256sum "$wheel" | cut -d' ' -f1)" = "$digest"
-test "$(docker image inspect -f '{{.Id}} {{.Os}}/{{.Architecture}}' "$old")" = "$old linux/amd64"
-if docker image inspect "$output" >/dev/null 2>&1; then
+# Refuse an environment override that could refer to a different daemon.
+if [[ -n ${DOCKER_HOST:-} ]]; then
+  echo 'Select your local Docker context explicitly; DOCKER_HOST overrides are unsupported.' >&2
+  exit 1
+fi
+context=$(docker context show)
+[[ $context =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$ ]]
+d=(docker --context "$context")
+endpoint=$("${d[@]}" context inspect "$context" -f '{{.Endpoints.docker.Host}}')
+[[ $endpoint =~ ^unix://(/var/run/docker[.]sock|/run/user/[0-9]+/docker[.]sock)$ ]]
+test -S "${endpoint#unix://}"
+inspected=$("${d[@]}" buildx inspect "$context")
+test "$(awk '$1=="Driver:" { print $2 }' <<< "$inspected")" = docker
+builder_endpoint=$(awk '$1=="Endpoint:" { print $2 }' <<< "$inspected")
+[[ $builder_endpoint == "$context" || $builder_endpoint == "$endpoint" ]]
+test "$("${d[@]}" image inspect -f '{{.Id}} {{.Os}}/{{.Architecture}}' "$old")" = "$old linux/amd64"
+# Require a separate retained tag so removing our temporary alias cannot remove
+# the last name of the operator's immutable four-app base.
+"${d[@]}" image inspect -f '{{json .RepoTags}}' "$old" |
+  python3 -c 'import json,sys; t=json.load(sys.stdin); assert t, "Retain a separate local tag for the original base image."'
+if "${d[@]}" image inspect "$output" >/dev/null 2>&1; then
   echo 'Choose a new local overlay tag; existing images are not overwritten.' >&2
   exit 1
 fi
-test "$(docker buildx inspect default | awk '$1=="Driver:" { print $2; exit }')" = docker
 work=$(mktemp -d)
-trap 'rm -rf -- "$work"' EXIT
+base=''
+cleanup() {
+  if [[ -n $base && $("${d[@]}" image inspect -f '{{.Id}}' "$base" 2>/dev/null || :) == "$old" ]]; then
+    "${d[@]}" image rm --no-prune "$base" >/dev/null || true
+  fi
+  rm -rf -- "$work"
+}
+trap cleanup EXIT
 mkdir "$work/input"
 cp "$root/deploy/app-only/Containerfile" "$work/Containerfile"
 cp "$root/deploy/app-only/install-wheel.sh" "$work/input/install-wheel.sh"
@@ -31,16 +56,32 @@ chmod 0755 "$work" "$work/input"
 chmod 0444 "$work/input/install-wheel.sh" "$work/input/$expected"
 printf '%s  %s\n' "$digest" "$expected" > "$work/input/SHA256SUMS"
 chmod 0444 "$work/input/SHA256SUMS"
-docker run --rm --network none --entrypoint bench "$old" version --format json > "$work/before.json"
-base="otkrytie-overlay-base:sha-${old#sha256:}"
-docker image tag "$old" "$base"
+# Allow a disposable invocation of the inherited entrypoint, not the live
+# project's mounts. Reject images without the official image-baked assets layout.
+"${d[@]}" run --rm --network none "$old" sh -ec '
+  test "$PWD" = /home/frappe/frappe-bench
+  test -L sites/assets
+  test "$(readlink sites/assets)" = "$PWD/assets"
+  test -d assets
+  test ! -e assets/locale/ru/LC_MESSAGES/otkrytie.mo
+'
+"${d[@]}" run --rm --network none --entrypoint bench "$old" version --format json > "$work/before.json"
+# Explicit loopback registry namespace: if BuildKit cannot resolve this
+# locally it must fail, not fall through to a Docker Hub image name.
+nonce=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+alias="localhost:1/otkrytie-overlay-base:${old#sha256:}-$nonce"
+if "${d[@]}" image inspect "$alias" >/dev/null 2>&1; then exit 1; fi
+"${d[@]}" image tag "$old" "$alias"
+base=$alias
+test "$("${d[@]}" image inspect -f '{{.Id}}' "$base")" = "$old"
 revision=$(git -C "$root" rev-parse HEAD)
-docker buildx build --builder default --platform linux/amd64 --load --pull=false --network none \
+"${d[@]}" buildx build --builder "$context" --platform linux/amd64 --load --pull=false --network none \
   --build-arg "BASE_IMAGE=$base" --label "org.opencontainers.image.revision=$revision" \
   --label "org.opencontainers.image.source=https://github.com/TeenKode/FrappeOtkrytie" \
   --label "io.teenkode.otkrytie.base-image-id=$old" --label "io.teenkode.otkrytie.wheel-sha256=$digest" \
   --tag "$output" -f "$work/Containerfile" "$work"
-docker image inspect -f '{{json .RootFS.Layers}}' "$old" "$output" > "$work/layers.jsonl"
-docker run --rm --network none --entrypoint bench "$output" version --format json > "$work/after.json"
+"${d[@]}" image inspect -f '{{json .RootFS.Layers}}' "$old" "$output" > "$work/layers.jsonl"
+"${d[@]}" run --rm --network none --entrypoint bench "$output" version --format json > "$work/after.json"
+"${d[@]}" run --rm --network none --entrypoint test "$output" -s /home/frappe/frappe-bench/assets/locale/ru/LC_MESSAGES/otkrytie.mo
 python3 "$root/scripts/verify_app_overlay.py" "$work/before.json" "$work/after.json" "$work/layers.jsonl" "$version"
-docker image inspect -f 'Local overlay: {{.Id}}' "$output"
+"${d[@]}" image inspect -f 'Local overlay: {{.Id}}' "$output"
