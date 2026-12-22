@@ -8,6 +8,7 @@ import unittest
 from babel.messages import mofile, pofile
 
 from scripts.education_locale_inventory import COLUMNS, DOCTYPES, ROOT, SNAPSHOT, format_tsv
+from scripts.frappe_admin_locale_inventory import catalog_keys as frappe_admin_keys
 
 
 # Existing Education inventory does not pretend to count other apps' forms.
@@ -67,10 +68,21 @@ class EducationLocaleTests(unittest.TestCase):
                 self.assertEqual(message.string, ru)
                 represented.add((message.context, message.id))
         self.assertFalse(ADMIN_CONTEXT_KEYS & represented)
-        self.assertEqual({(m.context, m.id) for m in self.catalog if m.id}, represented | ADMIN_CONTEXT_KEYS)
+        scoped = {(ctx or None, text) for ctx, text in frappe_admin_keys()}
+        business = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="organization-hr")}
+        operations = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="school-operations")}
+        self.assertFalse((scoped | business | operations) & ADMIN_CONTEXT_KEYS)
+        self.assertFalse(operations & (represented | scoped | business))
+        self.assertFalse(scoped & represented)
+        self.assertEqual(business & represented, {(None, "Company")})
+        self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
+                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations)
         for ctx, source in ADMIN_CONTEXT_KEYS:
             self.assertIsNotNone(self.catalog.get(source, context=ctx))
-            self.assertIsNone(self.catalog.get(source))
+            if source == "Company":
+                self.assertEqual(self.ru.gettext(source), "Организация")
+            else:
+                self.assertIsNone(self.catalog.get(source))
 
     def test_context_isolation_and_english_keys(self):
         expected = {
@@ -100,7 +112,10 @@ class EducationLocaleTests(unittest.TestCase):
             with self.subTest(ctx=ctx, source=source):
                 self.assertEqual(self.ru.pgettext(ctx, source), russian)
                 board_titles = {"Program", "Room", "Instructor"}
-                self.assertEqual(self.ru.gettext(source), russian if source in board_titles else source)
+                if source == "Company":
+                    self.assertEqual(self.ru.gettext(source), "Организация")
+                else:
+                    self.assertEqual(self.ru.gettext(source), russian if source in board_titles else source)
                 for other in ("Employee", "Stock Entry Detail", "Task"):
                     self.assertEqual(self.ru.pgettext(other, source), source)
 
@@ -157,7 +172,7 @@ class EducationLocaleTests(unittest.TestCase):
 
     def test_classroom_terms_do_not_override_hr_grades_or_business_labels(self):
         for source in ("Maximum Score", "Grade", "Score", "Result", "Threshold",
-                       "Total Students", "Company", "Components", "Correct", "Wrong", "Term"):
+                       "Total Students", "Components", "Correct", "Wrong", "Term"):
             self.assertIsNone(self.catalog.get(source))
         for context, text, translate in (
             ("Assessment Result", "Grade", "Оценка"),
@@ -213,11 +228,12 @@ class EducationLocaleTests(unittest.TestCase):
         ):
             self.assertIn(("Student Applicant Web Form", field, "label", raw, "otkrytie", translated),
                           self.rows)
-        for key in ("Nationality", "School House", "Company", "EDU-APP-.YYYY.-", "Razorpay"):
+        for key in ("Nationality", "School House", "EDU-APP-.YYYY.-", "Razorpay"):
             self.assertIsNone(self.catalog.get(key))
-        for key in ("Nationality", "Company"):
-            self.assertIn(("Student Applicant Web Form", key.lower(), "label", key, "missing", "—"),
-                          self.rows)
+        self.assertIn(("Student Applicant Web Form", "nationality", "label", "Nationality", "missing", "—"),
+                      self.rows)
+        self.assertIn(("Student Applicant Web Form", "company", "label", "Company", "otkrytie", "Организация"),
+                      self.rows)
         self.assertIsNotNone(self.catalog.get("Guardian Of ", context="Guardian"))
         self.assertIsNone(self.catalog.get("Guardian Of", context="Guardian"))
         self.assertIsNotNone(self.catalog.get("Payment ID ", context="Payment Record"))

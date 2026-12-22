@@ -38,7 +38,7 @@ git show 37a6868511683ec138ce390953653d381dff3772:otkrytie/locale/ru.po > "$work
 "$work/test-env/bin/python" scripts/native_locale_audit.py "$work" \
   --local-po "$work/original-ru.po" --check-summary docs/localization/native-locale-baseline.json
 "$work/test-env/bin/python" scripts/native_locale_audit.py "$work" \
-  --check-summary docs/localization/native-locale-admin-schedule.json \
+  --check-summary docs/localization/native-locale-school-operations.json \
   --rows "$work/native-locale-occurrences.tsv"
 ```
 
@@ -242,7 +242,7 @@ upstream-коммитах. В наборе из 22 437 мест не измен�
 ## Остаток по статическим местам Education
 
 [Снимок заключительной статической выборки Education](native-locale-education-static.json)
-содержит **498 записей PO** и те же 22 437 места. Education: **57 → 7**
+содержит **499 записей PO** и те же 22 437 места. Education: **57 → 7**
 мест без перевода, весь стек: **2 542 → 2 492**. Ещё одна англоязычная
 унаследованная подпись Education получила русский текст в своём контексте,
 пять явно извлечённых вызовов в коде закрыты. Разрешение ключей остальных
@@ -259,3 +259,16 @@ upstream-коммитах. В наборе из 22 437 мест не измен�
 Потребность в переводе не даёт оснований переименовывать данные, коды,
 ссылки или метки других приложений. Эта таблица закрывает классификацию
 остатка статической выборки, а не заявляет о полной русификации Education.
+
+
+## Штатные формы администратора, организаций и кадров
+
+Последние проверенные пакеты статического аудита:
+[администрирование Frappe](FRAPPE_ADMIN_LOCALE.md),
+[организации и кадровые формы](ORGANIZATION_HR_LOCALE.md),
+[уведомления, печать, нумерация и рабочие пространства](SCHOOL_OPERATIONS_LOCALE.md).
+После этих трёх пакетов осталось 2 112 видимых статических мест без
+перевода из 22 437, не считая нейтральные и динамические кандидаты.
+Для точного повторения исторического снимка передавайте в
+`--local-po` каталог из соответствующего исторического состояния;
+команда выше проверяет текущий каталог.

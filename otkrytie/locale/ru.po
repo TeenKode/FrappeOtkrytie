@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev3\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev4\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2443,3 +2443,2041 @@ msgstr "Достижение"
 msgctxt "Topic"
 msgid "Topic Content"
 msgstr "Материалы темы"
+
+#: frappe/core/doctype/data_import/data_import.json
+msgctxt "Data Import"
+msgid "Insert or Update Records"
+msgstr "Создать или обновить записи"
+
+#: frappe/core/doctype/data_import/data_import.json
+msgctxt "Data Import"
+msgid "Value Mappings"
+msgstr "Сопоставление значений"
+
+#: frappe/core/doctype/data_import_log/data_import_log.json
+msgctxt "Data Import Log"
+msgid "Import Action"
+msgstr "Действие при импорте"
+
+#: frappe/core/doctype/data_import_skipped_row/data_import_skipped_row.json
+msgctxt "Data Import Skipped Row"
+msgid "Row Data"
+msgstr "Данные строки"
+
+#: frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json
+msgctxt "Data Import Value Mapping"
+msgid "No. of Rows"
+msgstr "Количество строк"
+
+#: frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json
+msgctxt "Data Import Value Mapping"
+msgid "Row Numbers"
+msgstr "Номера строк"
+
+#: frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json
+msgctxt "Data Import Value Mapping"
+msgid "Value in File"
+msgstr "Значение в файле"
+
+#: frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json
+msgctxt "Data Import Value Mapping"
+msgid "Map To"
+msgstr "Заменить на"
+
+#: frappe/custom/doctype/customize_form/customize_form.json
+msgctxt "Customize Form"
+msgid "Enable bulk edit for child table fields in Form view."
+msgstr "Разрешает массово редактировать поля дочерних таблиц на форме."
+
+#: frappe/custom/doctype/customize_form/customize_form.json
+msgctxt "Customize Form"
+msgid "Allow users to upload documents first and attach them to a new document using the Upload First workflow."
+msgstr "Пользователи смогут сначала загрузить файлы, а затем прикрепить их к новой записи."
+
+#: frappe/custom/doctype/customize_form/customize_form.json
+msgctxt "Customize Form"
+msgid "Enable Upload First Workflow"
+msgstr "Разрешить загрузку файлов до создания записи"
+
+#: frappe/custom/doctype/customize_form/customize_form.json
+msgctxt "Customize Form"
+msgid "How Link fields to this DocType load their options. Search: fetch matches as the user types. Select: load the whole list once, without a search box (for short lists)."
+msgstr "Как поля связи с этим типом документа получают варианты. «Поиск»: загружать совпадения по мере ввода. «Выбор»: сразу показывать весь список без строки поиска. Подходит для коротких списков."
+
+#: frappe/custom/doctype/customize_form/customize_form.json
+msgctxt "Customize Form"
+msgid "Link Display Mode"
+msgstr "Режим выбора связанной записи"
+
+#: frappe/custom/doctype/customize_form/customize_form.json
+msgctxt "Customize Form"
+msgid "Show the Image Field as an avatar in Link field dropdowns."
+msgstr "Показывает изображение из записи рядом с её названием в списке вариантов поля связи."
+
+#: frappe/custom/doctype/customize_form/customize_form.json
+msgctxt "Customize Form"
+msgid "Show Image in Link Fields"
+msgstr "Показывать изображения в полях связи"
+
+#: frappe/desk/doctype/desktop_settings/desktop_settings.json
+msgctxt "Desktop Settings"
+msgid "Apps shows the hook-driven apps screen. Desktop Icons shows the arrangeable desktop icon grid instead."
+msgstr "«Приложения» открывает штатный экран приложений. «Значки рабочего стола» открывает сетку значков, которые можно переставлять."
+
+#: frappe/desk/doctype/desktop_settings/desktop_settings.json
+msgctxt "Desktop Settings"
+msgid "Desktop Page"
+msgstr "Вид рабочего стола"
+
+#: frappe/desk/doctype/desktop_settings/desktop_settings.json
+msgctxt "Desktop Settings"
+msgid "Desktop Icons"
+msgstr "Значки рабочего стола"
+
+#: frappe/custom/doctype/custom_field/custom_field.json
+msgctxt "Custom Field"
+msgid "Attachment Gallery"
+msgstr "Галерея вложений"
+
+#: frappe/custom/doctype/custom_field/custom_field.json
+msgctxt "Custom Field"
+msgid "Vue Component"
+msgstr "Компонент Vue"
+
+#: frappe/custom/doctype/custom_field/custom_field.json
+msgctxt "Custom Field"
+msgid "Enable this option to include the field in the data import template"
+msgstr "Включает поле в шаблон импорта данных."
+
+#: frappe/custom/doctype/custom_field/custom_field.json
+msgctxt "Custom Field"
+msgid "Include in Import Template"
+msgstr "Включать в шаблон импорта"
+
+#: frappe/custom/doctype/custom_field/custom_field.json
+msgctxt "Custom Field"
+msgid "Filters applied to Link queries and Attachment Gallery files."
+msgstr "Фильтры поиска в полях связи и отбора файлов в галерее вложений."
+
+#: frappe/custom/doctype/customize_form_field/customize_form_field.json
+msgctxt "Customize Form Field"
+msgid "Attachment Gallery"
+msgstr "Галерея вложений"
+
+#: frappe/custom/doctype/customize_form_field/customize_form_field.json
+msgctxt "Customize Form Field"
+msgid "Vue Component"
+msgstr "Компонент Vue"
+
+#: frappe/custom/doctype/customize_form_field/customize_form_field.json
+msgctxt "Customize Form Field"
+msgid "Enable this option to include the field in the data import template"
+msgstr "Включает поле в шаблон импорта данных."
+
+#: frappe/custom/doctype/customize_form_field/customize_form_field.json
+msgctxt "Customize Form Field"
+msgid "Include in Import Template"
+msgstr "Включать в шаблон импорта"
+
+#: frappe/custom/doctype/customize_form_field/customize_form_field.json
+msgctxt "Customize Form Field"
+msgid "Filters applied to Link queries and Attachment Gallery files."
+msgstr "Фильтры поиска в полях связи и отбора файлов в галерее вложений."
+
+#: frappe/core/doctype/docfield/docfield.json
+msgctxt "DocField"
+msgid "Attachment Gallery"
+msgstr "Галерея вложений"
+
+#: frappe/core/doctype/docfield/docfield.json
+msgctxt "DocField"
+msgid "Vue Component"
+msgstr "Компонент Vue"
+
+#: frappe/core/doctype/docfield/docfield.json
+msgctxt "DocField"
+msgid "Enable this option to include the field in the data import template"
+msgstr "Включает поле в шаблон импорта данных."
+
+#: frappe/core/doctype/docfield/docfield.json
+msgctxt "DocField"
+msgid "Include in Import Template"
+msgstr "Включать в шаблон импорта"
+
+#: frappe/core/doctype/docfield/docfield.json
+msgctxt "DocField"
+msgid "Filters applied to Link queries and Attachment Gallery files."
+msgstr "Фильтры поиска в полях связи и отбора файлов в галерее вложений."
+
+#: frappe/core/doctype/role/role.js
+msgid "Could not load this section. Please refresh the page."
+msgstr "Не удалось загрузить раздел. Обновите страницу."
+
+#: frappe/core/doctype/role/role.js
+msgid "Save the role first to view this information."
+msgstr "Чтобы увидеть эти сведения, сначала сохраните роль."
+
+#: frappe/core/doctype/role/role.js
+msgid "Role Profiles that include this role."
+msgstr "Профили, в которые входит эта роль."
+
+#: frappe/core/doctype/role/role.js
+msgid "No Role Profiles include this role."
+msgstr "Эта роль не входит ни в один профиль."
+
+#: frappe/core/doctype/role/role.js
+msgid "Users who have this role."
+msgstr "Пользователи, которым назначена эта роль."
+
+#: frappe/core/doctype/role/role.js
+msgid "No users have this role."
+msgstr "Эта роль не назначена ни одному пользователю."
+
+#: frappe/core/doctype/role/role.js
+msgid "Add User"
+msgstr "Добавить пользователя"
+
+#: frappe/core/doctype/role/role.js
+#, python-brace-format
+msgid "Add User to {0}"
+msgstr "Добавить пользователя в роль «{0}»"
+
+#: frappe/core/doctype/role/role.js
+msgid "User added."
+msgstr "Пользователь добавлен."
+
+#: frappe/core/doctype/role/role.js
+msgid "Failed to add user."
+msgstr "Не удалось добавить пользователя."
+
+#: frappe/core/doctype/role/role.js
+msgid "Create New User"
+msgstr "Создать пользователя"
+
+#: frappe/core/doctype/role/role.js
+#, python-brace-format
+msgid "Leave empty to grant {0} directly."
+msgstr "Оставьте поле пустым, чтобы назначить роль «{0}» напрямую."
+
+#: frappe/core/doctype/role/role.js
+msgid "User created."
+msgstr "Пользователь создан."
+
+#: frappe/core/doctype/role/role.js
+msgid "Failed to create user."
+msgstr "Не удалось создать пользователя."
+
+#: frappe/core/doctype/role/role.js
+msgid "Role Managed by Role Profile"
+msgstr "Роль назначена через профиль"
+
+#: frappe/core/doctype/role/role.js
+#, python-brace-format
+msgid "{0}'s roles come from the Role Profile {1}. Edit that to change this."
+msgstr "Роли пользователя {0} заданы профилем «{1}». Чтобы их изменить, отредактируйте профиль."
+
+#: frappe/core/doctype/role/role.js
+#, python-brace-format
+msgid "Remove {0} from this role?"
+msgstr "Убрать пользователя {0} из этой роли?"
+
+#: frappe/core/doctype/role/role.js
+msgid "DocTypes this role can access."
+msgstr "Типы документов, к которым у роли есть доступ."
+
+#: frappe/core/doctype/role/role.js
+msgid "No documents added."
+msgstr "Нет добавленных типов документов."
+
+#: frappe/core/doctype/role/role.js
+msgid "No documents found."
+msgstr "Типы документов не найдены."
+
+#: frappe/core/doctype/role/role.js
+msgid "Add Permission"
+msgstr "Добавить разрешение"
+
+#: frappe/core/doctype/role/role.js
+#: frappe/public/js/frappe/ui/permission_dialog.js
+msgid "Only if Creator"
+msgstr "Только для создателя"
+
+#: frappe/core/doctype/role/role.js
+#: frappe/public/js/frappe/form/doctype_settings/tabs/roles.js
+msgid "Permission row not found after conversion. Please refresh."
+msgstr "После преобразования не найдена строка разрешения. Обновите страницу."
+
+#: frappe/core/doctype/role/role.js
+#, python-brace-format
+msgid "Remove this role's access to {0}?"
+msgstr "Закрыть для этой роли доступ к «{0}»?"
+
+#: frappe/core/doctype/role/role.js
+#, python-brace-format
+msgid "Add {0} Access to {1}"
+msgstr "Дать роли «{1}» доступ к «{0}»"
+
+#: frappe/core/doctype/role/role.js
+msgid "Access added."
+msgstr "Доступ предоставлен."
+
+#: frappe/core/doctype/role/role.js
+msgid "Failed to add access."
+msgstr "Не удалось предоставить доступ."
+
+#: frappe/core/doctype/role/role.js
+msgid "Reports this role can access."
+msgstr "Отчёты, к которым у роли есть доступ."
+
+#: frappe/core/doctype/role/role.js
+msgid "This role does not have access to any reports."
+msgstr "У роли нет доступа к отчётам."
+
+#: frappe/core/doctype/role/role.js
+msgid "No reports found."
+msgstr "Отчёты не найдены."
+
+#: frappe/core/doctype/role/role.js
+msgid "Add Report"
+msgstr "Добавить отчёт"
+
+#: frappe/core/doctype/role/role.js
+msgid "Pages this role can access."
+msgstr "Страницы, к которым у роли есть доступ."
+
+#: frappe/core/doctype/role/role.js
+msgid "This role does not have access to any pages."
+msgstr "У роли нет доступа к страницам."
+
+#: frappe/core/doctype/role/role.js
+msgid "No pages found."
+msgstr "Страницы не найдены."
+
+#: frappe/core/doctype/role/role.js
+msgid "Add Page"
+msgstr "Добавить страницу"
+
+#: frappe/core/doctype/role/role.js
+msgid "Workspaces this role can access."
+msgstr "Рабочие пространства, к которым у роли есть доступ."
+
+#: frappe/core/doctype/role/role.js
+msgid "This role does not have access to any workspaces."
+msgstr "У роли нет доступа к рабочим пространствам."
+
+#: frappe/core/doctype/role/role.js
+msgid "No workspaces found."
+msgstr "Рабочие пространства не найдены."
+
+#: frappe/core/doctype/role/role.js
+msgid "Add Workspace"
+msgstr "Добавить рабочее пространство"
+
+#: frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js
+msgid "Add User Permission"
+msgstr "Добавить разрешение пользователя"
+
+#: frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js
+msgid "User permission added"
+msgstr "Разрешение пользователя добавлено"
+
+#: frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js
+msgid "No user permissions yet."
+msgstr "Пока нет разрешений пользователей."
+
+#: frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js
+#, python-brace-format
+msgid "Restrict specific users to specific {0} records."
+msgstr "Ограничьте доступ выбранных пользователей к отдельным записям типа «{0}»."
+
+#: frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js
+msgid "Delete this user permission?"
+msgstr "Удалить это разрешение пользователя?"
+
+#: frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js
+msgid "All DocTypes"
+msgstr "Все типы документов"
+
+#: frappe/core/doctype/user/user_list.js
+msgid "Select records to update roles"
+msgstr "Выберите пользователей, которым нужно изменить роли"
+
+#: frappe/core/doctype/user/user_list.js
+#, python-brace-format
+msgid "Add to {0} Users"
+msgstr "Назначить роли. Пользователей: {0}"
+
+#: frappe/core/doctype/user/user_list.js
+msgid "Remove Roles"
+msgstr "Убрать роли"
+
+#: frappe/core/doctype/user/user_list.js
+#, python-brace-format
+msgid "Remove from {0} Users"
+msgstr "Убрать роли. Пользователей: {0}"
+
+#: frappe/core/doctype/user/user.py
+#, python-brace-format
+msgid "Your password was changed by {0}"
+msgstr "Ваш пароль изменил пользователь {0}."
+
+#: frappe/core/doctype/user/user.py
+msgid "Set your first password from a signed-in browser."
+msgstr "Задайте первый пароль в браузере, в котором вы вошли в систему."
+
+#: frappe/core/doctype/user/user.py
+msgid "Enter a password."
+msgstr "Введите пароль."
+
+#: frappe/core/doctype/user/user.py
+msgid "Invalid Password"
+msgstr "Недопустимый пароль"
+
+#: frappe/core/doctype/user/user.py
+msgid "You already have a password. Change it from your settings."
+msgstr "У вас уже есть пароль. Вы можете изменить его в настройках."
+
+#: frappe/core/doctype/user/user.py
+msgid "Bulk role assignment is limited to 500 users at a time."
+msgstr "За один раз роли можно назначить не более чем 500 пользователям."
+
+#: frappe/core/doctype/user/user.py
+#, python-brace-format
+msgid "Role assignment for {0} users has been queued in the background."
+msgstr "Назначение ролей поставлено в очередь. Пользователей: {0}."
+
+#: frappe/core/doctype/user/user.py
+#, python-brace-format
+msgid "Roles successfully added to {0} users."
+msgstr "Роли назначены. Пользователей: {0}."
+
+#: frappe/core/doctype/user/user.py
+msgid "Bulk role unassignment is limited to 500 users at a time."
+msgstr "За один раз роли можно убрать не более чем у 500 пользователей."
+
+#: frappe/core/doctype/user/user.py
+#, python-brace-format
+msgid "Role removal for {0} users has been queued in the background."
+msgstr "Снятие ролей поставлено в очередь. Пользователей: {0}."
+
+#: frappe/core/doctype/user/user.py
+#, python-brace-format
+msgid "Roles successfully removed from {0} users."
+msgstr "Роли сняты. Пользователей: {0}."
+
+#: frappe/core/doctype/user/user.py
+#, python-brace-format
+msgid "A pending rename involving {0} is still being applied. Please try again later."
+msgstr "Переименование «{0}» ещё идёт. Повторите попытку позже."
+
+#: frappe/core/doctype/user/user.py
+#, python-brace-format
+msgid "{0} is not a valid email address."
+msgstr "«{0}» не является допустимым адресом электронной почты."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Importing your data"
+msgstr "Импорт данных"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "You can continue other work while this runs. Progress updates will appear here."
+msgstr "Можно продолжать работу. Ход импорта будет показан здесь."
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Successfully inserted {0} and updated {1} out of {2} records."
+msgstr "Из {2} записей создано {0}, обновлено {1}."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Import is running. Progress updates will appear shortly."
+msgstr "Импорт запущен. Сведения о ходе работы появятся чуть позже."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Fetching latest status..."
+msgstr "Обновление статуса…"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Failed to load the import wizard. Please hard-refresh and try again."
+msgstr "Не удалось загрузить мастер импорта. Обновите страницу с очисткой кэша и повторите попытку."
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Successfully inserted {0}"
+msgstr "Создана запись {0}"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Please select Document Type and Import Type."
+msgstr "Выберите тип документа и способ импорта."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Please attach an import file or provide a Google Sheets URL."
+msgstr "Прикрепите файл или укажите ссылку на Google Таблицу."
+
+#: frappe/core/doctype/data_import/data_import.js
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Start the import before opening the Import step."
+msgstr "Запустите импорт, прежде чем открыть этап «Импорт»."
+
+#: frappe/core/doctype/data_import/data_import.js
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Save your changes before importing."
+msgstr "Сохраните изменения перед импортом."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Starting import..."
+msgstr "Запуск импорта…"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Preparing import..."
+msgstr "Подготовка к импорту…"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Use 'Download Failed Rows' on the Failed metric, fix the errors and import again."
+msgstr "У показателя ошибок нажмите «Скачать строки с ошибками», исправьте их и запустите импорт снова."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Use 'Download Skipped Rows' on the Skipped metric to export the skipped rows."
+msgstr "У показателя пропусков нажмите «Скачать пропущенные строки»."
+
+#: frappe/core/doctype/data_import/data_import.js
+#: frappe/core/doctype/data_import/data_import.py
+msgid "Job was not running; status updated."
+msgstr "Задание не выполнялось. Статус обновлён."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "No preview data for this row"
+msgstr "Нет данных для просмотра этой строки"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Failed to load import file"
+msgstr "Не удалось загрузить файл импорта"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Skip Row"
+msgstr "Пропустить строку"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Undo Skip"
+msgstr "Отменить пропуск"
+
+#: frappe/core/doctype/data_import/data_import.js
+#: frappe/public/js/data_import_wizard.bundle.js
+#: frappe/public/js/frappe/data_import/import_preview.js
+msgid "1 row"
+msgstr "1 строка"
+
+#: frappe/core/doctype/data_import/data_import.js
+#: frappe/public/js/data_import_wizard.bundle.js
+#, python-brace-format
+msgid "{0} rows"
+msgstr "Строк: {0}"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Undo skip"
+msgstr "Отменить пропуск"
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Some columns have invalid values. Map them to valid values below, or skip the rows that have them. Affected columns: {0}."
+msgstr "В некоторых столбцах есть недопустимые значения. Сопоставьте их с допустимыми ниже или пропустите соответствующие строки. Столбцы: {0}."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Undo Skip Duplicates"
+msgstr "Отменить пропуск дублей"
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Keep Row {0}, Skip Rest"
+msgstr "Оставить строку {0}, остальные пропустить"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Row errors"
+msgstr "Ошибки в строках"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Mapping warnings"
+msgstr "Предупреждения о сопоставлении"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Column warnings"
+msgstr "Предупреждения по столбцам"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Or skip rows instead"
+msgstr "Или пропустите строки"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Skip every row that has one of these values. Skipped rows are not imported."
+msgstr "Строки с такими значениями будут пропущены и не попадут в импорт."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Import failed"
+msgstr "Не удалось выполнить импорт"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "No failed log entries"
+msgstr "В журнале нет неудачных операций"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "No successful log entries"
+msgstr "В журнале нет успешных операций"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "No rows were imported"
+msgstr "Ни одна строка не импортирована"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Go to list"
+msgstr "Перейти к списку"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Download Skipped Rows"
+msgstr "Скачать пропущенные строки"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Download Failed Rows"
+msgstr "Скачать строки с ошибками"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Total rows"
+msgstr "Всего строк"
+
+#: frappe/core/doctype/data_import/data_import.js
+#: frappe/core/doctype/data_import/importer.py
+msgid "Inserted"
+msgstr "Создано"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Started by"
+msgstr "Кто запустил"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Started on"
+msgstr "Когда запущено"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Last modified by"
+msgstr "Кто изменил последним"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Last modified on"
+msgstr "Последнее изменение"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Filter import log"
+msgstr "Фильтр журнала импорта"
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "All ({0})"
+msgstr "Все ({0})"
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Success ({0})"
+msgstr "Успешные ({0})"
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Failed ({0})"
+msgstr "С ошибками ({0})"
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Importing row {0} of {1}"
+msgstr "Импорт строки {0} из {1}"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Live activity updates will appear here."
+msgstr "Здесь будут появляться сведения о ходе импорта."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Progress summary"
+msgstr "Сводка по импорту"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Recent activity"
+msgstr "Последние операции"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Import log"
+msgstr "Журнал импорта"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Could not load import file"
+msgstr "Не удалось загрузить файл импорта"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Loading import log"
+msgstr "Загрузка журнала импорта"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Loading import preview..."
+msgstr "Загрузка предварительного просмотра…"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Loading tree preview..."
+msgstr "Загрузка предварительного просмотра дерева…"
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Import could not start. Please resolve the errors in the import file."
+msgstr "Не удалось запустить импорт. Исправьте ошибки в файле."
+
+#: frappe/core/doctype/data_import/data_import.js
+msgid "Finishing up..."
+msgstr "Завершение…"
+
+#: frappe/core/doctype/data_import/data_import.js
+#, python-brace-format
+msgid "Importing or updating {0} of {1}, {2}"
+msgstr "Создание или обновление: {0} из {1}, {2}"
+
+#: frappe/core/doctype/data_import/data_import.js
+#: frappe/public/js/data_import_wizard.bundle.js
+#, python-brace-format
+msgid ".csv, .xlsx up to {0} MB"
+msgstr ".csv и .xlsx до {0} МБ"
+
+#: frappe/core/doctype/data_import/data_import.py
+#, python-brace-format
+msgid "None of the columns in your file match {0}. Check that it is the right file; if it is, map its columns to {0} fields in the next step."
+msgstr "Ни один столбец файла не соответствует полям «{0}». Проверьте, что выбран нужный файл. Если файл верный, сопоставьте столбцы с полями «{0}» на следующем шаге."
+
+#: frappe/core/doctype/data_import/data_import_list.js
+msgid "Upsert"
+msgstr "Создание и обновление"
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "Duplicate ID {0} in rows {1}"
+msgstr "Идентификатор {0} повторяется в строках {1}"
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "Circular parent reference for {0}"
+msgstr "У записи {0} циклическая ссылка на родительскую запись"
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "Parent {0} not found in file"
+msgstr "В файле нет родительской записи {0}"
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "{0} has children but Is Group is 0 — parent must be a group node"
+msgstr "У записи {0} есть дочерние элементы, но она не отмечена как группа. Родительская запись должна быть группой."
+
+#: frappe/core/doctype/data_import/importer.py
+msgid "This row has fewer cells than the header — check for missing commas or columns"
+msgstr "В строке меньше ячеек, чем в заголовке. Проверьте разделители и столбцы."
+
+#: frappe/core/doctype/data_import/importer.py
+msgid "This row has more cells than the header — check for extra commas or columns"
+msgstr "В строке больше ячеек, чем в заголовке. Проверьте, нет ли лишних разделителей или столбцов."
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "\"{0}\" is not a valid date. Use {1}"
+msgstr "«{0}» не является допустимой датой. Используйте формат {1}."
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "\"{0}\" is not a valid datetime. Use {1}"
+msgstr "«{0}» не является допустимым значением даты и времени. Используйте формат {1}."
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "\"{0}\" is not valid. Use duration format: d h m s"
+msgstr "«{0}» недопустимо. Формат длительности: d h m s."
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "\"{0}\" is not a valid number, or could mean two numbers. Write it like {1}"
+msgstr "«{0}» не является допустимым числом или допускает два толкования. Запишите его в формате {1}."
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "\"{0}\" does not match any field. Map it in the Preview step, otherwise it will be ignored."
+msgstr "«{0}» не соответствует ни одному полю. Назначьте поле на этапе просмотра, иначе столбец будет пропущен."
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "Skipped row {0}"
+msgstr "Строка {0} пропущена"
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "Already imported row {0}"
+msgstr "Строка {0} уже импортирована"
+
+#: frappe/core/doctype/data_import/importer.py
+msgid "Imported"
+msgstr "Импортировано"
+
+#: frappe/core/doctype/data_import/importer.py
+msgid "Row validation failed"
+msgstr "Строка не прошла проверку"
+
+#: frappe/core/doctype/data_import/importer.py
+#, python-brace-format
+msgid "Row {0} failed"
+msgstr "Ошибка в строке {0}"
+
+#: frappe/core/doctype/data_import/importer.py
+#: frappe/public/js/data_import_wizard.bundle.js
+#: frappe/public/js/frappe/data_import/import_preview.js
+msgid "Sr. No"
+msgstr "№ п/п"
+
+#: frappe/core/doctype/data_import/value_mapping.py
+#, python-brace-format
+msgid "rows {0}"
+msgstr "строки {0}"
+
+#: frappe/core/doctype/data_import/value_mapping.py
+#, python-brace-format
+msgid "\"{0}\" is not a valid {1} — {2}"
+msgstr "«{0}» не является допустимым значением для «{1}»: {2}"
+
+#: frappe/core/doctype/data_import/value_mapping.py
+#, python-brace-format
+msgid "\"{0}\" is not valid — {1}"
+msgstr "«{0}» недопустимо: {1}"
+
+#: frappe/core/doctype/data_import/value_mapping.py
+#, python-brace-format
+msgid "Allowed: {0}"
+msgstr "Допустимые значения: {0}"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "This import is complete. There are no pending warnings or mapping issues."
+msgstr "Импорт завершён. Нерешённых предупреждений и ошибок сопоставления нет."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "No warnings or mapping issues were found. You can continue to import."
+msgstr "Нет предупреждений и ошибок сопоставления. Можно продолжить импорт."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "No issues to fix"
+msgstr "Нет ошибок для исправления"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Fix issues summary"
+msgstr "Сводка исправлений"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Rows checked"
+msgstr "Проверено строк"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Columns matched"
+msgstr "Сопоставлено столбцов"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Rows skipped"
+msgstr "Пропущено строк"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+#: frappe/public/js/frappe/form/sidebar/attachments.js
+msgid "Loading preview..."
+msgstr "Загрузка предварительного просмотра…"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Complete the earlier steps before continuing."
+msgstr "Завершите предыдущие шаги, чтобы продолжить."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Import steps"
+msgstr "Этапы импорта"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Import settings"
+msgstr "Настройки импорта"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Select a Document Type to upload a file or Google Sheet."
+msgstr "Выберите тип документа, чтобы загрузить файл или указать Google Таблицу."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+#: frappe/public/js/frappe/form/grid_import.js
+msgid "File upload"
+msgstr "Загрузка файла"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+#: frappe/public/js/frappe/form/grid_import.js
+msgid "Google Sheet"
+msgstr "Google Таблица"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+#, python-brace-format
+msgid "You have 1 pending {0} import with a file attached."
+msgstr "Есть один незавершённый импорт типа «{0}» с прикреплённым файлом."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+#, python-brace-format
+msgid "You have {0} pending {1} imports with files attached."
+msgstr "Незавершённые импорты типа «{1}» с прикреплёнными файлами: {0}."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Review pending imports"
+msgstr "Просмотреть незавершённые импорты"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Drag a CSV or Excel file here, or click to browse"
+msgstr "Перетащите сюда файл CSV или Excel либо нажмите, чтобы выбрать файл."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Checking import file for issues..."
+msgstr "Проверка файла на ошибки…"
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Attach an import file to validate rows and mappings."
+msgstr "Прикрепите файл, чтобы проверить строки и сопоставление полей."
+
+#: frappe/public/js/data_import_wizard.bundle.js
+msgid "Fix issues"
+msgstr "Исправление ошибок"
+
+#: frappe/public/js/frappe/data_import/import_preview.js
+msgid "Not imported:"
+msgstr "Не импортировано:"
+
+#: frappe/public/js/frappe/data_import/import_preview.js
+#, python-brace-format
+msgid "Showing first {0} rows of {1}"
+msgstr "Показано первых {0} строк из {1}"
+
+#: frappe/public/js/frappe/data_import/import_preview.js
+#, python-brace-format
+msgid "Showing all {0} rows"
+msgstr "Показаны все строки: {0}"
+
+#: frappe/public/js/frappe/data_import/import_preview.js
+msgid "Select format"
+msgstr "Выберите формат"
+
+#: frappe/public/js/frappe/data_import/import_preview.js
+msgid "Select date format"
+msgstr "Выберите формат даты"
+
+#: frappe/public/js/frappe/data_import/import_preview.js
+#, python-brace-format
+msgid "{0} (detected)"
+msgstr "{0} (определён автоматически)"
+
+#: frappe/public/js/frappe/data_import/import_preview.js
+msgid "Map each file column to a field. Save to apply changes."
+msgstr "Сопоставьте столбцы файла с полями и сохраните изменения."
+
+#: erpnext/setup/doctype/company/company.json
+#: hrms/hr/doctype/attendance/attendance.json
+msgid "Company"
+msgstr "Организация"
+
+#: erpnext/setup/doctype/company/company.json
+msgid "A legal entity with its own books, like your business or a subsidiary."
+msgstr "Юридическое лицо со своим бухгалтерским учётом, например ваша организация или дочерняя организация."
+
+#: erpnext/setup/doctype/department/department.json
+msgid "A department of your company."
+msgstr "Подразделение вашей организации."
+
+#: erpnext/accounts/doctype/cost_center/cost_center.json
+msgid "A part of your business you track income and expenses for, like a branch or product line."
+msgstr "Часть организации, по которой отдельно учитывают доходы и расходы, например филиал или направление работы."
+
+#: erpnext/setup/doctype/holiday_list/holiday_list.json
+msgid "The holidays and weekly offs of a company or employee."
+msgstr "Праздники и выходные для организации или сотрудника."
+
+#: erpnext/setup/doctype/company/company.js
+#, python-brace-format
+msgid "Please make sure you really want to delete all the transactions for {0}. Your master data will remain as it is. Naming series counters will not be reset. This action cannot be undone."
+msgstr "Убедитесь, что хотите удалить все операции организации «{0}». Данные справочников сохранятся. Счётчики серий номеров не сбросятся. Это действие нельзя отменить."
+
+#: erpnext/setup/doctype/company/company.py
+#, python-brace-format
+msgid "{0} must be a Transit Warehouse"
+msgstr "«{0}» должен быть транзитным складом."
+
+#: erpnext/setup/doctype/company/company.py
+#, python-brace-format
+msgid "{0} must be a non-group Cost Center of {1}"
+msgstr "«{0}» должен быть конечным центром затрат организации «{1}», а не группой."
+
+#: erpnext/setup/doctype/company/company.py
+#, python-brace-format
+msgid "{0}: {1} has an invalid {2}"
+msgstr "«{0}»: для «{1}» указано недопустимое значение «{2}»."
+
+#: erpnext/setup/doctype/company/company.py
+#, python-brace-format
+msgid "Cannot delete {0} while {1} records exist"
+msgstr "Нельзя удалить «{0}», пока есть записи типа «{1}»."
+
+#: erpnext/setup/doctype/department/department.py
+msgid "Department company cannot be changed"
+msgstr "Организацию для этого подразделения изменить нельзя."
+
+#: erpnext/setup/doctype/department/department.py
+msgid "Parent Department must be a group"
+msgstr "Родительское подразделение должно быть группой."
+
+#: erpnext/setup/doctype/department/department.py
+msgid "Parent Department must belong to the same company"
+msgstr "Родительское подразделение должно относиться к той же организации."
+
+#: erpnext/setup/doctype/holiday_list/holiday_list.js
+msgid "Add Holidays"
+msgstr "Добавить праздники и выходные"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js
+#, python-brace-format
+msgid "{0} recorded outside shift hours. It will not be considered for attendance."
+msgstr "Отметка «{0}» сделана вне времени смены и не будет учтена в посещаемости."
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js
+msgid "Checking Out..."
+msgstr "Отмечаем уход…"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js
+msgid "Checking In..."
+msgstr "Отмечаем приход…"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js
+msgid "Add Checkin for Another Employee"
+msgstr "Добавить отметку для другого сотрудника"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js
+msgid "No check-ins yet"
+msgstr "Пока нет отметок прихода и ухода"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js
+msgid "Check in to create your first log."
+msgstr "Отметьте приход, чтобы создать первую запись."
+
+#: hrms/hr/doctype/employee_onboarding/employee_onboarding.py
+#, python-brace-format
+msgid "Employee Onboarding: {0} already exists for Job Offer: {1}"
+msgstr "Для предложения о работе «{1}» уже есть карточка адаптации «{0}»."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "this onboarding"
+msgstr "эта карточка адаптации"
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "Complete or skip {0} on onboarding {1} before creating the employee"
+msgstr "Завершите или пропустите «{0}» в карточке адаптации «{1}», прежде чем создать карточку сотрудника."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Onboarding Activities Pending"
+msgstr "Не выполнены задачи адаптации"
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "Unknown activity {0}"
+msgstr "Неизвестная задача «{0}»"
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "{0} is already finished"
+msgstr "Задача «{0}» уже завершена."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Only activities added on this onboarding can be removed; skip the others"
+msgstr "Удалить можно только задачи, добавленные в эту карточку адаптации. Остальные можно пропустить."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Pass every activity of this onboarding once to reorder them"
+msgstr "Чтобы изменить порядок, укажите каждую задачу этой карточки адаптации ровно один раз."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Enter a name for the activity"
+msgstr "Введите название задачи."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "Keep the activity name within {0} characters"
+msgstr "Название задачи должно содержать не более {0} символов."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "{0} is already on the checklist"
+msgstr "Задача «{0}» уже есть в списке."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Activities can only be planned while the onboarding is a draft"
+msgstr "Планировать задачи можно только в черновике карточки адаптации."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Submit the onboarding to start its activities"
+msgstr "Проведите карточку адаптации, чтобы начать выполнение задач."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Document submission required"
+msgstr "Нужно провести документ"
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "The onboarding is cancelled"
+msgstr "Карточка адаптации отменена."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "{0} is completed by its own record"
+msgstr "Задача «{0}» завершается в связанной записи."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Status must be In Progress or Stuck"
+msgstr "Допустимы статусы «Выполняется» (In Progress) и «Заблокировано» (Stuck)."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "Row #{0}: {1} is already on {2}"
+msgstr "Строка № {0}: «{1}» уже есть в «{2}»."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+msgid "Pick an enabled print format for Employee Onboarding to send as the NDA"
+msgstr "Выберите активный печатный формат карточки адаптации для отправки соглашения о конфиденциальности."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "Row #{0}: {1} cannot be required for creating the employee"
+msgstr "Строка № {0}: задача «{1}» не может быть обязательной для создания карточки сотрудника."
+
+#: hrms/hr/doctype/employee_onboarding/onboarding_activities.py
+#, python-brace-format
+msgid "Row #{0}: {1} needs the employee, so it cannot be required for creating the employee"
+msgstr "Строка № {0}: задаче «{1}» уже нужна карточка сотрудника, поэтому её нельзя требовать до создания карточки."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Salary slips, attendance, leaves and expense claims for this employee will show up here."
+msgstr "Здесь появятся расчётные листки, посещаемость, отпуска и заявления на возмещение расходов этого сотрудника."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Could not load the overview"
+msgstr "Не удалось загрузить обзор."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Something went wrong while loading this employee's activity."
+msgstr "Не удалось загрузить сведения о работе сотрудника."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Could not load overview"
+msgstr "Не удалось загрузить обзор."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Could not load salary slips"
+msgstr "Не удалось загрузить расчётные листки."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "No salary slips in this period"
+msgstr "За этот период нет расчётных листков."
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} deducted"
+msgstr "Удержано: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Could not load attendance"
+msgstr "Не удалось загрузить посещаемость."
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} absent"
+msgstr "Отсутствие: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} on leave"
+msgstr "Отпуск: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} worked"
+msgstr "Отработано: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Could not load leave balances"
+msgstr "Не удалось загрузить остатки отпусков."
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} pending approval"
+msgstr "Ожидают согласования: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "Across {0} leave types"
+msgstr "Типов отпусков: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Monthly Pay"
+msgstr "Оплата за месяц"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Gross and net pay from submitted salary slips"
+msgstr "Начислено и к выплате по проведённым расчётным листкам"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "Avg net pay {0} a month"
+msgstr "Средняя сумма на руки в месяц: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Marked attendance in this period"
+msgstr "Отметки посещаемости за период"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "No attendance marked in this period"
+msgstr "За этот период нет отметок посещаемости."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "1 salary slip"
+msgstr "1 расчётный листок"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} salary slips"
+msgstr "Расчётных листков: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Days left in the current allocation"
+msgstr "Остаток дней по текущему начислению"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "No leave allocated"
+msgstr "Отпуск не начислен."
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} taken"
+msgstr "Использовано: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Pending Items"
+msgstr "Незавершённые задачи"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Could not load pending items"
+msgstr "Не удалось загрузить незавершённые задачи."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Leave Requests"
+msgstr "Заявления на отпуск"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} already started"
+msgstr "Уже начаты: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Nothing awaiting approval"
+msgstr "Ничего не ожидает согласования."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Claims Awaiting Approval"
+msgstr "Заявления на расходы, ожидающие согласования"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "1 request"
+msgstr "1 заявление"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} requests"
+msgstr "Заявлений: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Claims to Reimburse"
+msgstr "Расходы к возмещению"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "approved, not paid"
+msgstr "согласованы, но ещё не выплачены"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Nothing to reimburse"
+msgstr "Нет расходов к возмещению."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Advances to Settle"
+msgstr "Авансы к закрытию"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} yet to be paid"
+msgstr "Ещё к выплате: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "Nothing outstanding"
+msgstr "Нет незакрытых сумм."
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "All Document Types"
+msgstr "Все типы документов"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "1 claim"
+msgstr "1 заявление на возмещение"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} claims"
+msgstr "Заявлений на возмещение: {0}"
+
+#: hrms/public/js/erpnext/employee_overview.js
+msgid "1 advance"
+msgstr "1 аванс"
+
+#: hrms/public/js/erpnext/employee_overview.js
+#, python-brace-format
+msgid "{0} advances"
+msgstr "Авансов: {0}"
+
+#: hrms/public/js/utils/employee_quick_entry.js
+msgid "Contact and login"
+msgstr "Контакты и доступ"
+
+#: hrms/public/js/utils/employee_quick_entry.js
+msgid "Just the basics to create the record. Add the rest now or later."
+msgstr "Заполните необходимые данные. Остальное можно добавить сейчас или позже."
+
+#: hrms/public/js/utils/employee_quick_entry.js
+msgid "Add more now"
+msgstr "Добавить сведения сейчас"
+
+#: hrms/public/js/utils/employee_quick_entry.js
+msgid "Reports to and branch"
+msgstr "Руководитель и филиал"
+
+#: hrms/public/js/utils/employee_quick_entry.js
+msgid "Salary and bank"
+msgstr "Оплата и банковские реквизиты"
+
+#: hrms/public/js/utils/employee_quick_entry.js
+msgid "Emergency contact"
+msgstr "Контакт на случай экстренной ситуации"
+
+#: hrms/public/js/utils/employee_quick_entry.js
+msgid "Give them a login to the employee portal"
+msgstr "Создать сотруднику учётную запись на портале"
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.json
+msgid "Notification Type"
+msgstr "Тип уведомления"
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_log/notification_log.json
+msgid "What the recipient receives by email when this notification fires. Mirrors Title/Description by default; set these to make the email differ from the in-app text."
+msgstr "Что получает адресат по электронной почте при срабатывании уведомления. По умолчанию используются его заголовок и описание. Заполните эти поля, чтобы текст письма отличался от текста в приложении."
+
+#. Otkrytie school operations
+#: frappe/core/dashboard_chart/notifications_by_type/notifications_by_type.json
+#: frappe/system/workspace/system/system.json
+msgid "Notifications By Type"
+msgstr "Уведомления по типам"
+
+#. Otkrytie school operations
+#: frappe/core/number_card/scheduled_jobs/scheduled_jobs.json
+#: frappe/system/workspace/system/system.json
+msgid "Scheduled Jobs"
+msgstr "Запланированные задания"
+
+#. Otkrytie school operations
+#: erpnext/setup/workspace/home/home.json
+#: frappe/core/number_card/failed_scheduled_jobs/failed_scheduled_jobs.json
+#: frappe/system/workspace/system/system.json
+msgid "Failed Scheduled Jobs"
+msgstr "Запланированные задания с ошибками"
+
+#. Otkrytie school operations
+#: frappe/core/number_card/active_rq_worker/active_rq_worker.json
+msgid "Active RQ Worker"
+msgstr "Активные обработчики RQ"
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.js
+msgid "Enable Email Notifications for All Users"
+msgstr "Включить уведомления по почте для всех пользователей"
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.js
+#, python-brace-format
+msgid "Email everyone for <b>{0}</b> notifications? This adds it to every user's email preferences. Users can still opt out individually afterwards."
+msgstr "Включить уведомления типа <b>{0}</b> по почте для всех пользователей? Этот тип будет добавлен в почтовые настройки каждого пользователя. Пользователи смогут отключить его самостоятельно."
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.py
+#, python-brace-format
+msgid "Enabling email for {0} across all users in the background."
+msgstr "Уведомления типа «{0}» включаются для всех пользователей в фоновом режиме."
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.py
+#, python-brace-format
+msgid "{0} is a built-in Notification Type and cannot be deleted. Disable it instead."
+msgstr "«{0}» — встроенный тип уведомлений. Его нельзя удалить, но можно отключить."
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.py
+msgid "Enable the notification type before emailing it to users."
+msgstr "Включите этот тип уведомлений, прежде чем включать его рассылку пользователям."
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.py
+#, python-brace-format
+msgid "{0} never sends email, so it cannot be enabled for users."
+msgstr "Уведомления типа «{0}» не отправляются по почте. Включить их рассылку пользователям нельзя."
+
+#. Otkrytie school operations
+#: frappe/email/doctype/notification/notification.py
+msgid "Email Template can only be used with the Email channel"
+msgstr "Шаблон письма можно использовать только для канала «Электронная почта»."
+
+#. Otkrytie school operations
+#: frappe/email/doctype/notification/notification.py
+#, python-brace-format
+msgid "Email Template {0} has no content to send"
+msgstr "В шаблоне письма «{0}» нет текста для отправки."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.py
+#, python-brace-format
+msgid "{0} cannot be more than {1} seconds (1 hour)"
+msgstr "Значение «{0}» не может превышать {1} секунд (1 час)."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.py
+msgid "Invalid Submission Queue Timeout"
+msgstr "Недопустимое время обработки документов в очереди"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.js
+#, python-brace-format
+msgid "{0} is the default print format for {1}. Disabling it will remove it as the default. Do you want to continue?"
+msgstr "«{0}» — печатная форма по умолчанию для «{1}». Если её отключить, она перестанет использоваться по умолчанию. Продолжить?"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format_list.js
+msgid "The Print Format Editor is visual. HTML is hand-written."
+msgstr "Редактор печатных форм позволяет работать визуально. В режиме HTML код нужно писать вручную."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format_list.js
+msgid "JS renders in the browser. Jinja renders on the server."
+msgstr "JS выполняется в браузере, а Jinja — на сервере."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format_list.js
+#: frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js
+msgid "New Print Format"
+msgstr "Новая печатная форма"
+
+#. Otkrytie school operations
+#: frappe/printing/page/print/print.js
+msgid "Paper Size"
+msgstr "Размер бумаги"
+
+#. Otkrytie school operations
+#: frappe/public/js/frappe/file_uploader/FileUploader.vue
+#, python-brace-format
+msgid "File \"{0}\" was skipped because only {1} uploads are allowed for DocType \"{2}\""
+msgstr "Файл «{0}» пропущен: предел загрузки для типа документа «{2}» — {1}."
+
+#. Otkrytie school operations
+#: frappe/public/js/frappe/file_uploader/FileUploader.vue
+#, python-brace-format
+msgid "File \"{0}\" was skipped because only {1} uploads are allowed"
+msgstr "Файл «{0}» пропущен: предел числа загружаемых файлов — {1}."
+
+#. Otkrytie school operations
+#: frappe/public/js/frappe/file_uploader/FileUploader.vue
+#, python-brace-format
+msgid "File \"{0}\" was skipped because size exceeds {1} MB"
+msgstr "Файл «{0}» пропущен: его размер превышает {1} МБ."
+
+#. Otkrytie school operations
+#: frappe/utils/file_manager.py
+msgid "You need write permissions to add attachments to this record."
+msgstr "Чтобы добавить вложения к этой записи, нужно право на изменение записи."
+
+#. Otkrytie school operations
+#: frappe/utils/file_manager.py
+#, python-brace-format
+msgid "You don't have permission to read/attach the file {0}."
+msgstr "У вас нет прав на чтение или прикрепление файла «{0}»."
+
+#. Otkrytie school operations
+#: frappe/public/js/desktop_icons.bundle.js
+msgid "Edit Layout"
+msgstr "Изменить расположение"
+
+#. Otkrytie school operations
+#: frappe/public/js/desktop_icons.bundle.js
+msgid "Create Folder"
+msgstr "Создать папку"
+
+#. Otkrytie school operations
+#: frappe/public/js/desktop_icons.bundle.js
+msgid "Add To Folder"
+msgstr "Добавить в папку"
+
+#. Otkrytie school operations
+#: erpnext/selling/doctype/selling_settings/selling_settings.json
+msgid "How quotations, sales orders and pricing work."
+msgstr "Настройки коммерческих предложений, заказов покупателей и цен."
+
+#. Otkrytie school operations
+#: erpnext/stock/doctype/stock_settings/stock_settings.json
+msgid "How items, warehouses and stock transactions work."
+msgstr "Настройки номенклатуры, складов и складских операций."
+
+#. Otkrytie school operations
+#: erpnext/buying/doctype/buying_settings/buying_settings.js
+msgid "Purchase Order Required for Purchase Invoice & Receipt Creation"
+msgstr "Заказ поставщику обязателен для счёта поставщика и поступления"
+
+#. Otkrytie school operations
+#: erpnext/buying/doctype/buying_settings/buying_settings.js
+msgid "Purchase Receipt Required for Purchase Invoice Creation"
+msgstr "Поступление обязательно для счёта поставщика"
+
+#. Otkrytie school operations
+#: hrms/desktop_icon/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
+#: hrms/workspace_sidebar/hr_setup.json
+msgid "HR Setup"
+msgstr "Настройки кадрового учёта"
+
+#. Otkrytie school operations
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+#: hrms/leaves/sidebar/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
+msgid "Holiday List Assignment"
+msgstr "Назначение календаря выходных"
+
+#. Otkrytie school operations
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py
+#, python-brace-format
+msgid "Holiday List Assignment for {0} already exists for date {1}: {2}"
+msgstr "Для «{0}» на дату {1} уже есть назначение календаря выходных: {2}."
+
+#. Otkrytie school operations
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py
+msgid "Duplicate Assignment"
+msgstr "Повторное назначение"
+
+#. Otkrytie school operations
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py
+msgid "Assignment start date cannot be outside holiday list dates"
+msgstr "Дата начала назначения должна входить в период календаря выходных."
+
+#. Otkrytie school operations
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+#: hrms/workspace_sidebar/shift_&_attendance.json
+msgid "Employee Hours Utilization"
+msgstr "Использование рабочего времени сотрудников"
+
+#. Otkrytie school operations
+#: hrms/leaves/sidebar/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
+msgid "Leave Balance Summary"
+msgstr "Сводка об остатках отпусков"
+
+#. Otkrytie school operations
+#: hrms/leaves/sidebar/leaves/leaves.json
+msgid "Leave Setup"
+msgstr "Настройки отпусков"
+
+#. Otkrytie school operations
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+msgid "Shift Setup"
+msgstr "Настройки смен"
+
+#. Otkrytie school operations
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+msgid "Shift Assignments"
+msgstr "Назначения смен"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/department_wise_employee_count/department_wise_employee_count.json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
+msgid "Department Wise Employee Count"
+msgstr "Численность сотрудников по подразделениям"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/designation_wise_employee_count/designation_wise_employee_count.json
+msgid "Designation Wise Employee Count"
+msgstr "Численность сотрудников по должностям"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/employees_by_age/employees_by_age.json
+msgid "Employees by Age"
+msgstr "Сотрудники по возрасту"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/employees_by_branch/employees_by_branch.json
+msgid "Employees by Branch"
+msgstr "Сотрудники по филиалам"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/employees_by_grade/employees_by_grade.json
+msgid "Employees by Grade"
+msgstr "Сотрудники по категориям"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/employees_by_type/employees_by_type.json
+msgid "Employees by Type"
+msgstr "Сотрудники по типам занятости"
+
+#. Otkrytie school operations
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
+msgid "Total Employees"
+msgstr "Всего сотрудников"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/total_employees/total_employees.json
+msgid "Active Employees"
+msgstr "Действующие сотрудники"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/employees_joining_(this_quarter)/employees_joining_(this_quarter).json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
+msgid "Employees Joining (This Quarter)"
+msgstr "Принятые сотрудники за квартал"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/employees_relieving_(this_quarter)/employees_relieving_(this_quarter).json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
+msgid "Employees Relieving (This Quarter)"
+msgstr "Уволенные сотрудники за квартал"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/leave_applications_by_type/leave_applications_by_type.json
+#: hrms/leaves/workspace/leaves/leaves.json
+msgid "Leave Applications by Type"
+msgstr "Заявления на отпуск по типам"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/holidays_in_this_month/holidays_in_this_month.json
+#: hrms/leaves/workspace/leaves/leaves.json
+msgid "Holidays in this month"
+msgstr "Выходные и праздники в этом месяце"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/total_present_(this_month)/total_present_(this_month).json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "Total Present (This Month)"
+msgstr "Отметки «Присутствует» за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/total_absent_(this_month)/total_absent_(this_month).json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "Total Absent (This Month)"
+msgstr "Отметки «Отсутствует» за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/late_entry_(this_month)/late_entry_(this_month).json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "Late Entry (This Month)"
+msgstr "Опоздания за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/early_exit_(this_month)/early_exit_(this_month).json
+msgid "Early Exit (This Month)"
+msgstr "Ранние уходы за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/hiring_vs_attrition_count/hiring_vs_attrition_count.json
+#: hrms/tenure/workspace/tenure/tenure.json
+msgid "Hiring vs Attrition Count"
+msgstr "Число принятых и уволенных сотрудников"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/new_hires_(this_year)/new_hires_(this_year).json
+#: hrms/tenure/workspace/tenure/tenure.json
+msgid "New Hires (This Year)"
+msgstr "Принятые сотрудники за год"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/employee_exits_(this_year)/employee_exits_(this_year).json
+#: hrms/tenure/workspace/tenure/tenure.json
+msgid "Employee Exits (This Year)"
+msgstr "Уволенные сотрудники за год"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/promotions_(this_month)/promotions_(this_month).json
+#: hrms/tenure/workspace/tenure/tenure.json
+msgid "Promotions (This Month)"
+msgstr "Повышения за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/transfers_(this_month)/transfers_(this_month).json
+msgid "Transfers (This Month)"
+msgstr "Переводы за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/trainings_(this_month)/trainings_(this_month).json
+msgid "Trainings (This Month)"
+msgstr "Обучение сотрудников за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/onboardings_(this_month)/onboardings_(this_month).json
+msgid "Onboardings (This Month)"
+msgstr "Адаптация сотрудников за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/number_card/separations_(this_month)/separations_(this_month).json
+msgid "Separations (This Month)"
+msgstr "Оформление увольнений за месяц"
+
+#. Otkrytie school operations
+#: hrms/expenses/workspace/expenses/expenses.json
+#: hrms/hr/number_card/expense_claims_(this_month)/expense_claims_(this_month).json
+msgid "Expense Claims (This Month)"
+msgstr "Заявления на возмещение расходов за месяц"
+
+#. Otkrytie school operations
+#: hrms/expenses/workspace/expenses/expenses.json
+#: hrms/hr/number_card/approved_claims_(this_month)/approved_claims_(this_month).json
+msgid "Approved Claims (This Month)"
+msgstr "Согласованные заявления на возмещение за месяц"
+
+#. Otkrytie school operations
+#: hrms/expenses/workspace/expenses/expenses.json
+#: hrms/hr/number_card/rejected_claims_(this_month)/rejected_claims_(this_month).json
+msgid "Rejected Claims (This Month)"
+msgstr "Отклонённые заявления на возмещение за месяц"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/claims_by_type/claims_by_type.json
+msgid "Claims by Type"
+msgstr "Заявления на возмещение расходов по типам"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/department_wise_expense_claims/department_wise_expense_claims.json
+msgid "Department wise Expense Claims"
+msgstr "Заявления на возмещение расходов по подразделениям"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/department_wise_timesheet_hours/department_wise_timesheet_hours.json
+msgid "Department wise Timesheet Hours"
+msgstr "Часы по табелям в разрезе подразделений"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/employee_advance_status/employee_advance_status.json
+msgid "Employee Advance Status"
+msgstr "Авансы сотрудников по статусам"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/shift_assignment_breakup/shift_assignment_breakup.json
+msgid "Shift Assignment Breakup"
+msgstr "Распределение назначений смен"
+
+#. Otkrytie school operations
+#: hrms/hr/dashboard_chart/timesheet_activity_breakup/timesheet_activity_breakup.json
+msgid "Timesheet Activity Breakup"
+msgstr "Распределение работ по табелям"
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_type/notification_type.json
+msgctxt "Notification Type"
+msgid "Type Name"
+msgstr "Название типа"
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_log/notification_log.json
+msgctxt "Notification Log"
+msgid "App that produced this notification; used to scope app-specific panels. Derived from the reference document when not set explicitly."
+msgstr "Приложение, которое создало уведомление. Используется для отбора уведомлений в панелях приложений. Если не задано, определяется по связанному документу."
+
+#. Otkrytie school operations
+#: frappe/desk/doctype/notification_log/notification_log.json
+msgctxt "Notification Log"
+msgid "Recipient & Status"
+msgstr "Получатель и статус"
+
+#. Otkrytie school operations
+#: frappe/email/doctype/notification/notification.json
+msgctxt "Notification"
+msgid "Send this notification's content from an Email Template instead of Subject/Message."
+msgstr "Для этого уведомления брать текст из шаблона письма, а не из полей темы и сообщения."
+
+#. Otkrytie school operations
+#: frappe/email/doctype/notification/notification.json
+msgctxt "Notification"
+msgid "Category for the in-app notification. Used for filtering and per-user email preferences."
+msgstr "Категория уведомления в приложении. Используется в фильтрах и пользовательских настройках уведомлений по почте."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Adds a clear (×) button to Link fields when Combobox fields are off. Combobox fields always show it."
+msgstr "Показывает кнопку очистки (×) в полях связи, если режим полей со списком выключен. В полях со списком кнопка видна всегда."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Provide a list of allowed Doctypes for file uploads. Each line should contain one allowed Doctype. If unset, uploads to all doctypes are allowed. Example: <br>User<br>Item<br>Quotation"
+msgstr "Укажите типы документов, для которых разрешена загрузка файлов: по одному в строке. Если список пуст, загрузка разрешена для всех типов. Пример: <br>User<br>Item<br>Quotation"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Allowed Doctypes for Guest Uploads"
+msgstr "Типы документов, в которые гости могут загружать файлы"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "How the standard dashboards that ship an Insights version open. Without the Insights app, they open classic."
+msgstr "Определяет, как открываются стандартные панели, у которых есть версия для Insights. Без приложения Insights открывается классическая панель."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Classic"
+msgstr "Классическая панель"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Use the new Combobox for Link, Autocomplete and MultiSelect fields."
+msgstr "Использовать новые поля со списком для полей связи, автодополнения и множественного выбора."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Enable Combobox Fields (Beta)"
+msgstr "Включить новые поля со списком (бета)"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Enable Snapshot Reports"
+msgstr "Включить отчёты со снимками данных"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Snapshot Reports"
+msgstr "Отчёты со снимками данных"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Maximum time in seconds that a document queued for submission or cancellation can run in the background. Cannot be more than 3600 seconds (1 hour)."
+msgstr "Максимальное время фонового проведения или отмены проведения документа из очереди, в секундах. Не более 3600 секунд (1 час)."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Submission Queue Timeout"
+msgstr "Время проведения документов в очереди"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Sync Timeout (Seconds)"
+msgstr "Время ожидания синхронизации (секунды)"
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Draw charts the way earlier versions did. Sites updated from an earlier version start with this on."
+msgstr "Строить диаграммы как в предыдущих версиях. После обновления со старой версии параметр включён по умолчанию."
+
+#. Otkrytie school operations
+#: frappe/core/doctype/system_settings/system_settings.json
+msgctxt "System Settings"
+msgid "Use Classic Charts"
+msgstr "Использовать классические диаграммы"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Access"
+msgstr "Доступ"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Write the format by hand in HTML and Jinja."
+msgstr "Написать шаблон вручную с помощью HTML и Jinja."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Label Color"
+msgstr "Цвет подписей"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Empty uses the size in Print Settings. A receipt size prints one page as tall as the content."
+msgstr "Если поле пустое, используется размер из настроек печати. При выборе размера чека печатается одна страница высотой по содержимому."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Paper Size"
+msgstr "Размер бумаги"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Receipt 58 mm"
+msgstr "Чек 58 мм"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Receipt 80 mm"
+msgstr "Чек 80 мм"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Print Format Editor"
+msgstr "Редактор печатных форм"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Send raw ESC/POS commands to a label or thermal printer."
+msgstr "Отправлять команды ESC/POS напрямую на принтер этикеток или термопринтер."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "If set, only users with one of these roles can print with this format."
+msgstr "Если указаны роли, использовать эту печатную форму смогут только пользователи с одной из этих ролей."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Show a colon after field labels (e.g. \"Name:\"), matching the older print style."
+msgstr "Добавлять двоеточие после подписи поля (например, «Имя:»), как в прежнем стиле печати."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Show Colon After Field Labels"
+msgstr "Двоеточие после подписей полей"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Ship as files in an app, tracked in git. Developer mode only; duplicate to edit."
+msgstr "Хранить форму в файлах приложения под контролем Git. Только для режима разработчика. Для правки создайте копию."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_format/print_format.json
+msgctxt "Print Format"
+msgid "Value Color"
+msgstr "Цвет значений"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_settings/print_settings.json
+msgctxt "Print Settings"
+msgid "Maximum number of documents that can be combined into a single bulk PDF export."
+msgstr "Сколько документов можно объединить в один PDF при пакетном экспорте."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_settings/print_settings.json
+msgctxt "Print Settings"
+msgid "Max Bulk Print Documents"
+msgstr "Предел числа документов для пакетной печати"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_settings/print_settings.json
+msgctxt "Print Settings"
+msgid "Maximum number of bulk PDF export jobs a single user can have queued or running at once."
+msgstr "Сколько заданий пакетного экспорта PDF у одного пользователя могут одновременно выполняться или ждать в очереди."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_settings/print_settings.json
+msgctxt "Print Settings"
+msgid "Max Concurrent Bulk Exports Per User"
+msgstr "Предел заданий пакетного экспорта на пользователя"
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_settings/print_settings.json
+msgctxt "Print Settings"
+msgid "The Print button prints the generated PDF instead of the page preview, so the printout matches the downloaded PDF."
+msgstr "Кнопка «Печать» отправляет на принтер сформированный PDF, а не предварительный просмотр. Распечатка будет соответствовать скачанному файлу."
+
+#. Otkrytie school operations
+#: frappe/printing/doctype/print_settings/print_settings.json
+msgctxt "Print Settings"
+msgid "Print the PDF"
+msgstr "Печатать сформированный PDF"
+
+#. Otkrytie school operations
+#: erpnext/accounts/doctype/accounts_settings/accounts_settings.json
+msgctxt "Accounts Settings"
+msgid "Document Naming"
+msgstr "Нумерация документов"
+
+#. Otkrytie school operations
+#: erpnext/accounts/doctype/accounts_settings/accounts_settings.json
+msgctxt "Accounts Settings"
+msgid "Merge rows with the same account head in the ledger for Journal Entries and Payment Entries only."
+msgstr "Объединять строки с одним и тем же счётом в книге учёта только для бухгалтерских записей и платежей."
+
+#. Otkrytie school operations
+#: erpnext/buying/doctype/buying_settings/buying_settings.json
+msgctxt "Buying Settings"
+msgid "Document Naming"
+msgstr "Нумерация документов"
+
+#. Otkrytie school operations
+#: erpnext/buying/doctype/buying_settings/buying_settings.json
+msgctxt "Buying Settings"
+msgid "While making a Purchase Receipt or Purchase Invoice from a Purchase Order, use the exchange rate on its posting date rather than inheriting it from the Purchase Order."
+msgstr "При создании поступления или счёта поставщика на основании заказа брать курс на дату проводки нового документа, а не переносить его из заказа."
+
+#. Otkrytie school operations
+#: erpnext/selling/doctype/selling_settings/selling_settings.json
+msgctxt "Selling Settings"
+msgid "Document Naming"
+msgstr "Нумерация документов"
+
+#. Otkrytie school operations
+#: erpnext/selling/doctype/selling_settings/selling_settings.json
+msgctxt "Selling Settings"
+msgid "The frequency at which project progress and company transaction details will be updated. Set it to daily or monthly if you post a lot of transactions. Daily refreshes nightly; Monthly refreshes on the 1st of each month."
+msgstr "Частота обновления хода проектов и сведений об операциях организации. Если операций много, выберите обновление раз в день или раз в месяц. Ежедневное обновление выполняется ночью, ежемесячное — в первый день месяца."
+
+#. Otkrytie school operations
+#: erpnext/stock/doctype/stock_settings/stock_settings.json
+msgctxt "Stock Settings"
+msgid "Document Naming"
+msgstr "Нумерация документов"
+
+#. Otkrytie school operations
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgctxt "Holiday List Assignment"
+msgid "Assignment Starts From"
+msgstr "Дата начала назначения"
+
+#. Otkrytie school operations
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgctxt "Holiday List Assignment"
+msgid "Holiday List End"
+msgstr "Дата окончания календаря"
+
+#. Otkrytie school operations
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgctxt "Holiday List Assignment"
+msgid "Holiday List Start"
+msgstr "Дата начала календаря"
+
+#. Otkrytie school operations
+#: frappe/public/js/frappe/ui/naming_series.js
+msgid "Document Naming"
+msgstr "Нумерация документов"

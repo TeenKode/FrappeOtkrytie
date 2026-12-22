@@ -1,0 +1,530 @@
+path	reference	disposition	source	context	catalog_context	russian
+education/education/web_form/student_applicant/student_applicant.json	web_form_fields/company/label	visible_metadata	Company			Организация
+erpnext/accounts/dashboard_chart_source/account_balance_timeline/account_balance_timeline.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/doctype/account/account.json	fields/company/label	visible_metadata	Company	Account		Организация
+erpnext/accounts/doctype/account/account_tree.js	line:12	code_candidate	Company			Организация
+erpnext/accounts/doctype/account_closing_balance/account_closing_balance.json	fields/company/label	visible_metadata	Company	Account Closing Balance		Организация
+erpnext/accounts/doctype/accounting_dimension_detail/accounting_dimension_detail.json	fields/company/label	visible_metadata	Company	Accounting Dimension Detail		Организация
+erpnext/accounts/doctype/accounting_dimension_filter/accounting_dimension_filter.json	fields/company/label	visible_metadata	Company	Accounting Dimension Filter		Организация
+erpnext/accounts/doctype/accounting_period/accounting_period.json	fields/company/label	visible_metadata	Company	Accounting Period		Организация
+erpnext/accounts/doctype/advance_payment_ledger_entry/advance_payment_ledger_entry.json	fields/company/label	visible_metadata	Company	Advance Payment Ledger Entry		Организация
+erpnext/accounts/doctype/allowed_to_transact_with/allowed_to_transact_with.json	fields/company/label	visible_metadata	Company	Allowed To Transact With		Организация
+erpnext/accounts/doctype/bank_account/bank_account.json	fields/company/label	visible_metadata	Company	Bank Account		Организация
+erpnext/accounts/doctype/bank_account_balance/bank_account_balance.json	fields/company/label	visible_metadata	Company	Bank Account Balance		Организация
+erpnext/accounts/doctype/bank_reconciliation_tool/bank_reconciliation_tool.json	fields/company/label	visible_metadata	Company	Bank Reconciliation Tool		Организация
+erpnext/accounts/doctype/bank_statement_import/bank_statement_import.json	fields/company/label	visible_metadata	Company	Bank Statement Import		Организация
+erpnext/accounts/doctype/bank_transaction/bank_transaction.json	fields/company/label	visible_metadata	Company	Bank Transaction		Организация
+erpnext/accounts/doctype/bank_transaction_rule/bank_transaction_rule.json	fields/company/label	visible_metadata	Company	Bank Transaction Rule		Организация
+erpnext/accounts/doctype/bisect_accounting_statements/bisect_accounting_statements.json	fields/company/label	visible_metadata	Company	Bisect Accounting Statements		Организация
+erpnext/accounts/doctype/budget/budget.json	fields/company/label	visible_metadata	Company	Budget		Организация
+erpnext/accounts/doctype/chart_of_accounts_importer/chart_of_accounts_importer.json	fields/company/label	visible_metadata	Company	Chart of Accounts Importer		Организация
+erpnext/accounts/doctype/cost_center/cost_center.json	description	visible_metadata	A part of your business you track income and expenses for, like a branch or product line.			Часть организации, по которой отдельно учитывают доходы и расходы, например филиал или направление работы.
+erpnext/accounts/doctype/cost_center/cost_center.json	fields/company/label	visible_metadata	Company	Cost Center		Организация
+erpnext/accounts/doctype/cost_center/cost_center_tree.js	line:9	code_candidate	Company			Организация
+erpnext/accounts/doctype/cost_center_allocation/cost_center_allocation.json	fields/company/label	visible_metadata	Company	Cost Center Allocation		Организация
+erpnext/accounts/doctype/dunning/dunning.json	fields/company/label	visible_metadata	Company	Dunning		Организация
+erpnext/accounts/doctype/dunning_type/dunning_type.json	fields/company/label	visible_metadata	Company	Dunning Type		Организация
+erpnext/accounts/doctype/exchange_rate_revaluation/exchange_rate_revaluation.json	fields/company/label	visible_metadata	Company	Exchange Rate Revaluation		Организация
+erpnext/accounts/doctype/financial_report_template/financial_report_template.js	line:166	code_candidate	Company			Организация
+erpnext/accounts/doctype/fiscal_year_company/fiscal_year_company.json	fields/company/label	visible_metadata	Company	Fiscal Year Company		Организация
+erpnext/accounts/doctype/gl_entry/gl_entry.json	fields/company/label	visible_metadata	Company	GL Entry		Организация
+erpnext/accounts/doctype/invoice_discounting/invoice_discounting.json	fields/company/label	visible_metadata	Company	Invoice Discounting		Организация
+erpnext/accounts/doctype/item_tax_template/item_tax_template.json	fields/company/label	visible_metadata	Company	Item Tax Template		Организация
+erpnext/accounts/doctype/journal_entry/journal_entry.js	line:161	code_candidate	Company			Организация
+erpnext/accounts/doctype/journal_entry/journal_entry.json	fields/company/label	visible_metadata	Company	Journal Entry		Организация
+erpnext/accounts/doctype/journal_entry_template/journal_entry_template.json	fields/company/label	visible_metadata	Company	Journal Entry Template		Организация
+erpnext/accounts/doctype/ledger_health_monitor_company/ledger_health_monitor_company.json	fields/company/label	visible_metadata	Company	Ledger Health Monitor Company		Организация
+erpnext/accounts/doctype/ledger_merge/ledger_merge.json	fields/company/label	visible_metadata	Company	Ledger Merge		Организация
+erpnext/accounts/doctype/loyalty_point_entry/loyalty_point_entry.json	fields/company/label	visible_metadata	Company	Loyalty Point Entry		Организация
+erpnext/accounts/doctype/loyalty_program/loyalty_program.json	fields/company/label	visible_metadata	Company	Loyalty Program		Организация
+erpnext/accounts/doctype/mode_of_payment_account/mode_of_payment_account.json	fields/company/label	visible_metadata	Company	Mode of Payment Account		Организация
+erpnext/accounts/doctype/opening_invoice_creation_tool/opening_invoice_creation_tool.json	fields/company/label	visible_metadata	Company	Opening Invoice Creation Tool		Организация
+erpnext/accounts/doctype/party_account/party_account.json	fields/company/label	visible_metadata	Company	Party Account		Организация
+erpnext/accounts/doctype/payment_entry/payment_entry.json	fields/company/label	visible_metadata	Company	Payment Entry		Организация
+erpnext/accounts/doctype/payment_gateway_account/payment_gateway_account.json	fields/company/label	visible_metadata	Company	Payment Gateway Account		Организация
+erpnext/accounts/doctype/payment_ledger_entry/payment_ledger_entry.json	fields/company/label	visible_metadata	Company	Payment Ledger Entry		Организация
+erpnext/accounts/doctype/payment_order/payment_order.json	fields/company/label	visible_metadata	Company	Payment Order		Организация
+erpnext/accounts/doctype/payment_reconciliation/payment_reconciliation.json	fields/company/label	visible_metadata	Company	Payment Reconciliation		Организация
+erpnext/accounts/doctype/payment_request/payment_request.json	fields/company/label	visible_metadata	Company	Payment Request		Организация
+erpnext/accounts/doctype/period_closing_voucher/period_closing_voucher.json	fields/company/label	visible_metadata	Company	Period Closing Voucher		Организация
+erpnext/accounts/doctype/pos_closing_entry/pos_closing_entry.json	fields/company/label	visible_metadata	Company	POS Closing Entry		Организация
+erpnext/accounts/doctype/pos_invoice/pos_invoice.json	fields/company/label	visible_metadata	Company	POS Invoice		Организация
+erpnext/accounts/doctype/pos_invoice_merge_log/pos_invoice_merge_log.json	fields/company/label	visible_metadata	Company	POS Invoice Merge Log		Организация
+erpnext/accounts/doctype/pos_opening_entry/pos_opening_entry.json	fields/company/label	visible_metadata	Company	POS Opening Entry		Организация
+erpnext/accounts/doctype/pos_profile/pos_profile.json	fields/company/label	visible_metadata	Company	POS Profile		Организация
+erpnext/accounts/doctype/pricing_rule/pricing_rule.json	fields/company/label	visible_metadata	Company	Pricing Rule		Организация
+erpnext/accounts/doctype/process_deferred_accounting/process_deferred_accounting.json	fields/company/label	visible_metadata	Company	Process Deferred Accounting		Организация
+erpnext/accounts/doctype/process_payment_reconciliation/process_payment_reconciliation.json	fields/company/label	visible_metadata	Company	Process Payment Reconciliation		Организация
+erpnext/accounts/doctype/process_statement_of_accounts/process_statement_of_accounts.json	fields/company/label	visible_metadata	Company	Process Statement Of Accounts		Организация
+erpnext/accounts/doctype/promotional_scheme/promotional_scheme.json	fields/company/label	visible_metadata	Company	Promotional Scheme		Организация
+erpnext/accounts/doctype/purchase_invoice/purchase_invoice.json	fields/company/label	visible_metadata	Company	Purchase Invoice		Организация
+erpnext/accounts/doctype/purchase_taxes_and_charges_template/purchase_taxes_and_charges_template.json	fields/company/label	visible_metadata	Company	Purchase Taxes and Charges Template		Организация
+erpnext/accounts/doctype/repost_accounting_ledger/repost_accounting_ledger.json	fields/company/label	visible_metadata	Company	Repost Accounting Ledger		Организация
+erpnext/accounts/doctype/repost_payment_ledger/repost_payment_ledger.json	fields/company/label	visible_metadata	Company	Repost Payment Ledger		Организация
+erpnext/accounts/doctype/sales_invoice/sales_invoice.json	fields/company/label	visible_metadata	Company	Sales Invoice		Организация
+erpnext/accounts/doctype/sales_taxes_and_charges_template/sales_taxes_and_charges_template.json	fields/company/label	visible_metadata	Company	Sales Taxes and Charges Template		Организация
+erpnext/accounts/doctype/share_transfer/share_transfer.json	fields/company/label	visible_metadata	Company	Share Transfer		Организация
+erpnext/accounts/doctype/shareholder/shareholder.json	fields/company/label	visible_metadata	Company	Shareholder		Организация
+erpnext/accounts/doctype/shipping_rule/shipping_rule.json	fields/company/label	visible_metadata	Company	Shipping Rule		Организация
+erpnext/accounts/doctype/subscription/subscription.json	fields/company/label	visible_metadata	Company	Subscription		Организация
+erpnext/accounts/doctype/tax_rule/tax_rule.json	fields/company/label	visible_metadata	Company	Tax Rule		Организация
+erpnext/accounts/doctype/tax_withholding_account/tax_withholding_account.json	fields/company/label	visible_metadata	Company	Tax Withholding Account		Организация
+erpnext/accounts/doctype/tax_withholding_entry/tax_withholding_entry.json	fields/company/label	visible_metadata	Company	Tax Withholding Entry		Организация
+erpnext/accounts/doctype/unreconcile_payment/unreconcile_payment.json	fields/company/label	visible_metadata	Company	Unreconcile Payment		Организация
+erpnext/accounts/notification/notification_for_new_fiscal_year/notification_for_new_fiscal_year.html	line:24	code_candidate	Company			Организация
+erpnext/accounts/report/account_balance/account_balance.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/accounts_payable/accounts_payable.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/accounts_payable_summary/accounts_payable_summary.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/accounts_receivable/accounts_receivable.js	line:10	code_candidate	Company			Организация
+erpnext/accounts/report/accounts_receivable_summary/accounts_receivable_summary.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/asset_depreciation_ledger/asset_depreciation_ledger.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/asset_depreciations_and_balances/asset_depreciations_and_balances.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/bank_reconciliation_statement/bank_reconciliation_statement.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/billed_items_to_be_received/billed_items_to_be_received.js	line:7	code_candidate	Company			Организация
+erpnext/accounts/report/budget_variance_report/budget_variance_report.js	line:44	code_candidate	Company			Организация
+erpnext/accounts/report/cheques_and_deposits_incorrectly_cleared/cheques_and_deposits_incorrectly_cleared.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/consolidated_accounts_receivable/consolidated_accounts_receivable.py	line:131	code_candidate	Company			Организация
+erpnext/accounts/report/consolidated_financial_statement/consolidated_financial_statement.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/consolidated_trial_balance/consolidated_trial_balance.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/customer_ledger_summary/customer_ledger_summary.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/customer_ledger_summary/customer_ledger_summary.py	line:52	code_candidate	Company			Организация
+erpnext/accounts/report/day_book/day_book.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/day_book/day_book.py	line:22	code_candidate	Company			Организация
+erpnext/accounts/report/deferred_revenue_and_expense/deferred_revenue_and_expense.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/delivered_items_to_be_billed/delivered_items_to_be_billed.js	line:7	code_candidate	Company			Организация
+erpnext/accounts/report/dimension_wise_accounts_balance_report/dimension_wise_accounts_balance_report.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/financial_ratios/financial_ratios.js	line:9	code_candidate	Company			Организация
+erpnext/accounts/report/general_and_payment_ledger_comparison/general_and_payment_ledger_comparison.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/general_and_payment_ledger_comparison/general_and_payment_ledger_comparison.py	line:288	code_candidate	Company			Организация
+erpnext/accounts/report/general_ledger/general_ledger.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/general_ledger/general_ledger.py	line:64	code_candidate	Company			Организация
+erpnext/accounts/report/gross_profit/gross_profit.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/invalid_ledger_entries/invalid_ledger_entries.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/item_wise_purchase_register/item_wise_purchase_register.js	line:40	code_candidate	Company			Организация
+erpnext/accounts/report/item_wise_purchase_register/item_wise_purchase_register.py	line:209	code_candidate	Company			Организация
+erpnext/accounts/report/item_wise_sales_register/item_wise_sales_register.js	line:28	code_candidate	Company			Организация
+erpnext/accounts/report/item_wise_sales_register/item_wise_sales_register.py	line:291	code_candidate	Company			Организация
+erpnext/accounts/report/payment_ledger/payment_ledger.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/payment_period_based_on_invoice_date/payment_period_based_on_invoice_date.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/pos_register/pos_register.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/pos_register/pos_register.py	line:141	code_candidate	Company			Организация
+erpnext/accounts/report/pos_register/pos_register.py	line:270	code_candidate	Company			Организация
+erpnext/accounts/report/profitability_analysis/profitability_analysis.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/purchase_register/purchase_register.js	line:33	code_candidate	Company			Организация
+erpnext/accounts/report/received_items_to_be_billed/received_items_to_be_billed.js	line:7	code_candidate	Company			Организация
+erpnext/accounts/report/sales_partners_commission/sales_partners_commission.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/sales_payment_summary/sales_payment_summary.js	line:22	code_candidate	Company			Организация
+erpnext/accounts/report/sales_register/sales_register.js	line:33	code_candidate	Company			Организация
+erpnext/accounts/report/share_ledger/share_ledger.py	line:58	code_candidate	Company			Организация
+erpnext/accounts/report/supplier_ledger_summary/supplier_ledger_summary.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/tax_withholding_details/tax_withholding_details.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/tds_computation_summary/tds_computation_summary.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/trial_balance/trial_balance.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/trial_balance_for_party/trial_balance_for_party.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/trial_balance_simple/trial_balance_simple.json	filters/company/label	visible_metadata	Company			Организация
+erpnext/accounts/report/voucher_wise_balance/voucher_wise_balance.js	line:8	code_candidate	Company			Организация
+erpnext/accounts/report/voucher_wise_balance/voucher_wise_balance.py	line:16	code_candidate	Company			Организация
+erpnext/accounts/sidebar/accounts/accounts.json	items/34/label	visible_metadata	Company			Организация
+erpnext/assets/doctype/asset/asset.json	fields/asset_owner/option	visible_metadata	Company	Asset		Организация
+erpnext/assets/doctype/asset/asset.json	fields/company/label	visible_metadata	Company	Asset		Организация
+erpnext/assets/doctype/asset_capitalization/asset_capitalization.json	fields/company/label	visible_metadata	Company	Asset Capitalization		Организация
+erpnext/assets/doctype/asset_category_account/asset_category_account.json	fields/company_name/label	visible_metadata	Company	Asset Category Account		Организация
+erpnext/assets/doctype/asset_depreciation_schedule/asset_depreciation_schedule.json	fields/company/label	visible_metadata	Company	Asset Depreciation Schedule		Организация
+erpnext/assets/doctype/asset_maintenance/asset_maintenance.json	fields/company/label	visible_metadata	Company	Asset Maintenance		Организация
+erpnext/assets/doctype/asset_maintenance_team/asset_maintenance_team.json	fields/company/label	visible_metadata	Company	Asset Maintenance Team		Организация
+erpnext/assets/doctype/asset_movement/asset_movement.json	fields/company/label	visible_metadata	Company	Asset Movement		Организация
+erpnext/assets/doctype/asset_repair/asset_repair.json	fields/company/label	visible_metadata	Company	Asset Repair		Организация
+erpnext/assets/doctype/asset_value_adjustment/asset_value_adjustment.json	fields/company/label	visible_metadata	Company	Asset Value Adjustment		Организация
+erpnext/assets/report/fixed_asset_register/fixed_asset_register.js	line:8	code_candidate	Company			Организация
+erpnext/assets/report/fixed_asset_register/fixed_asset_register.py	line:533	code_candidate	Company			Организация
+erpnext/assets/report/fixed_asset_register/fixed_asset_register.py	line:616	code_candidate	Company			Организация
+erpnext/buying/doctype/customer_number_at_supplier/customer_number_at_supplier.json	fields/company/label	visible_metadata	Company	Customer Number At Supplier		Организация
+erpnext/buying/doctype/purchase_order/purchase_order.json	fields/company/label	visible_metadata	Company	Purchase Order		Организация
+erpnext/buying/doctype/request_for_quotation/request_for_quotation.json	fields/company/label	visible_metadata	Company	Request for Quotation		Организация
+erpnext/buying/doctype/supplier/supplier.json	fields/supplier_type/option	visible_metadata	Company	Supplier		Организация
+erpnext/buying/doctype/supplier_quotation/supplier_quotation.json	fields/company/label	visible_metadata	Company	Supplier Quotation		Организация
+erpnext/buying/report/item_wise_purchase_history/item_wise_purchase_history.js	line:8	code_candidate	Company			Организация
+erpnext/buying/report/item_wise_purchase_history/item_wise_purchase_history.py	line:139	code_candidate	Company			Организация
+erpnext/buying/report/procurement_tracker/procurement_tracker.js	line:8	code_candidate	Company			Организация
+erpnext/buying/report/purchase_analytics/purchase_analytics.js	line:69	code_candidate	Company			Организация
+erpnext/buying/report/purchase_order_analysis/purchase_order_analysis.js	line:8	code_candidate	Company			Организация
+erpnext/buying/report/purchase_order_analysis/purchase_order_analysis.py	line:422	code_candidate	Company			Организация
+erpnext/buying/report/purchase_order_analysis/purchase_order_analysis.py	line:43	code_candidate	Company			Организация
+erpnext/buying/report/requested_items_to_order_and_receive/requested_items_to_order_and_receive.js	line:8	code_candidate	Company			Организация
+erpnext/buying/report/requested_items_to_order_and_receive/requested_items_to_order_and_receive.py	line:270	code_candidate	Company			Организация
+erpnext/buying/report/subcontract_order_summary/subcontract_order_summary.js	line:7	code_candidate	Company			Организация
+erpnext/buying/report/supplier_quotation_comparison/supplier_quotation_comparison.js	line:8	code_candidate	Company			Организация
+erpnext/crm/doctype/lead/lead.json	fields/company/label	visible_metadata	Company	Lead		Организация
+erpnext/crm/doctype/opportunity/opportunity.json	fields/company/label	visible_metadata	Company	Opportunity		Организация
+erpnext/crm/doctype/prospect/prospect.json	fields/company/label	visible_metadata	Company	Prospect		Организация
+erpnext/crm/report/first_response_time_for_opportunity/first_response_time_for_opportunity.js	line:8	code_candidate	Company			Организация
+erpnext/crm/report/lead_details/lead_details.js	line:8	code_candidate	Company			Организация
+erpnext/crm/report/lead_details/lead_details.py	line:59	code_candidate	Company			Организация
+erpnext/crm/report/lost_opportunity/lost_opportunity.js	line:8	code_candidate	Company			Организация
+erpnext/crm/report/opportunity_summary_by_sales_stage/opportunity_summary_by_sales_stage.js	line:58	code_candidate	Company			Организация
+erpnext/crm/report/sales_pipeline_analytics/sales_pipeline_analytics.js	line:51	code_candidate	Company			Организация
+erpnext/erpnext_integrations/doctype/plaid_settings/plaid_settings.js	line:138	code_candidate	Company			Организация
+erpnext/maintenance/doctype/maintenance_schedule/maintenance_schedule.json	fields/company/label	visible_metadata	Company	Maintenance Schedule		Организация
+erpnext/maintenance/doctype/maintenance_visit/maintenance_visit.json	fields/company/label	visible_metadata	Company	Maintenance Visit		Организация
+erpnext/manufacturing/doctype/blanket_order/blanket_order.json	fields/company/label	visible_metadata	Company	Blanket Order		Организация
+erpnext/manufacturing/doctype/bom/bom.json	fields/company/label	visible_metadata	Company	BOM		Организация
+erpnext/manufacturing/doctype/bom_creator/bom_creator.json	fields/company/label	visible_metadata	Company	BOM Creator		Организация
+erpnext/manufacturing/doctype/job_card/job_card.json	fields/company/label	visible_metadata	Company	Job Card		Организация
+erpnext/manufacturing/doctype/master_production_schedule/master_production_schedule.json	fields/company/label	visible_metadata	Company	Master Production Schedule		Организация
+erpnext/manufacturing/doctype/plant_floor/plant_floor.json	fields/company/label	visible_metadata	Company	Plant Floor		Организация
+erpnext/manufacturing/doctype/production_plan/production_plan.json	fields/company/label	visible_metadata	Company	Production Plan		Организация
+erpnext/manufacturing/doctype/sales_forecast/sales_forecast.json	fields/company/label	visible_metadata	Company	Sales Forecast		Организация
+erpnext/manufacturing/doctype/work_order/work_order.json	fields/company/label	visible_metadata	Company	Work Order		Организация
+erpnext/manufacturing/doctype/workstation_operating_component_account/workstation_operating_component_account.json	fields/company/label	visible_metadata	Company	Workstation Operating Component Account		Организация
+erpnext/manufacturing/notification/material_request_receipt_notification/material_request_receipt_notification.html	line:2	code_candidate	Company			Организация
+erpnext/manufacturing/report/cost_of_poor_quality_report/cost_of_poor_quality_report.js	line:7	code_candidate	Company			Организация
+erpnext/manufacturing/report/exponential_smoothing_forecasting/exponential_smoothing_forecasting.js	line:8	code_candidate	Company			Организация
+erpnext/manufacturing/report/job_card_summary/job_card_summary.js	line:7	code_candidate	Company			Организация
+erpnext/manufacturing/report/material_requirements_planning_report/material_requirements_planning_report.js	line:8	code_candidate	Company			Организация
+erpnext/manufacturing/report/process_loss_report/process_loss_report.js	line:7	code_candidate	Company			Организация
+erpnext/manufacturing/report/production_analytics/production_analytics.js	line:8	code_candidate	Company			Организация
+erpnext/manufacturing/report/production_planning_report/production_planning_report.js	line:8	code_candidate	Company			Организация
+erpnext/manufacturing/report/work_order_consumed_materials/work_order_consumed_materials.js	line:7	code_candidate	Company			Организация
+erpnext/manufacturing/report/work_order_summary/work_order_summary.js	line:7	code_candidate	Company			Организация
+erpnext/projects/doctype/project/project.json	fields/company/label	visible_metadata	Company	Project		Организация
+erpnext/projects/doctype/task/task.json	fields/company/label	visible_metadata	Company	Task		Организация
+erpnext/projects/doctype/timesheet/timesheet.json	fields/company/label	visible_metadata	Company	Timesheet		Организация
+erpnext/projects/report/project_summary/project_summary.js	line:8	code_candidate	Company			Организация
+erpnext/projects/report/project_wise_stock_tracking/project_wise_stock_tracking.py	line:45	code_candidate	Company			Организация
+erpnext/public/js/financial_statements.js	line:422	code_candidate	Company			Организация
+erpnext/public/js/party_overview.js	line:98	code_candidate	Company			Организация
+erpnext/public/js/purchase_trends_filters.js	line:8	code_candidate	Company			Организация
+erpnext/public/js/sales_trends_filters.js	line:8	code_candidate	Company			Организация
+erpnext/public/js/stock_balance_report.js	line:6	code_candidate	Company			Организация
+erpnext/public/js/subcontracting_inward_report_filters.js	line:5	code_candidate	Company			Организация
+erpnext/regional/doctype/import_supplier_invoice/import_supplier_invoice.json	fields/company/label	visible_metadata	Company	Import Supplier Invoice		Организация
+erpnext/regional/doctype/lower_deduction_certificate/lower_deduction_certificate.json	fields/company/label	visible_metadata	Company	Lower Deduction Certificate		Организация
+erpnext/regional/doctype/south_africa_vat_settings/south_africa_vat_settings.json	fields/company/label	visible_metadata	Company	South Africa VAT Settings		Организация
+erpnext/regional/doctype/uae_vat_settings/uae_vat_settings.json	fields/company/label	visible_metadata	Company	UAE VAT Settings		Организация
+erpnext/regional/report/electronic_invoice_register/electronic_invoice_register.js	line:27	code_candidate	Company			Организация
+erpnext/regional/report/irs_1099/irs_1099.js	line:8	code_candidate	Company			Организация
+erpnext/regional/report/uae_vat_201/uae_vat_201.js	line:8	code_candidate	Company			Организация
+erpnext/regional/report/vat_audit_report/vat_audit_report.js	line:8	code_candidate	Company			Организация
+erpnext/selling/doctype/customer/customer.json	fields/customer_type/option	visible_metadata	Company	Customer		Организация
+erpnext/selling/doctype/customer_credit_limit/customer_credit_limit.json	fields/company/label	visible_metadata	Company	Customer Credit Limit		Организация
+erpnext/selling/doctype/installation_note/installation_note.json	fields/company/label	visible_metadata	Company	Installation Note		Организация
+erpnext/selling/doctype/proforma_invoice/proforma_invoice.json	fields/company/label	visible_metadata	Company	Proforma Invoice		Организация
+erpnext/selling/doctype/quotation/quotation.json	fields/company/label	visible_metadata	Company	Quotation		Организация
+erpnext/selling/doctype/sales_order/sales_order.json	fields/company/label	visible_metadata	Company	Sales Order		Организация
+erpnext/selling/doctype/supplier_number_at_customer/supplier_number_at_customer.json	fields/company/label	visible_metadata	Company	Supplier Number At Customer		Организация
+erpnext/selling/page/point_of_sale/pos_controller.js	line:79	code_candidate	Company			Организация
+erpnext/selling/page/sales_funnel/sales_funnel.js	line:36	code_candidate	Company			Организация
+erpnext/selling/report/customer_acquisition_and_loyalty/customer_acquisition_and_loyalty.js	line:16	code_candidate	Company			Организация
+erpnext/selling/report/customer_acquisition_and_loyalty/customer_acquisition_and_loyalty.py	line:220	code_candidate	Company			Организация
+erpnext/selling/report/customer_credit_balance/customer_credit_balance.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/customers_without_any_sales_transactions/customers_without_any_sales_transactions.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/item_wise_sales_history/item_wise_sales_history.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/item_wise_sales_history/item_wise_sales_history.py	line:117	code_candidate	Company			Организация
+erpnext/selling/report/lost_quotations/lost_quotations.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/payment_terms_status_for_sales_order/payment_terms_status_for_sales_order.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/pending_so_items_for_purchase_request/pending_so_items_for_purchase_request.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/pending_so_items_for_purchase_request/pending_so_items_for_purchase_request.py	line:58	code_candidate	Company			Организация
+erpnext/selling/report/sales_analytics/sales_analytics.js	line:106	code_candidate	Company			Организация
+erpnext/selling/report/sales_order_analysis/sales_order_analysis.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/sales_order_analysis/sales_order_analysis.py	line:41	code_candidate	Company			Организация
+erpnext/selling/report/sales_order_analysis/sales_order_analysis.py	line:471	code_candidate	Company			Организация
+erpnext/selling/report/sales_partner_commission_summary/sales_partner_commission_summary.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/sales_partner_target_variance_based_on_item_group/sales_partner_target_variance_based_on_item_group.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/sales_partner_transaction_summary/sales_partner_transaction_summary.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/sales_person_commission_summary/sales_person_commission_summary.js	line:33	code_candidate	Company			Организация
+erpnext/selling/report/sales_person_target_variance_based_on_item_group/sales_person_target_variance_based_on_item_group.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/sales_person_wise_transaction_summary/sales_person_wise_transaction_summary.js	line:33	code_candidate	Company			Организация
+erpnext/selling/report/territory_target_variance_based_on_item_group/territory_target_variance_based_on_item_group.js	line:8	code_candidate	Company			Организация
+erpnext/selling/report/territory_wise_sales/territory_wise_sales.js	line:18	code_candidate	Company			Организация
+erpnext/setup/doctype/authorization_rule/authorization_rule.json	fields/company/label	visible_metadata	Company	Authorization Rule		Организация
+erpnext/setup/doctype/company/company.js	line:228	code_candidate	Please make sure you really want to delete all the transactions for {0}. Your master data will remain as it is. Naming series counters will not be reset. This action cannot be undone.			Убедитесь, что хотите удалить все операции организации «{0}». Данные справочников сохранятся. Счётчики серий номеров не сбросятся. Это действие нельзя отменить.
+erpnext/setup/doctype/company/company.json	description	visible_metadata	A legal entity with its own books, like your business or a subsidiary.			Юридическое лицо со своим бухгалтерским учётом, например ваша организация или дочерняя организация.
+erpnext/setup/doctype/company/company.json	fields/company_name/label	visible_metadata	Company	Company		Организация
+erpnext/setup/doctype/company/company.json	name	visible_metadata	Company			Организация
+erpnext/setup/doctype/company/company.py	line:289	code_candidate	{0} must be a Transit Warehouse			«{0}» должен быть транзитным складом.
+erpnext/setup/doctype/company/company.py	line:381	code_candidate	{0} must be a non-group Cost Center of {1}			«{0}» должен быть конечным центром затрат организации «{1}», а не группой.
+erpnext/setup/doctype/company/company.py	line:409	code_candidate	{0}: {1} has an invalid {2}			«{0}»: для «{1}» указано недопустимое значение «{2}».
+erpnext/setup/doctype/company/company.py	line:882	code_candidate	Cannot delete {0} while {1} records exist			Нельзя удалить «{0}», пока есть записи типа «{1}».
+erpnext/setup/doctype/company/company_tree.js	line:10	code_candidate	Company			Организация
+erpnext/setup/doctype/department/department.json	description	visible_metadata	A department of your company.			Подразделение вашей организации.
+erpnext/setup/doctype/department/department.py	line:43	code_candidate	Department company cannot be changed			Организацию для этого подразделения изменить нельзя.
+erpnext/setup/doctype/department/department.py	line:55	code_candidate	Parent Department must be a group			Родительское подразделение должно быть группой.
+erpnext/setup/doctype/department/department.py	line:57	code_candidate	Parent Department must belong to the same company			Родительское подразделение должно относиться к той же организации.
+erpnext/setup/doctype/department/department_tree.js	line:10	code_candidate	Company			Организация
+erpnext/setup/doctype/employee/employee.json	fields/company/label	visible_metadata	Company	Employee		Организация
+erpnext/setup/doctype/employee/employee_tree.js	line:8	code_candidate	Company			Организация
+erpnext/setup/doctype/employee_external_work_history/employee_external_work_history.json	fields/company_name/label	visible_metadata	Company	Employee External Work History		Организация
+erpnext/setup/doctype/holiday_list/holiday_list.js	line:88	code_candidate	Add Holidays			Добавить праздники и выходные
+erpnext/setup/doctype/holiday_list/holiday_list.json	description	visible_metadata	The holidays and weekly offs of a company or employee.			Праздники и выходные для организации или сотрудника.
+erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.json	fields/company/label	visible_metadata	Company	Transaction Deletion Record		Организация
+erpnext/setup/doctype/vehicle/vehicle.json	fields/company/label	visible_metadata	Company	Vehicle		Организация
+erpnext/setup/install.py	line:206	code_candidate	Company			Организация
+erpnext/setup/install.py	line:215	code_candidate	Company			Организация
+erpnext/setup/sidebar/setup/setup.json	items/1/label	visible_metadata	Company			Организация
+erpnext/stock/dashboard_chart_source/stock_value_by_item_group/stock_value_by_item_group.js	line:8	code_candidate	Company			Организация
+erpnext/stock/dashboard_chart_source/warehouse_wise_stock_value/warehouse_wise_stock_value.js	line:8	code_candidate	Company			Организация
+erpnext/stock/doctype/bin/bin.json	fields/company/label	visible_metadata	Company	Bin		Организация
+erpnext/stock/doctype/company_restriction/company_restriction.json	fields/company/label	visible_metadata	Company	Company Restriction		Организация
+erpnext/stock/doctype/delivery_note/delivery_note.json	fields/company/label	visible_metadata	Company	Delivery Note		Организация
+erpnext/stock/doctype/delivery_trip/delivery_trip.json	fields/company/label	visible_metadata	Company	Delivery Trip		Организация
+erpnext/stock/doctype/item/item.js	line:861	code_candidate	Company			Организация
+erpnext/stock/doctype/item_default/item_default.json	fields/company/label	visible_metadata	Company	Item Default		Организация
+erpnext/stock/doctype/item_standard_cost/item_standard_cost.json	fields/company/label	visible_metadata	Company	Item Standard Cost		Организация
+erpnext/stock/doctype/landed_cost_voucher/landed_cost_voucher.json	fields/company/label	visible_metadata	Company	Landed Cost Voucher		Организация
+erpnext/stock/doctype/material_request/material_request.json	fields/company/label	visible_metadata	Company	Material Request		Организация
+erpnext/stock/doctype/pick_list/pick_list.json	fields/company/label	visible_metadata	Company	Pick List		Организация
+erpnext/stock/doctype/purchase_receipt/purchase_receipt.json	fields/company/label	visible_metadata	Company	Purchase Receipt		Организация
+erpnext/stock/doctype/putaway_rule/putaway_rule.json	fields/company/label	visible_metadata	Company	Putaway Rule		Организация
+erpnext/stock/doctype/quality_inspection/quality_inspection.json	fields/company/label	visible_metadata	Company	Quality Inspection		Организация
+erpnext/stock/doctype/repost_item_valuation/repost_item_valuation.json	fields/company/label	visible_metadata	Company	Repost Item Valuation		Организация
+erpnext/stock/doctype/serial_and_batch_bundle/serial_and_batch_bundle.json	fields/company/label	visible_metadata	Company	Serial and Batch Bundle		Организация
+erpnext/stock/doctype/serial_no/serial_no.json	fields/company/label	visible_metadata	Company	Serial No		Организация
+erpnext/stock/doctype/shipment/shipment.json	fields/delivery_company/label	visible_metadata	Company	Shipment		Организация
+erpnext/stock/doctype/shipment/shipment.json	fields/delivery_to_type/option	visible_metadata	Company	Shipment		Организация
+erpnext/stock/doctype/shipment/shipment.json	fields/pickup_company/label	visible_metadata	Company	Shipment		Организация
+erpnext/stock/doctype/shipment/shipment.json	fields/pickup_from_type/option	visible_metadata	Company	Shipment		Организация
+erpnext/stock/doctype/stock_closing_balance/stock_closing_balance.json	fields/company/label	visible_metadata	Company	Stock Closing Balance		Организация
+erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.json	fields/company/label	visible_metadata	Company	Stock Closing Entry		Организация
+erpnext/stock/doctype/stock_entry/stock_entry.json	fields/company/label	visible_metadata	Company	Stock Entry		Организация
+erpnext/stock/doctype/stock_ledger_entry/stock_ledger_entry.json	fields/company/label	visible_metadata	Company	Stock Ledger Entry		Организация
+erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.json	fields/company/label	visible_metadata	Company	Stock Reconciliation		Организация
+erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.json	fields/company/label	visible_metadata	Company	Stock Reservation Entry		Организация
+erpnext/stock/doctype/warehouse/warehouse.json	fields/company/label	visible_metadata	Company	Warehouse		Организация
+erpnext/stock/doctype/warehouse/warehouse_tree.js	line:11	code_candidate	Company			Организация
+erpnext/stock/page/warehouse_capacity_summary/warehouse_capacity_summary.js	line:12	code_candidate	Company			Организация
+erpnext/stock/report/available_batch_report/available_batch_report.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/available_serial_no/available_serial_no.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/available_serial_no/available_serial_no.py	line:271	code_candidate	Company			Организация
+erpnext/stock/report/batch_wise_balance_history/batch_wise_balance_history.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/cogs_by_item_group/cogs_by_item_group.js	line:7	code_candidate	Company			Организация
+erpnext/stock/report/delayed_item_report/delayed_item_report.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/delayed_order_report/delayed_order_report.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/incorrect_balance_qty_after_transaction/incorrect_balance_qty_after_transaction.js	line:7	code_candidate	Company			Организация
+erpnext/stock/report/incorrect_serial_no_valuation/incorrect_serial_no_valuation.py	line:161	code_candidate	Company			Организация
+erpnext/stock/report/incorrect_stock_value_report/incorrect_stock_value_report.js	line:7	code_candidate	Company			Организация
+erpnext/stock/report/item_shortage_report/item_shortage_report.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/item_shortage_report/item_shortage_report.py	line:170	code_candidate	Company			Организация
+erpnext/stock/report/item_where_used/item_where_used.js	line:15	code_candidate	Company			Организация
+erpnext/stock/report/item_where_used/item_where_used.py	line:91	code_candidate	Company			Организация
+erpnext/stock/report/landed_cost_report/landed_cost_report.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/negative_batch_report/negative_batch_report.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/product_bundle_balance/product_bundle_balance.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/product_bundle_balance/product_bundle_balance.py	line:129	code_candidate	Company			Организация
+erpnext/stock/report/reserved_stock/reserved_stock.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/reserved_stock/reserved_stock.py	line:234	code_candidate	Company			Организация
+erpnext/stock/report/serial_and_batch_summary/serial_and_batch_summary.js	line:9	code_candidate	Company			Организация
+erpnext/stock/report/serial_and_batch_summary/serial_and_batch_summary.py	line:88	code_candidate	Company			Организация
+erpnext/stock/report/serial_no_ledger/serial_no_ledger.py	line:42	code_candidate	Company			Организация
+erpnext/stock/report/stock_ageing/stock_ageing.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/stock_analytics/stock_analytics.js	line:41	code_candidate	Company			Организация
+erpnext/stock/report/stock_and_account_value_comparison/stock_and_account_value_comparison.js	line:7	code_candidate	Company			Организация
+erpnext/stock/report/stock_balance/stock_balance.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/stock_balance/stock_balance.py	line:748	code_candidate	Company			Организация
+erpnext/stock/report/stock_ledger/stock_ledger.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/stock_ledger/stock_ledger.py	line:466	code_candidate	Company			Организация
+erpnext/stock/report/stock_ledger_entries_of_cancelled_vouchers/stock_ledger_entries_of_cancelled_vouchers.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/stock_ledger_variance/stock_ledger_variance.js	line:18	code_candidate	Company			Организация
+erpnext/stock/report/stock_projected_qty/stock_projected_qty.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/stock_qty_vs_serial_no_count/stock_qty_vs_serial_no_count.js	line:32	code_candidate	Company			Организация
+erpnext/stock/report/stock_valuation_comparison/stock_valuation_comparison.js	line:17	code_candidate	Company			Организация
+erpnext/stock/report/total_stock_summary/total_stock_summary.js	line:17	code_candidate	Company			Организация
+erpnext/stock/report/total_stock_summary/total_stock_summary.py	line:31	code_candidate	Company			Организация
+erpnext/stock/report/warehouse_wise_item_balance_age_and_value/warehouse_wise_item_balance_age_and_value.js	line:8	code_candidate	Company			Организация
+erpnext/stock/report/warehouse_wise_stock_balance/warehouse_wise_stock_balance.js	line:8	code_candidate	Company			Организация
+erpnext/subcontracting/doctype/subcontracting_inward_order/subcontracting_inward_order.json	fields/company/label	visible_metadata	Company	Subcontracting Inward Order		Организация
+erpnext/subcontracting/doctype/subcontracting_order/subcontracting_order.json	fields/company/label	visible_metadata	Company	Subcontracting Order		Организация
+erpnext/subcontracting/doctype/subcontracting_receipt/subcontracting_receipt.json	fields/company/label	visible_metadata	Company	Subcontracting Receipt		Организация
+erpnext/support/doctype/issue/issue.json	fields/company/label	visible_metadata	Company	Issue		Организация
+erpnext/support/doctype/warranty_claim/warranty_claim.json	fields/company/label	visible_metadata	Company	Warranty Claim		Организация
+erpnext/support/report/first_response_time_for_issues/first_response_time_for_issues.js	line:8	code_candidate	Company			Организация
+erpnext/support/report/issue_analytics/issue_analytics.js	line:8	code_candidate	Company			Организация
+erpnext/support/report/issue_summary/issue_summary.js	line:8	code_candidate	Company			Организация
+erpnext/support/report/support_hour_distribution/support_hour_distribution.js	line:21	code_candidate	Company			Организация
+frappe/public/js/talk_to_us.bundle.js	line:40	code_candidate	Company			Организация
+hrms/hr/dashboard_chart_source/employees_by_age/employees_by_age.js	line:8	code_candidate	Company			Организация
+hrms/hr/dashboard_chart_source/hiring_vs_attrition_count/hiring_vs_attrition_count.js	line:8	code_candidate	Company			Организация
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/company/label	visible_metadata	Company	Appointment Letter		Организация
+hrms/hr/doctype/appraisal/appraisal.json	fields/company/label	visible_metadata	Company	Appraisal		Организация
+hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json	fields/company/label	visible_metadata	Company	Appraisal Cycle		Организация
+hrms/hr/doctype/asset_request/asset_request.json	fields/company/label	visible_metadata	Company	Asset Request		Организация
+hrms/hr/doctype/attendance/attendance.json	fields/company/label	visible_metadata	Company	Attendance		Организация
+hrms/hr/doctype/attendance_request/attendance_request.json	fields/company/label	visible_metadata	Company	Attendance Request		Организация
+hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json	fields/company/label	visible_metadata	Company	Bank Details Change Request		Организация
+hrms/hr/doctype/employee_advance/employee_advance.json	fields/company/label	visible_metadata	Company	Employee Advance		Организация
+hrms/hr/doctype/employee_advance/employee_advance.py	line:319	code_candidate	Company			Организация
+hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json	fields/company/label	visible_metadata	Company	Employee Attendance Tool		Организация
+hrms/hr/doctype/employee_checkin/employee_checkin_list.js	line:234	code_candidate	{0} recorded outside shift hours. It will not be considered for attendance.			Отметка «{0}» сделана вне времени смены и не будет учтена в посещаемости.
+hrms/hr/doctype/employee_checkin/employee_checkin_list.js	line:39	code_candidate	Checking Out...			Отмечаем уход…
+hrms/hr/doctype/employee_checkin/employee_checkin_list.js	line:45	code_candidate	Checking In...			Отмечаем приход…
+hrms/hr/doctype/employee_checkin/employee_checkin_list.js	line:55	code_candidate	Add Checkin for Another Employee			Добавить отметку для другого сотрудника
+hrms/hr/doctype/employee_checkin/employee_checkin_list.js	line:90	code_candidate	No check-ins yet			Пока нет отметок прихода и ухода
+hrms/hr/doctype/employee_checkin/employee_checkin_list.js	line:91	code_candidate	Check in to create your first log.			Отметьте приход, чтобы создать первую запись.
+hrms/hr/doctype/employee_onboarding/employee_onboarding.json	fields/company/label	visible_metadata	Company	Employee Onboarding		Организация
+hrms/hr/doctype/employee_onboarding/employee_onboarding.py	line:33	code_candidate	Employee Onboarding: {0} already exists for Job Offer: {1}			Для предложения о работе «{1}» уже есть карточка адаптации «{0}».
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:108	code_candidate	this onboarding			эта карточка адаптации
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:118	code_candidate	Complete or skip {0} on onboarding {1} before creating the employee			Завершите или пропустите «{0}» в карточке адаптации «{1}», прежде чем создать карточку сотрудника.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:121	code_candidate	Onboarding Activities Pending			Не выполнены задачи адаптации
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:312	code_candidate	Unknown activity {0}			Неизвестная задача «{0}»
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:326	code_candidate	{0} is already finished			Задача «{0}» уже завершена.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:354	code_candidate	Only activities added on this onboarding can be removed; skip the others			Удалить можно только задачи, добавленные в эту карточку адаптации. Остальные можно пропустить.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:368	code_candidate	Pass every activity of this onboarding once to reorder them			Чтобы изменить порядок, укажите каждую задачу этой карточки адаптации ровно один раз.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:381	code_candidate	Enter a name for the activity			Введите название задачи.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:383	code_candidate	Keep the activity name within {0} characters			Название задачи должно содержать не более {0} символов.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:385	code_candidate	{0} is already on the checklist			Задача «{0}» уже есть в списке.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:390	code_candidate	Activities can only be planned while the onboarding is a draft			Планировать задачи можно только в черновике карточки адаптации.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:395	code_candidate	Submit the onboarding to start its activities			Проведите карточку адаптации, чтобы начать выполнение задач.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:396	code_candidate	Document submission required			Нужно провести документ
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:404	code_candidate	The onboarding is cancelled			Карточка адаптации отменена.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:412	code_candidate	{0} is completed by its own record			Задача «{0}» завершается в связанной записи.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:421	code_candidate	{0} is completed by its own record			Задача «{0}» завершается в связанной записи.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:444	code_candidate	Status must be In Progress or Stuck			Допустимы статусы «Выполняется» (In Progress) и «Заблокировано» (Stuck).
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:446	code_candidate	{0} is already finished			Задача «{0}» уже завершена.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:553	code_candidate	Row #{0}: {1} is already on {2}			Строка № {0}: «{1}» уже есть в «{2}».
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:561	code_candidate	Pick an enabled print format for Employee Onboarding to send as the NDA			Выберите активный печатный формат карточки адаптации для отправки соглашения о конфиденциальности.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:572	code_candidate	Row #{0}: {1} cannot be required for creating the employee			Строка № {0}: задача «{1}» не может быть обязательной для создания карточки сотрудника.
+hrms/hr/doctype/employee_onboarding/onboarding_activities.py	line:578	code_candidate	Row #{0}: {1} needs the employee, so it cannot be required for creating the employee			Строка № {0}: задаче «{1}» уже нужна карточка сотрудника, поэтому её нельзя требовать до создания карточки.
+hrms/hr/doctype/employee_onboarding_template/employee_onboarding_template.json	fields/company/label	visible_metadata	Company	Employee Onboarding Template		Организация
+hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json	fields/company/label	visible_metadata	Company	Employee Performance Feedback		Организация
+hrms/hr/doctype/employee_promotion/employee_promotion.json	fields/company/label	visible_metadata	Company	Employee Promotion		Организация
+hrms/hr/doctype/employee_separation/employee_separation.json	fields/company/label	visible_metadata	Company	Employee Separation		Организация
+hrms/hr/doctype/employee_separation_template/employee_separation_template.json	fields/company/label	visible_metadata	Company	Employee Separation Template		Организация
+hrms/hr/doctype/employee_transfer/employee_transfer.json	fields/company/label	visible_metadata	Company	Employee Transfer		Организация
+hrms/hr/doctype/exit_interview/exit_interview.json	fields/company/label	visible_metadata	Company	Exit Interview		Организация
+hrms/hr/doctype/expense_claim/expense_claim.json	fields/company/label	visible_metadata	Company	Expense Claim		Организация
+hrms/hr/doctype/expense_claim_account/expense_claim_account.json	fields/company/label	visible_metadata	Company	Expense Claim Account		Организация
+hrms/hr/doctype/full_and_final_statement/full_and_final_statement.json	fields/company/label	visible_metadata	Company	Full and Final Statement		Организация
+hrms/hr/doctype/goal/goal.json	fields/company/label	visible_metadata	Company	Goal		Организация
+hrms/hr/doctype/goal/goal_tree.js	line:10	code_candidate	Company			Организация
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json	fields/applicable_for/option	visible_metadata	Company	Holiday List Assignment		Организация
+hrms/hr/doctype/job_offer/job_offer.json	fields/company/label	visible_metadata	Company	Job Offer		Организация
+hrms/hr/doctype/job_opening/job_opening.json	fields/company/label	visible_metadata	Company	Job Opening		Организация
+hrms/hr/doctype/job_requisition/job_requisition.json	fields/company/label	visible_metadata	Company	Job Requisition		Организация
+hrms/hr/doctype/leave_adjustment/leave_adjustment.json	fields/company/label	visible_metadata	Company	Leave Adjustment		Организация
+hrms/hr/doctype/leave_allocation/leave_allocation.json	fields/company/label	visible_metadata	Company	Leave Allocation		Организация
+hrms/hr/doctype/leave_application/leave_application.json	fields/company/label	visible_metadata	Company	Leave Application		Организация
+hrms/hr/doctype/leave_block_list/leave_block_list.json	fields/company/label	visible_metadata	Company	Leave Block List		Организация
+hrms/hr/doctype/leave_control_panel/leave_control_panel.js	line:164	code_candidate	Company			Организация
+hrms/hr/doctype/leave_control_panel/leave_control_panel.json	fields/company/label	visible_metadata	Company	Leave Control Panel		Организация
+hrms/hr/doctype/leave_encashment/leave_encashment.json	fields/company/label	visible_metadata	Company	Leave Encashment		Организация
+hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json	fields/company/label	visible_metadata	Company	Leave Ledger Entry		Организация
+hrms/hr/doctype/leave_period/leave_period.json	fields/company/label	visible_metadata	Company	Leave Period		Организация
+hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json	fields/company/label	visible_metadata	Company	Leave Policy Assignment		Организация
+hrms/hr/doctype/overtime_slip/overtime_slip.json	fields/company/label	visible_metadata	Company	Overtime Slip		Организация
+hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json	fields/company/label	visible_metadata	Company	Shift Assignment Tool		Организация
+hrms/hr/doctype/shift_request/shift_request.json	fields/company/label	visible_metadata	Company	Shift Request		Организация
+hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json	fields/company/label	visible_metadata	Company	Shift Schedule Assignment		Организация
+hrms/hr/doctype/staffing_plan/staffing_plan.json	fields/company/label	visible_metadata	Company	Staffing Plan		Организация
+hrms/hr/doctype/training_event/training_event.json	fields/company/label	visible_metadata	Company	Training Event		Организация
+hrms/hr/doctype/training_program/training_program.json	fields/company/label	visible_metadata	Company	Training Program		Организация
+hrms/hr/doctype/travel_request/travel_request.json	fields/company/label	visible_metadata	Company	Travel Request		Организация
+hrms/hr/report/appraisal_overview/appraisal_overview.js	line:9	code_candidate	Company			Организация
+hrms/hr/report/employee_advance_summary/employee_advance_summary.js	line:36	code_candidate	Company			Организация
+hrms/hr/report/employee_advance_summary/employee_advance_summary.py	line:174	code_candidate	Company			Организация
+hrms/hr/report/employee_analytics/employee_analytics.js	line:9	code_candidate	Company			Организация
+hrms/hr/report/employee_analytics/employee_analytics.py	line:15	code_candidate	Company			Организация
+hrms/hr/report/employee_analytics/employee_analytics.py	line:34	code_candidate	Company			Организация
+hrms/hr/report/employee_birthday/employee_birthday.js	line:28	code_candidate	Company			Организация
+hrms/hr/report/employee_birthday/employee_birthday.py	line:14	code_candidate	Company			Организация
+hrms/hr/report/employee_birthday/employee_birthday.py	line:30	code_candidate	Company			Организация
+hrms/hr/report/employee_exits/employee_exits.js	line:21	code_candidate	Company			Организация
+hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js	line:9	code_candidate	Company			Организация
+hrms/hr/report/employee_leave_balance/employee_leave_balance.js	line:19	code_candidate	Company			Организация
+hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js	line:16	code_candidate	Company			Организация
+hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js	line:34	code_candidate	Company			Организация
+hrms/hr/report/leave_ledger/leave_ledger.js	line:53	code_candidate	Company			Организация
+hrms/hr/report/leave_ledger/leave_ledger.py	line:103	code_candidate	Company			Организация
+hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js	line:101	code_candidate	Company			Организация
+hrms/hr/report/project_profitability/project_profitability.js	line:9	code_candidate	Company			Организация
+hrms/hr/report/recruitment_analytics/recruitment_analytics.js	line:9	code_candidate	Company			Организация
+hrms/hr/report/shift_attendance/shift_attendance.js	line:54	code_candidate	Company			Организация
+hrms/hr/report/shift_attendance/shift_attendance.py	line:107	code_candidate	Company			Организация
+hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js	line:8	code_candidate	Company			Организация
+hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py	line:53	code_candidate	Company			Организация
+hrms/hr_setup/sidebar/hr_setup/hr_setup.json	items/5/label	visible_metadata	Company			Организация
+hrms/payroll/doctype/additional_salary/additional_salary.json	fields/company/label	visible_metadata	Company	Additional Salary		Организация
+hrms/payroll/doctype/arrear/arrear.json	fields/company/label	visible_metadata	Company	Arrear		Организация
+hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json	fields/company/label	visible_metadata	Company	Bulk Salary Structure Assignment		Организация
+hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json	fields/company/label	visible_metadata	Company	Employee Benefit Application		Организация
+hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json	fields/company/label	visible_metadata	Company	Employee Benefit Claim		Организация
+hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json	fields/company/label	visible_metadata	Company	Employee Benefit Ledger		Организация
+hrms/payroll/doctype/employee_incentive/employee_incentive.json	fields/company/label	visible_metadata	Company	Employee Incentive		Организация
+hrms/payroll/doctype/employee_other_income/employee_other_income.json	fields/company/label	visible_metadata	Company	Employee Other Income		Организация
+hrms/payroll/doctype/employee_tax_exemption_declaration/employee_tax_exemption_declaration.json	fields/company/label	visible_metadata	Company	Employee Tax Exemption Declaration		Организация
+hrms/payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json	fields/company/label	visible_metadata	Company	Employee Tax Exemption Proof Submission		Организация
+hrms/payroll/doctype/gratuity/gratuity.json	fields/company/label	visible_metadata	Company	Gratuity		Организация
+hrms/payroll/doctype/income_tax_slab/income_tax_slab.json	fields/company/label	visible_metadata	Company	Income Tax Slab		Организация
+hrms/payroll/doctype/payroll_correction/payroll_correction.json	fields/company/label	visible_metadata	Company	Payroll Correction		Организация
+hrms/payroll/doctype/payroll_entry/payroll_entry.json	fields/company/label	visible_metadata	Company	Payroll Entry		Организация
+hrms/payroll/doctype/payroll_period/payroll_period.json	fields/company/label	visible_metadata	Company	Payroll Period		Организация
+hrms/payroll/doctype/retention_bonus/retention_bonus.json	fields/company/label	visible_metadata	Company	Retention Bonus		Организация
+hrms/payroll/doctype/salary_component_account/salary_component_account.json	fields/company/label	visible_metadata	Company	Salary Component Account		Организация
+hrms/payroll/doctype/salary_slip/salary_slip.json	fields/company/label	visible_metadata	Company	Salary Slip		Организация
+hrms/payroll/doctype/salary_structure/salary_structure.json	fields/company/label	visible_metadata	Company	Salary Structure		Организация
+hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json	fields/company/label	visible_metadata	Company	Salary Structure Assignment		Организация
+hrms/payroll/doctype/salary_withholding/salary_withholding.json	fields/company/label	visible_metadata	Company	Salary Withholding		Организация
+hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.js	line:8	code_candidate	Company			Организация
+hrms/payroll/report/bank_remittance/bank_remittance.js	line:9	code_candidate	Company			Организация
+hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js	line:8	code_candidate	Company			Организация
+hrms/payroll/report/income_tax_computation/income_tax_computation.js	line:9	code_candidate	Company			Организация
+hrms/payroll/report/salary_register/salary_register.js	line:46	code_candidate	Company			Организация
+hrms/payroll/report/salary_register/salary_register.py	line:210	code_candidate	Company			Организация
+hrms/public/js/erpnext/employee_overview.js	line:231	code_candidate	Salary slips, attendance, leaves and expense claims for this employee will show up here.			Здесь появятся расчётные листки, посещаемость, отпуска и заявления на возмещение расходов этого сотрудника.
+hrms/public/js/erpnext/employee_overview.js	line:241	code_candidate	Could not load the overview			Не удалось загрузить обзор.
+hrms/public/js/erpnext/employee_overview.js	line:242	code_candidate	Something went wrong while loading this employee's activity.			Не удалось загрузить сведения о работе сотрудника.
+hrms/public/js/erpnext/employee_overview.js	line:300	code_candidate	Could not load overview			Не удалось загрузить обзор.
+hrms/public/js/erpnext/employee_overview.js	line:316	code_candidate	Could not load salary slips			Не удалось загрузить расчётные листки.
+hrms/public/js/erpnext/employee_overview.js	line:327	code_candidate	No salary slips in this period			За этот период нет расчётных листков.
+hrms/public/js/erpnext/employee_overview.js	line:335	code_candidate	{0} deducted			Удержано: {0}
+hrms/public/js/erpnext/employee_overview.js	line:337	code_candidate	No salary slips in this period			За этот период нет расчётных листков.
+hrms/public/js/erpnext/employee_overview.js	line:346	code_candidate	Could not load attendance			Не удалось загрузить посещаемость.
+hrms/public/js/erpnext/employee_overview.js	line:357	code_candidate	{0} absent			Отсутствие: {0}
+hrms/public/js/erpnext/employee_overview.js	line:358	code_candidate	{0} on leave			Отпуск: {0}
+hrms/public/js/erpnext/employee_overview.js	line:361	code_candidate	{0} worked			Отработано: {0}
+hrms/public/js/erpnext/employee_overview.js	line:369	code_candidate	Could not load leave balances			Не удалось загрузить остатки отпусков.
+hrms/public/js/erpnext/employee_overview.js	line:377	code_candidate	{0} pending approval			Ожидают согласования: {0}
+hrms/public/js/erpnext/employee_overview.js	line:378	code_candidate	Across {0} leave types			Типов отпусков: {0}
+hrms/public/js/erpnext/employee_overview.js	line:398	code_candidate	Monthly Pay			Оплата за месяц
+hrms/public/js/erpnext/employee_overview.js	line:399	code_candidate	Gross and net pay from submitted salary slips			Начислено и к выплате по проведённым расчётным листкам
+hrms/public/js/erpnext/employee_overview.js	line:402	code_candidate	Could not load salary slips			Не удалось загрузить расчётные листки.
+hrms/public/js/erpnext/employee_overview.js	line:404	code_candidate	No salary slips in this period			За этот период нет расчётных листков.
+hrms/public/js/erpnext/employee_overview.js	line:436	code_candidate	Avg net pay {0} a month			Средняя сумма на руки в месяц: {0}
+hrms/public/js/erpnext/employee_overview.js	line:457	code_candidate	Marked attendance in this period			Отметки посещаемости за период
+hrms/public/js/erpnext/employee_overview.js	line:462	code_candidate	Could not load attendance			Не удалось загрузить посещаемость.
+hrms/public/js/erpnext/employee_overview.js	line:465	code_candidate	No attendance marked in this period			За этот период нет отметок посещаемости.
+hrms/public/js/erpnext/employee_overview.js	line:5	code_candidate	1 salary slip			1 расчётный листок
+hrms/public/js/erpnext/employee_overview.js	line:5	code_candidate	{0} salary slips			Расчётных листков: {0}
+hrms/public/js/erpnext/employee_overview.js	line:506	code_candidate	Days left in the current allocation			Остаток дней по текущему начислению
+hrms/public/js/erpnext/employee_overview.js	line:509	code_candidate	Could not load leave balances			Не удалось загрузить остатки отпусков.
+hrms/public/js/erpnext/employee_overview.js	line:512	code_candidate	No leave allocated			Отпуск не начислен.
+hrms/public/js/erpnext/employee_overview.js	line:536	code_candidate	{0} taken			Использовано: {0}
+hrms/public/js/erpnext/employee_overview.js	line:537	code_candidate	{0} pending approval			Ожидают согласования: {0}
+hrms/public/js/erpnext/employee_overview.js	line:555	code_candidate	Pending Items			Незавершённые задачи
+hrms/public/js/erpnext/employee_overview.js	line:562	code_candidate	Could not load pending items			Не удалось загрузить незавершённые задачи.
+hrms/public/js/erpnext/employee_overview.js	line:581	code_candidate	Leave Requests			Заявления на отпуск
+hrms/public/js/erpnext/employee_overview.js	line:585	code_candidate	{0} already started			Уже начаты: {0}
+hrms/public/js/erpnext/employee_overview.js	line:588	code_candidate	Nothing awaiting approval			Ничего не ожидает согласования.
+hrms/public/js/erpnext/employee_overview.js	line:594	code_candidate	Claims Awaiting Approval			Заявления на расходы, ожидающие согласования
+hrms/public/js/erpnext/employee_overview.js	line:598	code_candidate	Nothing awaiting approval			Ничего не ожидает согласования.
+hrms/public/js/erpnext/employee_overview.js	line:6	code_candidate	1 request			1 заявление
+hrms/public/js/erpnext/employee_overview.js	line:6	code_candidate	{0} requests			Заявлений: {0}
+hrms/public/js/erpnext/employee_overview.js	line:602	code_candidate	Claims to Reimburse			Расходы к возмещению
+hrms/public/js/erpnext/employee_overview.js	line:605	code_candidate	approved, not paid			согласованы, но ещё не выплачены
+hrms/public/js/erpnext/employee_overview.js	line:606	code_candidate	Nothing to reimburse			Нет расходов к возмещению.
+hrms/public/js/erpnext/employee_overview.js	line:615	code_candidate	Advances to Settle			Авансы к закрытию
+hrms/public/js/erpnext/employee_overview.js	line:621	code_candidate	{0} yet to be paid			Ещё к выплате: {0}
+hrms/public/js/erpnext/employee_overview.js	line:625	code_candidate	Nothing outstanding			Нет незакрытых сумм.
+hrms/public/js/erpnext/employee_overview.js	line:668	code_candidate	All Document Types			Все типы документов
+hrms/public/js/erpnext/employee_overview.js	line:675	code_candidate	All Document Types			Все типы документов
+hrms/public/js/erpnext/employee_overview.js	line:7	code_candidate	1 claim			1 заявление на возмещение
+hrms/public/js/erpnext/employee_overview.js	line:7	code_candidate	{0} claims			Заявлений на возмещение: {0}
+hrms/public/js/erpnext/employee_overview.js	line:8	code_candidate	1 advance			1 аванс
+hrms/public/js/erpnext/employee_overview.js	line:8	code_candidate	{0} advances			Авансов: {0}
+hrms/public/js/salary_slip_deductions_report_filters.js	line:7	code_candidate	Company			Организация
+hrms/public/js/utils/employee_quick_entry.js	line:10	code_candidate	Contact and login			Контакты и доступ
+hrms/public/js/utils/employee_quick_entry.js	line:107	code_candidate	Just the basics to create the record. Add the rest now or later.			Заполните необходимые данные. Остальное можно добавить сейчас или позже.
+hrms/public/js/utils/employee_quick_entry.js	line:113	code_candidate	Add more now			Добавить сведения сейчас
+hrms/public/js/utils/employee_quick_entry.js	line:14	code_candidate	Reports to and branch			Руководитель и филиал
+hrms/public/js/utils/employee_quick_entry.js	line:18	code_candidate	Salary and bank			Оплата и банковские реквизиты
+hrms/public/js/utils/employee_quick_entry.js	line:29	code_candidate	Emergency contact			Контакт на случай экстренной ситуации
+hrms/public/js/utils/employee_quick_entry.js	line:36	code_candidate	Give them a login to the employee portal			Создать сотруднику учётную запись на портале
+hrms/workspace_sidebar/hr_setup.json	items/5/label	visible_metadata	Company			Организация

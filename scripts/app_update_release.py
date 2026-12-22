@@ -7,7 +7,23 @@ import subprocess
 from app_release_guard import REPO, approval, read_payloads, require
 
 REPO_URL = f"https://github.com/{REPO}"
-PINNED = "37a6868511683ec138ce390953653d381dff3772"
+# An explicit historical tag uses its immutable activation commit, never a
+# mutable main manifest. The same exact source/wheel pair identifies a prior
+# manual installation when there is no completed updater receipt.
+HISTORICAL = {
+    "0.1.0.dev2": {
+        "tag": "app-v0.1.0-dev.2", "activation": "37a6868511683ec138ce390953653d381dff3772",
+        "source": "84c93dd4b2f06a7da1904b062c5138862ce4f0b9",
+        "wheel": "5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b",
+        "sums": "631186e94fbd2ab0fd3234b5e2220602e921fd16ca5c2bd386c44330cf57fcdc",
+    },
+    "0.1.0.dev3": {
+        "tag": "app-v0.1.0-dev.3", "activation": "08e465b1473556cf829a4211e90fdf51ea3f3965",
+        "source": "3a3221caf5ec2ee700d2ec531ac51c7524c98402",
+        "wheel": "b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728",
+        "sums": "0a6390f44762fa82eda545755fdee8d62ad38c9884543f05084b1c316d8d6660",
+    },
+}
 MANIFEST = "deploy/app-only/release-approved.json"
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_FILES = ("scripts/build_app_overlay.sh", "scripts/build_app_package.py",
@@ -27,14 +43,14 @@ def select(work, pin=None):
     git("init", "-q")
     # The default reads the approved app-only channel. A missing, withdrawn or
     # not-yet-published release stops here; GitHub /latest includes full images.
-    head = PINNED if pin == "app-v0.1.0-dev.2" else "refs/heads/main"
+    head = next((r["activation"] for r in HISTORICAL.values() if r["tag"] == pin), "refs/heads/main")
     git("fetch", "-q", "--no-tags", "--depth=1", REPO_URL + ".git", head)
     a = approval(json.loads(git("show", "FETCH_HEAD:" + MANIFEST)))
     require(pin in (None, a["tag"]), "Requested tag is not the selected approved app-only release")
-    if a["version"] == "0.1.0.dev2":
-        require(a["source_revision"] == "84c93dd4b2f06a7da1904b062c5138862ce4f0b9" and
-                a["files"]["SHA256SUMS"] == "631186e94fbd2ab0fd3234b5e2220602e921fd16ca5c2bd386c44330cf57fcdc",
-                "Current dev2 pin differs")
+    if h := HISTORICAL.get(a["version"]):
+        wheel = f"otkrytie-{a['version']}-py3-none-any.whl"
+        require((a["tag"], a["source_revision"], a["files"][wheel], a["files"]["SHA256SUMS"]) ==
+                (h["tag"], h["source"], h["wheel"], h["sums"]), "Historical preview pin differs")
     git("fetch", "-q", "--no-tags", "--depth=1", REPO_URL + ".git", "refs/tags/" + a["tag"])
     require(git("rev-parse", "FETCH_HEAD") == a["source_revision"], "Public tag no longer pins the approved commit")
     # Only materialize the reviewed helpers, not arbitrary additional modules
