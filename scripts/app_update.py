@@ -117,10 +117,25 @@ class Stack:
             row = live(cid)
             label = row["Config"]["Labels"]
             name = label["com.docker.compose.service"]
+            require(row["State"]["Status"] == "running", "Paused/restarting or unstable service: " + name)
             require(name not in rows and label.get("com.docker.compose.oneoff", "").lower() != "true" and
                     name in (*APPS, *INFRA, "cron"), "Unknown/duplicate running service or concurrent one-off: " + name)
             rows[name] = row
         return rows
+
+    def inactive(self, running, volume):
+        # A manually stopped restart:always container can revive after dockerd
+        # restarts, including midway through a migration. Never modify a
+        # deliberately stopped service; reject an unsafe setup before downtime.
+        seen = {row["Id"] for row in running.values()}
+        ids = set()
+        for f in ("label=com.docker.compose.project=" + self.project, "volume=" + volume):
+            ids.update(docker("ps", "-a", "-q", "--no-trunc", "--filter", f).split())
+        for cid in sorted(ids - seen):
+            row = live(cid)
+            require(row["State"]["Status"] in ("exited","created") and
+                    row["HostConfig"]["RestartPolicy"]["Name"] in ("","no","on-failure","unless-stopped"),
+                    "Inactive container can restart during migration or is unstable: " + row["Name"])
 
     def bench(self, *args):
         return self.dc("exec", "-T", "backend", "bench", "--site", self.site, *args)
@@ -151,6 +166,7 @@ class Stack:
         require(len(vols) == 1 and vols[0]["Type"] == "volume", "Expected an existing named sites volume")
         consumers = docker("ps", "-q", "--no-trunc", "--filter", "volume=" + vols[0]["Name"]).split()
         require(set(consumers) <= {r["Id"] for r in rows.values()}, "Other containers use the site volume")
+        self.inactive(rows, vols[0]["Name"])
         sites = self.dc("exec", "-T", "backend", "env/bin/python", "-c",
                         'import json,pathlib;print(json.dumps(sorted(x.parent.name for x in pathlib.Path("sites").glob("*/site_config.json"))))')
         require(json.loads(sites) == [self.site], "Only one exact existing site per bench is supported")
@@ -192,6 +208,18 @@ class Stack:
                 ext["image"] = tag
         require(new == expected, "Rendered Compose change goes beyond the app image; refusing")
         return data, proposed
+
+
+def verify_candidate(new, base, release, wheel_hash):
+    labels = new["Config"]["Labels"]
+    require(labels.get(PREFIX + "base-image-id") == base["Id"], "Candidate base-image label differs")
+    require(labels.get(PREFIX + "wheel-sha256") == wheel_hash, "Candidate wheel checksum label differs")
+    require(labels.get("org.opencontainers.image.revision") == release["source_revision"], "Candidate source commit label differs")
+    original, layers = base["RootFS"]["Layers"], new["RootFS"]["Layers"]
+    # Match the builder's existing verify_app_overlay contract. WORKDIR and
+    # RUN can legitimately produce more than one appended filesystem layer.
+    require(original and len(layers) > len(original) and layers[:len(original)] == original,
+            "Candidate did not preserve the entire original filesystem layer chain")
 
 
 def retain(image_id, name):
@@ -275,10 +303,7 @@ def transact(s, versions, state, a, src, dist, plan):
     if not docker("image", "ls", "-q", "--filter", "reference=" + tag):
         subprocess.run(["bash", src/"scripts/build_app_overlay.sh", base, dist/wheel, h, tag], check=True)
     new = image(tag)
-    nl = new["Config"]["Labels"]
-    require(nl.get(PREFIX + "base-image-id") == base and nl.get(PREFIX + "wheel-sha256") == h and
-            nl.get("org.opencontainers.image.revision") == a["source_revision"] and
-            new["RootFS"]["Layers"][:-1] == image(base)["RootFS"]["Layers"], "Candidate label/layer mismatch")
+    verify_candidate(new, image(base), a, h)
     image_id = new["Id"]
     retained = "otkrytie-rollback:sha-" + old[7:]
     retain(old, retained)

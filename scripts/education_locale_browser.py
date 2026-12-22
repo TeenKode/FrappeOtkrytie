@@ -137,3 +137,48 @@ def verify_native_education(page, language):
     assert page.evaluate("() => __('Leave', null, 'Employee')") == term("Leave", "Отпуск")
     print(f"{language}: native bulk enrollment, group creation, attendance tool and attendance status labels OK.",
           flush=True)
+
+
+    def checked_program_link(doctype, fetch_from=None):
+        # On both stock forms this is populated from the group and hidden
+        # while empty. Check the exact native lookup without unhiding,
+        # synthesizing record values or changing the raw metadata.
+        program = page.evaluate("""() => {
+            const df = cur_frm.fields_dict.program.df;
+            return [__(df.label, null, df.parent), df.parent, df.options, Boolean(df.read_only)];
+        }""")
+        assert program == [term("Program", "Образовательная программа"), doctype, "Program", True]
+        if fetch_from:
+            assert page.evaluate("() => cur_frm.fields_dict.program.df.fetch_from") == fetch_from
+
+    open_single("Course Scheduling Tool")
+    checked_program_link("Course Scheduling Tool")
+    label("course_start_date", "Course Start Date", "Дата начала курса")
+    label("course_end_date", "Course End Date", "Дата окончания курса")
+    label("from_time", "From Time", "Время начала")
+    label("to_time", "To Time", "Время окончания")
+    label("instructor", "Instructor", "Преподаватель")
+    label("room", "Room", "Кабинет")
+    expect(page.locator(".page-container:visible .primary-action").filter(
+        has_text=term("Schedule Course", "Запланировать занятия")).first).to_be_visible()
+    days = page.locator(".page-container:visible .days-editor")
+    monday = days.get_by_role("checkbox", name=term("Monday", "Понедельник"), exact=True)
+    expect(monday).to_be_visible()
+    monday.check()
+    page.wait_for_function("() => cur_frm.days.get_checked_options().includes('Monday')")
+    label("class_schedule_color", "Class Schedule Color", "Цвет занятия")
+    schedule_colors = (("teal", "зелёно-бирюзовый"), ("violet", "сине-фиолетовый"), ("amber", "янтарный"))
+    select("class_schedule_color", schedule_colors).select_option("amber")
+    page.wait_for_function("() => cur_frm.doc.class_schedule_color === 'amber'")
+
+    new_form("Course Schedule")
+    label("schedule_date", "Schedule Date", "Дата занятия")
+    label("instructor", "Instructor", "Преподаватель")
+    label("room", "Room", "Кабинет")
+    checked_program_link("Course Schedule", "student_group.program")
+    select("class_schedule_color", schedule_colors)
+    assert page.evaluate("() => cur_frm.fields_dict.room.df.options") == "Room"
+    assert page.evaluate("() => cur_frm.fields_dict.instructor.df.options") == "Instructor"
+    assert page.evaluate("() => __('Room', null, 'Employee')") == "Room"
+    print(f"{language}: stock course scheduling tool and event form render; weekday, color and Link IDs unchanged.",
+          flush=True)

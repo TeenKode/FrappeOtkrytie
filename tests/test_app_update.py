@@ -91,3 +91,27 @@ class UpdateTests(unittest.TestCase):
                 return result
             with patch.object(s,"config",side_effect=changed_extension),self.assertRaisesRegex(ValueError,"beyond"):
                 s.retag_override("local:old","local:new")
+
+    def test_stopped_always_would_revive_old_image_after_power_loss(self):
+        stack=cli.Stack({"files":["/unused"],"site":"fixture.localhost","project":"guard"})
+        row={"Name":"old-queue","State":{"Status":"exited"},"HostConfig":{"RestartPolicy":{"Name":"always"}}}
+        with patch.object(cli,"docker",return_value="working stopped"),patch.object(cli,"live",return_value=row):
+            with self.assertRaisesRegex(ValueError,"restart during migration"):
+                stack.inactive({"backend":{"Id":"working"}},"sites")
+            row["HostConfig"]["RestartPolicy"]["Name"]="unless-stopped"
+            stack.inactive({"backend":{"Id":"working"}},"sites")
+
+    def test_verified_original_prefix_and_exact_image_provenance(self):
+        base={"Id":"sha256:"+"b"*64,"RootFS":{"Layers":["a","b"]}}
+        rev="c"*40; wheel="d"*64
+        labels={cli.PREFIX+"base-image-id":base["Id"],cli.PREFIX+"wheel-sha256":wheel,
+                "org.opencontainers.image.revision":rev}
+        output={"RootFS":{"Layers":["a","b","workdir","installed-wheel"]},"Config":{"Labels":labels}}
+        release={"source_revision":rev}
+        cli.verify_candidate(output,base,release,wheel)
+        for layers in (["a","b"],["a","wrong","workdir","installed-wheel"]):
+            with self.assertRaisesRegex(ValueError,"layer chain"):
+                cli.verify_candidate(dict(output,RootFS={"Layers":layers}),base,release,wheel)
+        for k in labels:
+            with self.subTest(k=k),self.assertRaisesRegex(ValueError,"label differs"):
+                cli.verify_candidate(dict(output,Config={"Labels":dict(labels,**{k:"wrong"})}),base,release,wheel)

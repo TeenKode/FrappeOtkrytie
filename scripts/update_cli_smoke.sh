@@ -26,7 +26,9 @@ services:
     environment:
       FRAPPE_SITE_NAME_HEADER: $site
   websocket: *app
-  queue-long: *app
+  queue-long:
+    <<: *app
+    restart: unless-stopped
   queue-short: *app
   scheduler: *app
   cron:
@@ -44,8 +46,10 @@ touch "$w/empty.env"
 c=(docker compose --env-file "$w/empty.env" -p "$project")
 for f in "${files[@]}"; do c+=(-f "$f"); done
 c+=(-f "$w/app.override.yml")
-"${c[@]}" up -d --no-deps --force-recreate backend frontend websocket queue-short scheduler cron
+"${c[@]}" up -d --no-deps --force-recreate backend frontend websocket queue-short queue-long scheduler cron
 "${c[@]}" stop queue-long  # deliberately remains off
+old_queue=$("${c[@]}" ps -a -q queue-long)
+test -n "$old_queue"
 "${c[@]}" exec -T backend bench --site "$site" set-maintenance-mode off
 before=$("${c[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scripts/upgrade_fixture.py" | sed -n 's/^OTKRYTIE_FIXTURE //p')
 test -n "$before"
@@ -64,6 +68,7 @@ ids=$("${c[@]}" ps -q)
 test "$ids" = "$("${c[@]}" ps -q)"
 test "$infra" = "$("${c[@]}" ps -q db redis-cache redis-queue)"
 test -z "$("${c[@]}" ps --status running -q queue-long)"
+test "$old_queue" = "$("${c[@]}" ps -a -q queue-long)"
 test -n "$("${c[@]}" ps --status running -q cron)"
 after=$("${c[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scripts/upgrade_fixture.py" | sed -n 's/^OTKRYTIE_FIXTURE //p')
 test "$before" = "$after"
