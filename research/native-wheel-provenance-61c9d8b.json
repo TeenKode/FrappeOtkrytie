@@ -1,0 +1,420 @@
+{
+  "identity": {
+    "image_config_id": "sha256:2828d9918f3e3841e588ef46bc9a08e0749e32fa97e127bb933d06176928c5c5",
+    "revision": "61c9d8b65e8f0960f2854c1258757bdbff55ce29"
+  },
+  "scope": "exact native Python-wheel identity and notices only, not release clearance",
+  "ci_audit_run": 50927219373,
+  "ci_audit_artifact": 17491883673,
+  "native_member_hash_matches": 148,
+  "wheels": [
+    {
+      "package": "plutoprint",
+      "version": "0.23.0",
+      "declared": "MIT License\n         \n         Copyright (c) 2024-2026 Samuel Ugochukwu <sammycageagle@gmail.com>\n         \n         Permission is hereby granted, free of charge, to any person obtaining a copy\n         of this software and associated documentation files (the \"Software\"), to deal\n         in the Software without restriction, including without limitation the rights\n         to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n         copies of the Software, and to permit persons to whom the Software is\n         furnished to do so, subject to the following conditions:\n         \n         The above copyright notice and this permission notice shall be included in all\n         copies or substantial portions of the Software.\n         \n         THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n         IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n         FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n         AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n         LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n         OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n         SOFTWARE.\n         ",
+      "metadata": "https://pypi.org/pypi/plutoprint/0.23.0/json",
+      "wheel": "plutoprint-0.23.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "a1af93ac49e266667199e4847049351ea8d72c4e27ea54896a319cf5ca9be279",
+      "url": "https://files.pythonhosted.org/packages/ec/f2/9513b56be61c813889c3b1418f40dae356abf91ab9fc6459ec3c85a2bf16/plutoprint-0.23.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "matched": 32,
+      "native_members": [
+        "plutoprint.libs/libbrotlicommon-3fddcffd.so.1.0.6",
+        "plutoprint.libs/libbrotlidec-0a7ba021.so.1.0.6",
+        "plutoprint.libs/libbz2-a1e77c99.so.1.0.6",
+        "plutoprint.libs/libcom_err-730ca923.so.2.1",
+        "plutoprint.libs/libcrypt-52aca757.so.1.1.0",
+        "plutoprint.libs/libcrypto-a324fe28.so.1.1.1k",
+        "plutoprint.libs/libcurl-f8def1d0.so.4.5.0",
+        "plutoprint.libs/libgssapi_krb5-abc338f9.so.2.2",
+        "plutoprint.libs/libicudata-05640f77.so.60.3",
+        "plutoprint.libs/libicuuc-14201aad.so.60.3",
+        "plutoprint.libs/libidn2-2f4a5893.so.0.3.6",
+        "plutoprint.libs/libk5crypto-b242bd1e.so.3.1",
+        "plutoprint.libs/libkeyutils-2777d33d.so.1.6",
+        "plutoprint.libs/libkrb5-d4b313c5.so.3.3",
+        "plutoprint.libs/libkrb5support-7177f7df.so.0.1",
+        "plutoprint.libs/liblber-2-d20824ef.4.so.2.10.9",
+        "plutoprint.libs/libldap-2-cea2a960.4.so.2.10.9",
+        "plutoprint.libs/libnghttp2-496f4526.so.14.17.0",
+        "plutoprint.libs/libpcre2-8-774ca48a.so.0.7.1",
+        "plutoprint.libs/libpixman-1-ed047551.so.0.43.4",
+        "plutoprint.libs/libplutobook-ce7b5c3b.so.0.20.0",
+        "plutoprint.libs/libpng16-f53f9930.so.16.55.0",
+        "plutoprint.libs/libpsl-99becdd3.so.5.3.1",
+        "plutoprint.libs/libsasl2-7de4d792.so.3.0.0",
+        "plutoprint.libs/libselinux-81bdf592.so.1",
+        "plutoprint.libs/libsharpyuv-cd045984.so.0.1.2",
+        "plutoprint.libs/libssh-18f1919a.so.4.8.7",
+        "plutoprint.libs/libssl-8248cfc9.so.1.1.1k",
+        "plutoprint.libs/libturbojpeg-9011d08c.so.0.4.0",
+        "plutoprint.libs/libunistring-05abdd40.so.2.1.0",
+        "plutoprint.libs/libwebp-9e58d7a0.so.7.2.0",
+        "plutoprint/_plutoprint.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "attribution_members": [
+        {
+          "path": "plutoprint-0.23.0.dist-info/LICENSE",
+          "sha256": "adf3e82451451ab360fa68a1cad4913dfd3da70ee2fe8a86a6a1dabc2147f305",
+          "size": 1104
+        }
+      ],
+      "limits": "Matching compiled member bytes identifies the released wheel, not corresponding third-party relink source."
+    },
+    {
+      "package": "psycopg2-binary",
+      "version": "2.9.13",
+      "declared": "LGPL with exceptions",
+      "metadata": "https://pypi.org/pypi/psycopg2-binary/2.9.13/json",
+      "wheel": "psycopg2_binary-2.9.13-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "wheel_sha256": "190c18b97d9ef72f2e88c451b6588af90d6bd7bf54cb94b963280dc86a2c7076",
+      "url": "https://files.pythonhosted.org/packages/91/ad/7f52f92cc65c23778daff7eec4ee2099236694a0a4723a5f180d0708b607/psycopg2_binary-2.9.13-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "matched": 16,
+      "native_members": [
+        "psycopg2/_psycopg.cpython-314-x86_64-linux-gnu.so",
+        "psycopg2_binary.libs/libcom_err-2abe824b.so.2.1",
+        "psycopg2_binary.libs/libcrypt-bc2db45e.so.1",
+        "psycopg2_binary.libs/libcrypto-fb8d5b21.so.3",
+        "psycopg2_binary.libs/libgssapi_krb5-497db0c6.so.2.2",
+        "psycopg2_binary.libs/libk5crypto-b1f99d5c.so.3.1",
+        "psycopg2_binary.libs/libkeyutils-dfe70bd6.so.1.5",
+        "psycopg2_binary.libs/libkrb5-fcafa220.so.3.3",
+        "psycopg2_binary.libs/libkrb5support-d0bcff84.so.0.1",
+        "psycopg2_binary.libs/liblber-2f335fb0.so.2.0.200",
+        "psycopg2_binary.libs/libldap-d3931cbf.so.2.0.200",
+        "psycopg2_binary.libs/libpcre-9513aab5.so.1.2.0",
+        "psycopg2_binary.libs/libpq-a17e3caa.so.5.17",
+        "psycopg2_binary.libs/libsasl2-84219a89.so.3.0.0",
+        "psycopg2_binary.libs/libselinux-0922c95c.so.1",
+        "psycopg2_binary.libs/libssl-8bd944e8.so.3"
+      ],
+      "attribution_members": [
+        {
+          "path": "psycopg2_binary-2.9.13.dist-info/licenses/LICENSE",
+          "sha256": "9614b85dfc9a72c5b2ca33144c1d7e1ed3b1c297459d9fb28a6a5762c2e8d71b",
+          "size": 2238
+        }
+      ],
+      "limits": "Matching compiled member bytes identifies the released wheel, not corresponding third-party relink source."
+    },
+    {
+      "package": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "declared": "Apache 2.0",
+      "metadata": "https://pypi.org/pypi/opencv-python-headless/5.1.0.95/json",
+      "wheel": "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "7d387d4a64abe0c737440d38b5a90822f9bbcc10c8ce06a35904d6ecf7a2fb30",
+      "url": "https://files.pythonhosted.org/packages/c2/be/cdf44e32b580af6c0e8f237665c538e6a5a37872f865e92e08fb854d5fd9/opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl",
+      "matched": 14,
+      "native_members": [
+        "cv2/cv2.abi3.so",
+        "opencv_python_headless.libs/libaom-1d585c11.so.3.15.3",
+        "opencv_python_headless.libs/libavcodec-e863e0e1.so.63.1.102",
+        "opencv_python_headless.libs/libavformat-8812387e.so.63.1.102",
+        "opencv_python_headless.libs/libavif-24bb8032.so.16.4.2",
+        "opencv_python_headless.libs/libavutil-9a3cc128.so.61.1.102",
+        "opencv_python_headless.libs/libdav1d-38d127d7.so.7.0.0",
+        "opencv_python_headless.libs/libgfortran-c796d592.so.5.0.0",
+        "opencv_python_headless.libs/libopenblasp-r0-59ffcd50.3.15.so",
+        "opencv_python_headless.libs/libpng16-802956e1.so.16.59.0",
+        "opencv_python_headless.libs/libquadmath-e4014734.so.0.0.0",
+        "opencv_python_headless.libs/libswresample-6cca5b1f.so.7.1.102",
+        "opencv_python_headless.libs/libswscale-e2f2e790.so.10.1.102",
+        "opencv_python_headless.libs/libvpx-4fb239ff.so.11.0.1"
+      ],
+      "attribution_members": [
+        {
+          "path": "cv2/LICENSE-3RD-PARTY.txt",
+          "sha256": "62e642873f509a614458665c9e75522545bc6120ff45bda27617958725e22ff3",
+          "size": 181105
+        },
+        {
+          "path": "cv2/LICENSE.txt",
+          "sha256": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c",
+          "size": 1070
+        },
+        {
+          "path": "opencv_python_headless-5.1.0.95.dist-info/LICENSE-3RD-PARTY.txt",
+          "sha256": "62e642873f509a614458665c9e75522545bc6120ff45bda27617958725e22ff3",
+          "size": 181105
+        },
+        {
+          "path": "opencv_python_headless-5.1.0.95.dist-info/LICENSE.txt",
+          "sha256": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c",
+          "size": 1070
+        }
+      ],
+      "limits": "Matching compiled member bytes identifies the released wheel, not corresponding third-party relink source."
+    },
+    {
+      "package": "numpy",
+      "version": "2.5.5",
+      "declared": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "metadata": "https://pypi.org/pypi/numpy/2.5.5/json",
+      "wheel": "numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe",
+      "url": "https://files.pythonhosted.org/packages/a4/1f/fcdce1061fba2bfb2e9bfda01fbd8132d5f7522a4f7c8e2b2f629d54ee38/numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "matched": 20,
+      "native_members": [
+        "numpy.libs/libscipy_openblas64_-4b78795a.so",
+        "numpy/_core/_multiarray_tests.cpython-314-x86_64-linux-gnu.so",
+        "numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+        "numpy/_core/_operand_flag_tests.cpython-314-x86_64-linux-gnu.so",
+        "numpy/_core/_rational_tests.cpython-314-x86_64-linux-gnu.so",
+        "numpy/_core/_simd.cpython-314-x86_64-linux-gnu.so",
+        "numpy/_core/_struct_ufunc_tests.cpython-314-x86_64-linux-gnu.so",
+        "numpy/_core/_umath_tests.cpython-314-x86_64-linux-gnu.so",
+        "numpy/fft/_pocketfft_umath.cpython-314-x86_64-linux-gnu.so",
+        "numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so",
+        "numpy/linalg/lapack_lite.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/_bounded_integers.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/_common.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/_generator.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/_mt19937.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/_pcg64.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/_philox.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/_sfc64.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/bit_generator.cpython-314-x86_64-linux-gnu.so",
+        "numpy/random/mtrand.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "attribution_members": [
+        {
+          "path": "numpy/_core/include/numpy/random/LICENSE.txt",
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+          "size": 1018
+        },
+        {
+          "path": "numpy/ma/LICENSE",
+          "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+          "size": 1593
+        },
+        {
+          "path": "numpy/random/LICENSE.md",
+          "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+          "size": 3511
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+          "sha256": "8c3433f4b8b93e30a2b54a376ef8d0576a3e1e8d14b14eb288da0a75e0c99627",
+          "size": 45809
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+          "size": 1018
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "sha256": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98",
+          "size": 690
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "sha256": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+          "size": 20785
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "sha256": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c",
+          "size": 1414
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "sha256": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910",
+          "size": 1514
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+          "sha256": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9",
+          "size": 1543
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+          "size": 1498
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "sha256": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55",
+          "size": 2266
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+          "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+          "size": 1593
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+          "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+          "size": 3511
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+          "sha256": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+          "size": 2745
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+          "sha256": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+          "size": 2926
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+          "sha256": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+          "size": 1154
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+          "sha256": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+          "size": 1509
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+          "sha256": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+          "size": 1226
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+          "sha256": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9",
+          "size": 332
+        }
+      ],
+      "limits": "Matching compiled member bytes identifies the released wheel, not corresponding third-party relink source."
+    },
+    {
+      "package": "pyarrow",
+      "version": "25.0.1",
+      "declared": "Apache-2.0",
+      "metadata": "https://pypi.org/pypi/pyarrow/25.0.1/json",
+      "wheel": "pyarrow-25.0.1-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "9171748cdf796972d85a4b60157c279913e242992e350c90c7450182a9838b2a",
+      "url": "https://files.pythonhosted.org/packages/8d/61/1c5d1229fa21da4cff5365e41e57177aaac57c563c727f35419b8513d1c1/pyarrow-25.0.1-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "matched": 37,
+      "native_members": [
+        "pyarrow/_acero.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_azurefs.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_compute.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_csv.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_dataset.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_dataset_orc.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_dataset_parquet.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_dataset_parquet_encryption.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_feather.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_flight.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_fs.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_gcsfs.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_hdfs.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_json.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_orc.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_parquet.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_parquet_encryption.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_pyarrow_cpp_tests.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_s3fs.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/_substrait.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/lib.cpython-314-x86_64-linux-gnu.so",
+        "pyarrow/libarrow.so.2500",
+        "pyarrow/libarrow_acero.so.2500",
+        "pyarrow/libarrow_compute.so.2500",
+        "pyarrow/libarrow_dataset.so.2500",
+        "pyarrow/libarrow_flight.so.2500",
+        "pyarrow/libarrow_python.so",
+        "pyarrow/libarrow_python.so.2500",
+        "pyarrow/libarrow_python.so.2500.1.0",
+        "pyarrow/libarrow_python_flight.so",
+        "pyarrow/libarrow_python_flight.so.2500",
+        "pyarrow/libarrow_python_flight.so.2500.1.0",
+        "pyarrow/libarrow_python_parquet_encryption.so",
+        "pyarrow/libarrow_python_parquet_encryption.so.2500",
+        "pyarrow/libarrow_python_parquet_encryption.so.2500.1.0",
+        "pyarrow/libarrow_substrait.so.2500",
+        "pyarrow/libparquet.so.2500"
+      ],
+      "attribution_members": [
+        {
+          "path": "pyarrow-25.0.1.dist-info/licenses/LICENSE.txt",
+          "sha256": "d1c981370f1ffd4edcdd2fb3565c8939cc40c75e24e1f92d581d04e54f0dff81",
+          "size": 112295
+        },
+        {
+          "path": "pyarrow-25.0.1.dist-info/licenses/NOTICE.txt",
+          "sha256": "afd895d61a00101f6d5a41cf518c83865d815e8109e956f512a0ce4ea9738c06",
+          "size": 2916
+        }
+      ],
+      "limits": "Matching compiled member bytes identifies the released wheel, not corresponding third-party relink source."
+    },
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "declared": "MIT-CMU",
+      "metadata": "https://pypi.org/pypi/pillow/13.0.0/json",
+      "wheel": "pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d",
+      "url": "https://files.pythonhosted.org/packages/1d/f2/1371707ce438ba9a43f9d24089828494ec6f9396e28cd7903aa704dd6306/pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "matched": 26,
+      "native_members": [
+        "PIL/_avif.cpython-314-x86_64-linux-gnu.so",
+        "PIL/_imaging.cpython-314-x86_64-linux-gnu.so",
+        "PIL/_imagingcms.cpython-314-x86_64-linux-gnu.so",
+        "PIL/_imagingft.cpython-314-x86_64-linux-gnu.so",
+        "PIL/_imagingmath.cpython-314-x86_64-linux-gnu.so",
+        "PIL/_imagingmorph.cpython-314-x86_64-linux-gnu.so",
+        "PIL/_imagingtk.cpython-314-x86_64-linux-gnu.so",
+        "PIL/_webp.cpython-314-x86_64-linux-gnu.so",
+        "pillow.libs/libXau-154567c4.so.6.0.0",
+        "pillow.libs/libavif-c6062d5f.so.16.4.2",
+        "pillow.libs/libbrotlicommon-53534446.so.1.2.0",
+        "pillow.libs/libbrotlidec-7e5462ba.so.1.2.0",
+        "pillow.libs/libfreetype-57f805ba.so.6.20.6",
+        "pillow.libs/libharfbuzz-fb49c9fc.so.0.61450.0",
+        "pillow.libs/libjpeg-6dc8d115.so.62.4.0",
+        "pillow.libs/liblcms2-88eaba2f.so.2.0.19",
+        "pillow.libs/liblzma-de26b416.so.5.8.4",
+        "pillow.libs/libopenjp2-e530e1bf.so.2.5.4",
+        "pillow.libs/libpng16-1d1ba958.so.16.58.0",
+        "pillow.libs/libsharpyuv-0066295b.so.0.1.2",
+        "pillow.libs/libtiff-20b7e810.so.6.3.0",
+        "pillow.libs/libwebp-51b0b3f7.so.7.2.0",
+        "pillow.libs/libwebpdemux-9fe2abcc.so.2.0.17",
+        "pillow.libs/libwebpmux-8fb1c9f6.so.3.1.2",
+        "pillow.libs/libxcb-9065bb12.so.1.1.0",
+        "pillow.libs/libzstd-40ad5e7e.so.1.5.7"
+      ],
+      "attribution_members": [
+        {
+          "path": "pillow-13.0.0.dist-info/licenses/LICENSE",
+          "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+          "size": 70307
+        }
+      ],
+      "limits": "Matching compiled member bytes identifies the released wheel, not corresponding third-party relink source."
+    },
+    {
+      "package": "onnxruntime",
+      "version": "1.32.0",
+      "declared": "MIT License",
+      "metadata": "https://pypi.org/pypi/onnxruntime/1.32.0/json",
+      "wheel": "onnxruntime-1.32.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "48b878f9551d465aa79ee94ecaf49a1f6b5d27f2975efa775ded374db14d0af1",
+      "url": "https://files.pythonhosted.org/packages/94/b5/cd55e7f1dfcf2e5fbf3a6915a8c6b4cf81df091e81de2db40e58357ffba4/onnxruntime-1.32.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "matched": 3,
+      "native_members": [
+        "onnxruntime/capi/libonnxruntime.so.1.32.0",
+        "onnxruntime/capi/libonnxruntime_providers_shared.so",
+        "onnxruntime/capi/onnxruntime_pybind11_state.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "attribution_members": [
+        {
+          "path": "onnxruntime/LICENSE",
+          "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+          "size": 1073
+        },
+        {
+          "path": "onnxruntime/ThirdPartyNotices.txt",
+          "sha256": "d8696258afcf9df7827a5e01d6b6d55ee9b461b4e82020f5f48242deb9cc2270",
+          "size": 334795
+        }
+      ],
+      "limits": "Matching compiled member bytes identifies the released wheel, not corresponding third-party relink source."
+    }
+  ]
+}
