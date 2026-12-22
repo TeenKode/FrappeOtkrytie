@@ -39,13 +39,23 @@ stop_lanes() {
 }
 trap 'stop_lanes 130' INT
 trap 'stop_lanes 143' TERM
+lane() {
+  # Unlike a default TERM action, a caught trap is deferred while bash waits
+  # for its foreground program (including that program's EXIT cleanup).
+  set +m
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  "$@"
+}
+serial_lane() { inventory && clean && baseline; }
+inventory_lane() { inventory && baseline; }
 if [[ $mode == true ]]; then
-  (set +m; inventory && clean && baseline) & pids+=("$!")
+  (lane serial_lane) & pids+=("$!")
 else
   # Do not run the two largest temporary disk users (Syft and baseline export)
   # together. The independent clean site may continue while the baseline builds.
-  (set +m; clean) & pids+=("$!")
-  (set +m; inventory && baseline) & pids+=("$!")
+  (lane clean) & pids+=("$!")
+  (lane inventory_lane) & pids+=("$!")
 fi
 status=0
 for i in "${!pids[@]}"; do

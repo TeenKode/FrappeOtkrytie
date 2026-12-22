@@ -91,7 +91,7 @@ class MandatoryGateTests(unittest.TestCase):
             shutil.copy(ROOT / "scripts/foundation_checks.sh", launcher)
             for name in ("inventory", "smoke"):
                 (scripts / f"{name}.sh").write_text(
-                    f"trap 'echo {name} >> \"$RUNNER_TEMP/cleaned\"' EXIT\n"
+                    f"trap 'sleep 1; echo {name} >> \"$RUNNER_TEMP/cleaned\"' EXIT\n"
                     f"echo {name} >> \"$RUNNER_TEMP/started\"\nsleep 30\n")
             env = dict(os.environ, RUNNER_TEMP=d, SERIAL_REFERENCE="false", GITHUB_STEP_SUMMARY="")
             with subprocess.Popen(["bash", launcher, ".upstream"], env=env,
@@ -102,8 +102,10 @@ class MandatoryGateTests(unittest.TestCase):
                     while not started.is_file() or len(started.read_text().splitlines()) != 2:
                         self.assertLess(time.monotonic(), deadline, "both lanes must start")
                         time.sleep(0.025)
+                    sent = time.monotonic()
                     p.send_signal(signal.SIGTERM)
                     self.assertEqual(p.wait(timeout=8), 143)
+                    self.assertGreaterEqual(time.monotonic() - sent, 0.9, "supervisor exited before cleanup")
                     self.assertCountEqual((Path(d) / "cleaned").read_text().splitlines(), ["inventory", "smoke"])
                 finally:
                     if p.poll() is None:
