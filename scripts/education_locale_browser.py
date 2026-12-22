@@ -94,7 +94,10 @@ def verify_native_education(page, language):
     label("designation", "Designation", "Должность")
     guardian_section = page.locator(
         '.page-container:visible .form-section[data-fieldname="section_break_13"] .section-head')
-    expect(guardian_section).to_be_visible()
+    # The pinned Desk renders this header but keeps its entire section hidden
+    # while the new guardian has no linked students in the read-only grid.
+    expect(guardian_section).to_have_count(1)
+    expect(guardian_section).to_be_hidden()
     expect(guardian_section).to_have_text(term("Guardian Of", "Связанные обучающиеся"))
 
     new_form("Program Enrollment")
@@ -474,8 +477,11 @@ def verify_native_education(page, language):
     # click Submit and never change publication or access.
     portal = page.context.new_page()
     try:
-        response = portal.goto(f"/student-applicant/new?lang={language}", wait_until="domcontentloaded")
+        # Use the existing authenticated User.language set by the caller,
+        # not an unrecognised query-string language or injected messages.
+        response = portal.goto("/student-applicant/new", wait_until="domcontentloaded")
         assert response is not None and response.ok
+        expect(portal.locator("html")).to_have_attribute("lang", language)
         portal.wait_for_function("() => !!window.frappe?.web_form?.fields_dict?.program")
         for field, english, russian in (
             ("program", "Program", "Образовательная программа"),
