@@ -615,3 +615,220 @@ msgstr "Для обучающегося {1} уже есть запись пос�
 #, python-brace-format
 msgid "Attendance cannot be marked for {0} as it is a holiday."
 msgstr "Нельзя отметить посещаемость за {0}: это неучебный день."
+
+#. Frappe / User: dock_mode label. Not a global workspace translate.
+msgctxt "User"
+msgid "Dock"
+msgstr "Панель навигации"
+
+#. Frappe / User: dock_mode Select. Keep the stock value Floating.
+msgctxt "User"
+msgid "Floating"
+msgstr "Выдвижная"
+
+#. Frappe / User: dock_mode help; do not replace the native stock Pinned option.
+msgctxt "User"
+msgid "Pinned sits beside the sidebar. Floating slides in from the left edge."
+msgstr "Закреплённая панель находится рядом с боковым меню, выдвижная появляется слева."
+
+#. Frappe / User: show_my_space user preference.
+msgctxt "User"
+msgid "Show My Space"
+msgstr "Показывать «Моё пространство»"
+
+#. Frappe / User: show_my_space help.
+msgctxt "User"
+msgid "Add a link to your own private workspaces in the user menu."
+msgstr "Добавляет в меню пользователя ссылку на его личные рабочие пространства."
+
+#. Frappe / User: section label.
+msgctxt "User"
+msgid "Report Settings"
+msgstr "Настройки отчётов"
+
+#. Frappe / User: report_split_view label.
+msgctxt "User"
+msgid "Split view in reports"
+msgstr "Боковая панель в отчётах"
+
+#. Frappe / User: report_split_view help.
+msgctxt "User"
+msgid "Open linked documents in a side panel instead of navigating away from the report."
+msgstr "Открывает связанные документы в боковой панели, не закрывая отчёт."
+
+#. ERPNext / Department: just the visible company label. Link still uses Company.
+msgctxt "Department"
+msgid "Company"
+msgstr "Организация"
+
+#. HRMS / Shift Assignment: just the visible company label. Link still uses Company.
+msgctxt "Shift Assignment"
+msgid "Company"
+msgstr "Организация"
+
+#. HRMS / Employee Onboarding: actual employee onboarding state, not passenger boarding.
+msgctxt "Employee Onboarding"
+msgid "Boarding Status"
+msgstr "Статус адаптации сотрудника"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "Instructor"
+msgstr "Преподаватель"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "Instructor Name"
+msgstr "ФИО преподавателя"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "Room"
+msgstr "Кабинет"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "From Time"
+msgstr "Время начала"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "To Time"
+msgstr "Время окончания"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "Class Schedule Color"
+msgstr "Цвет занятия"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "teal"
+msgstr "зелёно-бирюзовый"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "violet"
+msgstr "сине-фиолетовый"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "amber"
+msgstr "янтарный"
+
+#: education/education/doctype/course_schedule/course_schedule.json
+msgctxt "Course Schedule"
+msgid "Schedule Date"
+msgstr "Дата занятия"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Instructor"
+msgstr "Преподаватель"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Instructor Name"
+msgstr "ФИО преподавателя"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Room"
+msgstr "Кабинет"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "From Time"
+msgstr "Время начала"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "To Time"
+msgstr "Время окончания"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Class Schedule Color"
+msgstr "Цвет занятия"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "teal"
+msgstr "зелёно-бирюзовый"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "violet"
+msgstr "сине-фиолетовый"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "amber"
+msgstr "янтарный"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Course Start Date"
+msgstr "Дата начала курса"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Course End Date"
+msgstr "Дата окончания курса"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.json
+msgctxt "Course Scheduling Tool"
+msgid "Reschedule"
+msgstr "Составить расписание заново"
+
+#: education/education/workspace/education/education.json
+msgid "Course Scheduling Tool"
+msgstr "Составление расписания занятий"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.js
+msgid "Schedule Course"
+msgstr "Запланировать занятия"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.js
+msgid "Course Scheduling Failed"
+msgstr "Не удалось запланировать занятия"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.js
+msgid "There were errors creating Course Schedule"
+msgstr "Не удалось создать записи расписания занятий."
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.js
+msgid "Following course schedules were created"
+msgstr "Созданы следующие записи расписания"
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.py
+msgid "Please select at least one day to schedule the course."
+msgstr "Выберите хотя бы один день для занятий."
+
+#: education/education/doctype/course_scheduling_tool/course_scheduling_tool.py
+msgid "Course Start Date cannot be greater than Course End Date."
+msgstr "Дата начала курса не может быть позже даты окончания."
+
+#: education/education/doctype/course_schedule/course_schedule.py
+#, python-brace-format
+msgid "Schedule date selected does not lie within the Academic Term of the Student Group {0}."
+msgstr "Дата занятия не входит в учебный период группы {0}."
+
+#: education/education/doctype/course_schedule/course_schedule.py
+#, python-brace-format
+msgid "Schedule date selected does not lie within the Academic Year of the Student Group {0}."
+msgstr "Дата занятия не входит в учебный год группы {0}."
+
+#: education/education/doctype/course_schedule/course_schedule.py
+msgid "From Time cannot be greater than To Time."
+msgstr "Время начала не может быть позже времени окончания."
