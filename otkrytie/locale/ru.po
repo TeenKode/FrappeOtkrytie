@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev2\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev3\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -832,3 +832,1614 @@ msgstr "Дата занятия не входит в учебный год гр�
 #: education/education/doctype/course_schedule/course_schedule.py
 msgid "From Time cannot be greater than To Time."
 msgstr "Время начала не может быть позже времени окончания."
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Application Status"
+msgstr "Статус заявления"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Application Date"
+msgstr "Дата подачи заявления"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Applied"
+msgstr "Подано"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Approved"
+msgstr "Утверждено"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Guardian Details"
+msgstr "Сведения о законных представителях"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Sibling Details"
+msgstr "Сведения о братьях и сёстрах"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Siblings"
+msgstr "Братья и сёстры"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Relations"
+msgstr "Семья"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "Pincode"
+msgstr "Почтовый индекс"
+
+#: education/education/doctype/student_applicant/student_applicant.json
+msgctxt "Student Applicant"
+msgid "State"
+msgstr "Регион"
+
+#: education/education/doctype/student_admission/student_admission.json
+msgctxt "Student Admission"
+msgid "Route"
+msgstr "Адрес страницы"
+
+#: education/education/doctype/student_admission/student_admission.json
+msgctxt "Student Admission"
+msgid "Introduction"
+msgstr "Описание приёма"
+
+#: education/education/doctype/student_admission/student_admission.json
+msgctxt "Student Admission"
+msgid "Admission Start Date"
+msgstr "Дата начала приёма"
+
+#: education/education/doctype/student_admission/student_admission.json
+msgctxt "Student Admission"
+msgid "Admission End Date"
+msgstr "Дата окончания приёма"
+
+#: education/education/doctype/student_admission/student_admission.json
+msgctxt "Student Admission"
+msgid "Eligibility and Details"
+msgstr "Условия приёма"
+
+#: education/education/doctype/student_admission/student_admission.json
+msgctxt "Student Admission"
+msgid "Enable Admission Application"
+msgstr "Разрешить подачу заявлений"
+
+#: education/education/doctype/student_admission_program/student_admission_program.json
+msgctxt "Student Admission Program"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/student_admission_program/student_admission_program.json
+msgctxt "Student Admission Program"
+msgid "Application Fee"
+msgstr "Плата за подачу заявления"
+
+#: education/education/doctype/student_admission_program/student_admission_program.json
+msgctxt "Student Admission Program"
+msgid "Naming Series (for Student Applicant)"
+msgstr "Шаблон номера поступающего"
+
+#: education/education/doctype/student_admission_program/student_admission_program.json
+msgctxt "Student Admission Program"
+msgid "Minimum Age"
+msgstr "Минимальный возраст"
+
+#: education/education/doctype/student_admission_program/student_admission_program.json
+msgctxt "Student Admission Program"
+msgid "Maximum Age"
+msgstr "Максимальный возраст"
+
+#: education/education/workspace/education/education.json
+msgid "Admissions"
+msgstr "Приём"
+
+#: education/education/doctype/student_applicant/student_applicant_list.js
+msgid "Admitted"
+msgstr "Зачислен"
+
+#: education/education/doctype/student_applicant/student_applicant.js
+msgid "Enrolling student"
+msgstr "Зачисление обучающегося"
+
+#: education/education/doctype/student_applicant/student_applicant.py
+msgid "Select the program first"
+msgstr "Сначала выберите образовательную программу."
+
+#: education/education/doctype/student_applicant/student_applicant.py
+#, python-brace-format
+msgid "Academic Term {0} does not belong to Academic Year {1}"
+msgstr "Учебный период {0} не входит в учебный год {1}."
+
+#: education/education/doctype/student_applicant/student_applicant.py
+msgid "Not eligible for the admission in this program as per Date Of Birth"
+msgstr "Возраст поступающего не соответствует условиям приёма на эту программу."
+
+#: education/education/doctype/student_admission/student_admission.js
+msgid "Admission End Date should be greater than Admission Start Date."
+msgstr "Дата окончания приёма должна быть позже даты начала."
+
+#: education/education/doctype/student_admission/student_admission.py
+msgid "Please add programs to enable admission application."
+msgstr "Добавьте образовательные программы, чтобы разрешить подачу заявлений."
+
+#: education/education/doctype/student_admission/student_admission.py
+msgid "All Student Admissions"
+msgstr "Все страницы приёма"
+
+#: education/education/doctype/student_admission/student_admission.py
+#, python-brace-format
+msgid "Admissions for {0}"
+msgstr "Приём обучающихся: {0}"
+
+#: education/education/doctype/student_admission/student_admission.py
+msgid "Student Admissions"
+msgstr "Приём обучающихся"
+
+#: education/education/doctype/student_applicant/student_applicant.js
+msgid "Enroll"
+msgstr "Зачислить"
+
+#: education/education/doctype/academic_year/academic_year.json
+msgctxt "Academic Year"
+msgid "Academic Year Name"
+msgstr "Название учебного года"
+
+#: education/education/doctype/academic_year/academic_year.json
+msgctxt "Academic Year"
+msgid "Year Start Date"
+msgstr "Дата начала учебного года"
+
+#: education/education/doctype/academic_year/academic_year.json
+msgctxt "Academic Year"
+msgid "Year End Date"
+msgstr "Дата окончания учебного года"
+
+#: education/education/doctype/academic_term/academic_term.json
+msgctxt "Academic Term"
+msgid "Term Name"
+msgstr "Название учебного периода"
+
+#: education/education/doctype/academic_term/academic_term.json
+msgctxt "Academic Term"
+msgid "Term Start Date"
+msgstr "Дата начала учебного периода"
+
+#: education/education/doctype/academic_term/academic_term.json
+msgctxt "Academic Term"
+msgid "Term End Date"
+msgstr "Дата окончания учебного периода"
+
+#: education/education/doctype/program/program.json
+msgctxt "Program"
+msgid "Program Name"
+msgstr "Название образовательной программы"
+
+#: education/education/doctype/program/program.json
+msgctxt "Program"
+msgid "Program Abbreviation"
+msgstr "Сокращённое название программы"
+
+#: education/education/doctype/program/program.json
+msgctxt "Program"
+msgid "Department"
+msgstr "Подразделение"
+
+#: education/education/doctype/program/program.json
+msgctxt "Program"
+msgid "Courses"
+msgstr "Курсы программы"
+
+#: education/education/doctype/program_course/program_course.json
+msgctxt "Program Course"
+msgid "Course Name"
+msgstr "Название курса"
+
+#: education/education/doctype/program_course/program_course.json
+msgctxt "Program Course"
+msgid "Mandatory"
+msgstr "Обязательный курс"
+
+#: education/education/doctype/course/course.json
+msgctxt "Course"
+msgid "Course Name"
+msgstr "Название курса"
+
+#: education/education/doctype/course/course.json
+msgctxt "Course"
+msgid "Department"
+msgstr "Подразделение"
+
+#: education/education/doctype/course/course.json
+msgctxt "Course"
+msgid "Topics"
+msgstr "Темы курса"
+
+#: education/education/doctype/course/course.json
+msgctxt "Course"
+msgid "Default Grading Scale"
+msgstr "Шкала оценивания по умолчанию"
+
+#: education/education/doctype/course/course.json
+msgctxt "Course"
+msgid "Assessment Criteria"
+msgstr "Критерии оценивания"
+
+#: education/education/doctype/course/course.json
+msgctxt "Course"
+msgid "Assessment"
+msgstr "Оценивание"
+
+#: education/education/doctype/course_topic/course_topic.json
+msgctxt "Course Topic"
+msgid "Topic Name"
+msgstr "Название темы"
+
+#: education/education/doctype/room/room.json
+msgctxt "Room"
+msgid "Room Name"
+msgstr "Название кабинета"
+
+#: education/education/doctype/room/room.json
+msgctxt "Room"
+msgid "Room Number"
+msgstr "Номер кабинета"
+
+#: education/education/doctype/room/room.json
+msgctxt "Room"
+msgid "Seating Capacity"
+msgstr "Количество мест"
+
+#: education/education/doctype/instructor/instructor.json
+msgctxt "Instructor"
+msgid "Instructor Name"
+msgstr "ФИО преподавателя"
+
+#: education/education/doctype/instructor/instructor.json
+msgctxt "Instructor"
+msgid "Department"
+msgstr "Подразделение"
+
+#: education/education/doctype/instructor/instructor.json
+msgctxt "Instructor"
+msgid "Instructor Log"
+msgstr "Журнал работы преподавателя"
+
+#: education/education/doctype/instructor/instructor.json
+msgctxt "Instructor"
+msgid "Left"
+msgstr "Выбыл"
+
+#: education/education/doctype/instructor_log/instructor_log.json
+msgctxt "Instructor Log"
+msgid "Department"
+msgstr "Подразделение"
+
+#: education/education/doctype/instructor_log/instructor_log.json
+msgctxt "Instructor Log"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/instructor_log/instructor_log.json
+msgctxt "Instructor Log"
+msgid "Other details"
+msgstr "Дополнительные сведения"
+
+#: education/education/doctype/student_category/student_category.json
+msgctxt "Student Category"
+msgid "Category"
+msgstr "Категория обучающегося"
+
+#: education/education/doctype/student_sibling/student_sibling.json
+msgctxt "Student Sibling"
+msgid "Studying in Same Institute"
+msgstr "Учится в этой же образовательной организации"
+
+#: education/education/doctype/student_sibling/student_sibling.json
+msgctxt "Student Sibling"
+msgid "YES"
+msgstr "Да"
+
+#: education/education/doctype/student_sibling/student_sibling.json
+msgctxt "Student Sibling"
+msgid "NO"
+msgstr "Нет"
+
+#: education/education/doctype/student_sibling/student_sibling.json
+msgctxt "Student Sibling"
+msgid "Student ID"
+msgstr "Идентификатор обучающегося"
+
+#: education/education/doctype/student_sibling/student_sibling.json
+msgctxt "Student Sibling"
+msgid "Institution"
+msgstr "Образовательная организация"
+
+#: education/education/doctype/student_sibling/student_sibling.json
+msgctxt "Student Sibling"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Current Academic Year"
+msgstr "Текущий учебный год"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Current Academic Term"
+msgstr "Текущий учебный период"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Attendance Freeze Date"
+msgstr "Дата блокировки отметок посещаемости"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Validate Batch for Students in Student Group"
+msgstr "Проверять учебный поток при включении в группу"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "For Batch based Student Group, the Student Batch will be validated for every Student from the Program Enrollment."
+msgstr "Для групп по учебному потоку система сверяет поток каждого обучающегося с записью о зачислении на программу."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Validate Enrolled Course for Students in Student Group"
+msgstr "Проверять зачисление на курс при включении в группу"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "For Course based Student Group, the Course will be validated for every Student from the enrolled Courses in Program Enrollment."
+msgstr "Для групп по курсу система проверяет, указан ли этот курс в записи о зачислении обучающегося на программу."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Make Academic Term Mandatory"
+msgstr "Сделать учебный период обязательным"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "If enabled, field Academic Term will be Mandatory in Program Enrollment Tool."
+msgstr "Если включено, в инструменте массового зачисления нужно указать учебный период."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Instructor Records to be created by"
+msgstr "Как формировать идентификаторы преподавателей"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Skip User creation for new Student"
+msgstr "Не создавать учётную запись новому обучающемуся"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "By default, a new User is created for every new Student. If enabled, no new User will be created when a new Student is created."
+msgstr "По умолчанию при создании карточки обучающегося создаётся и учётная запись. При включении настройки учётная запись не создаётся."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Submit Sales Invoice from Program Enrollment / Fee Schedule"
+msgstr "Проводить счёт на продажу при зачислении или по графику оплаты"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "By default, the Sales Invoice Created will be in Draft Mode. If enabled, the Sales Invoice will be submitted once created."
+msgstr "По умолчанию счёт на продажу создаётся как черновик. При включении настройки счёт проводится сразу после создания."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Attendance Based on Course Schedule"
+msgstr "Вести посещаемость по расписанию занятий"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "If enabled, the attendance will be marked on Course Schedule basis and will be mandatory.\n\nIf disabled, the attendance will be marked on Student Group Basis for that particular date."
+msgstr "При включении отметку посещаемости обязательно привязывают к занятию из расписания.\n\nПри выключении посещаемость отмечают по учебной группе за выбранную дату."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Razorpay Key"
+msgstr "Ключ Razorpay"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Razorpay Secret"
+msgstr "Секретный ключ Razorpay"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "School / College Name Abbreviation"
+msgstr "Сокращённое название образовательной организации"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "School / College Logo"
+msgstr "Логотип образовательной организации"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Sales Invoice Posting Date should be same as Fee Schedule Posting Date"
+msgstr "Брать дату проводки счёта на продажу из графика оплаты"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "By default, the Sales Invoice's  Posting Date will be equal to Fee Schedule's Posting Date. If disabled then Sales Invoice's Posting Date will be today's date."
+msgstr "По умолчанию дата проводки счёта совпадает с датой проводки в графике оплаты. При выключении используется текущая дата."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Create Sales Order instead of Sales Invoice"
+msgstr "Создавать заказ клиента вместо счёта на продажу"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "By default, Sales Invoice will be created against Program Enrollment / Fee Schedule.\nIf enabled Sales Order will be created"
+msgstr "По умолчанию при зачислении на программу или по графику оплаты создаётся счёт на продажу.\nПри включении настройки вместо счёта создаётся заказ клиента."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Submit Sales Order from Program Enrollment / Fee Schedule"
+msgstr "Проводить заказ клиента при зачислении или по графику оплаты"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "By default, the Sales Order Created will be in Draft Mode. If enabled, the Sales Order will be submitted once created."
+msgstr "По умолчанию заказ клиента создаётся как черновик. При включении настройки заказ проводится сразу после создания."
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "Sales Order Posting Date should be same as Fee Schedule Posting Date"
+msgstr "Брать дату заказа клиента из графика оплаты"
+
+#: education/education/doctype/education_settings/education_settings.json
+msgctxt "Education Settings"
+msgid "By default, the Sales Order's  Transaction Date will be equal to Fee Schedule's Transaction Date. If disabled then Sales Order's Transaction Date will be today's date."
+msgstr "По умолчанию дата заказа клиента совпадает с датой операции в графике оплаты. При выключении используется текущая дата."
+
+#: education/education/workspace/education/education.json
+msgid "Education Settings"
+msgstr "Настройки обучения"
+
+#: education/education/doctype/academic_year/academic_year.py
+msgid "The Year End Date cannot be earlier than the Year Start Date. Please correct the dates and try again."
+msgstr "Дата окончания учебного года не может быть раньше даты начала. Исправьте даты и повторите попытку."
+
+#: education/education/doctype/academic_term/academic_term.py
+#, python-brace-format
+msgid "An academic term with this 'Academic Year' {0} and 'Term Name' {1} already exists. Please modify these entries and try again."
+msgstr "В учебном году {0} уже есть учебный период «{1}». Измените год или название периода и повторите попытку."
+
+#: education/education/doctype/academic_term/academic_term.py
+msgid "The Term End Date cannot be before the Term Start Date. Please correct the dates and try again."
+msgstr "Дата окончания учебного периода не может быть раньше даты начала. Исправьте даты и повторите попытку."
+
+#: education/education/doctype/academic_term/academic_term.py
+#, python-brace-format
+msgid "The Term cannot start before the Academic Year {0}"
+msgstr "Учебный период не может начинаться раньше учебного года {0}."
+
+#: education/education/doctype/academic_term/academic_term.py
+#, python-brace-format
+msgid "The Term cannot end after the Academic Year {0}"
+msgstr "Учебный период не может заканчиваться позже учебного года {0}."
+
+#: education/education/doctype/course/course.js
+msgid "Add to Programs"
+msgstr "Добавить в образовательные программы"
+
+#: education/education/doctype/course/course.js
+msgid "...Adding Course to Programs"
+msgstr "Добавление курса в образовательные программы…"
+
+#: education/education/doctype/course/course.js
+msgid "Add Course to Programs"
+msgstr "Добавление курса в образовательные программы"
+
+#: education/education/doctype/course/course.js
+msgid "This course is already added to the existing programs"
+msgstr "Этот курс уже добавлен во все доступные программы."
+
+#: education/education/doctype/course/course.py
+msgid "Total Weightage of all Assessment Criteria must be 100%"
+msgstr "Суммарный вес критериев оценивания должен составлять 100%."
+
+#: education/education/doctype/course/course.py
+#, python-brace-format
+msgid "Course {0} has been added to all the selected programs successfully."
+msgstr "Курс {0} добавлен во все выбранные образовательные программы."
+
+#: education/education/doctype/course/course.py
+msgid "Programs updated"
+msgstr "Образовательные программы обновлены"
+
+#: education/education/doctype/course/course_dashboard.py
+msgid "Program and Course"
+msgstr "Образовательная программа и курс"
+
+#: education/education/doctype/instructor/instructor.py
+msgid "Please setup Instructor Naming System in Education > Education Settings"
+msgstr "В разделе «Настройки обучения» укажите, как формировать идентификаторы преподавателей."
+
+#: education/education/doctype/instructor/instructor.py
+msgid "Employee ID is linked with another instructor"
+msgstr "Этот сотрудник уже связан с другой карточкой преподавателя."
+
+#: education/education/doctype/instructor/instructor_dashboard.py
+msgid "This is based on the course schedules of this Instructor"
+msgstr "Данные берутся из расписания занятий этого преподавателя."
+
+#: education/education/doctype/instructor/instructor_dashboard.py
+msgid "Course and Assessment"
+msgstr "Курсы и оценивание"
+
+#: education/education/doctype/instructor/instructor.js
+msgid "As Examiner"
+msgstr "Как экзаменатор"
+
+#: education/education/doctype/instructor/instructor.js
+msgid "As Supervisor"
+msgstr "Как наблюдатель"
+
+#: education/education/doctype/assessment_criteria/assessment_criteria.json
+msgctxt "Assessment Criteria"
+msgid "Assessment Criteria"
+msgstr "Критерий оценивания"
+
+#: education/education/doctype/assessment_group/assessment_group.json
+msgctxt "Assessment Group"
+msgid "Assessment Group Name"
+msgstr "Название группы оценивания"
+
+#: education/education/doctype/assessment_group/assessment_group.json
+msgctxt "Assessment Group"
+msgid "Parent Assessment Group"
+msgstr "Родительская группа оценивания"
+
+#: education/education/doctype/assessment_group/assessment_group.json
+msgctxt "Assessment Group"
+msgid "Is Group"
+msgstr "Содержит подгруппы"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Assessment Name"
+msgstr "Название оценивания"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Assessment Criteria"
+msgstr "Критерии оценивания"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Room"
+msgstr "Кабинет"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Examiner"
+msgstr "Экзаменатор"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Examiner Name"
+msgstr "ФИО экзаменатора"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Supervisor"
+msgstr "Наблюдатель"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Supervisor Name"
+msgstr "ФИО наблюдателя"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Evaluate"
+msgstr "Критерии и баллы"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "Maximum Assessment Score"
+msgstr "Максимальный балл за работу"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "From Time"
+msgstr "Время начала"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+msgctxt "Assessment Plan"
+msgid "To Time"
+msgstr "Время окончания"
+
+#: education/education/doctype/assessment_plan_criteria/assessment_plan_criteria.json
+msgctxt "Assessment Plan Criteria"
+msgid "Maximum Score"
+msgstr "Максимальный балл"
+
+#: education/education/doctype/assessment_result/assessment_result.json
+msgctxt "Assessment Result"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/assessment_result/assessment_result.json
+msgctxt "Assessment Result"
+msgid "Result"
+msgstr "Баллы и оценка"
+
+#: education/education/doctype/assessment_result/assessment_result.json
+msgctxt "Assessment Result"
+msgid "Details"
+msgstr "Баллы по критериям"
+
+#: education/education/doctype/assessment_result/assessment_result.json
+msgctxt "Assessment Result"
+msgid "Maximum Score"
+msgstr "Максимальный балл"
+
+#: education/education/doctype/assessment_result/assessment_result.json
+msgctxt "Assessment Result"
+msgid "Total Score"
+msgstr "Итоговый балл"
+
+#: education/education/doctype/assessment_result/assessment_result.json
+msgctxt "Assessment Result"
+msgid "Grade"
+msgstr "Оценка"
+
+#: education/education/doctype/assessment_result_detail/assessment_result_detail.json
+msgctxt "Assessment Result Detail"
+msgid "Maximum Score"
+msgstr "Максимальный балл"
+
+#: education/education/doctype/assessment_result_detail/assessment_result_detail.json
+msgctxt "Assessment Result Detail"
+msgid "Score"
+msgstr "Балл"
+
+#: education/education/doctype/assessment_result_detail/assessment_result_detail.json
+msgctxt "Assessment Result Detail"
+msgid "Grade"
+msgstr "Оценка"
+
+#: education/education/doctype/course_assessment_criteria/course_assessment_criteria.json
+msgctxt "Course Assessment Criteria"
+msgid "Weightage"
+msgstr "Вес критерия, %"
+
+#: education/education/doctype/grading_scale/grading_scale.json
+msgctxt "Grading Scale"
+msgid "Grading Scale Name"
+msgstr "Название шкалы оценивания"
+
+#: education/education/doctype/grading_scale/grading_scale.json
+msgctxt "Grading Scale"
+msgid "Grading Scale Intervals"
+msgstr "Интервалы шкалы оценивания"
+
+#: education/education/doctype/grading_scale/grading_scale.json
+msgctxt "Grading Scale"
+msgid "Intervals"
+msgstr "Интервалы оценок"
+
+#: education/education/doctype/grading_scale_interval/grading_scale_interval.json
+msgctxt "Grading Scale Interval"
+msgid "Grade Code"
+msgstr "Обозначение оценки"
+
+#: education/education/doctype/grading_scale_interval/grading_scale_interval.json
+msgctxt "Grading Scale Interval"
+msgid "Grade Description"
+msgstr "Описание оценки"
+
+#: education/education/doctype/grading_scale_interval/grading_scale_interval.json
+msgctxt "Grading Scale Interval"
+msgid "Threshold"
+msgstr "Нижний порог, %"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "Batch"
+msgstr "Учебный поток"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "Report Settings"
+msgstr "Настройки ведомости"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "Show Marks"
+msgstr "Показывать баллы"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "Add letterhead"
+msgstr "Добавить фирменный бланк"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "Assessment Terms"
+msgstr "Условия оценивания"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "Total Parents Teacher Meeting"
+msgstr "Всего встреч с родителями"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+msgctxt "Student Report Generation Tool"
+msgid "No. of Meetings Attended by Parents"
+msgstr "Сколько встреч посетили родители"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Grading Basis"
+msgstr "Как определять итоговый балл"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Latest Attempt"
+msgstr "Балл последней попытки"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Latest Highest Score"
+msgstr "Лучший балл среди попыток"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Is Time-Bound"
+msgstr "Ограничить время"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Enter 0 to waive limit"
+msgstr "0 — не ограничивать число попыток"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Max Attempts"
+msgstr "Максимальное число попыток"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Passing Score"
+msgstr "Проходной балл"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Score out of 100"
+msgstr "Баллы по 100-балльной шкале"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Question"
+msgstr "Вопросы"
+
+#: education/education/doctype/quiz/quiz.json
+msgctxt "Quiz"
+msgid "Quiz Configuration"
+msgstr "Настройки теста"
+
+#: education/education/doctype/question/question.json
+msgctxt "Question"
+msgid "Type"
+msgstr "Тип вопроса"
+
+#: education/education/doctype/question/question.json
+msgctxt "Question"
+msgid "Options"
+msgstr "Варианты ответа"
+
+#: education/education/doctype/question/question.json
+msgctxt "Question"
+msgid "Multiple Correct Answer"
+msgstr "Несколько правильных ответов"
+
+#: education/education/doctype/question/question.json
+msgctxt "Question"
+msgid "Single Correct Answer"
+msgstr "Один правильный ответ"
+
+#: education/education/doctype/options/options.json
+msgctxt "Options"
+msgid "Is Correct"
+msgstr "Правильный ответ"
+
+#: education/education/doctype/options/options.json
+msgctxt "Options"
+msgid "Option"
+msgstr "Вариант ответа"
+
+#: education/education/doctype/quiz_question/quiz_question.json
+msgctxt "Quiz Question"
+msgid "Question Link"
+msgstr "Ссылка на вопрос"
+
+#: education/education/doctype/quiz_activity/quiz_activity.json
+msgctxt "Quiz Activity"
+msgid "Activity Date"
+msgstr "Дата прохождения теста"
+
+#: education/education/doctype/quiz_activity/quiz_activity.json
+msgctxt "Quiz Activity"
+msgid "Enrollment"
+msgstr "Зачисление на курс"
+
+#: education/education/doctype/quiz_activity/quiz_activity.json
+msgctxt "Quiz Activity"
+msgid "Score"
+msgstr "Балл"
+
+#: education/education/doctype/quiz_result/quiz_result.json
+msgctxt "Quiz Result"
+msgid "Selected Option"
+msgstr "Выбранный ответ"
+
+#: education/education/doctype/quiz_result/quiz_result.json
+msgctxt "Quiz Result"
+msgid "Correct"
+msgstr "Верно"
+
+#: education/education/doctype/quiz_result/quiz_result.json
+msgctxt "Quiz Result"
+msgid "Wrong"
+msgstr "Неверно"
+
+#: education/education/doctype/fee_category/fee_category.json
+msgctxt "Fee Category"
+msgid "Accounting Defaults"
+msgstr "Параметры учёта по умолчанию"
+
+#: education/education/doctype/fee_category_default/fee_category_default.json
+msgctxt "Fee Category Default"
+msgid "Company"
+msgstr "Организация"
+
+#: education/education/doctype/fee_component/fee_component.json
+msgctxt "Fee Component"
+msgid "Discount(%)"
+msgstr "Скидка, %"
+
+#: education/education/doctype/fee_component/fee_component.json
+msgctxt "Fee Component"
+msgid "Fees Category"
+msgstr "Категория начисления"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Institution"
+msgstr "Организация"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Components"
+msgstr "Позиции начисления"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Fee Breakup (each student)"
+msgstr "Начисления на одного обучающегося"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Send Payment Request Email"
+msgstr "Отправить запрос оплаты по электронной почте"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Invoice Created"
+msgstr "Счёт создан"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Invoice Pending"
+msgstr "Ожидает создания счёта"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Order Created"
+msgstr "Заказ создан"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Order Pending"
+msgstr "Ожидает создания заказа"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+msgctxt "Fee Schedule"
+msgid "Total Amount per Student"
+msgstr "Сумма на одного обучающегося"
+
+#: education/education/doctype/fee_schedule_program/fee_schedule_program.json
+msgctxt "Fee Schedule Program"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/fee_schedule_program/fee_schedule_program.json
+msgctxt "Fee Schedule Program"
+msgid "Total Students"
+msgstr "Всего обучающихся"
+
+#: education/education/doctype/fee_schedule_student_group/fee_schedule_student_group.json
+msgctxt "Fee Schedule Student Group"
+msgid "Total Students"
+msgstr "Всего обучающихся"
+
+#: education/education/doctype/fee_structure/fee_structure.json
+msgctxt "Fee Structure"
+msgid "Ledger Entries will be created against the company mentioned here."
+msgstr "Проводки будут созданы для указанной организации."
+
+#: education/education/doctype/fee_structure/fee_structure.json
+msgctxt "Fee Structure"
+msgid "Company"
+msgstr "Организация"
+
+#: education/education/doctype/fee_structure/fee_structure.json
+msgctxt "Fee Structure"
+msgid "Components"
+msgstr "Позиции начисления"
+
+#: education/education/doctype/fee_structure/fee_structure.json
+msgctxt "Fee Structure"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/fees/fees.json
+msgctxt "Fees"
+msgid "Institution"
+msgstr "Организация"
+
+#: education/education/doctype/fees/fees.json
+msgctxt "Fees"
+msgid "Components"
+msgstr "Позиции начисления"
+
+#: education/education/doctype/fees/fees.json
+msgctxt "Fees"
+msgid "Student Email"
+msgstr "Электронная почта обучающегося"
+
+#: education/education/doctype/fees/fees.json
+msgctxt "Fees"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/fees/fees.json
+msgctxt "Fees"
+msgid "Send Payment Request"
+msgstr "Отправить запрос оплаты"
+
+#: education/education/doctype/fees/fees.json
+msgctxt "Fees"
+msgid "Student Details"
+msgstr "Данные обучающегося"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Set 0 for no limit"
+msgstr "0 — без ограничения численности"
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.json
+msgctxt "Student Group Creation Tool"
+msgid "Leave blank if you make students groups per year"
+msgstr "Оставьте поле пустым, если формируете группы на весь учебный год."
+
+#: education/education/doctype/student_group_creation_tool/student_group_creation_tool.json
+msgctxt "Student Group Creation Tool"
+msgid "Leave unchecked if you don't want to consider batch while making course based groups. "
+msgstr "Не включайте, если при формировании групп по курсам не нужно учитывать учебный поток."
+
+#: education/education/doctype/student_group_instructor/student_group_instructor.json
+msgctxt "Student Group Instructor"
+msgid "Instructor"
+msgstr "Преподаватель"
+
+#: education/education/doctype/student_group_instructor/student_group_instructor.json
+msgctxt "Student Group Instructor"
+msgid "Instructor Name"
+msgstr "ФИО преподавателя"
+
+#: education/education/doctype/student_leave_application/student_leave_application.json
+msgctxt "Student Leave Application"
+msgid "Attendance Based On"
+msgstr "Как учитывать отсутствие"
+
+#: education/education/doctype/student_leave_application/student_leave_application.json
+msgctxt "Student Leave Application"
+msgid "Mark as Present"
+msgstr "Отметить как присутствующего"
+
+#: education/education/doctype/student_leave_application/student_leave_application.json
+msgctxt "Student Leave Application"
+msgid "Total Leave Days"
+msgstr "Всего дней отсутствия"
+
+#: education/education/doctype/academic_term/academic_term.json
+#: education/education/doctype/academic_year/academic_year.json
+#: education/education/doctype/assessment_group/assessment_group_dashboard.py
+#: education/education/doctype/assessment_plan/assessment_plan_dashboard.py
+#: education/education/doctype/course/course_dashboard.py
+#: education/education/doctype/grading_scale/grading_scale_dashboard.py
+#: education/education/doctype/program/program.json
+#: education/education/doctype/room/room_dashboard.py
+#: education/education/doctype/student/student.json
+#: education/education/doctype/student_group/student_group_dashboard.py
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Assessment"
+msgstr "Оценивание"
+
+#: education/education/doctype/academic_year/academic_year.json
+msgid "Academic Term and Program"
+msgstr "Учебный период и образовательная программа"
+
+#: education/education/doctype/program/program.json
+msgid "Admission and Enrollments"
+msgstr "Приём и зачисление"
+
+#: education/education/doctype/program/program.json
+#: education/education/doctype/student/student.json
+msgid "Student Activity"
+msgstr "Активность обучающегося"
+
+#: education/education/doctype/assessment_criteria/assessment_criteria.json
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.html
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Assessment Criteria"
+msgstr "Критерий оценивания"
+
+#: education/education/doctype/assessment_criteria_group/assessment_criteria_group.json
+msgid "Assessment Criteria Group"
+msgstr "Группа критериев оценивания"
+
+#: education/education/doctype/assessment_group/assessment_group.json
+#: education/education/report/assessment_plan_status/assessment_plan_status.js
+#: education/education/report/course_wise_assessment_report/course_wise_assessment_report.js
+#: education/education/report/final_assessment_grades/final_assessment_grades.js
+#: education/education/report/final_assessment_grades/final_assessment_grades.py
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Assessment Group"
+msgstr "Группа оценивания"
+
+#: education/education/doctype/assessment_plan/assessment_plan.json
+#: education/education/doctype/instructor/instructor.js
+#: education/education/report/assessment_plan_status/assessment_plan_status.py
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Assessment Plan"
+msgstr "План оценивания"
+
+#: education/education/doctype/assessment_result/assessment_result.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Assessment Result"
+msgstr "Результат оценивания"
+
+#: education/education/doctype/assessment_plan/assessment_plan.js
+#: education/education/doctype/assessment_result_tool/assessment_result_tool.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Assessment Result Tool"
+msgstr "Ввод результатов оценивания"
+
+#: education/education/workspace/education/education.json
+msgid "Assessment Reports"
+msgstr "Отчёты по оцениванию"
+
+#: education/education/doctype/grading_scale/grading_scale.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Grading Scale"
+msgstr "Шкала оценивания"
+
+#: education/education/report/assessment_plan_status/assessment_plan_status.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Assessment Plan Status"
+msgstr "Статус плана оценивания"
+
+#: education/education/report/course_wise_assessment_report/course_wise_assessment_report.json
+msgid "Course Wise Assessment Report"
+msgstr "Результаты оценивания по курсам"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Course wise Assessment Report"
+msgstr "Результаты оценивания по курсам"
+
+#: education/education/report/final_assessment_grades/final_assessment_grades.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Final Assessment Grades"
+msgstr "Итоговые оценки"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Student Report Generation Tool"
+msgstr "Формирование ведомости обучающегося"
+
+#: education/education/doctype/academic_term/academic_term.json
+#: education/education/doctype/academic_year/academic_year.json
+#: education/education/doctype/program/program.json
+#: education/education/doctype/student/student_dashboard.py
+#: education/education/doctype/student_category/student_category.json
+msgid "Fee"
+msgstr "Оплата обучения"
+
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Fee Management"
+msgstr "Управление оплатой обучения"
+
+#: education/education/doctype/fee_category/fee_category.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Fee Category"
+msgstr "Категория начисления"
+
+#: education/education/doctype/fee_schedule/fee_schedule.json
+#: education/workspace_sidebar/education.json
+msgid "Fee Schedule"
+msgstr "График оплаты"
+
+#: education/education/doctype/fee_structure/fee_structure.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Fee Structure"
+msgstr "Структура начислений"
+
+#: education/education/workspace/education/education.json
+msgid "Fee Reports"
+msgstr "Отчёты по оплате обучения"
+
+#: education/education/report/student_fee_collection/student_fee_collection.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Student Fee Collection"
+msgstr "Поступления оплаты по обучающимся"
+
+#: education/education/report/program_wise_fee_collection/program_wise_fee_collection.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Program wise Fee Collection"
+msgstr "Поступления оплаты по программам"
+
+#: education/education/workspace/education/education.json
+msgid "Content Masters"
+msgstr "Учебные материалы"
+
+#: education/education/doctype/question/question.json
+msgid "Question"
+msgstr "Вопрос"
+
+#: education/education/doctype/quiz/quiz.json
+#: education/education/workspace/education/education.json
+msgid "Quiz"
+msgstr "Тест"
+
+#: education/education/doctype/quiz_activity/quiz_activity.json
+msgid "Quiz Activity"
+msgstr "Прохождение теста"
+
+#: education/education/doctype/assessment_criteria/assessment_criteria.py
+msgid "Can't create standard criteria. Please rename the criteria"
+msgstr "Это название зарезервировано для стандартного критерия. Укажите другое название."
+
+#: education/education/doctype/assessment_plan/assessment_plan.py
+#, python-brace-format
+msgid "Sum of Scores of Assessment Criteria needs to be {0}."
+msgstr "Сумма максимальных баллов по критериям должна составлять {0}."
+
+#: education/education/doctype/assessment_plan/assessment_plan.py
+#, python-brace-format
+msgid "You have already assessed for the assessment criteria {}."
+msgstr "Баллы по критерию «{}» уже выставлены."
+
+#: education/education/doctype/assessment_result/assessment_result.js
+msgid "Please fill in all the details to generate Assessment Result."
+msgstr "Заполните все необходимые поля, чтобы сформировать результат оценивания."
+
+#: education/education/doctype/assessment_result/assessment_result.js
+#: education/education/doctype/assessment_result/assessment_result.py
+msgid "Score cannot be greater than Maximum Score"
+msgstr "Выставленный балл не может превышать максимальный."
+
+#: education/education/doctype/assessment_result/assessment_result.py
+#, python-brace-format
+msgid "Assessment Result record {0} already exists."
+msgstr "Результат оценивания {0} уже существует."
+
+#: education/education/doctype/assessment_result_tool/assessment_result_tool.js
+#, python-brace-format
+msgid "{0} Result submittted"
+msgstr "Число проведённых результатов: {0}."
+
+#: education/education/doctype/assessment_result_tool/assessment_result_tool.js
+msgid "No Result to submit"
+msgstr "Нет результатов для проведения."
+
+#: education/education/doctype/grading_scale/grading_scale.py
+#, python-brace-format
+msgid "Treshold {0}% appears more than once"
+msgstr "Порог {0}% указан несколько раз."
+
+#: education/education/doctype/grading_scale/grading_scale.py
+msgid "Please define grade for Threshold 0%"
+msgstr "Задайте оценку для порога 0%."
+
+#: education/education/doctype/quiz/quiz.js
+msgid "The question cannot be duplicate"
+msgstr "Вопросы в тесте не должны повторяться."
+
+#: education/education/doctype/quiz/quiz.js
+msgid "...Adding Quiz to Topics"
+msgstr "Добавление теста в темы…"
+
+#: education/education/doctype/quiz/quiz.js
+msgid "Add Quiz to Topics"
+msgstr "Добавление теста в темы"
+
+#: education/education/doctype/quiz/quiz.js
+msgid "This quiz is already added to the existing topics"
+msgstr "Этот тест уже добавлен во все доступные темы."
+
+#: education/education/doctype/article/article.js
+#: education/education/doctype/quiz/quiz.js
+msgid "Add to Topics"
+msgstr "Добавить в темы"
+
+#: education/education/doctype/quiz/quiz.py
+msgid "Passing Score value should be between 0 and 100"
+msgstr "Проходной балл должен быть от 0 до 100."
+
+#: education/education/doctype/quiz/quiz.py
+msgid "Maximum attempts for this quiz reached!"
+msgstr "Достигнуто максимальное число попыток прохождения теста."
+
+#: education/education/doctype/question/question.py
+msgid "A question must have more than one options"
+msgstr "У вопроса должно быть не менее двух вариантов ответа."
+
+#: education/education/doctype/question/question.py
+msgid "A qustion must have at least one correct options"
+msgstr "Укажите хотя бы один правильный ответ."
+
+#: education/education/doctype/question/question.py
+#, python-brace-format
+msgid "No correct answer is set for {0}"
+msgstr "Для вопроса «{0}» не указан правильный ответ."
+
+#: education/education/doctype/fee_schedule/fee_schedule.js
+#, python-brace-format
+msgid "Total Collected: {0}"
+msgstr "Всего получено: {0}"
+
+#: education/education/doctype/fee_schedule/fee_schedule.js
+#, python-brace-format
+msgid "Total Outstanding: {0}"
+msgstr "Осталось к оплате: {0}"
+
+#: education/education/doctype/fee_schedule/fee_schedule.py
+#, python-brace-format
+msgid "Fee Component {0} is not part of Fee Structure {1}"
+msgstr "Позиция начисления {0} не включена в структуру начислений {1}."
+
+#: education/education/doctype/fee_schedule/fee_schedule.py
+msgid "Total amount of Fee Schedules exceeds the Total Amount of Fee Structure"
+msgstr "Сумма по графикам оплаты превышает итоговую сумму в структуре начислений."
+
+#: education/education/doctype/fee_schedule/fee_schedule.py
+msgid "Please setup Students under Student Groups"
+msgstr "Добавьте обучающихся в учебные группы."
+
+#: education/education/doctype/fee_schedule/fee_schedule.py
+#, python-brace-format
+msgid "Program in the Fee Structure and Student Group {0} are different."
+msgstr "Образовательная программа в структуре начислений не совпадает с программой учебной группы {0}."
+
+#: education/education/doctype/fee_structure/fee_structure.js
+msgid "Create Fee Schedule"
+msgstr "Создать график оплаты"
+
+#: education/education/doctype/fee_structure/fee_structure.js
+msgid "Student Group is mandatory"
+msgstr "Укажите учебную группу."
+
+#: education/education/doctype/fee_structure/fee_structure.js
+msgid "Total amount in the table should be equal to the total amount from fee structure"
+msgstr "Итог таблицы должен совпадать с итоговой суммой в структуре начислений."
+
+#: education/education/doctype/fee_structure/fee_structure.js
+#, python-brace-format
+msgid "{0} Fee Schedule(s) created"
+msgstr "Число созданных графиков оплаты: {0}."
+
+#: education/education/doctype/fee_structure/fee_structure.py
+#, python-brace-format
+msgid "Due Date in row {0} should be greater than or same as today's date."
+msgstr "Срок оплаты в строке {0} не может быть раньше сегодняшней даты."
+
+#: education/education/doctype/fee_structure/fee_structure.py
+#, python-brace-format
+msgid "Discount cannot be greater than 100%  in row {0}"
+msgstr "В строке {0} скидка не может превышать 100%."
+
+#: education/education/doctype/fee_structure/fee_structure.py
+#, python-brace-format
+msgid "Accounting Defaults are not set in row {0} for component {1}"
+msgstr "В строке {0} не заданы параметры учёта для позиции {1}."
+
+#: education/education/doctype/fee_structure/fee_structure.py
+#, python-brace-format
+msgid "No Academic Terms found for Academic Year {0}"
+msgstr "Для учебного года {0} не найдены учебные периоды."
+
+#: education/education/doctype/fees/fees.js
+msgid "Please set the Email ID for the Student to send the Payment Request"
+msgstr "Укажите электронную почту обучающегося, чтобы отправить запрос оплаты."
+
+#: education/education/doctype/fees/fees.py
+#, python-brace-format
+msgid "Payment request {0} created"
+msgstr "Запрос оплаты {0} создан."
+
+#: education/education/doctype/fees/fees.py
+#, python-brace-format
+msgid "Invalid Enrollment {0} for student {1}"
+msgstr "Обучающемуся {1} не подходит запись о зачислении {0}."
+
+#: education/education/doctype/student_group/student_group.js
+msgid "Student Group is already updated."
+msgstr "Учебная группа уже обновлена."
+
+#: education/education/doctype/student_group/student_group.js
+msgid "Select students manually for the Activity based Group"
+msgstr "Для группы по занятию выберите обучающихся вручную."
+
+#: education/education/doctype/student_group/student_group.js
+msgid "Add Guardians to Email Group"
+msgstr "Добавить законных представителей в группу рассылки"
+
+#: education/education/doctype/student_leave_application/student_leave_application.py
+#, python-brace-format
+msgid "Leave application {0} already exists against the student {1}"
+msgstr "Для обучающегося {1} уже существует заявление об отсутствии {0}."
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.js
+msgid "Print Report Card"
+msgstr "Печать ведомости"
+
+#: education/education/doctype/student_report_generation_tool/student_report_generation_tool.py
+msgid "Please enter the Academic Year and set the Start and End date."
+msgstr "Укажите учебный год, дату начала и дату окончания."
+
+#: education/education/report/assessment_plan_status/assessment_plan_status.js
+msgid "Scheduled Upto"
+msgstr "Запланировано по дату"
+
+#: education/education/report/assessment_plan_status/assessment_plan_status.py
+msgid "Assessment Plan Name"
+msgstr "Название плана оценивания"
+
+#: education/education/report/assessment_plan_status/assessment_plan_status.py
+msgid "Total Student"
+msgstr "Всего обучающихся"
+
+#: education/education/report/course_wise_assessment_report/course_wise_assessment_report.py
+#: education/education/report/final_assessment_grades/final_assessment_grades.py
+#: education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py
+msgid "Student ID"
+msgstr "Идентификатор обучающегося"
+
+#: education/education/report/course_wise_assessment_report/course_wise_assessment_report.py
+msgid "Please select the assessment group other than 'All Assessment Groups'"
+msgstr "Выберите конкретную группу оценивания, а не «All Assessment Groups»."
+
+#: education/education/report/program_wise_fee_collection/program_wise_fee_collection.py
+msgid "Fees Collected"
+msgstr "Полученная оплата"
+
+#: education/education/doctype/student_leave_application/student_leave_application.json
+msgctxt "Student Leave Application"
+msgid "Check this to mark the student as present in case the student is not attending the institute to participate or represent the institute in any event.\n\n"
+msgstr "Включите, чтобы отметить обучающегося как присутствующего, если он отсутствует на занятиях из-за участия в мероприятии, в том числе от имени образовательной организации.\n\n"
+
+#: education/education/doctype/fee_schedule/fee_schedule.py
+msgid "Fee records will be created in the background.\n                In case of any error the error message will be updated in the Schedule."
+msgstr "Начисления будут созданы в фоновом режиме.\n                Если возникнет ошибка, сообщение появится в графике оплаты."
+
+#: education/education/doctype/fee_category/fee_category.py
+msgid "Defaults fetched from \"Fee Component\" Item Group"
+msgstr "Параметры по умолчанию загружены из группы номенклатуры «Fee Component»."
+
+#: education/education/doctype/academic_term/academic_term.json
+#: education/education/doctype/program/program.json
+#: education/education/report/program_wise_fee_collection/program_wise_fee_collection.py
+#: education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.js
+#: education/education/web_form/student_applicant/student_applicant.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/course_schedule/course_schedule_calendar.js
+#: education/education/doctype/instructor/instructor.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Instructor"
+msgstr "Преподаватель"
+
+#: education/education/doctype/course_schedule/course_schedule_calendar.js
+#: education/education/doctype/room/room.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Room"
+msgstr "Кабинет"
+
+#: education/education/doctype/article/article.json
+#: education/education/workspace/education/education.json
+msgid "Article"
+msgstr "Статья"
+
+#: education/education/doctype/course_activity/course_activity.json
+#: education/education/workspace/education/education.json
+#: education/workspace_sidebar/education.json
+msgid "Course Activity"
+msgstr "Активность на курсе"
+
+#: education/education/doctype/payment_record/payment_record.json
+msgid "Payment Record"
+msgstr "Запись об оплате"
+
+#: education/education/doctype/student_language/student_language.json
+msgid "Student Language"
+msgstr "Язык обучающегося"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgid "Enrollment"
+msgstr "Зачисление"
+
+#: education/education/doctype/student/student.json
+msgid "Admission"
+msgstr "Приём и зачисление"
+
+#: education/education/web_form/student_applicant/student_applicant.json
+msgid "Application Date"
+msgstr "Дата подачи заявления"
+
+#: education/education/web_form/student_applicant/student_applicant.json
+msgid "Sibling Details"
+msgstr "Братья и сёстры"
+
+#: education/education/web_form/student_applicant/student_applicant.json
+msgid "Siblings"
+msgstr "Братья и сёстры"
+
+#: education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py
+#: education/education/web_form/student_applicant/student_applicant.json
+msgid "Student Email ID"
+msgstr "Электронная почта обучающегося"
+
+#: education/education/workspace/education/education.json
+msgid "<span class=\"h4\"><b>Your Shortcuts</b></span>"
+msgstr "<span class=\"h4\"><b>Быстрый доступ</b></span>"
+
+#: education/education/workspace/education/education.json
+msgid "<span class=\"h4\"><b>Reports &amp; Masters</b></span>"
+msgstr "<span class=\"h4\"><b>Отчёты и справочники</b></span>"
+
+#: education/education/workspace/education/education.json
+#, python-brace-format
+msgid "{} Unpaid"
+msgstr "Не оплачено: {}"
+
+#: education/education/doctype/course_activity/course_activity.json
+msgctxt "Course Activity"
+msgid "Activity Date"
+msgstr "Дата активности"
+
+#: education/education/doctype/course_enrollment/course_enrollment.json
+msgctxt "Course Enrollment"
+msgid "Enrollment Date"
+msgstr "Дата зачисления на курс"
+
+#: education/education/doctype/guardian/guardian.json
+msgctxt "Guardian"
+msgid "Guardian Of "
+msgstr "Связанные обучающиеся"
+
+#: education/education/doctype/payment_record/payment_record.json
+msgctxt "Payment Record"
+msgid "Against Invoice"
+msgstr "Связанный счёт"
+
+#: education/education/doctype/payment_record/payment_record.json
+msgctxt "Payment Record"
+msgid "Order ID"
+msgstr "Идентификатор заказа"
+
+#: education/education/doctype/payment_record/payment_record.json
+msgctxt "Payment Record"
+msgid "Payment ID "
+msgstr "Идентификатор платежа"
+
+#: education/education/doctype/payment_record/payment_record.json
+msgctxt "Payment Record"
+msgid "Razorpay Data"
+msgstr "Данные Razorpay"
+
+#: education/education/doctype/payment_record/payment_record.json
+msgctxt "Payment Record"
+msgid "Student Data"
+msgstr "Данные обучающегося"
+
+#: education/education/doctype/payment_record/payment_record.json
+msgctxt "Payment Record"
+msgid "Email"
+msgstr "Электронная почта"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgctxt "Program Enrollment"
+msgid "Check this if the Student is residing at the Institute's Hostel."
+msgstr "Отметьте, если обучающийся живёт в общежитии образовательной организации."
+
+#: education/education/doctype/program_enrollment_course/program_enrollment_course.json
+msgctxt "Program Enrollment Course"
+msgid "Course Name"
+msgstr "Название курса"
+
+#: education/education/doctype/student_log/student_log.json
+msgctxt "Student Log"
+msgid "Academic"
+msgstr "Учёба"
+
+#: education/education/doctype/student_log/student_log.json
+msgctxt "Student Log"
+msgid "Achievement"
+msgstr "Достижение"
+
+#: education/education/doctype/topic/topic.json
+msgctxt "Topic"
+msgid "Topic Content"
+msgstr "Материалы темы"

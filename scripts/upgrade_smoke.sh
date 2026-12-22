@@ -21,7 +21,15 @@ for image in "$previous" "$candidate"; do
 done
 test "$previous" != "$candidate"
 if [[ -n $installed_overlay ]]; then
-  test "$app_version" = 0.1.0.dev2
+  plan=$(python3 "$root/scripts/installed_release_plan.py" "$app_version")
+  plan_value() {
+    python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1" <<< "$plan"
+  }
+  installed_version=$(plan_value previous_version)
+  expected_source=$(plan_value source_revision)
+  expected_wheel=$(plan_value wheel_sha256)
+  test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$installed_overlay")" = "$expected_source"
+  test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.wheel-sha256" }}' "$installed_overlay")" = "$expected_wheel"
   test "$installed_overlay" != "$candidate"
   base_id=$(docker image inspect -f '{{.Id}}' "$previous")
   for image in "$installed_overlay" "$candidate"; do
@@ -118,7 +126,7 @@ if [[ -n $installed_overlay ]]; then
   dc up -d --no-deps --force-recreate backend
   bench install-app otkrytie
   bench migrate
-  assert_runtime_version dc 0.1.0.dev1
+  assert_runtime_version dc "$installed_version"
   test "$(fixture updated)" = "$before"
   old_mo=$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
   test -n "$old_mo"
@@ -182,7 +190,7 @@ fi
 if [[ -n $installed_overlay ]]; then
   assert_runtime_version dc "$app_version"
   test "$old_mo" != "$image_mo"
-  echo "Installed dev1 site opened on dev2 with the same database and with fresh baked locale; no install-app."
+  echo "Installed $installed_version site opened on $app_version with the same database and with fresh baked locale; no install-app."
 else
   bench install-app otkrytie
 fi
@@ -242,9 +250,9 @@ after=$(rc exec -T backend env/bin/python - "$restore" "$installed_state" <"$roo
   sed -n 's/^OTKRYTIE_FIXTURE //p')
 test "$after" = "$before"
 if [[ -n $installed_overlay ]]; then
-  assert_runtime_version rc 0.1.0.dev1
+  assert_runtime_version rc "$installed_version"
   test "$(rc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$old_mo"
-  echo "Verified installed dev1 backup on a separate Compose project with the original dev1 wheel and locale."
+  echo "Verified installed $installed_version backup on a separate Compose project with the original wheel and locale."
 else
   echo "Verified restoration to a separate old-image Compose project"
 fi

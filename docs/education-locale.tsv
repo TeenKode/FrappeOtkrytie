@@ -1,4 +1,177 @@
 surface	reference	kind	source	coverage	russian
+Academic Term	Assessment Plan	connection_group	Assessment	otkrytie	Оценивание
+Academic Term	Assessment Result	connection_group	Assessment	otkrytie	Оценивание
+Academic Term	DocType.name	title	Academic Term	otkrytie	Учебный период
+Academic Term	Fee Schedule	connection_group	Fee	otkrytie	Оплата обучения
+Academic Term	Fee Structure	connection_group	Fee	otkrytie	Оплата обучения
+Academic Term	Program Enrollment	connection_group	Program	otkrytie	Образовательная программа
+Academic Term	Student Applicant	connection_group	Student	otkrytie	Обучающийся
+Academic Term	Student Group	connection_group	Student	otkrytie	Обучающийся
+Academic Term	Student Log	connection_group	Student	otkrytie	Обучающийся
+Academic Term	academic_term.py	message	An academic term with this 'Academic Year' {0} and 'Term Name' {1} already exists. Please modify these entries and try again.	otkrytie	В учебном году {0} уже есть учебный период «{1}». Измените год или название периода и повторите попытку.
+Academic Term	academic_term.py	message	The Term End Date cannot be before the Term Start Date. Please correct the dates and try again.	otkrytie	Дата окончания учебного периода не может быть раньше даты начала. Исправьте даты и повторите попытку.
+Academic Term	academic_term.py	message	The Term cannot end after the Academic Year {0}	otkrytie	Учебный период не может заканчиваться позже учебного года {0}.
+Academic Term	academic_term.py	message	The Term cannot start before the Academic Year {0}	otkrytie	Учебный период не может начинаться раньше учебного года {0}.
+Academic Term	academic_year	label	Academic Year	otkrytie	Учебный год
+Academic Term	connections_tab	label	Connections	frappe	Связи
+Academic Term	term_end_date	label	Term End Date	otkrytie	Дата окончания учебного периода
+Academic Term	term_name	label	Term Name	otkrytie	Название учебного периода
+Academic Term	term_start_date	label	Term Start Date	otkrytie	Дата начала учебного периода
+Academic Term	title	label	Title	hidden	Title
+Academic Year	Academic Term	connection_group	Academic Term and Program	otkrytie	Учебный период и образовательная программа
+Academic Year	Assessment Plan	connection_group	Assessment	otkrytie	Оценивание
+Academic Year	Assessment Result	connection_group	Assessment	otkrytie	Оценивание
+Academic Year	DocType.name	title	Academic Year	otkrytie	Учебный год
+Academic Year	Fee Schedule	connection_group	Fee	otkrytie	Оплата обучения
+Academic Year	Fee Structure	connection_group	Fee	otkrytie	Оплата обучения
+Academic Year	Program Enrollment	connection_group	Academic Term and Program	otkrytie	Учебный период и образовательная программа
+Academic Year	Student Admission	connection_group	Student	otkrytie	Обучающийся
+Academic Year	Student Applicant	connection_group	Student	otkrytie	Обучающийся
+Academic Year	Student Group	connection_group	Student	otkrytie	Обучающийся
+Academic Year	Student Log	connection_group	Student	otkrytie	Обучающийся
+Academic Year	academic_year.py	message	The Year End Date cannot be earlier than the Year Start Date. Please correct the dates and try again.	otkrytie	Дата окончания учебного года не может быть раньше даты начала. Исправьте даты и повторите попытку.
+Academic Year	academic_year_name	label	Academic Year Name	otkrytie	Название учебного года
+Academic Year	connections_tab	label	Connections	frappe	Связи
+Academic Year	year_end_date	label	Year End Date	otkrytie	Дата окончания учебного года
+Academic Year	year_start_date	label	Year Start Date	otkrytie	Дата начала учебного года
+Article	DocType.name	title	Article	otkrytie	Статья
+Article	author	label	Author	frappe	Автор
+Article	content	label	Content	frappe	Содержимое
+Article	publish_date	label	Publish Date	erpnext	Дата публикации
+Article	title	label	Title	frappe	Заголовок
+Assessment Criteria	DocType.name	title	Assessment Criteria	otkrytie	Критерий оценивания
+Assessment Criteria	assessment_criteria	label	Assessment Criteria	otkrytie	Критерий оценивания
+Assessment Criteria	assessment_criteria.py	message	Can't create standard criteria. Please rename the criteria	otkrytie	Это название зарезервировано для стандартного критерия. Укажите другое название.
+Assessment Criteria	assessment_criteria_group	label	Assessment Criteria Group	otkrytie	Группа критериев оценивания
+Assessment Criteria Group	DocType.name	title	Assessment Criteria Group	otkrytie	Группа критериев оценивания
+Assessment Criteria Group	assessment_criteria_group	label	Assessment Criteria Group	otkrytie	Группа критериев оценивания
+Assessment Group	DocType.name	title	Assessment Group	otkrytie	Группа оценивания
+Assessment Group	assessment_group_dashboard.py	message	Assessment	otkrytie	Оценивание
+Assessment Group	assessment_group_name	label	Assessment Group Name	otkrytie	Название группы оценивания
+Assessment Group	is_group	label	Is Group	otkrytie	Содержит подгруппы
+Assessment Group	lft	label	lft	hidden	lft
+Assessment Group	old_parent	label	old_parent	hidden	old_parent
+Assessment Group	parent_assessment_group	label	Parent Assessment Group	otkrytie	Родительская группа оценивания
+Assessment Group	rgt	label	rgt	hidden	rgt
+Assessment Plan	DocType.name	title	Assessment Plan	otkrytie	План оценивания
+Assessment Plan	academic_term	label	Academic Term	otkrytie	Учебный период
+Assessment Plan	academic_year	label	Academic Year	otkrytie	Учебный год
+Assessment Plan	amended_from	label	Amended From	frappe	Изменено с
+Assessment Plan	assessment_criteria	label	Assessment Criteria	otkrytie	Критерии оценивания
+Assessment Plan	assessment_group	label	Assessment Group	otkrytie	Группа оценивания
+Assessment Plan	assessment_name	label	Assessment Name	otkrytie	Название оценивания
+Assessment Plan	assessment_plan.js	message	Assessment Result Tool	otkrytie	Ввод результатов оценивания
+Assessment Plan	assessment_plan.js	message	Tools	otkrytie	Инструменты
+Assessment Plan	assessment_plan.py	message	Sum of Scores of Assessment Criteria needs to be {0}.	otkrytie	Сумма максимальных баллов по критериям должна составлять {0}.
+Assessment Plan	assessment_plan.py	message	You have already assessed for the assessment criteria {}.	otkrytie	Баллы по критерию «{}» уже выставлены.
+Assessment Plan	assessment_plan_dashboard.py	message	Assessment	otkrytie	Оценивание
+Assessment Plan	assessment_plan_dashboard.py	message	Report	frappe	Отчет
+Assessment Plan	course	label	Course	hrms	Курс
+Assessment Plan	examiner	label	Examiner	otkrytie	Экзаменатор
+Assessment Plan	examiner_name	label	Examiner Name	otkrytie	ФИО экзаменатора
+Assessment Plan	from_time	label	From Time	otkrytie	Время начала
+Assessment Plan	grading_scale	label	Grading Scale	otkrytie	Шкала оценивания
+Assessment Plan	maximum_assessment_score	label	Maximum Assessment Score	otkrytie	Максимальный балл за работу
+Assessment Plan	program	label	Program	otkrytie	Образовательная программа
+Assessment Plan	room	label	Room	otkrytie	Кабинет
+Assessment Plan	schedule_date	label	Schedule Date	erpnext	Запланированная дата
+Assessment Plan	section_break_20	label	Evaluate	otkrytie	Критерии и баллы
+Assessment Plan	section_break_5	label	Schedule	frappe	Расписание
+Assessment Plan	student_group	label	Student Group	otkrytie	Учебная группа
+Assessment Plan	supervisor	label	Supervisor	otkrytie	Наблюдатель
+Assessment Plan	supervisor_name	label	Supervisor Name	otkrytie	ФИО наблюдателя
+Assessment Plan	to_time	label	To Time	otkrytie	Время окончания
+Assessment Plan Criteria	assessment_criteria	label	Assessment Criteria	otkrytie	Критерий оценивания
+Assessment Plan Criteria	maximum_score	label	Maximum Score	otkrytie	Максимальный балл
+Assessment Plan Status	Report.report_name	report_title	Assessment Plan Status	otkrytie	Статус плана оценивания
+Assessment Plan Status	assessment_plan_status.js	message	Assessment Group	otkrytie	Группа оценивания
+Assessment Plan Status	assessment_plan_status.js	message	Scheduled Upto	otkrytie	Запланировано по дату
+Assessment Plan Status	assessment_plan_status.py	message	Assessment Plan	otkrytie	План оценивания
+Assessment Plan Status	assessment_plan_status.py	message	Assessment Plan Name	otkrytie	Название плана оценивания
+Assessment Plan Status	assessment_plan_status.py	message	Remaining	erpnext	Осталось
+Assessment Plan Status	assessment_plan_status.py	message	Saved	frappe	Сохранено
+Assessment Plan Status	assessment_plan_status.py	message	Schedule Date	erpnext	Запланированная дата
+Assessment Plan Status	assessment_plan_status.py	message	Student Group	otkrytie	Учебная группа
+Assessment Plan Status	assessment_plan_status.py	message	Submitted	frappe	Утвержден
+Assessment Plan Status	assessment_plan_status.py	message	Total Student	otkrytie	Всего обучающихся
+Assessment Result	DocType.name	title	Assessment Result	otkrytie	Результат оценивания
+Assessment Result	academic_term	label	Academic Term	otkrytie	Учебный период
+Assessment Result	academic_year	label	Academic Year	otkrytie	Учебный год
+Assessment Result	amended_from	label	Amended From	frappe	Изменено с
+Assessment Result	assessment_group	label	Assessment Group	otkrytie	Группа оценивания
+Assessment Result	assessment_plan	label	Assessment Plan	otkrytie	План оценивания
+Assessment Result	assessment_result.js	literal	Assessment Results	unwrapped	Assessment Results
+Assessment Result	assessment_result.js	literal	Maximum Score	unwrapped	Maximum Score
+Assessment Result	assessment_result.js	literal	Score Obtained	unwrapped	Score Obtained
+Assessment Result	assessment_result.js	message	Please fill in all the details to generate Assessment Result.	otkrytie	Заполните все необходимые поля, чтобы сформировать результат оценивания.
+Assessment Result	assessment_result.js	message	Score cannot be greater than Maximum Score	otkrytie	Выставленный балл не может превышать максимальный.
+Assessment Result	assessment_result.py	message	Assessment Result record {0} already exists.	otkrytie	Результат оценивания {0} уже существует.
+Assessment Result	assessment_result.py	message	Score cannot be greater than Maximum Score	otkrytie	Выставленный балл не может превышать максимальный.
+Assessment Result	comment	label	Comment	frappe	Комментарий
+Assessment Result	course	label	Course	hrms	Курс
+Assessment Result	details	label	Details	otkrytie	Баллы по критериям
+Assessment Result	grade	label	Grade	otkrytie	Оценка
+Assessment Result	grading_scale	label	Grading Scale	otkrytie	Шкала оценивания
+Assessment Result	maximum_score	label	Maximum Score	otkrytie	Максимальный балл
+Assessment Result	program	label	Program	otkrytie	Образовательная программа
+Assessment Result	section_break_13	label	Summary	frappe	Подитог
+Assessment Result	section_break_5	label	Result	otkrytie	Баллы и оценка
+Assessment Result	student	label	Student	otkrytie	Обучающийся
+Assessment Result	student_group	label	Student Group	otkrytie	Учебная группа
+Assessment Result	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Assessment Result	total_score	label	Total Score	otkrytie	Итоговый балл
+Assessment Result Detail	assessment_criteria	label	Assessment Criteria	otkrytie	Критерий оценивания
+Assessment Result Detail	grade	label	Grade	otkrytie	Оценка
+Assessment Result Detail	maximum_score	label	Maximum Score	otkrytie	Максимальный балл
+Assessment Result Detail	score	label	Score	otkrytie	Балл
+Assessment Result Tool	DocType.name	title	Assessment Result Tool	otkrytie	Ввод результатов оценивания
+Assessment Result Tool	assessment_plan	label	Assessment Plan	otkrytie	План оценивания
+Assessment Result Tool	assessment_result_tool.js	message	No Result to submit	otkrytie	Нет результатов для проведения.
+Assessment Result Tool	assessment_result_tool.js	message	Submit	frappe	Утвердить
+Assessment Result Tool	assessment_result_tool.js	message	{0} Result submittted	otkrytie	Число проведённых результатов: {0}.
+Assessment Result Tool	result_html	label	Result HTML	internal	Result HTML
+Assessment Result Tool	student_group	label	Student Group	otkrytie	Учебная группа
+Course	DocType.name	title	Course	hrms	Курс
+Course	assessment_criteria	label	Assessment Criteria	otkrytie	Критерии оценивания
+Course	assessment_tab	label	Assessment	otkrytie	Оценивание
+Course	connections_tab	label	Connections	frappe	Связи
+Course	course.js	message	...Adding Course to Programs	otkrytie	Добавление курса в образовательные программы…
+Course	course.js	message	Add	frappe	Добавить
+Course	course.js	message	Add Course to Programs	otkrytie	Добавление курса в образовательные программы
+Course	course.js	message	Add to Programs	otkrytie	Добавить в образовательные программы
+Course	course.js	message	Is Mandatory	erpnext	Является обязательным
+Course	course.js	message	Programs	missing	—
+Course	course.js	message	This course is already added to the existing programs	otkrytie	Этот курс уже добавлен во все доступные программы.
+Course	course.py	message	Course {0} has been added to all the selected programs successfully.	otkrytie	Курс {0} добавлен во все выбранные образовательные программы.
+Course	course.py	message	Programs updated	otkrytie	Образовательные программы обновлены
+Course	course.py	message	Total Weightage of all Assessment Criteria must be 100%	otkrytie	Суммарный вес критериев оценивания должен составлять 100%.
+Course	course_dashboard.py	message	Assessment	otkrytie	Оценивание
+Course	course_dashboard.py	message	Program and Course	otkrytie	Образовательная программа и курс
+Course	course_dashboard.py	message	Student	otkrytie	Обучающийся
+Course	course_name	label	Course Name	otkrytie	Название курса
+Course	default_grading_scale	label	Default Grading Scale	otkrytie	Шкала оценивания по умолчанию
+Course	department	label	Department	otkrytie	Подразделение
+Course	description	label	Description	frappe	Описание
+Course	hero_image	label	Hero Image	hidden	Hero Image
+Course	topics	label	Topics	otkrytie	Темы курса
+Course Activity	DocType.name	title	Course Activity	otkrytie	Активность на курсе
+Course Activity	activity_date	label	Activity Date	otkrytie	Дата активности
+Course Activity	content	label	Content	frappe	Содержимое
+Course Activity	content_type	label	Content Type	frappe	Тип содержимого
+Course Activity	content_type	option	Article	otkrytie	Статья
+Course Activity	content_type	option	Video	erpnext	Видео
+Course Activity	course	label	Course	hrms	Курс
+Course Activity	enrollment	label	Course Enrollment	otkrytie	Зачисление на курс
+Course Activity	student	label	Student	otkrytie	Обучающийся
+Course Assessment Criteria	assessment_criteria	label	Assessment Criteria	otkrytie	Критерий оценивания
+Course Assessment Criteria	weightage	label	Weightage	otkrytie	Вес критерия, %
+Course Enrollment	DocType.name	title	Course Enrollment	otkrytie	Зачисление на курс
+Course Enrollment	course	label	Course	hrms	Курс
+Course Enrollment	enrollment_date	label	Enrollment Date	otkrytie	Дата зачисления на курс
+Course Enrollment	program	label	Program	otkrytie	Образовательная программа
+Course Enrollment	program_enrollment	label	Program Enrollment	otkrytie	Зачисление на программу
+Course Enrollment	student	label	Student	otkrytie	Обучающийся
+Course Enrollment	student_name	label	Student Name	otkrytie	ФИО обучающегося
 Course Schedule	DocType.name	title	Course Schedule	otkrytie	Расписание занятий
 Course Schedule	class_schedule_color	label	Class Schedule Color	otkrytie	Цвет занятия
 Course Schedule	class_schedule_color	option	amber	otkrytie	янтарный
@@ -12,7 +185,7 @@ Course Schedule	class_schedule_color	option	red	frappe	красный
 Course Schedule	class_schedule_color	option	teal	otkrytie	зелёно-бирюзовый
 Course Schedule	class_schedule_color	option	violet	otkrytie	сине-фиолетовый
 Course Schedule	class_schedule_color	option	yellow	frappe	жёлтый
-Course Schedule	color	label	Color	frappe	Цвет
+Course Schedule	color	label	Color	hidden	Color
 Course Schedule	course	label	Course	hrms	Курс
 Course Schedule	course_schedule.py	message	From Time cannot be greater than To Time.	otkrytie	Время начала не может быть позже времени окончания.
 Course Schedule	course_schedule.py	message	Schedule date selected does not lie within the Academic Term of the Student Group {0}.	otkrytie	Дата занятия не входит в учебный период группы {0}.
@@ -26,7 +199,7 @@ Course Schedule	program	label	Program	otkrytie	Образовательная п
 Course Schedule	room	label	Room	otkrytie	Кабинет
 Course Schedule	schedule_date	label	Schedule Date	otkrytie	Дата занятия
 Course Schedule	student_group	label	Student Group	otkrytie	Учебная группа
-Course Schedule	title	label	Title	frappe	Заголовок
+Course Schedule	title	label	Title	hidden	Title
 Course Schedule	to_time	label	To Time	otkrytie	Время окончания
 Course Scheduling Tool	DocType.name	title	Course Scheduling Tool	otkrytie	Составление расписания занятий
 Course Scheduling Tool	academic_term	label	Academic Term	otkrytie	Учебный период
@@ -72,42 +245,93 @@ Course Scheduling Tool	reschedule	label	Reschedule	otkrytie	Составить �
 Course Scheduling Tool	room	label	Room	otkrytie	Кабинет
 Course Scheduling Tool	student_group	label	Student Group	otkrytie	Учебная группа
 Course Scheduling Tool	to_time	label	To Time	otkrytie	Время окончания
+Course Topic	topic	label	Topic	frappe	Тема
+Course Topic	topic_name	label	Topic Name	otkrytie	Название темы
+Course Wise Assessment Report	Report.report_name	report_title	Course Wise Assessment Report	otkrytie	Результаты оценивания по курсам
+Course Wise Assessment Report	course_wise_assessment_report.js	message	Academic Term	otkrytie	Учебный период
+Course Wise Assessment Report	course_wise_assessment_report.js	message	Academic Year	otkrytie	Учебный год
+Course Wise Assessment Report	course_wise_assessment_report.js	message	Assessment Group	otkrytie	Группа оценивания
+Course Wise Assessment Report	course_wise_assessment_report.js	message	Course	hrms	Курс
+Course Wise Assessment Report	course_wise_assessment_report.js	message	Student Group	otkrytie	Учебная группа
+Course Wise Assessment Report	course_wise_assessment_report.py	message	Please select the assessment group other than 'All Assessment Groups'	otkrytie	Выберите конкретную группу оценивания, а не «All Assessment Groups».
+Course Wise Assessment Report	course_wise_assessment_report.py	message	Student ID	otkrytie	Идентификатор обучающегося
+Course Wise Assessment Report	course_wise_assessment_report.py	message	Student Name	otkrytie	ФИО обучающегося
+Education Settings	DocType.name	title	Education Settings	otkrytie	Настройки обучения
+Education Settings	academic_term_reqd	description	If enabled, field Academic Term will be Mandatory in Program Enrollment Tool.	otkrytie	Если включено, в инструменте массового зачисления нужно указать учебный период.
+Education Settings	academic_term_reqd	label	Make Academic Term Mandatory	otkrytie	Сделать учебный период обязательным
+Education Settings	accounting_section	label	Accounting	erpnext	Бухгалтерия
+Education Settings	attendance_based_on_course_schedule	description	"If enabled, the attendance will be marked on Course Schedule basis and will be mandatory.
+
+If disabled, the attendance will be marked on Student Group Basis for that particular date."	otkrytie	"При включении отметку посещаемости обязательно привязывают к занятию из расписания.
+
+При выключении посещаемость отмечают по учебной группе за выбранную дату."
+Education Settings	attendance_based_on_course_schedule	label	Attendance Based on Course Schedule	otkrytie	Вести посещаемость по расписанию занятий
+Education Settings	attendance_freeze_date	label	Attendance Freeze Date	otkrytie	Дата блокировки отметок посещаемости
+Education Settings	auto_submit_sales_invoice	description	By default, the Sales Invoice Created will be in Draft Mode. If enabled, the Sales Invoice will be submitted once created.	otkrytie	По умолчанию счёт на продажу создаётся как черновик. При включении настройки счёт проводится сразу после создания.
+Education Settings	auto_submit_sales_invoice	label	Submit Sales Invoice from Program Enrollment / Fee Schedule	otkrytie	Проводить счёт на продажу при зачислении или по графику оплаты
+Education Settings	auto_submit_sales_order	description	By default, the Sales Order Created will be in Draft Mode. If enabled, the Sales Order will be submitted once created.	otkrytie	По умолчанию заказ клиента создаётся как черновик. При включении настройки заказ проводится сразу после создания.
+Education Settings	auto_submit_sales_order	label	Submit Sales Order from Program Enrollment / Fee Schedule	otkrytie	Проводить заказ клиента при зачислении или по графику оплаты
+Education Settings	create_so	description	"By default, Sales Invoice will be created against Program Enrollment / Fee Schedule.
+If enabled Sales Order will be created"	otkrytie	"По умолчанию при зачислении на программу или по графику оплаты создаётся счёт на продажу.
+При включении настройки вместо счёта создаётся заказ клиента."
+Education Settings	create_so	label	Create Sales Order instead of Sales Invoice	otkrytie	Создавать заказ клиента вместо счёта на продажу
+Education Settings	current_academic_term	label	Current Academic Term	otkrytie	Текущий учебный период
+Education Settings	current_academic_year	label	Current Academic Year	otkrytie	Текущий учебный год
+Education Settings	instructor_created_by	label	Instructor Records to be created by	otkrytie	Как формировать идентификаторы преподавателей
+Education Settings	instructor_created_by	option	Employee Number	erpnext	Табельный номер
+Education Settings	instructor_created_by	option	Full Name	frappe	Полное имя
+Education Settings	instructor_created_by	option	Naming Series	frappe	Серия названий
+Education Settings	portal_settings_tab	label	Portal Settings	frappe	Настройки портала
+Education Settings	razorpay_key	label	Razorpay Key	otkrytie	Ключ Razorpay
+Education Settings	razorpay_secret	label	Razorpay Secret	otkrytie	Секретный ключ Razorpay
+Education Settings	sales_invoice_posting_date_fee_schedule	description	By default, the Sales Invoice's  Posting Date will be equal to Fee Schedule's Posting Date. If disabled then Sales Invoice's Posting Date will be today's date.	otkrytie	По умолчанию дата проводки счёта совпадает с датой проводки в графике оплаты. При выключении используется текущая дата.
+Education Settings	sales_invoice_posting_date_fee_schedule	label	Sales Invoice Posting Date should be same as Fee Schedule Posting Date	otkrytie	Брать дату проводки счёта на продажу из графика оплаты
+Education Settings	sales_order_transaction_date_fee_schedule	description	By default, the Sales Order's  Transaction Date will be equal to Fee Schedule's Transaction Date. If disabled then Sales Order's Transaction Date will be today's date.	otkrytie	По умолчанию дата заказа клиента совпадает с датой операции в графике оплаты. При выключении используется текущая дата.
+Education Settings	sales_order_transaction_date_fee_schedule	label	Sales Order Posting Date should be same as Fee Schedule Posting Date	otkrytie	Брать дату заказа клиента из графика оплаты
+Education Settings	school_college_logo	label	School / College Logo	otkrytie	Логотип образовательной организации
+Education Settings	school_college_name_abbreviation	label	School / College Name Abbreviation	otkrytie	Сокращённое название образовательной организации
+Education Settings	user_creation_skip	description	By default, a new User is created for every new Student. If enabled, no new User will be created when a new Student is created.	otkrytie	По умолчанию при создании карточки обучающегося создаётся и учётная запись. При включении настройки учётная запись не создаётся.
+Education Settings	user_creation_skip	label	Skip User creation for new Student	otkrytie	Не создавать учётную запись новому обучающемуся
+Education Settings	validate_batch	description	For Batch based Student Group, the Student Batch will be validated for every Student from the Program Enrollment.	otkrytie	Для групп по учебному потоку система сверяет поток каждого обучающегося с записью о зачислении на программу.
+Education Settings	validate_batch	label	Validate Batch for Students in Student Group	otkrytie	Проверять учебный поток при включении в группу
+Education Settings	validate_course	description	For Course based Student Group, the Course will be validated for every Student from the enrolled Courses in Program Enrollment.	otkrytie	Для групп по курсу система проверяет, указан ли этот курс в записи о зачислении обучающегося на программу.
+Education Settings	validate_course	label	Validate Enrolled Course for Students in Student Group	otkrytie	Проверять зачисление на курс при включении в группу
 Education Sidebar	Absent Student Report	sidebar	Absent Student Report	otkrytie	Отсутствующие обучающиеся
 Education Sidebar	Academic Term	sidebar	Academic Term	otkrytie	Учебный период
 Education Sidebar	Academic Year	sidebar	Academic Year	otkrytie	Учебный год
 Education Sidebar	Academics	sidebar	Academics	otkrytie	Учебный процесс
-Education Sidebar	Admissions	sidebar	Admissions	missing	—
-Education Sidebar	Assessment	sidebar	Assessment	missing	—
-Education Sidebar	Assessment Criteria	sidebar	Assessment Criteria	missing	—
-Education Sidebar	Assessment Group	sidebar	Assessment Group	missing	—
-Education Sidebar	Assessment Plan	sidebar	Assessment Plan	missing	—
-Education Sidebar	Assessment Plan Status	sidebar	Assessment Plan Status	missing	—
-Education Sidebar	Assessment Result	sidebar	Assessment Result	missing	—
-Education Sidebar	Assessment Result Tool	sidebar	Assessment Result Tool	missing	—
+Education Sidebar	Admissions	sidebar	Admissions	otkrytie	Приём
+Education Sidebar	Assessment	sidebar	Assessment	otkrytie	Оценивание
+Education Sidebar	Assessment Criteria	sidebar	Assessment Criteria	otkrytie	Критерий оценивания
+Education Sidebar	Assessment Group	sidebar	Assessment Group	otkrytie	Группа оценивания
+Education Sidebar	Assessment Plan	sidebar	Assessment Plan	otkrytie	План оценивания
+Education Sidebar	Assessment Plan Status	sidebar	Assessment Plan Status	otkrytie	Статус плана оценивания
+Education Sidebar	Assessment Result	sidebar	Assessment Result	otkrytie	Результат оценивания
+Education Sidebar	Assessment Result Tool	sidebar	Assessment Result Tool	otkrytie	Ввод результатов оценивания
 Education Sidebar	Attendance	sidebar	Attendance	hrms	Присутствие
 Education Sidebar	Course	sidebar	Course	hrms	Курс
-Education Sidebar	Course Activity	sidebar	Course Activity	missing	—
+Education Sidebar	Course Activity	sidebar	Course Activity	otkrytie	Активность на курсе
 Education Sidebar	Course Enrollment	sidebar	Course Enrollment	otkrytie	Зачисление на курс
 Education Sidebar	Course Schedule	sidebar	Course Schedule	otkrytie	Расписание занятий
 Education Sidebar	Course Scheduling Tool	sidebar	Course Scheduling Tool	otkrytie	Составление расписания занятий
-Education Sidebar	Course wise Assessment Report	sidebar	Course wise Assessment Report	missing	—
+Education Sidebar	Course wise Assessment Report	sidebar	Course wise Assessment Report	otkrytie	Результаты оценивания по курсам
 Education Sidebar	Education	sidebar	Home	frappe	Главная
 Education Sidebar	Education Settings	sidebar	Settings	frappe	Настройки
-Education Sidebar	Fee Category	sidebar	Fee Category	missing	—
-Education Sidebar	Fee Management	sidebar	Fee Management	missing	—
-Education Sidebar	Fee Schedule	sidebar	Fee Schedule	missing	—
-Education Sidebar	Fee Structure	sidebar	Fee Structure	missing	—
+Education Sidebar	Fee Category	sidebar	Fee Category	otkrytie	Категория начисления
+Education Sidebar	Fee Management	sidebar	Fee Management	otkrytie	Управление оплатой обучения
+Education Sidebar	Fee Schedule	sidebar	Fee Schedule	otkrytie	График оплаты
+Education Sidebar	Fee Structure	sidebar	Fee Structure	otkrytie	Структура начислений
 Education Sidebar	Fees	sidebar	Fees	erpnext	Сборы
-Education Sidebar	Final Assessment Grades	sidebar	Final Assessment Grades	missing	—
-Education Sidebar	Grading Scale	sidebar	Grading Scale	missing	—
+Education Sidebar	Final Assessment Grades	sidebar	Final Assessment Grades	otkrytie	Итоговые оценки
+Education Sidebar	Grading Scale	sidebar	Grading Scale	otkrytie	Шкала оценивания
 Education Sidebar	Guardian	sidebar	Guardian	otkrytie	Законный представитель
-Education Sidebar	Instructor	sidebar	Instructor	missing	—
-Education Sidebar	Program	sidebar	Program	missing	—
+Education Sidebar	Instructor	sidebar	Instructor	otkrytie	Преподаватель
+Education Sidebar	Program	sidebar	Program	otkrytie	Образовательная программа
 Education Sidebar	Program Enrollment	sidebar	Program Enrollment	otkrytie	Зачисление на программу
 Education Sidebar	Program Enrollment Tool	sidebar	Program Enrollment Tool	otkrytie	Массовое зачисление
-Education Sidebar	Program wise Fee Collection	sidebar	Program wise Fee Collection	missing	—
+Education Sidebar	Program wise Fee Collection	sidebar	Program wise Fee Collection	otkrytie	Поступления оплаты по программам
 Education Sidebar	Reports	sidebar	Reports	frappe	Отчеты
-Education Sidebar	Room	sidebar	Room	missing	—
+Education Sidebar	Room	sidebar	Room	otkrytie	Кабинет
 Education Sidebar	Sales Invoice	sidebar	Sales Invoice	erpnext	Счет на продажу
 Education Sidebar	Sales Order	sidebar	Sales Order	erpnext	Сделка
 Education Sidebar	Setup	sidebar	Setup	frappe	Настраивать
@@ -119,14 +343,14 @@ Education Sidebar	Student Attendance Tool	sidebar	Student Attendance Tool	otkryt
 Education Sidebar	Student Batch Name	sidebar	Student Batch Name	otkrytie	Учебный поток
 Education Sidebar	Student Batch-Wise Attendance	sidebar	Student Batch-Wise Attendance	otkrytie	Посещаемость по учебным потокам
 Education Sidebar	Student Category	sidebar	Student Category	otkrytie	Категория обучающегося
-Education Sidebar	Student Fee Collection	sidebar	Student Fee Collection	missing	—
+Education Sidebar	Student Fee Collection	sidebar	Student Fee Collection	otkrytie	Поступления оплаты по обучающимся
 Education Sidebar	Student Group	sidebar	Student Group	otkrytie	Учебная группа
 Education Sidebar	Student Group Creation Tool	sidebar	Student Group Creation Tool	otkrytie	Создание учебных групп
 Education Sidebar	Student Leave Application	sidebar	Student Leave Application	otkrytie	Заявление об отсутствии обучающегося
 Education Sidebar	Student Log	sidebar	Student Log	otkrytie	Журнал записей об обучающихся
 Education Sidebar	Student Management	sidebar	Student Management	otkrytie	Учёт обучающихся
 Education Sidebar	Student Monthly Attendance Sheet	sidebar	Student Monthly Attendance Sheet	otkrytie	Табель посещаемости за месяц
-Education Sidebar	Student Report Generation Tool	sidebar	Student Report Generation Tool	missing	—
+Education Sidebar	Student Report Generation Tool	sidebar	Student Report Generation Tool	otkrytie	Формирование ведомости обучающегося
 Education Sidebar	Student and Guardian Contact Details	sidebar	Student and Guardian Contact Details	otkrytie	Контакты обучающихся и представителей
 Education Sidebar	Tools	sidebar	Tools	otkrytie	Инструменты
 Education Sidebar	Topic	sidebar	Topic	frappe	Тема
@@ -134,52 +358,55 @@ Education Workspace	Absent Student Report	links	Absent Student Report	otkrytie	�
 Education Workspace	Academic Term	links	Academic Term	otkrytie	Учебный период
 Education Workspace	Academic Year	links	Academic Year	otkrytie	Учебный год
 Education Workspace	Academics	links	Academics	otkrytie	Учебный процесс
-Education Workspace	Admissions	links	Admissions	missing	—
-Education Workspace	Article	links	Article	missing	—
-Education Workspace	Assessment	links	Assessment	missing	—
-Education Workspace	Assessment Criteria	links	Assessment Criteria	missing	—
-Education Workspace	Assessment Group	links	Assessment Group	missing	—
-Education Workspace	Assessment Plan	links	Assessment Plan	missing	—
-Education Workspace	Assessment Plan Status	links	Assessment Plan Status	missing	—
-Education Workspace	Assessment Reports	links	Assessment Reports	missing	—
-Education Workspace	Assessment Result	links	Assessment Result	missing	—
-Education Workspace	Assessment Result Tool	links	Assessment Result Tool	missing	—
+Education Workspace	Admissions	links	Admissions	otkrytie	Приём
+Education Workspace	Article	links	Article	otkrytie	Статья
+Education Workspace	Assessment	links	Assessment	otkrytie	Оценивание
+Education Workspace	Assessment Criteria	links	Assessment Criteria	otkrytie	Критерий оценивания
+Education Workspace	Assessment Group	links	Assessment Group	otkrytie	Группа оценивания
+Education Workspace	Assessment Plan	links	Assessment Plan	otkrytie	План оценивания
+Education Workspace	Assessment Plan Status	links	Assessment Plan Status	otkrytie	Статус плана оценивания
+Education Workspace	Assessment Reports	links	Assessment Reports	otkrytie	Отчёты по оцениванию
+Education Workspace	Assessment Result	links	Assessment Result	otkrytie	Результат оценивания
+Education Workspace	Assessment Result Tool	links	Assessment Result Tool	otkrytie	Ввод результатов оценивания
 Education Workspace	Attendance	links	Attendance	hrms	Присутствие
 Education Workspace	Attendance Reports	links	Attendance Reports	otkrytie	Отчёты о посещаемости
-Education Workspace	Content Masters	links	Content Masters	missing	—
+Education Workspace	Content Masters	links	Content Masters	otkrytie	Учебные материалы
 Education Workspace	Course	links	Course	hrms	Курс
 Education Workspace	Course	shortcuts	Course	hrms	Курс
-Education Workspace	Course Activity	links	Course Activity	missing	—
+Education Workspace	Course Activity	links	Course Activity	otkrytie	Активность на курсе
 Education Workspace	Course Enrollment	links	Course Enrollment	otkrytie	Зачисление на курс
 Education Workspace	Course Schedule	links	Course Schedule	otkrytie	Расписание занятий
 Education Workspace	Course Scheduling Tool	links	Course Scheduling Tool	otkrytie	Составление расписания занятий
 Education Workspace	Course Scheduling Tool	shortcuts	Course Scheduling Tool	otkrytie	Составление расписания занятий
-Education Workspace	Course wise Assessment Report	links	Course wise Assessment Report	missing	—
-Education Workspace	Education Settings	links	Education Settings	missing	—
-Education Workspace	Fee Category	links	Fee Category	missing	—
-Education Workspace	Fee Management	links	Fee Management	missing	—
-Education Workspace	Fee Reports	links	Fee Reports	missing	—
-Education Workspace	Fee Structure	links	Fee Structure	missing	—
+Education Workspace	Course wise Assessment Report	links	Course wise Assessment Report	otkrytie	Результаты оценивания по курсам
+Education Workspace	Education Settings	links	Education Settings	otkrytie	Настройки обучения
+Education Workspace	Fee Category	links	Fee Category	otkrytie	Категория начисления
+Education Workspace	Fee Management	links	Fee Management	otkrytie	Управление оплатой обучения
+Education Workspace	Fee Reports	links	Fee Reports	otkrytie	Отчёты по оплате обучения
+Education Workspace	Fee Structure	links	Fee Structure	otkrytie	Структура начислений
 Education Workspace	Fees	links	Fees	erpnext	Сборы
-Education Workspace	Final Assessment Grades	links	Final Assessment Grades	missing	—
-Education Workspace	Grading Scale	links	Grading Scale	missing	—
+Education Workspace	Final Assessment Grades	links	Final Assessment Grades	otkrytie	Итоговые оценки
+Education Workspace	Grading Scale	links	Grading Scale	otkrytie	Шкала оценивания
 Education Workspace	Guardian	links	Guardian	otkrytie	Законный представитель
-Education Workspace	Instructor	links	Instructor	missing	—
-Education Workspace	Instructor	shortcuts	Instructor	missing	—
+Education Workspace	Instructor	links	Instructor	otkrytie	Преподаватель
+Education Workspace	Instructor	shortcut_format	{} Active	hrms	{} Активен
+Education Workspace	Instructor	shortcuts	Instructor	otkrytie	Преподаватель
 Education Workspace	Other Reports	links	Other Reports	erpnext	Другие отчеты
-Education Workspace	Program	links	Program	missing	—
-Education Workspace	Program	shortcuts	Program	missing	—
+Education Workspace	Program	links	Program	otkrytie	Образовательная программа
+Education Workspace	Program	shortcuts	Program	otkrytie	Образовательная программа
 Education Workspace	Program Enrollment	links	Program Enrollment	otkrytie	Зачисление на программу
 Education Workspace	Program Enrollment Tool	links	Program Enrollment	otkrytie	Зачисление на программу
-Education Workspace	Program wise Fee Collection	links	Program wise Fee Collection	missing	—
-Education Workspace	Quiz	links	Quiz	missing	—
-Education Workspace	Room	links	Room	missing	—
+Education Workspace	Program wise Fee Collection	links	Program wise Fee Collection	otkrytie	Поступления оплаты по программам
+Education Workspace	Quiz	links	Quiz	otkrytie	Тест
+Education Workspace	Room	links	Room	otkrytie	Кабинет
 Education Workspace	Sales Invoice	links	Sales Invoice	erpnext	Счет на продажу
+Education Workspace	Sales Invoice	shortcut_format	{} Unpaid	otkrytie	Не оплачено: {}
 Education Workspace	Sales Invoice	shortcuts	Sales Invoice	erpnext	Счет на продажу
 Education Workspace	Sales Order	links	Sales Order	erpnext	Сделка
 Education Workspace	Settings	links	Settings	frappe	Настройки
 Education Workspace	Setup	links	Setup	frappe	Настраивать
 Education Workspace	Student	links	Student	otkrytie	Обучающийся
+Education Workspace	Student	shortcut_format	{} Active	hrms	{} Активен
 Education Workspace	Student	shortcuts	Student	otkrytie	Обучающийся
 Education Workspace	Student Admission	links	Student Admission	otkrytie	Приём обучающихся
 Education Workspace	Student Applicant	links	Student Applicant	otkrytie	Поступающий
@@ -189,7 +416,7 @@ Education Workspace	Student Attendance Tool	shortcuts	Student Attendance Tool	ot
 Education Workspace	Student Batch Name	links	Student Batch Name	otkrytie	Учебный поток
 Education Workspace	Student Batch-Wise Attendance	links	Student Batch-Wise Attendance	otkrytie	Посещаемость по учебным потокам
 Education Workspace	Student Category	links	Student Category	otkrytie	Категория обучающегося
-Education Workspace	Student Fee Collection	links	Student Fee Collection	missing	—
+Education Workspace	Student Fee Collection	links	Student Fee Collection	otkrytie	Поступления оплаты по обучающимся
 Education Workspace	Student Group	links	Student Group	otkrytie	Учебная группа
 Education Workspace	Student Group Creation Tool	links	Student Group Creation Tool	otkrytie	Создание учебных групп
 Education Workspace	Student Leave Application	links	Student Leave Application	otkrytie	Заявление об отсутствии обучающегося
@@ -197,11 +424,175 @@ Education Workspace	Student Log	links	Student Log	otkrytie	Журнал запи
 Education Workspace	Student Management	links	Student Management	otkrytie	Учёт обучающихся
 Education Workspace	Student Monthly Attendance Sheet	links	Student Monthly Attendance Sheet	otkrytie	Табель посещаемости за месяц
 Education Workspace	Student Monthly Attendance Sheet	shortcuts	Student Monthly Attendance Sheet	otkrytie	Табель посещаемости за месяц
-Education Workspace	Student Report Generation Tool	links	Student Report Generation Tool	missing	—
+Education Workspace	Student Report Generation Tool	links	Student Report Generation Tool	otkrytie	Формирование ведомости обучающегося
 Education Workspace	Student and Guardian Contact Details	links	Student and Guardian Contact Details	otkrytie	Контакты обучающихся и представителей
 Education Workspace	Tools	links	Tools	otkrytie	Инструменты
 Education Workspace	Topic	links	Topic	frappe	Тема
 Education Workspace	Video	links	Video	erpnext	Видео
+Education Workspace	content/1/text	header	"<span class=""h4""><b>Your Shortcuts</b></span>"	otkrytie	"<span class=""h4""><b>Быстрый доступ</b></span>"
+Education Workspace	content/11/text	header	"<span class=""h4""><b>Reports &amp; Masters</b></span>"	otkrytie	"<span class=""h4""><b>Отчёты и справочники</b></span>"
+Fee Category	DocType.name	title	Fee Category	otkrytie	Категория начисления
+Fee Category	category_name	label	Name	frappe	Имя
+Fee Category	description	label	Description	frappe	Описание
+Fee Category	fee_category.py	message	Cannot set multiple Item Defaults for a company.	erpnext	Невозможно установить несколько параметров по умолчанию для компании.
+Fee Category	fee_category.py	message	"Defaults fetched from ""Fee Component"" Item Group "	otkrytie	Параметры по умолчанию загружены из группы номенклатуры «Fee Component».
+Fee Category	item	label	Item	erpnext	Продукт
+Fee Category	item_defaults	label	Accounting Defaults	otkrytie	Параметры учёта по умолчанию
+Fee Category Default	company	label	Company	otkrytie	Организация
+Fee Category Default	income_account	label	Default Income Account	erpnext	Счет дохода по умолчанию
+Fee Category Default	selling_cost_center	label	Default Cost Center	erpnext	Центр затрат по умолчанию
+Fee Component	amount	label	Amount	erpnext	Сумма
+Fee Component	description	label	Description	frappe	Описание
+Fee Component	discount	label	Discount(%)	otkrytie	Скидка, %
+Fee Component	fees_category	label	Fees Category	otkrytie	Категория начисления
+Fee Component	item	label	Item	erpnext	Продукт
+Fee Component	total	label	Total	frappe	Общая сумма
+Fee Schedule	DocType.name	title	Fee Schedule	otkrytie	График оплаты
+Fee Schedule	academic_term	label	Academic Term	otkrytie	Учебный период
+Fee Schedule	academic_year	label	Academic Year	otkrytie	Учебный год
+Fee Schedule	account	label	Accounting	erpnext	Бухгалтерия
+Fee Schedule	accounting_dimensions_section	label	Accounting Dimensions	erpnext	Параметры учета
+Fee Schedule	amended_from	label	Amended From	frappe	Изменено с
+Fee Schedule	company	label	Institution	otkrytie	Организация
+Fee Schedule	components	label	Components	otkrytie	Позиции начисления
+Fee Schedule	cost_center	label	Cost Center	erpnext	Центр затрат
+Fee Schedule	currency	label	Currency	hidden	Currency
+Fee Schedule	due_date	label	Due Date	frappe	Дата выполнения
+Fee Schedule	edit_printing_settings	label	Printing Settings	erpnext	Настройки печати
+Fee Schedule	error_log	label	Error Log	frappe	Журнал ошибок
+Fee Schedule	fee_schedule.js	message	Total Collected: {0}	otkrytie	Всего получено: {0}
+Fee Schedule	fee_schedule.js	message	Total Outstanding: {0}	otkrytie	Осталось к оплате: {0}
+Fee Schedule	fee_schedule.py	message	Fee Component {0} is not part of Fee Structure {1}	otkrytie	Позиция начисления {0} не включена в структуру начислений {1}.
+Fee Schedule	fee_schedule.py	message	"Fee records will be created in the background.
+                In case of any error the error message will be updated in the Schedule."	otkrytie	"Начисления будут созданы в фоновом режиме.
+                Если возникнет ошибка, сообщение появится в графике оплаты."
+Fee Schedule	fee_schedule.py	message	Please setup Students under Student Groups	otkrytie	Добавьте обучающихся в учебные группы.
+Fee Schedule	fee_schedule.py	message	Program in the Fee Structure and Student Group {0} are different.	otkrytie	Образовательная программа в структуре начислений не совпадает с программой учебной группы {0}.
+Fee Schedule	fee_schedule.py	message	Total amount of Fee Schedules exceeds the Total Amount of Fee Structure	otkrytie	Сумма по графикам оплаты превышает итоговую сумму в структуре начислений.
+Fee Schedule	fee_structure	label	Fee Structure	otkrytie	Структура начислений
+Fee Schedule	grand_total	label	Grand Total	erpnext	Общий итог
+Fee Schedule	grand_total_in_words	label	In Words	erpnext	Прописью
+Fee Schedule	letter_head	label	Letter Head	frappe	Фирменный бланк
+Fee Schedule	naming_series	label	Naming Series	frappe	Серия названий
+Fee Schedule	naming_series	option	EDU-FSH-.YYYY.-	code	EDU-FSH-.YYYY.-
+Fee Schedule	posting_date	label	Posting Date	erpnext	Дата публикации
+Fee Schedule	program	label	Program	otkrytie	Образовательная программа
+Fee Schedule	receivable_account	label	Receivable Account	erpnext	Счет Дебиторской задолженности
+Fee Schedule	section_break_14	label	Fee Breakup (each student)	otkrytie	Начисления на одного обучающегося
+Fee Schedule	section_break_31	label	Error Log	frappe	Журнал ошибок
+Fee Schedule	select_print_heading	label	Print Heading	frappe	Распечатать заголовок
+Fee Schedule	send_email	label	Send Payment Request Email	otkrytie	Отправить запрос оплаты по электронной почте
+Fee Schedule	status	label	Status	frappe	Статус
+Fee Schedule	status	option	Cancelled	frappe	Отменен
+Fee Schedule	status	option	Draft	frappe	Черновик
+Fee Schedule	status	option	Failed	frappe	Не выполнено
+Fee Schedule	status	option	In Process	erpnext	В процессе
+Fee Schedule	status	option	Invoice Created	otkrytie	Счёт создан
+Fee Schedule	status	option	Invoice Pending	otkrytie	Ожидает создания счёта
+Fee Schedule	status	option	Order Created	otkrytie	Заказ создан
+Fee Schedule	status	option	Order Pending	otkrytie	Ожидает создания заказа
+Fee Schedule	student_category	label	Student Category	otkrytie	Категория обучающегося
+Fee Schedule	total_amount	label	Total Amount per Student	otkrytie	Сумма на одного обучающегося
+Fee Schedule Program	program	label	Program	otkrytie	Образовательная программа
+Fee Schedule Program	student_batch	label	Student Batch	otkrytie	Учебный поток
+Fee Schedule Program	total_students	label	Total Students	otkrytie	Всего обучающихся
+Fee Schedule Student Group	student_group	label	Student Group	otkrytie	Учебная группа
+Fee Schedule Student Group	total_students	label	Total Students	otkrytie	Всего обучающихся
+Fee Structure	DocType.name	title	Fee Structure	otkrytie	Структура начислений
+Fee Structure	academic_term	label	Academic Term	otkrytie	Учебный период
+Fee Structure	academic_year	label	Academic Year	otkrytie	Учебный год
+Fee Structure	accounting_dimensions_section	label	Accounting Dimensions	erpnext	Параметры учета
+Fee Structure	accounts	label	Accounts	erpnext	Счета
+Fee Structure	amended_from	label	Amended From	frappe	Изменено с
+Fee Structure	company	description	Ledger Entries will be created against the company mentioned here.	otkrytie	Проводки будут созданы для указанной организации.
+Fee Structure	company	label	Company	otkrytie	Организация
+Fee Structure	components	label	Components	otkrytie	Позиции начисления
+Fee Structure	cost_center	label	Cost Center	erpnext	Центр затрат
+Fee Structure	fee_structure.js	message	Create	frappe	Создать
+Fee Structure	fee_structure.js	message	Create Fee Schedule	otkrytie	Создать график оплаты
+Fee Structure	fee_structure.js	message	Student Group is mandatory	otkrytie	Укажите учебную группу.
+Fee Structure	fee_structure.js	message	Total amount in the table should be equal to the total amount from fee structure	otkrytie	Итог таблицы должен совпадать с итоговой суммой в структуре начислений.
+Fee Structure	fee_structure.js	message	{0} Fee Schedule(s) created	otkrytie	Число созданных графиков оплаты: {0}.
+Fee Structure	fee_structure.py	message	Accounting Defaults are not set in row {0} for component {1} 	otkrytie	В строке {0} не заданы параметры учёта для позиции {1}.
+Fee Structure	fee_structure.py	message	Discount cannot be greater than 100%  in row {0}	otkrytie	В строке {0} скидка не может превышать 100%.
+Fee Structure	fee_structure.py	message	Due Date in row {0} should be greater than or same as today's date.	otkrytie	Срок оплаты в строке {0} не может быть раньше сегодняшней даты.
+Fee Structure	fee_structure.py	message	No Academic Terms found for Academic Year {0}	otkrytie	Для учебного года {0} не найдены учебные периоды.
+Fee Structure	naming_series	label	Naming Series	frappe	Серия названий
+Fee Structure	naming_series	option	EDU-FST-.YYYY.-	code	EDU-FST-.YYYY.-
+Fee Structure	program	label	Program	otkrytie	Образовательная программа
+Fee Structure	receivable_account	label	Receivable Account	erpnext	Счет Дебиторской задолженности
+Fee Structure	student_category	label	Student Category	otkrytie	Категория обучающегося
+Fee Structure	total_amount	label	Total Amount	erpnext	Общая сумма
+Fees	DocType.name	title	Fees	erpnext	Сборы
+Fees	academic_term	label	Academic Term	otkrytie	Учебный период
+Fees	academic_year	label	Academic Year	otkrytie	Учебный год
+Fees	account	label	Accounting	erpnext	Бухгалтерия
+Fees	accounting_dimensions_section	label	Accounting Dimensions	erpnext	Параметры учета
+Fees	accounts_tab	label	Accounts	erpnext	Счета
+Fees	amended_from	label	Amended From	frappe	Изменено с
+Fees	company	label	Institution	otkrytie	Организация
+Fees	components	label	Components	otkrytie	Позиции начисления
+Fees	contact_email	label	Student Email	otkrytie	Электронная почта обучающегося
+Fees	cost_center	label	Cost Center	erpnext	Центр затрат
+Fees	currency	label	Currency	hidden	Currency
+Fees	due_date	label	Due Date	frappe	Дата выполнения
+Fees	edit_printing_settings	label	Printing Settings	erpnext	Настройки печати
+Fees	fee_schedule	label	Fee Schedule	otkrytie	График оплаты
+Fees	fee_structure	label	Fee Structure	otkrytie	Структура начислений
+Fees	fees.js	message	Accounting Ledger	erpnext	Бухгалтерская книга
+Fees	fees.js	message	Create	frappe	Создать
+Fees	fees.js	message	Payment	erpnext	Оплата
+Fees	fees.js	message	Payment Request	erpnext	Платежная заявка
+Fees	fees.js	message	Payments	erpnext	Оплата
+Fees	fees.js	message	Please set the Email ID for the Student to send the Payment Request	otkrytie	Укажите электронную почту обучающегося, чтобы отправить запрос оплаты.
+Fees	fees.js	message	View	frappe	Посмотреть
+Fees	fees.py	message	Fees	erpnext	Сборы
+Fees	fees.py	message	Invalid Enrollment {0} for student {1}	otkrytie	Обучающемуся {1} не подходит запись о зачислении {0}.
+Fees	fees.py	message	Paid	erpnext	Оплачено
+Fees	fees.py	message	Payment request {0} created	otkrytie	Запрос оплаты {0} создан.
+Fees	fees.py	message	Unpaid	erpnext	Неоплачено
+Fees	grand_total	label	Grand Total	erpnext	Общий итог
+Fees	grand_total_in_words	label	In Words	erpnext	Прописью
+Fees	include_payment	label	Include Payment	hidden	Include Payment
+Fees	income_account	label	Income Account	erpnext	Счет Доходов
+Fees	letter_head	label	Letter Head	frappe	Фирменный бланк
+Fees	naming_series	label	Naming Series	frappe	Серия названий
+Fees	naming_series	option	EDU-FEE-.YYYY.-	code	EDU-FEE-.YYYY.-
+Fees	outstanding_amount	label	Outstanding Amount	erpnext	Непогашенная сумма
+Fees	posting_date	label	Date	frappe	Дата
+Fees	posting_time	label	Posting Time	erpnext	Время публикации
+Fees	print_settings_tab	label	Print Settings	frappe	Настройки печати
+Fees	program	label	Program	otkrytie	Образовательная программа
+Fees	program_enrollment	label	Program Enrollment	otkrytie	Зачисление на программу
+Fees	receivable_account	label	Receivable Account	erpnext	Счет Дебиторской задолженности
+Fees	select_print_heading	label	Print Heading	frappe	Распечатать заголовок
+Fees	send_payment_request	label	Send Payment Request	otkrytie	Отправить запрос оплаты
+Fees	set_posting_time	label	Edit Posting Date and Time	erpnext	Изменить дату и время публикации
+Fees	student	label	Student	otkrytie	Обучающийся
+Fees	student_batch	label	Student Batch	otkrytie	Учебный поток
+Fees	student_category	label	Student Category	otkrytie	Категория обучающегося
+Fees	student_details_tab	label	Student Details	otkrytie	Данные обучающегося
+Fees	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Final Assessment Grades	Report.report_name	report_title	Final Assessment Grades	otkrytie	Итоговые оценки
+Final Assessment Grades	final_assessment_grades.js	message	Academic Year	otkrytie	Учебный год
+Final Assessment Grades	final_assessment_grades.js	message	Assessment Group	otkrytie	Группа оценивания
+Final Assessment Grades	final_assessment_grades.js	message	Student Group	otkrytie	Учебная группа
+Final Assessment Grades	final_assessment_grades.py	message	Assessment Group	otkrytie	Группа оценивания
+Final Assessment Grades	final_assessment_grades.py	message	Student ID	otkrytie	Идентификатор обучающегося
+Final Assessment Grades	final_assessment_grades.py	message	Student Name	otkrytie	ФИО обучающегося
+Grading Scale	DocType.name	title	Grading Scale	otkrytie	Шкала оценивания
+Grading Scale	amended_from	label	Amended From	frappe	Изменено с
+Grading Scale	description	label	Description	frappe	Описание
+Grading Scale	grading_intervals_section	label	Grading Scale Intervals	otkrytie	Интервалы шкалы оценивания
+Grading Scale	grading_scale.py	message	Please define grade for Threshold 0%	otkrytie	Задайте оценку для порога 0%.
+Grading Scale	grading_scale.py	message	Treshold {0}% appears more than once	otkrytie	Порог {0}% указан несколько раз.
+Grading Scale	grading_scale_dashboard.py	message	Assessment	otkrytie	Оценивание
+Grading Scale	grading_scale_dashboard.py	message	Course	hrms	Курс
+Grading Scale	grading_scale_name	label	Grading Scale Name	otkrytie	Название шкалы оценивания
+Grading Scale	intervals	label	Intervals	otkrytie	Интервалы оценок
+Grading Scale Interval	grade_code	label	Grade Code	otkrytie	Обозначение оценки
+Grading Scale Interval	grade_description	label	Grade Description	otkrytie	Описание оценки
+Grading Scale Interval	threshold	label	Threshold	otkrytie	Нижний порог, %
 Guardian	DocType.name	title	Guardian	otkrytie	Законный представитель
 Guardian	alternate_number	label	Alternate Number	otkrytie	Дополнительный телефон
 Guardian	date_of_birth	label	Date of Birth	erpnext	Дата рождения
@@ -209,21 +600,95 @@ Guardian	designation	label	Designation	otkrytie	Должность
 Guardian	education	label	Education	erpnext	Образование
 Guardian	email_address	label	Email Address	frappe	E-mail адрес
 Guardian	guardian_name	label	Guardian Name	otkrytie	ФИО законного представителя
-Guardian	image	label	Image	frappe	Изображение
+Guardian	image	label	Image	hidden	Image
 Guardian	interests	label	Interests	frappe	Интересы
 Guardian	mobile_number	label	Mobile Number	frappe	Мобильный номер
 Guardian	occupation	label	Occupation	otkrytie	Род занятий
-Guardian	section_break_13	label	Guardian Of 	missing	—
+Guardian	section_break_13	label	Guardian Of 	otkrytie	Связанные обучающиеся
 Guardian	section_break_8	label	Guardian Interests	otkrytie	Интересы законного представителя
 Guardian	students	label	Students	otkrytie	Обучающиеся
 Guardian	user	label	User Id	frappe	Идентификатор пользователя
 Guardian	work_address	label	Work Address	otkrytie	Рабочий адрес
 Guardian Student	student	label	Student	otkrytie	Обучающийся
 Guardian Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Instructor	DocType.name	title	Instructor	otkrytie	Преподаватель
+Instructor	department	label	Department	otkrytie	Подразделение
+Instructor	employee	label	Employee	erpnext	Сотрудник
+Instructor	gender	label	Gender	frappe	Пол
+Instructor	image	label	Image	hidden	Image
+Instructor	instructor.js	message	As Examiner	otkrytie	Как экзаменатор
+Instructor	instructor.js	message	As Supervisor	otkrytie	Как наблюдатель
+Instructor	instructor.js	message	Assessment Plan	otkrytie	План оценивания
+Instructor	instructor.py	message	Employee ID is linked with another instructor	otkrytie	Этот сотрудник уже связан с другой карточкой преподавателя.
+Instructor	instructor.py	message	Please select Employee	hrms	Пожалуйста, выберите сотрудника
+Instructor	instructor.py	message	Please setup Instructor Naming System in Education > Education Settings	otkrytie	В разделе «Настройки обучения» укажите, как формировать идентификаторы преподавателей.
+Instructor	instructor_dashboard.py	message	Course and Assessment	otkrytie	Курсы и оценивание
+Instructor	instructor_dashboard.py	message	Students	otkrytie	Обучающиеся
+Instructor	instructor_dashboard.py	message	This is based on the course schedules of this Instructor	otkrytie	Данные берутся из расписания занятий этого преподавателя.
+Instructor	instructor_log	label	Instructor Log	otkrytie	Журнал работы преподавателя
+Instructor	instructor_name	label	Instructor Name	otkrytie	ФИО преподавателя
+Instructor	log_details	label	Instructor Log	otkrytie	Журнал работы преподавателя
+Instructor	naming_series	label	Naming Series	frappe	Серия названий
+Instructor	naming_series	option	EDU-INS-.YYYY.-	code	EDU-INS-.YYYY.-
+Instructor	status	label	Status	frappe	Статус
+Instructor	status	option	Active	frappe	Активен
+Instructor	status	option	Left	otkrytie	Выбыл
+Instructor Log	academic_term	label	Academic Term	otkrytie	Учебный период
+Instructor Log	academic_year	label	Academic Year	otkrytie	Учебный год
+Instructor Log	course	label	Course	hrms	Курс
+Instructor Log	department	label	Department	otkrytie	Подразделение
+Instructor Log	other_details	label	Other details	otkrytie	Дополнительные сведения
+Instructor Log	program	label	Program	otkrytie	Образовательная программа
+Instructor Log	student_group	label	Student Group	otkrytie	Учебная группа
+Options	is_correct	label	Is Correct	otkrytie	Правильный ответ
+Options	option	label	Option	otkrytie	Вариант ответа
+Payment Record	DocType.name	title	Payment Record	otkrytie	Запись об оплате
+Payment Record	address_line_1	label	Address Line 1	frappe	Адрес (1-я строка)
+Payment Record	address_line_2	label	Address Line 2	frappe	Адрес (2-я строка)
+Payment Record	address_tab	label	Address	frappe	Адрес
+Payment Record	against_invoice	label	Against Invoice	otkrytie	Связанный счёт
+Payment Record	amount	label	Amount	erpnext	Сумма
+Payment Record	city	label	City	frappe	Город
+Payment Record	country	label	Country	frappe	Страна
+Payment Record	currency	label	Currency	frappe	Валюта
+Payment Record	email	label	Email	otkrytie	Электронная почта
+Payment Record	failure_description	label	Failure Description	erpnext	Описание отказа
+Payment Record	mobile	label	Mobile	frappe	Мобильный
+Payment Record	order_id	label	Order ID	otkrytie	Идентификатор заказа
+Payment Record	other_details_section	label	Other Details	erpnext	Другие подробности
+Payment Record	payment_id	label	Payment ID 	otkrytie	Идентификатор платежа
+Payment Record	pincode	label	Pincode	frappe	Пин-код
+Payment Record	razorpay_data_section	label	Razorpay Data	otkrytie	Данные Razorpay
+Payment Record	signature	label	Signature	frappe	Подпись
+Payment Record	state	label	State	frappe	Состояние
+Payment Record	status	label	Status	frappe	Статус
+Payment Record	student	label	Student	otkrytie	Обучающийся
+Payment Record	student_data_section	label	Student Data	otkrytie	Данные обучающегося
+Program	Assessment Plan	connection_group	Assessment	otkrytie	Оценивание
+Program	Assessment Result	connection_group	Assessment	otkrytie	Оценивание
+Program	DocType.name	title	Program	otkrytie	Образовательная программа
+Program	Fee Schedule	connection_group	Fee	otkrytie	Оплата обучения
+Program	Fee Structure	connection_group	Fee	otkrytie	Оплата обучения
+Program	Program Enrollment	connection_group	Admission and Enrollments	otkrytie	Приём и зачисление
+Program	Student Applicant	connection_group	Admission and Enrollments	otkrytie	Приём и зачисление
+Program	Student Group	connection_group	Student Activity	otkrytie	Активность обучающегося
+Program	Student Log	connection_group	Student Activity	otkrytie	Активность обучающегося
+Program	connections_tab	label	Connections	frappe	Связи
+Program	courses	label	Courses	otkrytie	Курсы программы
+Program	department	label	Department	otkrytie	Подразделение
+Program	hero_image	label	Image	hidden	Image
+Program	program_abbreviation	label	Program Abbreviation	otkrytie	Сокращённое название программы
+Program	program_name	label	Program Name	otkrytie	Название образовательной программы
+Program	section_break_courses	label	Courses	otkrytie	Курсы программы
+Program Course	course	label	Course	hrms	Курс
+Program Course	course_name	label	Course Name	otkrytie	Название курса
+Program Course	required	label	Mandatory	otkrytie	Обязательный курс
+Program Enrollment	Course Enrollment	connection_group	Enrollment	otkrytie	Зачисление
 Program Enrollment	DocType.name	title	Program Enrollment	otkrytie	Зачисление на программу
 Program Enrollment	academic_term	label	Academic Term	otkrytie	Учебный период
 Program Enrollment	academic_year	label	Academic Year	otkrytie	Учебный год
 Program Enrollment	amended_from	label	Amended From	frappe	Изменено с
+Program Enrollment	boarding_student	description	Check this if the Student is residing at the Institute's Hostel.	otkrytie	Отметьте, если обучающийся живёт в общежитии образовательной организации.
 Program Enrollment	boarding_student	label	Boarding Student	otkrytie	Проживает в интернате
 Program Enrollment	connections_tab	label	Connections	frappe	Связи
 Program Enrollment	courses	label	Courses	otkrytie	Курсы
@@ -231,13 +696,19 @@ Program Enrollment	enrolled_courses	label	Enrolled courses	otkrytie	Курсы, 
 Program Enrollment	enrollment_date	label	Enrollment Date	otkrytie	Дата зачисления на программу
 Program Enrollment	fees	label	Fees	erpnext	Сборы
 Program Enrollment	fees_tab	label	Fees	erpnext	Сборы
-Program Enrollment	image	label	Image	frappe	Изображение
+Program Enrollment	image	label	Image	hidden	Image
 Program Enrollment	program	label	Program	otkrytie	Образовательная программа
 Program Enrollment	school_house	label	School House	missing	—
 Program Enrollment	student	label	Student	otkrytie	Обучающийся
 Program Enrollment	student_batch_name	label	Student Batch	otkrytie	Учебный поток
 Program Enrollment	student_category	label	Student Category	otkrytie	Категория обучающегося
 Program Enrollment	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Program Enrollment Course	course	label	Course	hrms	Курс
+Program Enrollment Course	course_name	label	Course Name	otkrytie	Название курса
+Program Enrollment Fee	academic_term	label	Academic Term	otkrytie	Учебный период
+Program Enrollment Fee	amount	label	Amount	erpnext	Сумма
+Program Enrollment Fee	due_date	label	Due Date	frappe	Дата выполнения
+Program Enrollment Fee	fee_structure	label	Fee Structure	otkrytie	Структура начислений
 Program Enrollment Tool	DocType.name	title	Program Enrollment Tool	otkrytie	Массовое зачисление
 Program Enrollment Tool	academic_term	label	Academic Term	otkrytie	Учебный период
 Program Enrollment Tool	academic_year	label	Academic Year	otkrytie	Учебный год
@@ -267,7 +738,87 @@ Program Enrollment Tool Student	student_applicant	label	Student Applicant	otkryt
 Program Enrollment Tool Student	student_batch_name	label	Student Batch Name	otkrytie	Учебный поток
 Program Enrollment Tool Student	student_category	label	Student Category	otkrytie	Категория обучающегося
 Program Enrollment Tool Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Program Fee	academic_term	label	Academic Term	otkrytie	Учебный период
+Program Fee	amount	label	Amount	erpnext	Сумма
+Program Fee	due_date	label	Due Date	frappe	Дата выполнения
+Program Fee	fee_schedule	label	Fee Schedule	otkrytie	График оплаты
+Program Fee	student_category	label	Student Category	otkrytie	Категория обучающегося
+Program wise Fee Collection	Report.report_name	report_title	Program wise Fee Collection	otkrytie	Поступления оплаты по программам
+Program wise Fee Collection	program_wise_fee_collection.js	message	From Date	frappe	С даты
+Program wise Fee Collection	program_wise_fee_collection.js	message	To Date	frappe	До
+Program wise Fee Collection	program_wise_fee_collection.py	message	Fees Collected	otkrytie	Полученная оплата
+Program wise Fee Collection	program_wise_fee_collection.py	message	Grand Total	erpnext	Общий итог
+Program wise Fee Collection	program_wise_fee_collection.py	message	Outstanding Amount	erpnext	Непогашенная сумма
+Program wise Fee Collection	program_wise_fee_collection.py	message	Outstanding Amt	erpnext	Выдающийся Amt
+Program wise Fee Collection	program_wise_fee_collection.py	message	Program	otkrytie	Образовательная программа
+Question	DocType.name	title	Question	otkrytie	Вопрос
+Question	options	label	Options	otkrytie	Варианты ответа
+Question	question	label	Question	otkrytie	Вопрос
+Question	question.py	message	A question must have more than one options	otkrytie	У вопроса должно быть не менее двух вариантов ответа.
+Question	question.py	message	A qustion must have at least one correct options	otkrytie	Укажите хотя бы один правильный ответ.
+Question	question.py	message	No correct answer is set for {0}	otkrytie	Для вопроса «{0}» не указан правильный ответ.
+Question	question_type	label	Type	otkrytie	Тип вопроса
+Question	question_type	option	Multiple Correct Answer	otkrytie	Несколько правильных ответов
+Question	question_type	option	Single Correct Answer	otkrytie	Один правильный ответ
+Quiz	DocType.name	title	Quiz	otkrytie	Тест
+Quiz	duration	label	Duration	frappe	Продолжительность
+Quiz	grading_basis	label	Grading Basis	otkrytie	Как определять итоговый балл
+Quiz	grading_basis	option	Latest Attempt	otkrytie	Балл последней попытки
+Quiz	grading_basis	option	Latest Highest Score	otkrytie	Лучший балл среди попыток
+Quiz	is_time_bound	label	Is Time-Bound	otkrytie	Ограничить время
+Quiz	max_attempts	description	Enter 0 to waive limit	otkrytie	0 — не ограничивать число попыток
+Quiz	max_attempts	label	Max Attempts	otkrytie	Максимальное число попыток
+Quiz	passing_score	description	Score out of 100	otkrytie	Баллы по 100-балльной шкале
+Quiz	passing_score	label	Passing Score	otkrytie	Проходной балл
+Quiz	question	label	Question	otkrytie	Вопросы
+Quiz	quiz.js	message	...Adding Quiz to Topics	otkrytie	Добавление теста в темы…
+Quiz	quiz.js	message	Action	frappe	Действие
+Quiz	quiz.js	message	Add	frappe	Добавить
+Quiz	quiz.js	message	Add Quiz to Topics	otkrytie	Добавление теста в темы
+Quiz	quiz.js	message	Add to Topics	otkrytie	Добавить в темы
+Quiz	quiz.js	message	The question cannot be duplicate	otkrytie	Вопросы в тесте не должны повторяться.
+Quiz	quiz.js	message	This quiz is already added to the existing topics	otkrytie	Этот тест уже добавлен во все доступные темы.
+Quiz	quiz.js	message	Topics	missing	—
+Quiz	quiz.py	message	Compare List function takes on list arguments	missing	—
+Quiz	quiz.py	message	Maximum attempts for this quiz reached!	otkrytie	Достигнуто максимальное число попыток прохождения теста.
+Quiz	quiz.py	message	Passing Score value should be between 0 and 100	otkrytie	Проходной балл должен быть от 0 до 100.
+Quiz	quiz_configuration_section	label	Quiz Configuration	otkrytie	Настройки теста
+Quiz	title	label	Title	frappe	Заголовок
+Quiz Activity	DocType.name	title	Quiz Activity	otkrytie	Прохождение теста
+Quiz Activity	activity_date	label	Activity Date	otkrytie	Дата прохождения теста
+Quiz Activity	course	label	Course	hrms	Курс
+Quiz Activity	enrollment	label	Enrollment	otkrytie	Зачисление на курс
+Quiz Activity	quiz	label	Quiz	otkrytie	Тест
+Quiz Activity	result	label	Result	frappe	Итог
+Quiz Activity	score	label	Score	otkrytie	Балл
+Quiz Activity	status	label	Status	frappe	Статус
+Quiz Activity	status	option	Fail	frappe	Неудача
+Quiz Activity	status	option	Pass	frappe	Пропустить
+Quiz Activity	student	label	Student	otkrytie	Обучающийся
+Quiz Activity	time_taken	label	Time Taken	frappe	Затраченное время
+Quiz Question	question	label	Question	otkrytie	Вопрос
+Quiz Question	question_link	label	Question Link	otkrytie	Ссылка на вопрос
+Quiz Result	question	label	Question	otkrytie	Вопрос
+Quiz Result	quiz_result	label	Result	frappe	Итог
+Quiz Result	quiz_result	option	Correct	otkrytie	Верно
+Quiz Result	quiz_result	option	Wrong	otkrytie	Неверно
+Quiz Result	selected_option	label	Selected Option	otkrytie	Выбранный ответ
+Room	DocType.name	title	Room	otkrytie	Кабинет
+Room	room_dashboard.py	message	Assessment	otkrytie	Оценивание
+Room	room_dashboard.py	message	Course	hrms	Курс
+Room	room_name	label	Room Name	otkrytie	Название кабинета
+Room	room_number	label	Room Number	otkrytie	Номер кабинета
+Room	seating_capacity	label	Seating Capacity	otkrytie	Количество мест
+School House	DocType.name	title	School House	missing	—
+School House	house_name	label	House Name	missing	—
+Student	Assessment Result	connection_group	Assessment	otkrytie	Оценивание
+Student	Course Enrollment	connection_group	Admission	otkrytie	Приём и зачисление
 Student	DocType.name	title	Student	otkrytie	Обучающийся
+Student	Program Enrollment	connection_group	Admission	otkrytie	Приём и зачисление
+Student	Student Attendance	connection_group	Attendance	hrms	Присутствие
+Student	Student Group	connection_group	Student Activity	otkrytie	Активность обучающегося
+Student	Student Leave Application	connection_group	Attendance	hrms	Присутствие
+Student	Student Log	connection_group	Student Activity	otkrytie	Активность обучающегося
 Student	address_line_1	label	Address Line 1	frappe	Адрес (1-я строка)
 Student	address_line_2	label	Address Line 2	frappe	Адрес (2-я строка)
 Student	address_tab	label	Address	frappe	Адрес
@@ -294,7 +845,7 @@ Student	exit_tab	label	Exit	otkrytie	Выбытие
 Student	first_name	label	First Name	frappe	Имя
 Student	gender	label	Gender	frappe	Пол
 Student	guardians	label	Guardians	otkrytie	Законные представители
-Student	image	label	Image	frappe	Изображение
+Student	image	label	Image	hidden	Image
 Student	joining_date	label	Joining Date	otkrytie	Дата зачисления
 Student	last_name	label	Last Name	frappe	Фамилия
 Student	leaving_certificate_number	label	Leaving Certificate Number	otkrytie	Номер справки о выбытии
@@ -311,10 +862,123 @@ Student	section_break_7	label	Personal Details	erpnext	Личные данные
 Student	siblings	label	Siblings	otkrytie	Братья и сёстры
 Student	state	label	State	otkrytie	Регион
 Student	student_applicant	label	Student Applicant	otkrytie	Поступающий
+Student	student_dashboard.py	message	Fee	otkrytie	Оплата обучения
+Student	student_dashboard.py	message	This is based on the attendance of this Student	missing	—
 Student	student_email_id	label	Student Email Address	otkrytie	Электронная почта обучающегося
 Student	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
-Student	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student	student_name	label	Student Name	hidden	Student Name
 Student	user	label	User ID	frappe	Идентификатор пользователя
+Student Admission	DocType.name	title	Student Admission	otkrytie	Приём обучающихся
+Student Admission	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Admission	admission_end_date	label	Admission End Date	otkrytie	Дата окончания приёма
+Student Admission	admission_start_date	label	Admission Start Date	otkrytie	Дата начала приёма
+Student Admission	enable_admission_application	label	Enable Admission Application	otkrytie	Разрешить подачу заявлений
+Student Admission	introduction	label	Introduction	otkrytie	Описание приёма
+Student Admission	program_details	label	Eligibility and Details	otkrytie	Условия приёма
+Student Admission	published	label	Publish on website	hrms	Опубликовать на сайте
+Student Admission	route	label	Route	otkrytie	Адрес страницы
+Student Admission	section_break_5	label	Eligibility and Details	otkrytie	Условия приёма
+Student Admission	student_admission.js	message	Admission End Date should be greater than Admission Start Date.	otkrytie	Дата окончания приёма должна быть позже даты начала.
+Student Admission	student_admission.py	message	Admissions for {0}	otkrytie	Приём обучающихся: {0}
+Student Admission	student_admission.py	message	All Student Admissions	otkrytie	Все страницы приёма
+Student Admission	student_admission.py	message	Please add programs to enable admission application.	otkrytie	Добавьте образовательные программы, чтобы разрешить подачу заявлений.
+Student Admission	student_admission.py	message	Student Admissions	otkrytie	Приём обучающихся
+Student Admission	title	label	Title	frappe	Заголовок
+Student Admission Program	applicant_naming_series	label	Naming Series (for Student Applicant)	otkrytie	Шаблон номера поступающего
+Student Admission Program	application_fee	label	Application Fee	otkrytie	Плата за подачу заявления
+Student Admission Program	description	label	Description	frappe	Описание
+Student Admission Program	max_age	label	Maximum Age	otkrytie	Максимальный возраст
+Student Admission Program	min_age	label	Minimum Age	otkrytie	Минимальный возраст
+Student Admission Program	program	label	Program	otkrytie	Образовательная программа
+Student Applicant	DocType.name	title	Student Applicant	otkrytie	Поступающий
+Student Applicant	academic_term	label	Academic Term	otkrytie	Учебный период
+Student Applicant	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Applicant	address_line_1	label	Address Line 1	frappe	Адрес (1-я строка)
+Student Applicant	address_line_2	label	Address Line 2	frappe	Адрес (2-я строка)
+Student Applicant	address_tab	label	Address	frappe	Адрес
+Student Applicant	amended_from	label	Amended From	frappe	Изменено с
+Student Applicant	application_date	label	Application Date	otkrytie	Дата подачи заявления
+Student Applicant	application_status	label	Application Status	otkrytie	Статус заявления
+Student Applicant	application_status	option	Admitted	otkrytie	Зачислен
+Student Applicant	application_status	option	Applied	otkrytie	Подано
+Student Applicant	application_status	option	Approved	otkrytie	Утверждено
+Student Applicant	application_status	option	Rejected	frappe	Отклонено
+Student Applicant	blood_group	label	Blood Group	erpnext	Группа крови
+Student Applicant	blood_group	option	A+	code	A+
+Student Applicant	blood_group	option	A-	code	A-
+Student Applicant	blood_group	option	AB+	code	AB+
+Student Applicant	blood_group	option	AB-	code	AB-
+Student Applicant	blood_group	option	B+	code	B+
+Student Applicant	blood_group	option	B-	code	B-
+Student Applicant	blood_group	option	O+	code	O+
+Student Applicant	blood_group	option	O-	code	O-
+Student Applicant	city	label	City	frappe	Город
+Student Applicant	country	label	Country	frappe	Страна
+Student Applicant	date_of_birth	label	Date of Birth	erpnext	Дата рождения
+Student Applicant	first_name	label	First Name	frappe	Имя
+Student Applicant	gender	label	Gender	frappe	Пол
+Student Applicant	guardians	label	Guardians	otkrytie	Законные представители
+Student Applicant	image	label	Image	hidden	Image
+Student Applicant	last_name	label	Last Name	frappe	Фамилия
+Student Applicant	middle_name	label	Middle Name	frappe	Отчество
+Student Applicant	naming_series	label	Naming Series	frappe	Серия названий
+Student Applicant	naming_series	option	EDU-APP-.YYYY.-	code	EDU-APP-.YYYY.-
+Student Applicant	nationality	label	Nationality	missing	—
+Student Applicant	paid	label	Paid	erpnext	Оплачено
+Student Applicant	personal_details_tab	label	Personal Details	erpnext	Личные данные
+Student Applicant	pincode	label	Pincode	otkrytie	Почтовый индекс
+Student Applicant	program	label	Program	otkrytie	Образовательная программа
+Student Applicant	relations_tab	label	Relations	otkrytie	Семья
+Student Applicant	section_break_20	label	Guardian Details	otkrytie	Сведения о законных представителях
+Student Applicant	section_break_21	label	Sibling Details	otkrytie	Сведения о братьях и сёстрах
+Student Applicant	siblings	label	Siblings	otkrytie	Братья и сёстры
+Student Applicant	state	label	State	otkrytie	Регион
+Student Applicant	student_admission	label	Student Admission	otkrytie	Приём обучающихся
+Student Applicant	student_applicant.js	message	Approve	hrms	Утверждено
+Student Applicant	student_applicant.js	message	Enroll	otkrytie	Зачислить
+Student Applicant	student_applicant.js	message	Enrolling student	otkrytie	Зачисление обучающегося
+Student Applicant	student_applicant.js	message	Reject	hrms	Отклонять
+Student Applicant	student_applicant.py	message	Academic Term {0} does not belong to Academic Year {1}	otkrytie	Учебный период {0} не входит в учебный год {1}.
+Student Applicant	student_applicant.py	message	Date of Birth cannot be greater than today.	erpnext	Дата рождения не может быть больше, чем сегодня.
+Student Applicant	student_applicant.py	message	Not eligible for the admission in this program as per Date Of Birth	otkrytie	Возраст поступающего не соответствует условиям приёма на эту программу.
+Student Applicant	student_applicant.py	message	Select the program first	otkrytie	Сначала выберите образовательную программу.
+Student Applicant	student_applicant_list.js	message	Admitted	otkrytie	Зачислен
+Student Applicant	student_applicant_list.js	message	Applied	missing	—
+Student Applicant	student_applicant_list.js	message	Approved	hrms	Утвержден
+Student Applicant	student_applicant_list.js	message	Paid	erpnext	Оплачено
+Student Applicant	student_applicant_list.js	message	Rejected	frappe	Отклонено
+Student Applicant	student_category	label	Student Category	otkrytie	Категория обучающегося
+Student Applicant	student_email_id	label	Student Email Address	otkrytie	Электронная почта обучающегося
+Student Applicant	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
+Student Applicant	title	label	Title	hidden	Title
+Student Applicant Web Form	academic_term	label	Academic Term	otkrytie	Учебный период
+Student Applicant Web Form	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Applicant Web Form	address_line_1	label	Address Line 1	frappe	Адрес (1-я строка)
+Student Applicant Web Form	address_line_2	label	Address Line 2	frappe	Адрес (2-я строка)
+Student Applicant Web Form	address_tab	label	Address	frappe	Адрес
+Student Applicant Web Form	amended_from	label	Amended From	hidden	Amended From
+Student Applicant Web Form	application_date	label	Application Date	otkrytie	Дата подачи заявления
+Student Applicant Web Form	application_status	label	Application Status	hidden	Application Status
+Student Applicant Web Form	blood_group	label	Blood Group	erpnext	Группа крови
+Student Applicant Web Form	city	label	City	frappe	Город
+Student Applicant Web Form	company	label	Company	missing	—
+Student Applicant Web Form	country	label	Country	frappe	Страна
+Student Applicant Web Form	date_of_birth	label	Date of Birth	erpnext	Дата рождения
+Student Applicant Web Form	first_name	label	First Name	frappe	Имя
+Student Applicant Web Form	gender	label	Gender	frappe	Пол
+Student Applicant Web Form	last_name	label	Last Name	frappe	Фамилия
+Student Applicant Web Form	middle_name	label	Middle Name	frappe	Отчество
+Student Applicant Web Form	nationality	label	Nationality	missing	—
+Student Applicant Web Form	paid	label	Paid	erpnext	Оплачено
+Student Applicant Web Form	pincode	label	Pincode	frappe	Пин-код
+Student Applicant Web Form	program	label	Program	otkrytie	Образовательная программа
+Student Applicant Web Form	section_break_21	label	Sibling Details	otkrytie	Братья и сёстры
+Student Applicant Web Form	siblings	label	Siblings	otkrytie	Братья и сёстры
+Student Applicant Web Form	state	label	State	frappe	Состояние
+Student Applicant Web Form	student_admission	label	Student Admission	hidden	Student Admission
+Student Applicant Web Form	student_category	label	Student Category	otkrytie	Категория обучающегося
+Student Applicant Web Form	student_email_id	label	Student Email ID	otkrytie	Электронная почта обучающегося
+Student Applicant Web Form	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
 Student Attendance	DocType.name	title	Student Attendance	otkrytie	Посещаемость обучающихся
 Student Attendance	amended_from	label	Amended From	frappe	Изменено с
 Student Attendance	course_schedule	label	Course Schedule	otkrytie	Расписание занятий
@@ -365,6 +1029,11 @@ Student Attendance Tool	student_group	label	Student Group	otkrytie	Учебна�
 Student Attendance Tool	students_html	label	Students HTML	internal	Students HTML
 Student Batch Name	DocType.name	title	Student Batch Name	otkrytie	Учебный поток
 Student Batch Name	batch_name	label	Batch Name	otkrytie	Название учебного потока
+Student Category	DocType.name	title	Student Category	otkrytie	Категория обучающегося
+Student Category	Fee Schedule	connection_group	Fee	otkrytie	Оплата обучения
+Student Category	Fee Structure	connection_group	Fee	otkrytie	Оплата обучения
+Student Category	category	label	Category	otkrytie	Категория обучающегося
+Student Fee Collection	Report.report_name	report_title	Student Fee Collection	otkrytie	Поступления оплаты по обучающимся
 Student Group	DocType.name	title	Student Group	otkrytie	Учебная группа
 Student Group	academic_term	label	Academic Term	otkrytie	Учебный период
 Student Group	academic_year	label	Academic Year	otkrytie	Учебный год
@@ -377,11 +1046,21 @@ Student Group	group_based_on	option	Activity	otkrytie	Занятие
 Student Group	group_based_on	option	Batch	otkrytie	Учебный поток
 Student Group	group_based_on	option	Course	hrms	Курс
 Student Group	instructors	label	Instructors	otkrytie	Преподаватели
+Student Group	max_strength	description	Set 0 for no limit	otkrytie	0 — без ограничения численности
 Student Group	max_strength	label	Max Strength	otkrytie	Максимальное число обучающихся
 Student Group	program	label	Program	otkrytie	Образовательная программа
 Student Group	section_break_12	label	Instructors	otkrytie	Преподаватели
 Student Group	section_break_6	label	Students	otkrytie	Обучающиеся
 Student Group	student_category	label	Student Category	otkrytie	Категория обучающегося
+Student Group	student_group.js	message	Actions	frappe	Действия
+Student Group	student_group.js	message	Add Guardians to Email Group	otkrytie	Добавить законных представителей в группу рассылки
+Student Group	student_group.js	message	Course Scheduling Tool	otkrytie	Составление расписания занятий
+Student Group	student_group.js	message	Newsletter	missing	—
+Student Group	student_group.js	message	Select students manually for the Activity based Group	otkrytie	Для группы по занятию выберите обучающихся вручную.
+Student Group	student_group.js	message	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
+Student Group	student_group.js	message	Student Group is already updated.	otkrytie	Учебная группа уже обновлена.
+Student Group	student_group.js	message	Tools	otkrytie	Инструменты
+Student Group	student_group.js	message	View	frappe	Посмотреть
 Student Group	student_group.py	message	Cannot enroll more than {0} students for this student group.	otkrytie	Превышена максимальная численность группы: {0}.
 Student Group	student_group.py	message	Duplicate roll number for student {0}	otkrytie	У обучающегося {0} номер в списке совпадает с номером другого участника группы.
 Student Group	student_group.py	message	Max strength cannot be less than zero.	otkrytie	Максимальное число обучающихся не может быть отрицательным.
@@ -391,14 +1070,18 @@ Student Group	student_group.py	message	Please select Program	missing	—
 Student Group	student_group.py	message	{0} - {1} is inactive student	otkrytie	Обучающийся {1} (номер в списке: {0}) неактивен.
 Student Group	student_group.py	message	{0} - {1} is not enrolled in the Batch {2}	otkrytie	Обучающийся {1} (номер в списке: {0}) не зачислен в поток {2}.
 Student Group	student_group.py	message	{0} - {1} is not enrolled in the Course {2}	otkrytie	Обучающийся {1} (номер в списке: {0}) не зачислен на курс {2}.
+Student Group	student_group_dashboard.py	message	Assessment	otkrytie	Оценивание
+Student Group	student_group_dashboard.py	message	Course	hrms	Курс
 Student Group	student_group_name	label	Student Group Name	otkrytie	Название учебной группы
 Student Group	students	label	Students	otkrytie	Обучающиеся
 Student Group Creation Tool	DocType.name	title	Student Group Creation Tool	otkrytie	Создание учебных групп
+Student Group Creation Tool	academic_term	description	Leave blank if you make students groups per year	otkrytie	Оставьте поле пустым, если формируете группы на весь учебный год.
 Student Group Creation Tool	academic_term	label	Academic Term	otkrytie	Учебный период
 Student Group Creation Tool	academic_year	label	Academic Year	otkrytie	Учебный год
 Student Group Creation Tool	courses	label	Courses	otkrytie	Курсы
 Student Group Creation Tool	get_courses	label	Get Courses	otkrytie	Заполнить список курсов
 Student Group Creation Tool	program	label	Program	otkrytie	Образовательная программа
+Student Group Creation Tool	separate_groups	description	Leave unchecked if you don't want to consider batch while making course based groups. 	otkrytie	Не включайте, если при формировании групп по курсам не нужно учитывать учебный поток.
 Student Group Creation Tool	separate_groups	label	Separate course based Group for every Batch	otkrytie	Создать отдельную группу по курсу для каждого потока
 Student Group Creation Tool	student_group_creation_tool.js	message	Create Student Groups	otkrytie	Создать учебные группы
 Student Group Creation Tool	student_group_creation_tool.js	message	Creating student groups	otkrytie	Создание учебных групп
@@ -415,6 +1098,8 @@ Student Group Creation Tool Course	group_based_on	option	Batch	otkrytie	Учеб
 Student Group Creation Tool Course	group_based_on	option	Course	hrms	Курс
 Student Group Creation Tool Course	max_strength	label	Max Strength	otkrytie	Максимальное число обучающихся
 Student Group Creation Tool Course	student_group_name	label	Student Group Name	otkrytie	Название учебной группы
+Student Group Instructor	instructor	label	Instructor	otkrytie	Преподаватель
+Student Group Instructor	instructor_name	label	Instructor Name	otkrytie	ФИО преподавателя
 Student Group Student	active	label	Active	frappe	Активен
 Student Group Student	group_roll_number	label	Group Roll Number	otkrytie	Номер в списке группы
 Student Group Student	student	label	Student	otkrytie	Обучающийся
@@ -425,3 +1110,78 @@ Student Guardian	relation	label	Relation	otkrytie	Кем приходится р
 Student Guardian	relation	option	Father	otkrytie	Отец
 Student Guardian	relation	option	Mother	otkrytie	Мать
 Student Guardian	relation	option	Others	otkrytie	Другое
+Student Language	DocType.name	title	Student Language	otkrytie	Язык обучающегося
+Student Language	language_name	label	Language Name	frappe	Название языка
+Student Leave Application	DocType.name	title	Student Leave Application	otkrytie	Заявление об отсутствии обучающегося
+Student Leave Application	amended_from	label	Amended From	frappe	Изменено с
+Student Leave Application	attendance_based_on	label	Attendance Based On	otkrytie	Как учитывать отсутствие
+Student Leave Application	attendance_based_on	option	Course Schedule	otkrytie	Расписание занятий
+Student Leave Application	attendance_based_on	option	Student Group	otkrytie	Учебная группа
+Student Leave Application	course_schedule	label	Course Schedule	otkrytie	Расписание занятий
+Student Leave Application	from_date	label	From Date	frappe	С даты
+Student Leave Application	mark_as_present	description	"Check this to mark the student as present in case the student is not attending the institute to participate or represent the institute in any event.
+
+"	otkrytie	"Включите, чтобы отметить обучающегося как присутствующего, если он отсутствует на занятиях из-за участия в мероприятии, в том числе от имени образовательной организации.
+
+"
+Student Leave Application	mark_as_present	label	Mark as Present	otkrytie	Отметить как присутствующего
+Student Leave Application	reason	label	Reason	frappe	Причина
+Student Leave Application	student	label	Student	otkrytie	Обучающийся
+Student Leave Application	student_group	label	Student Group	otkrytie	Учебная группа
+Student Leave Application	student_leave_application.py	message	Duplicate Entry	frappe	Дублировать запись
+Student Leave Application	student_leave_application.py	message	Leave application {0} already exists against the student {1}	otkrytie	Для обучающегося {1} уже существует заявление об отсутствии {0}.
+Student Leave Application	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student Leave Application	to_date	label	To Date	frappe	До
+Student Leave Application	total_leave_days	label	Total Leave Days	otkrytie	Всего дней отсутствия
+Student Log	DocType.name	title	Student Log	otkrytie	Журнал записей об обучающихся
+Student Log	academic_term	label	Academic Term	otkrytie	Учебный период
+Student Log	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Log	date	label	Date	frappe	Дата
+Student Log	log	label	Log	frappe	Журнал
+Student Log	program	label	Program	otkrytie	Образовательная программа
+Student Log	student	label	Student	otkrytie	Обучающийся
+Student Log	student_batch	label	Student Batch	otkrytie	Учебный поток
+Student Log	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student Log	type	label	Type	frappe	Тип
+Student Log	type	option	Academic	otkrytie	Учёба
+Student Log	type	option	Achievement	otkrytie	Достижение
+Student Log	type	option	General	frappe	Общий
+Student Log	type	option	Medical	hrms	Медицинский
+Student Report Generation Tool	DocType.name	title	Student Report Generation Tool	otkrytie	Формирование ведомости обучающегося
+Student Report Generation Tool	academic_term	label	Academic Term	otkrytie	Учебный период
+Student Report Generation Tool	academic_year	label	Academic Year	otkrytie	Учебный год
+Student Report Generation Tool	add_letterhead	label	Add letterhead	otkrytie	Добавить фирменный бланк
+Student Report Generation Tool	assessment_group	label	Assessment Group	otkrytie	Группа оценивания
+Student Report Generation Tool	assessment_terms	label	Assessment Terms	otkrytie	Условия оценивания
+Student Report Generation Tool	letter_head	label	Letter Head	frappe	Фирменный бланк
+Student Report Generation Tool	parents_attendance	label	No. of Meetings Attended by Parents	otkrytie	Сколько встреч посетили родители
+Student Report Generation Tool	parents_meeting	label	Total Parents Teacher Meeting	otkrytie	Всего встреч с родителями
+Student Report Generation Tool	program	label	Program	otkrytie	Образовательная программа
+Student Report Generation Tool	section_break_5	label	Report Settings	otkrytie	Настройки ведомости
+Student Report Generation Tool	show_marks	label	Show Marks	otkrytie	Показывать баллы
+Student Report Generation Tool	student	label	Student	otkrytie	Обучающийся
+Student Report Generation Tool	student_batch	label	Batch	otkrytie	Учебный поток
+Student Report Generation Tool	student_name	label	Student Name	otkrytie	ФИО обучающегося
+Student Report Generation Tool	student_report_generation_tool.js	message	Please fill in all the mandatory fields.	missing	—
+Student Report Generation Tool	student_report_generation_tool.js	message	Print Report Card	otkrytie	Печать ведомости
+Student Report Generation Tool	student_report_generation_tool.py	message	Please enter the Academic Year and set the Start and End date.	otkrytie	Укажите учебный год, дату начала и дату окончания.
+Student Report Generation Tool	terms	label	Terms	erpnext	Условия
+Student Sibling	date_of_birth	label	Date of Birth	erpnext	Дата рождения
+Student Sibling	full_name	label	Full Name	frappe	Полное имя
+Student Sibling	gender	label	Gender	frappe	Пол
+Student Sibling	institution	label	Institution	otkrytie	Образовательная организация
+Student Sibling	program	label	Program	otkrytie	Образовательная программа
+Student Sibling	student	label	Student ID	otkrytie	Идентификатор обучающегося
+Student Sibling	studying_in_same_institute	label	Studying in Same Institute	otkrytie	Учится в этой же образовательной организации
+Student Sibling	studying_in_same_institute	option	NO	otkrytie	Нет
+Student Sibling	studying_in_same_institute	option	YES	otkrytie	Да
+Topic	DocType.name	title	Topic	frappe	Тема
+Topic	description	label	Description	frappe	Описание
+Topic	hero_image	label	Hero Image	hidden	Hero Image
+Topic	topic_content	label	Topic Content	otkrytie	Материалы темы
+Topic	topic_name	label	Name	frappe	Имя
+Topic Content	content	label	Content	frappe	Содержимое
+Topic Content	content_type	label	Content Type	frappe	Тип содержимого
+Topic Content	content_type	option	Article	otkrytie	Статья
+Topic Content	content_type	option	Quiz	otkrytie	Тест
+Topic Content	content_type	option	Video	erpnext	Видео

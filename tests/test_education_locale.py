@@ -50,17 +50,18 @@ class EducationLocaleTests(unittest.TestCase):
                        "code", "EDU-STU-.YYYY.-"), self.rows)
         represented = set()
         for surface, ref, kind, src, origin, ru in self.rows:
-            self.assertIn(origin, {"frappe", "erpnext", "education", "hrms", "otkrytie", "code", "internal", "unwrapped", "inactive", "missing"})
+            self.assertIn(origin, {"frappe", "erpnext", "education", "hrms", "otkrytie", "code", "internal", "unwrapped", "inactive", "hidden", "missing"})
             if origin == "missing":
                 self.assertEqual(ru, "—")
-            if origin in {"code", "internal", "unwrapped", "inactive"}:
+            if origin in {"code", "internal", "unwrapped", "inactive", "hidden"}:
                 self.assertEqual(ru, src)
             if origin != "otkrytie":
                 continue
-            ctx = surface if kind in {"label", "option"} else None
-            message = self.catalog.get(src, context=ctx) if ctx else None
+            ctx = surface if kind in {"label", "option", "description"} else None
+            key = src.strip() if kind == "message" and ref.endswith(".py") else src
+            message = self.catalog.get(key, context=ctx) if ctx else None
             if not message:
-                message = self.catalog.get(src)
+                message = self.catalog.get(key)
             with self.subTest(surface=surface, reference=ref, source=src):
                 self.assertIsNotNone(message)
                 self.assertEqual(message.string, ru)
@@ -89,11 +90,17 @@ class EducationLocaleTests(unittest.TestCase):
             ("Department", "Company"): "Организация",
             ("Shift Assignment", "Company"): "Организация",
             ("Employee Onboarding", "Boarding Status"): "Статус адаптации сотрудника",
+            ("Academic Year", "Year Start Date"): "Дата начала учебного года",
+            ("Course", "Department"): "Подразделение",
+            ("Instructor", "Left"): "Выбыл",
+            ("Student Sibling", "YES"): "Да",
+            ("Student Sibling", "NO"): "Нет",
         }
         for (ctx, source), russian in expected.items():
             with self.subTest(ctx=ctx, source=source):
                 self.assertEqual(self.ru.pgettext(ctx, source), russian)
-                self.assertEqual(self.ru.gettext(source), source)
+                board_titles = {"Program", "Room", "Instructor"}
+                self.assertEqual(self.ru.gettext(source), russian if source in board_titles else source)
                 for other in ("Employee", "Stock Entry Detail", "Task"):
                     self.assertEqual(self.ru.pgettext(other, source), source)
 
@@ -119,6 +126,101 @@ class EducationLocaleTests(unittest.TestCase):
         self.assertIn(("Student Attendance", "student_attendance.py", "message", source,
                        "erpnext", "Пожалуйста, установите список праздников по умолчанию для компании {0}"),
                       self.rows)
+
+    def test_admissions_labels_keep_hr_status_and_raw_school_options(self):
+        self.assertIsNone(self.catalog.get("Applied"))
+        self.assertIsNone(self.catalog.get("Application Status"))
+        self.assertEqual(self.ru.pgettext("Student Applicant", "Applied"), "Подано")
+        self.assertEqual(self.ru.pgettext("Student Applicant", "Application Status"), "Статус заявления")
+        self.assertEqual(self.ru.pgettext("Job Applicant", "Application Status"), "Application Status")
+        self.assertEqual(self.ru.gettext("Admitted"), "Зачислен")
+        self.assertIn(("Student Applicant", "naming_series", "option", "EDU-APP-.YYYY.-",
+                       "code", "EDU-APP-.YYYY.-"), self.rows)
+        self.assertIn(("Student Applicant", "student_applicant_list.js", "message", "Applied",
+                       "missing", "—"), self.rows)
+        raw = {src for surface, ref, kind, src, _, _ in self.rows if
+               (surface, ref, kind) == ("Student Applicant", "application_status", "option")}
+        self.assertEqual(raw, {"Applied", "Approved", "Rejected", "Admitted"})
+
+    def test_setup_keeps_nominal_codes_and_global_ledger_terms(self):
+        self.assertIsNone(self.catalog.get("Left"))
+        self.assertIsNone(self.catalog.get("Department"))
+        self.assertEqual(self.ru.gettext("Instructor"), "Преподаватель")
+        self.assertIn(("Course", "hero_image", "label", "Hero Image", "hidden", "Hero Image"), self.rows)
+        self.assertIn(("Instructor", "naming_series", "option", "EDU-INS-.YYYY.-",
+                       "code", "EDU-INS-.YYYY.-"), self.rows)
+        self.assertIn(("Education Settings", "user_creation_skip", "label", "Skip User creation for new Student",
+                       "otkrytie", "Не создавать учётную запись новому обучающемуся"), self.rows)
+        rows = {text for dt, field, kind, text, _, _ in self.rows
+                if (dt, field, kind) == ("Education Settings", "instructor_created_by", "option")}
+        self.assertEqual(rows, {"Full Name", "Naming Series", "Employee Number"})
+
+    def test_classroom_terms_do_not_override_hr_grades_or_business_labels(self):
+        for source in ("Maximum Score", "Grade", "Score", "Result", "Threshold",
+                       "Total Students", "Company", "Components", "Correct", "Wrong", "Term"):
+            self.assertIsNone(self.catalog.get(source))
+        for context, text, translate in (
+            ("Assessment Result", "Grade", "Оценка"),
+            ("Assessment Result Detail", "Score", "Балл"),
+            ("Grading Scale Interval", "Threshold", "Нижний порог, %"),
+            ("Assessment Plan", "Assessment Criteria", "Критерии оценивания"),
+            ("Fee Category Default", "Company", "Организация"),
+            ("Fee Schedule", "Invoice Created", "Счёт создан"),
+            ("Quiz Result", "Correct", "Верно"),
+        ):
+            with self.subTest(context=context, text=text):
+                self.assertEqual(self.ru.pgettext(context, text), translate)
+                self.assertEqual(self.ru.pgettext("Payroll Entry", text), text)
+        self.assertEqual(self.ru.gettext("Assessment Criteria"), "Критерий оценивания")
+        self.assertIn(("Assessment Result", "assessment_result.js", "literal", "Maximum Score",
+                       "unwrapped", "Maximum Score"), self.rows)
+
+    def test_fee_school_leave_and_quiz_raw_codes_are_not_renamed(self):
+        def options(doctype, field):
+            return {src for dt, ref, kind, src, _, _ in self.rows
+                    if (dt, ref, kind) == (doctype, field, "option")}
+        self.assertEqual(options("Fee Schedule", "status"),
+                         {"Draft", "Cancelled", "Invoice Pending", "Order Pending", "In Process",
+                          "Invoice Created", "Order Created", "Failed"})
+        self.assertEqual(options("Quiz", "grading_basis"), {"Latest Highest Score", "Latest Attempt"})
+        self.assertEqual(options("Question", "question_type"),
+                         {"Single Correct Answer", "Multiple Correct Answer"})
+        self.assertEqual(options("Student Leave Application", "attendance_based_on"),
+                         {"Student Group", "Course Schedule"})
+        for doctype, code in (("Fee Schedule", "EDU-FSH-.YYYY.-"), ("Fee Structure", "EDU-FST-.YYYY.-"),
+                              ("Fees", "EDU-FEE-.YYYY.-")):
+            self.assertIn((doctype, "naming_series", "option", code, "code", code), self.rows)
+            self.assertIsNone(self.catalog.get(code))
+
+    def test_source_lookup_trims_python_but_not_docfield_description_keys(self):
+        py_key = "Accounting Defaults are not set in row {0} for component {1}"
+        self.assertIsNotNone(self.catalog.get(py_key))
+        self.assertIsNone(self.catalog.get(py_key + " "))
+        self.assertIn(("Fee Structure", "fee_structure.py", "message", py_key + " ",
+                       "otkrytie", "В строке {0} не заданы параметры учёта для позиции {1}."), self.rows)
+        js_key = "Leave unchecked if you don't want to consider batch while making course based groups. "
+        self.assertIsNotNone(self.catalog.get(js_key, context="Student Group Creation Tool"))
+        self.assertIsNone(self.catalog.get(js_key.rstrip(), context="Student Group Creation Tool"))
+
+    def test_workspace_markup_and_public_form_translation_keep_boundaries(self):
+        self.assertEqual(self.ru.gettext("{} Unpaid").format(3), "Не оплачено: 3")
+        heading = '<span class="h4"><b>Your Shortcuts</b></span>'
+        self.assertEqual(self.ru.gettext(heading), '<span class="h4"><b>Быстрый доступ</b></span>')
+        for field, raw, translated in (
+            ("program", "Program", "Образовательная программа"),
+            ("application_date", "Application Date", "Дата подачи заявления"),
+            ("student_email_id", "Student Email ID", "Электронная почта обучающегося"),
+        ):
+            self.assertIn(("Student Applicant Web Form", field, "label", raw, "otkrytie", translated),
+                          self.rows)
+        for key in ("Nationality", "School House", "Company", "EDU-APP-.YYYY.-", "Razorpay"):
+            self.assertIsNone(self.catalog.get(key))
+        for key in ("Nationality", "Company"):
+            self.assertIn(("Student Applicant Web Form", key.lower(), "label", key, "missing", "—"),
+                          self.rows)
+        self.assertIsNotNone(self.catalog.get("Guardian Of ", context="Guardian"))
+        self.assertIsNone(self.catalog.get("Guardian Of", context="Guardian"))
+        self.assertIsNotNone(self.catalog.get("Payment ID ", context="Payment Record"))
 
     def test_workspace_disambiguates_list_and_tool_destinations(self):
         workspace = {(ref, ru) for section, ref, kind, key, _, ru in self.rows

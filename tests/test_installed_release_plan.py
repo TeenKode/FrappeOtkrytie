@@ -1,0 +1,34 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+from scripts.installed_release_plan import previous_release
+
+
+class InstalledReleasePlanTests(unittest.TestCase):
+    def test_preserve_previous_install_fixture(self):
+        record = previous_release("0.1.0.dev2")
+        self.assertEqual(record["tag"], "app-v0.1.0-dev.1")
+        self.assertEqual(record["source_revision"], "465ec7a97960112ea3d84f97c14aa71040831543")
+        self.assertEqual(record["wheel_sha256"], "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5")
+
+    def test_dev3_fixture_pins_published_dev2_bytes(self):
+        record = {
+            "candidate_version": "0.1.0.dev3",
+            "previous_version": "0.1.0.dev2",
+            "tag": "app-v0.1.0-dev.2",
+            "source_revision": "84c93dd4b2f06a7da1904b062c5138862ce4f0b9",
+            "wheel": "otkrytie-0.1.0.dev2-py3-none-any.whl",
+            "wheel_sha256": "5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b",
+        }
+        self.assertEqual(previous_release("0.1.0.dev3"), record)
+        helper = Path(__file__).resolve().parents[1] / "scripts" / "installed_release_plan.py"
+        output = subprocess.check_output([sys.executable, str(helper), "0.1.0.dev3"], text=True)
+        self.assertEqual(json.loads(output), record)
+
+    def test_unreviewed_versions_do_not_guess_predecessors(self):
+        for candidate in ("", "0.1.0", "0.1.0.dev1", "0.1.0.dev4"):
+            with self.subTest(candidate=candidate), self.assertRaises(ValueError):
+                previous_release(candidate)
