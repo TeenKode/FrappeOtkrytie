@@ -11,9 +11,9 @@ import requests
 
 SITE = "stage3-synthetic.localhost"
 ACTORS = {
-    "a": "stage3-reader-a@example.invalid",
-    "b": "stage3-reader-b@example.invalid",
-    "none": "stage3-reader-none@example.invalid",
+    "a": "stage3-reader-a@example.com",
+    "b": "stage3-reader-b@example.com",
+    "none": "stage3-reader-none@example.com",
 }
 URL = "http://frontend:8080"
 DENIED = {403, 404}

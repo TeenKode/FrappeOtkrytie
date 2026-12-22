@@ -76,6 +76,7 @@ dc run --no-deps --rm backend bench new-site "$OTKRYTIE_STAGE3_SITE" \
   --mariadb-user-host-login-scope='%'
 dc run --no-deps --rm backend bench --site "$OTKRYTIE_STAGE3_SITE" install-app erpnext education hrms
 dc run --no-deps --rm backend bench --site "$OTKRYTIE_STAGE3_SITE" set-config mute_emails 1
+dc run --no-deps --rm backend bench --site "$OTKRYTIE_STAGE3_SITE" set-config otkrytie_stage3_fixture "$OTKRYTIE_STAGE3_PROJECT"
 args='[{"language":"English","country":"United States","currency":"USD","timezone":"UTC","company_name":"Synthetic Stage3 School","company_abbr":"SS3","chart_of_accounts":"Standard","fy_start_date":"2026-01-01","fy_end_date":"2026-12-31","enable_telemetry":0}]'
 dc run --no-deps --rm backend bench --site "$OTKRYTIE_STAGE3_SITE" execute frappe.desk.page.setup_wizard.setup_wizard.setup_complete --args "$args"
 dc up -d --no-deps backend frontend websocket

@@ -12,12 +12,13 @@ import sys
 SITE = "stage3-synthetic.localhost"
 ROLE = "Stage3 Synthetic Reader"
 ACTORS = {
-    "a": "stage3-reader-a@example.invalid",
-    "b": "stage3-reader-b@example.invalid",
-    "none": "stage3-reader-none@example.invalid",
+    "a": "stage3-reader-a@example.com",
+    "b": "stage3-reader-b@example.com",
+    "none": "stage3-reader-none@example.com",
 }
 FIELD = "otkrytie_stage3_department"
 PROTECTED_FIELDS = ("student_email_id", "guardians", "student_mobile_number")
+GUARDIAN_EMAIL = "stage3-native-guardian@example.com"
 FORBIDDEN_ROLES = {"Administrator", "System Manager", "Academics User", "Student", "Instructor",
                    "HR User", "HR Manager", "Employee", "Accounts User", "Education Manager"}
 
@@ -35,6 +36,9 @@ def require_lab():
         raise SystemExit("This test requires the disposable Stage 3 Compose project and synthetic site.")
     import frappe
     frappe.init(site=SITE, sites_path="sites")
+    if frappe.conf.get("otkrytie_stage3_fixture") != os.environ["OTKRYTIE_STAGE3_PROJECT"]:
+        frappe.destroy()
+        raise SystemExit("The site doesn't carry this disposable Compose project's fixture marker.")
     frappe.connect()
     frappe.set_user("Administrator")
     if set(frappe.get_installed_apps()) != {"frappe", "erpnext", "education", "hrms"}:
@@ -78,6 +82,8 @@ def reader_contract(frappe, state, expected):
 
 def fixture_state(frappe):
     guardian = one(frappe, "Guardian", {"guardian_name": "Synthetic Stage3 Shared Guardian"})
+    if guardian.email_address != GUARDIAN_EMAIL or frappe.db.exists("User", GUARDIAN_EMAIL):
+        raise AssertionError("The native guardian must retain only the synthetic contact, without a login")
     result = {"guardian": guardian.name, "students": {}}
     for label in ("a", "b", "unassigned"):
         student = one(frappe, "Student", {"first_name": "SyntheticStage3", "last_name": label})
@@ -144,11 +150,12 @@ def seed(frappe):
         frappe.get_doc({"doctype": "User", "email": actor, "first_name": f"Stage3 Reader {key}",
                         "user_type": "System User", "send_welcome_email": 0, "follow_shared_documents": 0,
                         "new_password": secret, "roles": [{"role": ROLE}]}).insert()
-    guardian = frappe.get_doc({"doctype": "Guardian", "guardian_name": "Synthetic Stage3 Shared Guardian"}).insert()
+    guardian = frappe.get_doc({"doctype": "Guardian", "guardian_name": "Synthetic Stage3 Shared Guardian",
+                              "email_address": GUARDIAN_EMAIL}).insert()
     for label in ("a", "b", "unassigned"):
         student = frappe.get_doc({
             "doctype": "Student", "first_name": "SyntheticStage3", "last_name": label,
-            "student_email_id": f"stage3-native-student-{label}@example.invalid",
+            "student_email_id": f"stage3-native-student-{label}@example.com",
             "student_mobile_number": "+12025550143", FIELD: departments.get(label),
             "guardians": [{"guardian": guardian.name, "guardian_name": guardian.guardian_name, "relation": "Others"}]
             if label in {"a", "b"} else [],
@@ -182,7 +189,9 @@ def verify_or_revoke(frappe, revoke):
         if frappe.share.get_shared("Student", user=ACTORS["a"]):
             raise AssertionError("A still possesses a positive grant after revocation.")
     reader_contract(frappe, state, {"a": [] if revoke else ["a"], "b": ["b"], "none": []})
-    return state
+    # Read the persisted records and file bytes after permission changes, not
+    # just the snapshot taken before revocation.
+    return fixture_state(frappe)
 
 
 def main():
