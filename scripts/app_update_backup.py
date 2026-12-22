@@ -1,4 +1,4 @@
-"""A private off-host copy and an isolated old-image restoration; no live restore."""
+"""A private complete copy and an isolated old-image restoration; no live restore."""
 import hashlib
 import json
 import os
@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import stat
 import subprocess
 import tarfile
 import time
@@ -36,14 +37,56 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def backup_destination(path):
-    path = Path(path).resolve(strict=True)
-    row = json.loads(subprocess.check_output(["findmnt", "-J", "-T", path, "-o", "TARGET,FSTYPE"]))["filesystems"][0]
-    # A missing remote mount must never silently fill the host root disk.
-    require(row["fstype"] in {"nfs", "nfs4", "cifs", "smb3", "fuse.sshfs"} and
-            path.stat().st_uid == os.geteuid() and path.stat().st_mode & 0o077 == 0,
-            "Backup path must be a private (0700) administrator-owned directory on an independent mounted NFS/SMB/SSHFS destination")
-    return path
+REMOTE_FS = {"nfs", "nfs4", "cifs", "smb3", "fuse.sshfs"}
+LOCAL_FS = {"ext2", "ext3", "ext4", "xfs", "btrfs", "zfs"}
+GIB = 1024**3
+
+
+def backup_destination(path, mode="independent"):
+    require(mode in ("local", "independent"), "Unknown backup mode")
+    raw = Path(path)
+    directory = raw.resolve(strict=True)
+    row = json.loads(subprocess.check_output(["findmnt", "-J", "-T", directory, "-o", "TARGET,FSTYPE"]))["filesystems"][0]
+    if mode == "independent":
+        require(row["fstype"] in REMOTE_FS and directory.is_dir() and directory.stat().st_uid == os.geteuid()
+                and stat.S_IMODE(directory.stat().st_mode) == 0o700,
+                "Backup path must be a private (0700) administrator-owned directory on an independent mounted NFS/SMB/SSHFS destination")
+    else:
+        require(os.geteuid() == 0 and directory == raw and directory.is_dir()
+                and row["fstype"] in LOCAL_FS and directory not in (Path("/"), Path("/root"))
+                and stat.S_IMODE(directory.stat().st_mode) == 0o700
+                and all(p.stat().st_uid == 0 and not p.stat().st_mode & 0o022 for p in (directory, *directory.parents)),
+                "Local backup needs an absolute, real root-owned 0700 directory on persistent local storage with trusted parents")
+    return directory
+
+
+def space_budget(dest, engine, archive_bytes, data_bytes):
+    # Site + entire database directory is a conservative estimate, not an
+    # upper bound for a logical dump. Include native backup scratch, isolated
+    # MariaDB, restore inputs and attachments; leave headroom on each device.
+    require(archive_bytes >= 0 and data_bytes > 0, "Missing source size for local backup")
+    needed = {}
+    for p, amount in ((dest, archive_bytes + 2*data_bytes), (engine, 4*data_bytes)):
+        dev = p.stat().st_dev
+        needed[dev] = (p, needed.get(dev, (p, GIB))[1] + amount)
+    for p,total in needed.values():
+        free = shutil.disk_usage(p).free
+        require(free >= total, f"Insufficient free space on {p}: need {total:,} bytes incl. reserve, available {free:,}; no migration started")
+        print(f"Local backup space: {p}: need {total:,} bytes incl. reserve; available {free:,}", flush=True)
+
+
+def local_space(d, dest, rows, site, image_bytes, state):
+    engine = Path(d("info", "--format", "{{.DockerRootDir}}")).resolve(strict=True)
+    protected = [engine, state, *(Path(m["Source"]) for row in rows.values() for m in row["Mounts"] if m.get("Source"))]
+    require(all(not dest.is_relative_to(p) and not p.is_relative_to(dest) for p in protected),
+            "Local backup must be outside Docker storage, mounts and updater state")
+    def size(name, path):
+        output = d("exec", "-u", "0", rows[name]["Id"], "du", "-sb", "--", path)
+        n, sep, label = output.partition("\t")
+        require(sep and n.isdecimal() and label == path and int(n)>0, "Cannot measure local source size")
+        return int(n)
+    data = size("backend", "sites/"+site) + size("db", "/var/lib/mysql")
+    space_budget(dest, engine, image_bytes, data)
 
 
 def archive_images(d, dest, images):
@@ -110,7 +153,7 @@ def archive(d, be, site, dest, image_sha, config_files, env_input=None):
     for p in files + [dest / "checksums.json"]:
         with p.open("rb") as f:
             os.fsync(f.fileno())
-    print("Independent SQL, attachments, configuration and image archives stored",flush=True)
+    print("Complete SQL, attachments, configuration and image archives stored",flush=True)
     return payload, hashes
 
 

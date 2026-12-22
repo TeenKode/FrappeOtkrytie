@@ -14,7 +14,7 @@ import tempfile
 import time
 
 from app_release_guard import require
-from app_update_backup import archive, archive_images, backup_destination, rehearse, sha
+from app_update_backup import archive, archive_images, backup_destination, local_space, rehearse, sha
 from app_update_release import HISTORICAL, relation, select
 
 STATE = Path("/var/lib/otkrytie-update")
@@ -338,9 +338,23 @@ def transact(s, versions, state, a, src, dist, plan):
             "Cannot establish provenance of installed overlay")
     tag = f"otkrytie-local:app-{base[7:19]}-{h[:12]}"
     before, after = s.retag_override(oldref, tag)
-    destroot = backup_destination(s.c["backup_dir"])
+    mode = s.c.get("backup_mode", "independent")  # pre-policy configs never opt in
+    destroot = backup_destination(s.c["backup_dir"], mode)
+    def capacity(images=True):
+        if mode == "local":
+            if images:
+                # docker save deduplicates identical layers in old and base.
+                previous, foundation = image(old), image(base)
+                chain = foundation["RootFS"]["Layers"]
+                require(chain and previous["RootFS"]["Layers"][:len(chain)] == chain, "Unexpected previous/base image layers")
+                size = previous["Size"]
+                require(isinstance(size, int) and size > 0, "Missing old image size")
+            else:
+                size = 0  # the completed image archive already occupies its space
+            local_space(docker, destroot, rows, s.site, (size*11)//10, STATE)
+    capacity()
     print(f"{s.site}: {live_versions['otkrytie']} -> {ver}; {a['tag']} @ {a['source_revision']}\n"
-          f"Base unchanged: {base}\nExisting services: {', '.join(sorted(rows))}; backup: {destroot}", flush=True)
+          f"Base unchanged: {base}\nExisting services: {', '.join(sorted(rows))}; backup ({mode}): {destroot}", flush=True)
     if plan:
         return
     if not docker("image", "ls", "-q", "--filter", "reference=" + tag):
@@ -364,9 +378,10 @@ def transact(s, versions, state, a, src, dist, plan):
              before=digest(before), after=digest(after), mode=s.ov.stat().st_mode & 0o777, before_file=str(original_override),
              previous=prev, policies={n:restart_policy(rows[n]) for n in prev},
              other_inputs={str(p):sha(p) for p in inputs if p != s.ov})
-    save(dest / "recovery.json", dict(project=s.project, site=s.site, volume=volume, original=original, original_id=base,
+    save(dest / "recovery.json", dict(project=s.project, site=s.site, volume=volume, backup_mode=mode, original=original, original_id=base,
          old_local_tag=oldref, retained=retained, retained_id=old, versions=live_versions, before_services=list(prev),
          compose_inputs=[str(p) for p in inputs], db_image=rows["db"]["Image"], redis_image=rows["redis-queue"]["Image"]))
+    capacity()  # after the optional build, before archive and downtime
     image_sha = archive_images(docker, dest, {original:base, retained:old})
     def stop(names, drained_dispatcher=False):
         active = [name for name in names if name in prev]
@@ -388,6 +403,7 @@ def transact(s, versions, state, a, src, dist, plan):
     require(again[1:] == state[1:] and {k:r["Id"] for k,r in again[0].items()} ==
             {k:r["Id"] for k,r in rows.items()} and s.ov.read_bytes() == before,
             "Installation changed during preflight/build")
+    capacity(False)  # actual image archive is on disk; check remaining space before fencing
     phase(t, "prepared")
     try:
         phase(t, "fencing")
@@ -492,7 +508,7 @@ else: raise RuntimeError("Unexpected frontend response")
 def main(argv=None):
     global STATE
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", nargs="?", default="apply", choices=("init","release","plan","apply","status","recover","accept-recovery"))
+    p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery"))
     p.add_argument("--tag")
     p.add_argument("--ack-run", help="Manually recovered transaction ID")
     p.add_argument("--state-dir", type=Path, default=STATE)
@@ -501,9 +517,12 @@ def main(argv=None):
     p.add_argument("--compose", action="append", help="Base Compose input; repeat to preserve all inputs except app override")
     p.add_argument("--override", default="/root/otkrytie-app.override.yml")
     p.add_argument("--env-file")
-    p.add_argument("--backup-dir", default="/mnt/otkrytie-backup")
+    p.add_argument("--backup-dir")
+    p.add_argument("--backup-mode", choices=("independent","local"))
     args = p.parse_args(argv)
     os.umask(0o077)
+    if args.action not in ("init","set-backup"):
+        require(args.backup_dir is None and args.backup_mode is None, "Backup options require init or set-backup")
     if args.action!="init":
         require(not any((args.site,args.compose,args.env_file)), "Site/Compose arguments are only for init")
     if args.action=="release":
@@ -524,7 +543,8 @@ def main(argv=None):
             c=dict(project=args.project,site=args.site,files=[priv(Path(f)) for f in
                    [*(args.compose or ["/root/otkrytie-compose.yml"]),args.override]],
                    env_file=priv(Path(args.env_file)) if args.env_file else None,
-                   backup_dir=str(backup_destination(args.backup_dir)))
+                   backup_mode=args.backup_mode or "independent",
+                   backup_dir=str(backup_destination(args.backup_dir or "/mnt/otkrytie-backup", args.backup_mode or "independent")))
             require(len(set(c["files"])) == len(c["files"]), "Duplicate Compose input")
             context(); Stack(c).preflight(); save(cfg,c)
             print("Configuration verified. Run otkrytie-update plan or otkrytie-update.")
@@ -546,6 +566,13 @@ def main(argv=None):
                 finish(t,"manually-recovered"); return
             require(args.action=="recover", "Existing transaction: use status, then recover; no new update started")
             context(); restore_pre(s,t); return
+        if args.action == "set-backup":
+            require(args.backup_mode and args.backup_dir, "Specify --backup-mode and --backup-dir explicitly")
+            path = backup_destination(args.backup_dir, args.backup_mode)
+            context(); s.preflight()
+            save(cfg, dict(c, backup_mode=args.backup_mode, backup_dir=str(path)))
+            print(f"Configured {args.backup_mode} backups at {path}. Existing backups and receipts are unchanged.")
+            return
         require(args.action not in ("recover","accept-recovery"),"No interrupted transaction")
         context()
         state=s.preflight()

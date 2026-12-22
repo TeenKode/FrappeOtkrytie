@@ -4,7 +4,13 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 upstream=$1 pins=$2 project=$3 site=$4 base=$5 old=$6
 [[ $project =~ ^otkrytie-upgrade-[a-f0-9]{16}-rollback$ && $site == rollback-smoke.localhost ]]
-w=$(mktemp -d)
+# Exercise the same root-only local mode as the Docker host. Preserve only
+# the disposable Compose inputs, never runner credentials or HOME.
+if (( EUID != 0 )); then
+  [[ ${GITHUB_ACTIONS:-} == true ]] || { echo "Run this disposable CLI fixture as root" >&2; exit 1; }
+  exec sudo -n --preserve-env=DB_PASSWORD,ERPNEXT_VERSION,PULL_POLICY,COMPOSE_PARALLEL_LIMIT bash "$0" "$@"
+fi
+w=$(mktemp -d /root/otkrytie-cli-smoke.XXXXXXXX)
 chmod 700 "$w"
 trap 'rm -rf -- "$w"' EXIT
 export CUSTOM_IMAGE=${old%:*} CUSTOM_TAG=${old##*:}
@@ -37,12 +43,15 @@ services:
     command: ["sleep","infinity"]
     pull_policy: never
 EOF
-files=("$upstream/compose.yaml" "$upstream/overrides/compose.mariadb.yaml" "$upstream/overrides/compose.redis.yaml" "$pins")
-c=(docker compose --env-file /dev/null -p "$project")
+# Copy only this synthetic project's immutable inputs into the root-owned
+# workspace. Do not chown Actions' checkout or the other fixture projects.
+files=()
 flags=()
-for f in "${files[@]}"; do c+=(-f "$f"); flags+=(--compose "$f"); done
-c+=(-f "$w/app.override.yml")
-# Empty regular file for the long-lived CLI configuration (no /dev/null).
+for f in "$upstream/compose.yaml" "$upstream/overrides/compose.mariadb.yaml" "$upstream/overrides/compose.redis.yaml" "$pins"; do
+  dest="$w/input-${#files[@]}.yaml"
+  install -m 600 "$f" "$dest"
+  files+=("$dest"); flags+=(--compose "$dest")
+done
 touch "$w/empty.env"
 c=(docker compose --env-file "$w/empty.env" -p "$project")
 for f in "${files[@]}"; do c+=(-f "$f"); done
@@ -60,13 +69,15 @@ before=$("${c[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scr
 test -n "$before"
 infra=$("${c[@]}" ps -q db redis-cache redis-queue)
 cli=("$root/scripts/otkrytie-update" --state-dir "$w/state")
-mkdir -m 700 "$w/backup" "$w/bin"
-# CI's disposable directory isn't physically off-host. Substitute ONLY findmnt's
-# device metadata; real backup, image archive, DB and attachment restore still run.
-printf '%s\n' '#!/bin/sh' 'echo '"'"'{"filesystems":[{"target":"/ci","fstype":"nfs4"}]}'"'"'' >"$w/bin/findmnt"
-chmod +x "$w/bin/findmnt"
-export PATH="$w/bin:$PATH"
-"${cli[@]}" init --project "$project" --site "$site" "${flags[@]}" --override "$w/app.override.yml" --env-file "$w/empty.env" --backup-dir "$w/backup"
+mkdir -m 700 "$w/backup"
+init=(init --project "$project" --site "$site" "${flags[@]}" --override "$w/app.override.yml" --env-file "$w/empty.env" --backup-dir "$w/backup")
+# No mount stub: default must reject the actual local device; opt in once.
+if "${cli[@]}" "${init[@]}" >"$w/rejected" 2>&1; then exit 1; fi
+grep -F "independent mounted" "$w/rejected"
+test ! -e "$w/state/config.json"
+"${cli[@]}" "${init[@]}" --backup-mode local
+jq -e '.backup_mode == "local"' "$w/state/config.json"
+"${cli[@]}" plan --tag app-v0.1.0-dev.2
 # One configured site, one persistent updater state and one originally stopped
 # worker throughout. Never re-initialize or recreate the fixture between hops.
 assert_fixture() {
@@ -98,7 +109,7 @@ assert_hop() {
     select(length == $n) | map(select(.phase == "complete" and .old == $old and .candidate == $new and .revision == $src and .wheel == $sha))
     | select(length == 1) | .[0].run' "$w/state"/receipt-*.json)
   test -s "$w/backup/$receipt/checksums.json"
-  jq -e --arg base "$base_id" --arg old "$previous_image" '.original_id == $base and .retained_id == $old' "$w/backup/$receipt/recovery.json"
+  jq -e --arg base "$base_id" --arg old "$previous_image" '.original_id == $base and .retained_id == $old and .backup_mode == "local"' "$w/backup/$receipt/recovery.json"
   test "$(find "$w/backup" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq "$count"
   echo "Verified published $ver: $revision, wheel $wheel; isolated restore, fixture/infra preserved; repeat was a no-op."
 }
@@ -108,20 +119,21 @@ assert_hop 0.1.0.dev2 84c93dd4b2f06a7da1904b062c5138862ce4f0b9 5c49012ebb5a0afc1
 # real immutable public artifact, on the same fixture and updater state.
 assert_hop 0.1.0.dev3 3a3221caf5ec2ee700d2ec531ac51c7524c98402 b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728 2 apply --tag app-v0.1.0-dev.3
 
-# Bare CLI follows only approved main (NOT /releases/latest). Once the
-# public channel advances, use exact historical dev4 instead of skipping it
-# or applying an unpublished candidate. An unexpected dev4 manifest fails.
+assert_hop 0.1.0.dev4 2109a99826ea5eb22dd787e3509dc8c4b2a733b5 573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a 3 apply --tag app-v0.1.0-dev.4
+
+# Bare CLI uses only approved main. After the channel advances, exercise
+# the exact historical dev5 rather than skipping it or fetching a candidate.
 git init -q "$w/channel"
 git -C "$w/channel" fetch -q --no-tags --depth=1 https://github.com/TeenKode/FrappeOtkrytie.git refs/heads/main
 approval=deploy/app-only/release-approved.json
 git -C "$w/channel" show "FETCH_HEAD:$approval" > "$w/channel.json"
-dev4_args=()
-if jq -e '.approved == true and .tag == "app-v0.1.0-dev.4"' "$w/channel.json" >/dev/null; then
-  test "$(git -C "$w/channel" rev-parse "FETCH_HEAD:$approval")" = 992d09d23ee5141d7cbe397b07700a90cec0cae2
+dev5_args=()
+if jq -e '.approved == true and .tag == "app-v0.1.0-dev.5"' "$w/channel.json" >/dev/null; then
+  test "$(git -C "$w/channel" rev-parse "FETCH_HEAD:$approval")" = b5e72b2d61709726154bc0058f57cc59c5503459
 else
-  dev4_args=(apply --tag app-v0.1.0-dev.4)
+  dev5_args=(apply --tag app-v0.1.0-dev.5)
 fi
-assert_hop 0.1.0.dev4 2109a99826ea5eb22dd787e3509dc8c4b2a733b5 573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a 3 "${dev4_args[@]}"
+assert_hop 0.1.0.dev5 c7981179d56f1eb3f5b3730c12c0384cb96ab254 c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3 4 "${dev5_args[@]}"
 # The caller owns this isolated project's teardown. Drop just the fixture-only
 # cron first, since it is not present in its original Compose definition.
 "${c[@]}" rm --stop --force -v cron
