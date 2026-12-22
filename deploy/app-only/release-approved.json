@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "approved": true,
-  "version": "0.1.0.dev4",
-  "tag": "app-v0.1.0-dev.4",
-  "source_revision": "2109a99826ea5eb22dd787e3509dc8c4b2a733b5",
-  "audited_head": "b62c718b9ca958f7e58c092ee7a4d2410aebb927",
-  "workflow_run_id": 51014151382,
+  "version": "0.1.0.dev5",
+  "tag": "app-v0.1.0-dev.5",
+  "source_revision": "c7981179d56f1eb3f5b3730c12c0384cb96ab254",
+  "audited_head": "da9cd302593425a133e58a4ddde3b5789709ab4e",
+  "workflow_run_id": 51022954577,
   "workflow_attempt": 1,
-  "artifact_id": 17530009970,
-  "artifact_sha256": "6903afbcd0d97773cb55009763902cdc32cab1f0f01af49f242e35bd65264397",
+  "artifact_id": 17533444308,
+  "artifact_sha256": "9bd28c10bc606cfaa9f8ffe8be73e924279eb71238d2c33df0f7a4d56437011b",
   "files": {
-    "SHA256SUMS": "73d64b83b6e512eaead9d40d6686b4c341ef1f95189e4ea7d07212a214af2adf",
-    "otkrytie-0.1.0.dev4-py3-none-any.whl": "573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a",
-    "otkrytie-0.1.0.dev4.tar.gz": "814c7505bf3006dae3a6c838504f7a20b09c14b2475b60e76329044a0ccaa1fe"
+    "SHA256SUMS": "4dc726c051f9f4dd4d47615a7dbdcfe65a430a0d8aabb18919d5e4cc2ac99618",
+    "otkrytie-0.1.0.dev5-py3-none-any.whl": "c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3",
+    "otkrytie-0.1.0.dev5.tar.gz": "f87857c0cbb90b6fab3e14af3a16c22df57a31f5a278de91ed0e2324aad5868c"
   }
 }
