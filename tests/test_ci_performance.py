@@ -83,6 +83,39 @@ class MandatoryGateTests(unittest.TestCase):
                         if fail == "inventory":
                             self.assertNotIn("build_image", called)
 
+    def test_single_base_reused_for_both_gates_and_mismatch_fails_before_testing(self):
+        with tempfile.TemporaryDirectory() as d:
+            scripts = Path(d) / "scripts"
+            scripts.mkdir()
+            launcher = scripts / "foundation_checks.sh"
+            shutil.copy(ROOT / "scripts/foundation_checks.sh", launcher)
+            for name in ("inventory", "smoke"):
+                position = 1 if name == "inventory" else 2
+                (scripts / f"{name}.sh").write_text(
+                    f'[[ ${position} == otkrytie:app-only ]] || exit 2\n'
+                    f'echo {name} >> "$RUNNER_TEMP/visited"\n')
+            (scripts / "build_image.sh").write_text('exit 2\n')
+            docker = scripts / "docker"
+            base = "sha256:" + "b" * 64
+            docker.write_text("#!/usr/bin/env bash\n"
+                              "case \"$4\" in\n"
+                              f"  *Id*) echo {base} ;;\n"
+                              f"  *base-image-id*) echo \"${{TEST_BASE_LABEL:-{base}}}\" ;;\n"
+                              f"  *wheel-sha256*) echo {'c' * 64} ;;\n"
+                              "  *) exit 2 ;;\nesac\n")
+            docker.chmod(0o755)
+            env = dict(os.environ, RUNNER_TEMP=d, GITHUB_STEP_SUMMARY="", GITHUB_OUTPUT="",
+                       PATH=f"{scripts}:{os.environ['PATH']}")
+            args = ["bash", launcher, ".upstream", "otkrytie:app-only", "--reuse-baseline"]
+            passed = subprocess.run(args, env=env, capture_output=True)
+            self.assertEqual(passed.returncode, 0, passed.stderr)
+            visited = Path(d) / "visited"
+            self.assertCountEqual(visited.read_text().splitlines(), ["inventory", "smoke"])
+            visited.unlink()
+            denied = subprocess.run(args, env=dict(env, TEST_BASE_LABEL="wrong"), capture_output=True)
+            self.assertNotEqual(denied.returncode, 0)
+            self.assertFalse(visited.exists())
+
     def test_term_reaches_both_lanes_and_waits_for_cleanup(self):
         with tempfile.TemporaryDirectory() as d:
             scripts = Path(d) / "scripts"

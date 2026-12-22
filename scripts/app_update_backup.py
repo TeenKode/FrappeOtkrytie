@@ -93,6 +93,7 @@ def archive(d, be, site, dest, image_sha, config_files):
     for p in files + [dest / "checksums.json"]:
         with p.open("rb") as f:
             os.fsync(f.fileno())
+    print("Independent SQL, attachments, configuration and image archives stored",flush=True)
     return payload, hashes
 
 
@@ -133,6 +134,7 @@ def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions):
         for key, value in (("db_host", "db"), ("redis_cache", "redis://redis:6379/0"),
                            ("redis_queue", "redis://redis:6379/1"), ("redis_socketio", "redis://redis:6379/2")):
             exe("bench", "set-config", "-g", key, value)
+        print("Isolated old-image restore: temporary DB/Redis ready",flush=True)
         testsite = "restore-check.localhost"
         exe("bench", "new-site", testsite, "--db-root-password", password, "--admin-password", secrets.token_hex(24),
             "--mariadb-user-host-login-scope=%")
@@ -157,6 +159,7 @@ subprocess.run(["bench","--site",site,"restore","/tmp/rehearsal/"+sql,"--db-root
 """
         d("exec", "-i", app, "env/bin/python", "-c", script, testsite, sql, pub, priv, password,
           data=json.dumps(safe_keys))
+        print("Isolated native restore complete; checking app versions, record counts and attachment bytes",flush=True)
         actual = json.loads(exe("bench", "--site", testsite, "execute", "otkrytie.checks.verify_site"))
         require(actual["versions"] == versions and json.loads(exe("env/bin/python", "-c", FINGERPRINT, testsite)) == pre,
                 "Restored site has different app versions, file content or record counts; not migrating")

@@ -160,8 +160,12 @@ class Stack:
                     (s not in rows or rows[s]["Image"] == old), "Mixed overlay/configuration: " + s)
         require(re.fullmatch(r"[a-z0-9][a-z0-9_-]*:[\w.-]+", appimg) and image(appimg)["Id"] == old,
                 "Running image tag moved or unsupported local reference")
-        require(not cfg["backend"].get("ports") and not be["HostConfig"].get("PublishAllPorts") and
-                not any(be["NetworkSettings"]["Ports"].values()), "Backend must not be published directly")
+        for name in ("backend","websocket"):
+            row = rows.get(name)
+            require(not cfg[name].get("ports") and cfg[name].get("network_mode") != "host" and
+                    (row is None or (not row["HostConfig"].get("PublishAllPorts")
+                                     and not any(row["NetworkSettings"]["Ports"].values()))),
+                    name + " must not be published directly")
         vols = [v for v in be["Mounts"] if v["Destination"] == BENCH + "/sites"]
         require(len(vols) == 1 and vols[0]["Type"] == "volume", "Expected an existing named sites volume")
         consumers = docker("ps", "-q", "--no-trunc", "--filter", "volume=" + vols[0]["Name"]).split()
@@ -242,6 +246,25 @@ def finish(t, result):
     fd = os.open(STATE, os.O_RDONLY)
     try: os.fsync(fd)
     finally: os.close(fd)
+
+
+def verify_stopped(name, row, drained_dispatcher=False):
+    st = row["State"]
+    code = st["ExitCode"]
+    require(st["Status"] == "exited" and not st["OOMKilled"] and not st.get("Error"),
+            f"{name}: unexpected/OOM container stop (exit {code})")
+    if code in (0,130,131,143):
+        return
+    # These exact upstream processes only dispatch/relay when ingress/cron
+    # are already down and Bench has confirmed there are no queued/active jobs.
+    # The upstream PID-1 commands may ignore TERM, so Docker's documented
+    # stop escalation is expected. Never apply this exception to a worker,
+    # backend, frontend, cron or a differently configured process.
+    commands = {"scheduler":["bench","schedule"],
+                "websocket":["node",BENCH + "/apps/frappe/socketio.js"]}
+    require(code == 137 and drained_dispatcher and name in commands and row["Config"]["Cmd"] == commands[name],
+            f"{name}: did not stop gracefully (exit {code}); migration is blocked")
+    print(f"{name}: idle native dispatcher stopped after Docker grace period; checking queues again",flush=True)
 
 
 def restart_policy(row):
@@ -325,11 +348,21 @@ def transact(s, versions, state, a, src, dist, plan):
          old_local_tag=oldref, retained=retained, retained_id=old, versions=live_versions, before_services=list(prev),
          compose_inputs=[str(p) for p in inputs], db_image=rows["db"]["Image"], redis_image=rows["redis-queue"]["Image"]))
     image_sha = archive_images(docker, dest, {original:base, retained:old})
-    def stop(names):
-        ids = [prev[n] for n in names if n in prev]
-        if ids:
-            docker("stop", "-t", "120", *ids)
-            require(all(live(i)["State"]["ExitCode"] != 137 for i in ids), "A service did not stop gracefully")
+    def stop(names, drained_dispatcher=False):
+        active = [name for name in names if name in prev]
+        if active:
+            docker("stop", "-t", "30" if drained_dispatcher else "120", *[prev[n] for n in active])
+            for name in active:
+                verify_stopped(name, live(prev[name]), drained_dispatcher)
+
+    def drain():
+        for _ in range(24):
+            try:
+                s.bench("ready-for-migration")
+                return
+            except RuntimeError:
+                time.sleep(3)
+        raise RuntimeError("Workers did not drain; no jobs were killed or purged")
     # Recheck after potentially long build, before taking anything offline.
     again = s.preflight()
     require(again[1:] == state[1:] and {k:r["Id"] for k,r in again[0].items()} ==
@@ -342,14 +375,12 @@ def transact(s, versions, state, a, src, dist, plan):
         for cid in prev.values():
             docker("update", "--restart", "no", cid)
         s.bench("set-maintenance-mode", "on")
-        stop(("frontend", "websocket", "scheduler", "cron"))
-        for _ in range(24):
-            try:
-                s.bench("ready-for-migration")
-                break
-            except RuntimeError:
-                time.sleep(3)
-        else: raise RuntimeError("Workers did not drain; no jobs were killed or purged")
+        stop(("frontend","cron"))
+        # In Frappe 16 the scheduler skips sites under maintenance. Enforce
+        # no active jobs before AND after stopping the native dispatchers.
+        drain()
+        stop(("scheduler","websocket"), drained_dispatcher=True)
+        drain()
         stop(("queue-short","queue-long"))
         s.bench("ready-for-migration")
         # Drain old web requests and any Ofelia docker-exec job before the

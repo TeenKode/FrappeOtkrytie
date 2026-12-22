@@ -3,8 +3,12 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      source_reference:
+        description: Benchmark the former two-image workflow on the same revision (no app release artifact)
+        type: boolean
+        default: false
       serial_reference:
-        description: Run identical inventory, clean-site and baseline gates serially for a timing reference
+        description: Run inventory and clean-site gates serially for a timing reference
         type: boolean
         default: false
 
@@ -43,8 +47,12 @@ jobs:
           python -m unittest discover -s tests -v
           python scripts/prepare_build.py .upstream "$RUNNER_TEMP/recipe-test"
           for script in scripts/*.sh; do bash -n "$script"; done
-      - name: Build one local amd64 candidate (no registry credentials or push)
+      - name: Build the source-recipe candidate for the two-image timing reference
+        if: ${{ inputs.source_reference == true }}
         run: bash scripts/build_image.sh .upstream otkrytie:smoke
+      - name: Build the locked four-app base once on this runner
+        if: ${{ inputs.source_reference != true }}
+        run: bash scripts/build_image.sh .upstream otkrytie:baseline --baseline
       - name: Verify and install pinned inventory scanner
         run: |
           mkdir "$RUNNER_TEMP/syft"
@@ -53,20 +61,14 @@ jobs:
           curl -fsSL --retry 2 -o "$asset" "https://github.com/anchore/syft/releases/download/v1.58.0/$asset"
           echo "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8  $asset" | sha256sum -c -
           tar xf "$asset" syft
-      - name: Verify clean site, candidate inventory and four-app baseline
-        id: gates
+      - name: Verify clean site, candidate inventory and four-app baseline (timing reference)
+        if: ${{ inputs.source_reference == true }}
+        id: reference_gates
         env:
           PRINT_COMPAT_SMOKE: 1
           SERIAL_REFERENCE: ${{ inputs.serial_reference || false }}
           SYFT: ${{ runner.temp }}/syft/syft
         run: bash scripts/foundation_checks.sh .upstream
-      - if: ${{ !cancelled() && steps.gates.outputs.inventory_ok == 'true' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: runtime-inventory
-          path: ${{ runner.temp }}/runtime-inventory/
-          if-no-files-found: error
-          retention-days: 14
       - name: Extend existing four-app image with one verified local wheel
         run: |
           dist="$RUNNER_TEMP/otkrytie-app-only"
@@ -76,11 +78,27 @@ jobs:
           digest=$(awk -v f="$(basename "$wheel")" '$2==f {print $1}' "$dist/SHA256SUMS")
           original=$(docker image inspect -f '{{.Id}}' otkrytie:baseline)
           bash scripts/build_app_overlay.sh "$original" "$wheel" "$digest" otkrytie:app-only
+      - name: Verify clean site and inventory of the same wheel-backed candidate
+        if: ${{ inputs.source_reference != true }}
+        id: gates
+        env:
+          PRINT_COMPAT_SMOKE: 1
+          SERIAL_REFERENCE: ${{ inputs.serial_reference || false }}
+          SYFT: ${{ runner.temp }}/syft/syft
+        run: bash scripts/foundation_checks.sh .upstream otkrytie:app-only --reuse-baseline
+      - if: ${{ !cancelled() && (steps.gates.outputs.inventory_ok == 'true' || steps.reference_gates.outputs.inventory_ok == 'true') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: runtime-inventory
+          path: ${{ runner.temp }}/runtime-inventory/
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify adding only otkrytie, recreated RU/EN, and isolated old-image restore
         run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
       - name: Verify already installed Otkrytie version upgrade and rollback
         run: bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
       - name: Retain tested app-only packages (not a full image or release)
+        if: ${{ success() && inputs.source_reference != true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: tested-otkrytie-app-only

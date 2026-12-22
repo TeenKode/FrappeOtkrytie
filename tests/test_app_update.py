@@ -115,3 +115,17 @@ class UpdateTests(unittest.TestCase):
         for k in labels:
             with self.subTest(k=k),self.assertRaisesRegex(ValueError,"label differs"):
                 cli.verify_candidate(dict(output,Config={"Labels":dict(labels,**{k:"wrong"})}),base,release,wheel)
+
+    def test_forced_dispatcher_stop_only_after_drain_and_with_exact_command(self):
+        def row(cmd, code=137, oom=False):
+            return {"Config":{"Cmd":cmd},"State":{"Status":"exited","ExitCode":code,"OOMKilled":oom,"Error":""}}
+        cli.verify_stopped("scheduler",row(["bench","schedule"]),True)
+        cli.verify_stopped("websocket",row(["node",cli.BENCH+"/apps/frappe/socketio.js"]),True)
+        cli.verify_stopped("cron",row(["daemon"],143))
+        for n, r, drained in (
+            ("scheduler",row(["bench","schedule"]),False),("worker",row(["bench","worker"]),True),
+            ("backend",row(["gunicorn"]),True),("frontend",row(["nginx"]),True),("cron",row(["daemon"]),True),
+            ("scheduler",row(["bench","worker"]),True),("scheduler",row(["bench","schedule"],137,True),True),
+            ("scheduler",row(["bench","schedule"],1),True)):
+            with self.subTest(n=n,r=r,drained=drained),self.assertRaises(ValueError):
+                cli.verify_stopped(n,r,drained)

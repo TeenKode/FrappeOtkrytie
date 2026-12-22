@@ -32,6 +32,7 @@ services:
   queue-short: *app
   scheduler: *app
   cron:
+    init: true  # model a cron daemon which handles TERM, not sleep as PID 1
     image: $base
     command: ["sleep","infinity"]
     pull_policy: never
