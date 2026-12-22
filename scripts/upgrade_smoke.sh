@@ -245,6 +245,11 @@ if [[ -n $installed_overlay ]]; then
   assert_runtime_version rc 0.1.0.dev1
   test "$(rc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$old_mo"
   echo "Verified installed dev1 backup on a separate Compose project with the original dev1 wheel and locale."
+  # Exercise the actual admin command on the restored disposable dev1 site.
+  # This is independent of both initial adoption and the manually scripted upgrade above.
+  if [[ $app_version == 0.1.0.dev2 ]]; then
+    bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$project-rollback" "$restore" "$previous" "$installed_overlay"
+  fi
 else
   echo "Verified restoration to a separate old-image Compose project"
 fi
