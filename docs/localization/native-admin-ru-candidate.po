@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FrappeOtkrytie native administration experiment\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Frappe / User: dock_mode label. Not a global workspace translate.
+msgctxt "User"
+msgid "Dock"
+msgstr "Панель навигации"
+
+#. Frappe / User: dock_mode Select. Keep the stock value Floating.
+msgctxt "User"
+msgid "Floating"
+msgstr "Выдвижная"
+
+#. Frappe / User: dock_mode help; do not replace the native stock Pinned option.
+msgctxt "User"
+msgid "Pinned sits beside the sidebar. Floating slides in from the left edge."
+msgstr "Закреплённая панель находится рядом с боковым меню, выдвижная появляется слева."
+
+#. Frappe / User: show_my_space user preference.
+msgctxt "User"
+msgid "Show My Space"
+msgstr "Показывать «Моё пространство»"
+
+#. Frappe / User: show_my_space help.
+msgctxt "User"
+msgid "Add a link to your own private workspaces in the user menu."
+msgstr "Добавляет в меню пользователя ссылку на его личные рабочие пространства."
+
+#. Frappe / User: section label.
+msgctxt "User"
+msgid "Report Settings"
+msgstr "Настройки отчётов"
+
+#. Frappe / User: report_split_view label.
+msgctxt "User"
+msgid "Split view in reports"
+msgstr "Боковая панель в отчётах"
+
+#. Frappe / User: report_split_view help.
+msgctxt "User"
+msgid "Open linked documents in a side panel instead of navigating away from the report."
+msgstr "Открывает связанные документы в боковой панели, не закрывая отчёт."
+
+#. ERPNext / Department: just the visible company label. Link still uses Company.
+msgctxt "Department"
+msgid "Company"
+msgstr "Организация"
+
+#. HRMS / Shift Assignment: just the visible company label. Link still uses Company.
+msgctxt "Shift Assignment"
+msgid "Company"
+msgstr "Организация"
+
+#. HRMS / Employee Onboarding: actual employee onboarding state, not passenger boarding.
+msgctxt "Employee Onboarding"
+msgid "Boarding Status"
+msgstr "Статус адаптации сотрудника"

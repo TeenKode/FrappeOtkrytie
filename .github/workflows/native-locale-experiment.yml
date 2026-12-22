@@ -1,0 +1,74 @@
+name: Native all-app Russian locale experiment
+on:
+  push:
+    branches: [research/native-localization-audit]
+permissions:
+  contents: read
+concurrency:
+  group: native-locale-experiment-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.14.2'
+      - name: Install extractor test dependency
+        run: python -m pip install Babel==2.18.0
+      - name: Verify classifications and obtain clean official source pins
+        run: |
+          python -m unittest discover -s tests -p 'test_native_locale_audit.py'
+          mkdir -p "$RUNNER_TEMP/native-apps"
+          for app in frappe erpnext education hrms; do
+            ref=$(jq -er --arg app "$app" '.apps[$app].commit' deploy/stack.lock.json)
+            root="$RUNNER_TEMP/native-apps/$app"
+            git init -q "$root"
+            git -C "$root" fetch --quiet --depth=1 "https://github.com/frappe/$app.git" "$ref"
+            git -C "$root" -c advice.detachedHead=false checkout --quiet FETCH_HEAD
+          done
+      - name: Verify exact snapshot and that unresolved coverage stays non-green
+        run: |
+          status=0
+          python scripts/native_locale_audit.py "$RUNNER_TEMP/native-apps" \
+            --check-summary docs/localization/native-locale-baseline.json \
+            --require-complete || status=$?
+          test "${status:-0}" = 2
+          echo 'Snapshot reproduced; Russian locale is not yet complete.'
+  synthetic-desk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Resolve official recipe lock
+        id: pins
+        run: echo "frappe_docker=$(jq -er .frappe_docker deploy/stack.lock.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: frappe/frappe_docker
+          ref: ${{ steps.pins.outputs.frappe_docker }}
+          path: .upstream
+          persist-credentials: false
+      - name: Install only the local test dependencies (same Python as foundation)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/native-locale-venv"
+          "$RUNNER_TEMP/native-locale-venv/bin/pip" install Babel==2.18.0 playwright==1.56.0
+          echo "$RUNNER_TEMP/native-locale-venv/bin" >> "$GITHUB_PATH"
+      - name: Add the contextual PO candidate to a separate local test worktree
+        run: |
+          probe="$RUNNER_TEMP/native-locale-probe"
+          git worktree add --detach "$probe" HEAD
+          python scripts/prepare_native_locale_probe.py "$probe"
+          git -C "$probe" add otkrytie/locale/ru.po scripts/form_smoke.py
+          git -C "$probe" -c user.name='Frappe synthetic test' -c user.email='test@example.com' \
+            -c commit.gpgsign=false commit --quiet -m 'Temporary native locale smoke overlay'
+      - name: Build local synthetic candidate using the standard recipe
+        run: bash "$RUNNER_TEMP/native-locale-probe/scripts/build_image.sh" "$GITHUB_WORKSPACE/.upstream" otkrytie:native-admin-probe
+      - name: Exercise actual stock form labels, raw Type / Select values and English
+        run: bash "$RUNNER_TEMP/native-locale-probe/scripts/smoke.sh" "$GITHUB_WORKSPACE/.upstream" otkrytie:native-admin-probe
