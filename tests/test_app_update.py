@@ -71,7 +71,8 @@ class UpdateTests(unittest.TestCase):
             s=cli.Stack({"files":[str(f)],"site":"test.localhost","project":"lab"})
             def cfg(override=None):
                 ref="local:new" if override else "local:old"
-                return {"services":{**{k:{"image":ref} for k in cli.TARGET},"db":{"image":"db:1"}}}
+                return {"x-app":{"image":ref,"pull_policy":"never"},
+                        "services":{**{k:{"image":ref} for k in cli.TARGET},"db":{"image":"db:1"}}}
             with patch.object(s,"config",side_effect=cfg):
                 old,new=s.retag_override("local:old","local:new")
             self.assertEqual(old,before)
@@ -82,4 +83,11 @@ class UpdateTests(unittest.TestCase):
                 if override: result["services"]["db"]["image"]="db:2"
                 return result
             with patch.object(s,"config",side_effect=changed),self.assertRaisesRegex(ValueError,"beyond"):
+                s.retag_override("local:old","local:new")
+
+            def changed_extension(override=None):
+                result=cfg(override)
+                if override: result["x-app"]["pull_policy"]="always"
+                return result
+            with patch.object(s,"config",side_effect=changed_extension),self.assertRaisesRegex(ValueError,"beyond"):
                 s.retag_override("local:old","local:new")

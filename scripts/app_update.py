@@ -181,6 +181,15 @@ class Stack:
         expected = self.config()
         for name in TARGET:
             expected["services"][name]["image"] = tag
+        # Compose also retains x-* extension mappings in its JSON rendering.
+        # An image anchor changes there as well as in each consuming service.
+        # Account only for the same scalar replacement, never discard the
+        # extension or allow any other service/extension change.
+        for key, ext in expected.items():
+            nxt = new.get(key)
+            if (key.startswith("x-") and isinstance(ext, dict) and isinstance(nxt, dict)
+                    and ext.get("image") == oldref and nxt.get("image") == tag):
+                ext["image"] = tag
         require(new == expected, "Rendered Compose change goes beyond the app image; refusing")
         return data, proposed
 
