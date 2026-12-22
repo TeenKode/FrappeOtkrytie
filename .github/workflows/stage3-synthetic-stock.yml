@@ -1,0 +1,37 @@
+name: Stage 3 stock permissions experiment
+on:
+  push:
+    branches: [research/stage3-stock-permissions-smoke]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stage3-synthetic-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stock-permissions:
+    if: github.ref == 'refs/heads/research/stage3-stock-permissions-smoke'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Check pure policy and harness
+        run: |
+          bash -n scripts/stage3_synthetic.sh
+          python3 -m py_compile scripts/stage3_fixture.py scripts/stage3_http_smoke.py
+          python3 -m unittest discover -s tests -p 'test_stage3_fixture.py' -v
+      - name: Read the pinned official Docker revision
+        id: pins
+        run: echo "frappe_docker=$(jq -er .frappe_docker deploy/stack.lock.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: frappe/frappe_docker
+          ref: ${{ steps.pins.outputs.frappe_docker }}
+          path: .upstream
+          persist-credentials: false
+      - name: Build only the unchanged four-app local baseline
+        run: bash scripts/build_image.sh .upstream otkrytie:stage3-baseline --baseline
+      - name: Exercise normal native permissions with three disposable accounts
+        run: bash scripts/stage3_synthetic.sh .upstream otkrytie:stage3-baseline
