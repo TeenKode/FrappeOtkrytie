@@ -32,3 +32,277 @@ msgstr "Дата зачисления"
 msgctxt "Student"
 msgid "Date of Leaving"
 msgstr "Дата выбытия"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+#: education/education/doctype/student_group_student/student_group_student.json
+#: education/education/doctype/guardian_student/guardian_student.json
+#: education/education/workspace/education/education.json
+msgid "Student"
+msgstr "Обучающийся"
+
+#: education/education/doctype/guardian/guardian.json
+#: education/education/doctype/student_group/student_group.json
+msgid "Students"
+msgstr "Обучающиеся"
+
+#: education/education/doctype/student/student.json
+#: education/education/doctype/program_enrollment/program_enrollment.json
+#: education/education/doctype/student_group_student/student_group_student.json
+#: education/education/doctype/guardian_student/guardian_student.json
+msgid "Student Name"
+msgstr "ФИО обучающегося"
+
+#: education/education/doctype/student_guardian/student_guardian.json
+#: education/education/workspace/education/education.json
+msgid "Guardian"
+msgstr "Законный представитель"
+
+#: education/education/doctype/student/student.json
+msgid "Guardians"
+msgstr "Законные представители"
+
+#: education/education/doctype/student/student.json
+#: education/education/workspace/education/education.json
+msgid "Student Applicant"
+msgstr "Поступающий"
+
+#: education/education/workspace/education/education.json
+msgid "Student Admission"
+msgstr "Приём обучающихся"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+#: education/education/doctype/student_group/student_group.json
+#: education/education/workspace/education/education.json
+msgid "Student Category"
+msgstr "Категория обучающегося"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+#: education/education/doctype/student_group/student_group.json
+#: education/education/workspace/education/education.json
+msgid "Academic Year"
+msgstr "Учебный год"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+#: education/education/doctype/student_group/student_group.json
+#: education/education/workspace/education/education.json
+msgid "Academic Term"
+msgstr "Учебный период"
+
+#: education/education/workspace/education/education.json
+msgid "Program Enrollment"
+msgstr "Зачисление на программу"
+
+#: education/education/workspace/education/education.json
+msgid "Course Enrollment"
+msgstr "Зачисление на курс"
+
+#: education/education/workspace/education/education.json
+msgid "Student Group"
+msgstr "Учебная группа"
+
+#: education/education/doctype/student_group/student_group.json
+msgid "Student Group Name"
+msgstr "Название учебной группы"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgid "Student Batch"
+msgstr "Учебный поток"
+
+#: education/education/workspace/education/education.json
+msgid "Student Batch Name"
+msgstr "Учебный поток"
+
+#: education/education/workspace/education/education.json
+msgid "Student Management"
+msgstr "Учёт обучающихся"
+
+#: education/education/workspace/education/education.json
+msgid "Student Log"
+msgstr "Журнал записей об обучающихся"
+
+#: education/education/workspace/education/education.json
+msgid "Student Attendance Tool"
+msgstr "Отметка посещаемости обучающихся"
+
+#: education/education/workspace/education/education.json
+msgid "Student Group Creation Tool"
+msgstr "Создание учебных групп"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "State"
+msgstr "Регион"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "Pincode"
+msgstr "Почтовый индекс"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "Guardian Details"
+msgstr "Сведения о законных представителях"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "Sibling Details"
+msgstr "Сведения о братьях и сёстрах"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "Siblings"
+msgstr "Братья и сёстры"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "Relations"
+msgstr "Семья"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "Exit"
+msgstr "Выбытие"
+
+#: education/education/doctype/student/student.json
+msgctxt "Student"
+msgid "Reason For Leaving"
+msgstr "Причина выбытия"
+
+#: education/education/doctype/guardian/guardian.json
+msgctxt "Guardian"
+msgid "Designation"
+msgstr "Должность"
+
+#: education/education/doctype/guardian/guardian.json
+msgctxt "Guardian"
+msgid "Occupation"
+msgstr "Род занятий"
+
+#: education/education/doctype/guardian/guardian.json
+msgctxt "Guardian"
+msgid "Work Address"
+msgstr "Рабочий адрес"
+
+#: education/education/doctype/guardian/guardian.json
+msgctxt "Guardian"
+msgid "Alternate Number"
+msgstr "Дополнительный телефон"
+
+#: education/education/doctype/guardian/guardian.json
+msgctxt "Guardian"
+msgid "Guardian Interests"
+msgstr "Интересы законного представителя"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgctxt "Program Enrollment"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgctxt "Program Enrollment"
+msgid "Enrollment Date"
+msgstr "Дата зачисления на программу"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgctxt "Program Enrollment"
+msgid "Boarding Student"
+msgstr "Проживает в интернате"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgctxt "Program Enrollment"
+msgid "Enrolled courses"
+msgstr "Курсы, на которые зачислен обучающийся"
+
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgctxt "Program Enrollment"
+msgid "Courses"
+msgstr "Курсы"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Group Based on"
+msgstr "Принцип формирования группы"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Max Strength"
+msgstr "Максимальное число обучающихся"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Program"
+msgstr "Образовательная программа"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Batch"
+msgstr "Учебный поток"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Activity"
+msgstr "Занятие"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Get Students"
+msgstr "Заполнить список обучающихся"
+
+#: education/education/doctype/student_group/student_group.json
+msgctxt "Student Group"
+msgid "Instructors"
+msgstr "Преподаватели"
+
+#: education/education/doctype/student_guardian/student_guardian.json
+msgctxt "Student Guardian"
+msgid "Relation"
+msgstr "Кем приходится ребёнку"
+
+#: education/education/doctype/student_guardian/student_guardian.json
+msgctxt "Student Guardian"
+msgid "Mother"
+msgstr "Мать"
+
+#: education/education/doctype/student_guardian/student_guardian.json
+msgctxt "Student Guardian"
+msgid "Father"
+msgstr "Отец"
+
+#: education/education/doctype/student_guardian/student_guardian.json
+msgctxt "Student Guardian"
+msgid "Others"
+msgstr "Другое"
+
+#: education/education/doctype/student_group_student/student_group_student.json
+msgctxt "Student Group Student"
+msgid "Group Roll Number"
+msgstr "Номер в списке группы"
+
+#: education/education/doctype/student_group/student_group.py
+#, python-brace-format
+msgid "Cannot enroll more than {0} students for this student group."
+msgstr "Превышена максимальная численность группы: {0}."
+
+#: education/education/doctype/student_group/student_group.py
+#, python-brace-format
+msgid "{0} - {1} is inactive student"
+msgstr "Обучающийся {1} (номер в списке: {0}) неактивен."
+
+#: education/education/doctype/student_group/student_group.py
+#, python-brace-format
+msgid "{0} - {1} is not enrolled in the Batch {2}"
+msgstr "Обучающийся {1} (номер в списке: {0}) не зачислен в поток {2}."
+
+#: education/education/doctype/student_group/student_group.py
+#, python-brace-format
+msgid "{0} - {1} is not enrolled in the Course {2}"
+msgstr "Обучающийся {1} (номер в списке: {0}) не зачислен на курс {2}."
+
+#: education/education/doctype/student_group/student_group.py
+#, python-brace-format
+msgid "Duplicate roll number for student {0}"
+msgstr "У обучающегося {0} номер в списке совпадает с номером другого участника группы."
+
+#: education/education/doctype/student_group/student_group.py
+msgid "No students found"
+msgstr "Обучающиеся не найдены"
