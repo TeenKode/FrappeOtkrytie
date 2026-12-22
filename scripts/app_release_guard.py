@@ -101,13 +101,37 @@ def compare_artifact(a, directory, archive):
                     f"Rebuilt package differs from tested payload: {member.filename}")
 
 
+def check_asset_listing(a, directory, uploaded, pages):
+    payloads = read_payloads(a, directory)
+    rows = [line.split("\t") for line in uploaded.read_text().splitlines()]
+    require(len(rows) == len(payloads) and all(len(row) == 2 for row in rows),
+            "Missing exact uploaded asset ID receipt")
+    ids = dict(rows)
+    require(ids.keys() == payloads.keys() and all(re.fullmatch(r"[1-9][0-9]{0,17}", x) for x in ids.values())
+            and len(set(ids.values())) == len(ids), "Duplicate or unexpected uploaded asset ID")
+    require(isinstance(pages, list) and pages and all(isinstance(page, list) for page in pages),
+            "Expected the actual paginated release asset collection")
+    assets = [item for page in pages for item in page]
+    require(len(assets) == len(payloads), "Unexpected extra or missing release asset")
+    observed = {}
+    for asset in assets:
+        require(isinstance(asset, dict), "Malformed release asset")
+        name = asset.get("name")
+        require(name in payloads and name not in observed, "Unexpected or duplicate release asset name")
+        require(type(asset.get("id")) is int and asset["id"] == int(ids[name])
+                and type(asset.get("size")) is int and asset["size"] == len(payloads[name])
+                and asset.get("state") == "uploaded" and asset.get("digest") == f"sha256:{a['files'][name]}",
+                f"Release asset identity, size or digest differs: {name}")
+        observed[name] = asset["id"]
+
+
 def load(path):
     return json.loads(Path(path).read_text())
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("validate", "actions", "compare", "payloads"))
+    p.add_argument("mode", choices=("validate", "actions", "compare", "payloads", "assets"))
     p.add_argument("record")
     p.add_argument("args", nargs="*")
     args = p.parse_args()
@@ -120,6 +144,9 @@ if __name__ == "__main__":
         compare_artifact(a, *map(Path, args.args))
     elif args.mode == "payloads" and len(args.args) == 1:
         read_payloads(a, Path(args.args[0]))
+    elif args.mode == "assets" and len(args.args) == 3:
+        directory, uploaded, pages = args.args
+        check_asset_listing(a, Path(directory), Path(uploaded), load(pages))
     else:
         p.error("Wrong verification arguments")
     print("App-only release gate:", args.mode, "OK")

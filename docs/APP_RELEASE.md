@@ -23,8 +23,11 @@ and all three byte sequences from a fresh deterministic rebuild. The
 publication job alone can write repository contents. It checks both existing
 drafts/releases and the exact Git ref, then atomically creates a new tag on the
 checked source commit. It uploads the three small files to a draft, downloads
-that draft's assets to verify their hashes, publishes a prerelease (not latest),
-and verifies all three files with anonymous HTTPS reads.
+that draft's assets to verify their hashes, and independently enumerates every
+asset page to require exactly the three approved names, IDs, sizes and digests.
+It then publishes a prerelease (not latest), verifies all three files with
+anonymous HTTPS reads and enumerates the public release assets anonymously a
+second time. Extra or changed files fail closed.
 
 A failure after tag/draft creation is not automatically retried, overwritten
 or cleaned up. Inspect the actual GitHub state and finish only the explicitly

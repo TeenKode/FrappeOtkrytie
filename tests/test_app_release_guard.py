@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from scripts.app_release_guard import ARTIFACT, REPO, REQUIRED_STEPS, WORKFLOW, approval, check_actions, compare_artifact
+from scripts.app_release_guard import ARTIFACT, REPO, REQUIRED_STEPS, WORKFLOW, approval, check_actions, check_asset_listing, compare_artifact
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,6 +74,22 @@ class AppReleaseGuardTests(unittest.TestCase):
             steps[0]["conclusion"] = "skipped"
             with self.assertRaisesRegex(ValueError, "did not run"):
                 check_actions(a, run, jobs, artifact)
+
+    def test_checks_actual_paginated_asset_ids_names_sizes_and_sha(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            a, dist, _ = synthetic(root)
+            assets = [{"id": index, "name": name, "size": (dist / name).stat().st_size,
+                       "state": "uploaded", "digest": "sha256:" + sha256}
+                      for index, (name, sha256) in enumerate(a["files"].items(), 1)]
+            ids = root / "asset-ids.tsv"
+            ids.write_text("".join(f"{item['name']}\t{item['id']}\n" for item in assets))
+            check_asset_listing(a, dist, ids, [assets[:2], assets[2:]])
+            with self.assertRaisesRegex(ValueError, "extra or missing"):
+                check_asset_listing(a, dist, ids, [assets, [{"name": "image.tar"}]])
+            for invalid in ({"id": 9}, {"size": 0}, {"digest": "sha256:" + "f"*64}):
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "identity, size or digest"):
+                    check_asset_listing(a, dist, ids, [[dict(assets[0], **invalid), *assets[1:]]])
 
     def test_existing_release_or_tag_stops_shell_before_any_write(self):
         with TemporaryDirectory() as d:

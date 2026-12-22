@@ -46,12 +46,16 @@ for file in "${files[@]}"; do
     --data-binary "@$directory/$file" "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$file" > "$work/upload.json"
   asset=$(jq -er --arg f "$file" 'select(.name==$f and .state=="uploaded") | .id' "$work/upload.json")
   [[ $asset =~ ^[0-9]+$ ]]
+  printf '%s\t%s\n' "$file" "$asset" >> "$work/uploaded-ids.tsv"
   curl -fsSL --proto '=https' --proto-redir '=https' --max-time 45 -H "${auth[0]}" \
     -H 'Accept: application/octet-stream' "$api/releases/assets/$asset" -o "$work/draft-download/$file"
 done
 python3 "$root/scripts/app_release_guard.py" payloads "$record" "$work/draft-download"
 tag_object=$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)
 test "$tag_object" = "$source"
+# Read the actual full draft listing, not only the responses to our uploads.
+gh api --paginate "repos/$repo/releases/$id/assets?per_page=100" | jq -s '.' > "$work/draft-assets.json"
+python3 "$root/scripts/app_release_guard.py" assets "$record" "$directory" "$work/uploaded-ids.tsv" "$work/draft-assets.json"
 gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true -f make_latest=false > "$work/published.json"
 jq -e --arg t "$tag" --argjson id "$id" '.id==$id and .tag_name==$t and .draft==false and .prerelease==true' "$work/published.json" >/dev/null
 for file in "${files[@]}"; do
@@ -64,4 +68,17 @@ for file in "${files[@]}"; do
   done
 done
 python3 "$root/scripts/app_release_guard.py" payloads "$record" "$work/anonymous"
+# Fetch every public asset page anonymously. The small page size exercises
+# pagination on an ordinary three-file app release as well as on excess files.
+public_pages=()
+for page in {1..4}; do
+  path="$work/public-assets-$page.json"
+  curl -fsS --proto '=https' --retry 2 --retry-all-errors --max-time 20     "$api/releases/$id/assets?per_page=2&page=$page" -o "$path"
+  entries=$(jq -er 'if type=="array" then length else error("Expected release asset array") end' "$path")
+  public_pages+=("$path")
+  if (( entries < 2 )); then break; fi
+  if (( page == 4 )); then echo "Unexpected excess public assets" >&2; exit 1; fi
+done
+jq -s '.' "${public_pages[@]}" > "$work/public-assets.json"
+python3 "$root/scripts/app_release_guard.py" assets "$record" "$work/anonymous" "$work/uploaded-ids.tsv" "$work/public-assets.json"
 printf 'Verified public app-only preview: https://github.com/%s/releases/tag/%s\n' "$repo" "$tag"
