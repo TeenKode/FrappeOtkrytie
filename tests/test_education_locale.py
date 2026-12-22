@@ -10,6 +10,20 @@ from babel.messages import mofile, pofile
 from scripts.education_locale_inventory import COLUMNS, DOCTYPES, ROOT, SNAPSHOT, format_tsv
 
 
+# Existing Education inventory does not pretend to count other apps' forms.
+# These precise contextual exceptions are covered by the separate native admin
+# Chromium smoke and the all-app extractor. Any unaccounted PO key still fails.
+ADMIN_CONTEXT_KEYS = {
+    ("User", "Dock"), ("User", "Floating"),
+    ("User", "Pinned sits beside the sidebar. Floating slides in from the left edge."),
+    ("User", "Show My Space"), ("User", "Add a link to your own private workspaces in the user menu."),
+    ("User", "Report Settings"), ("User", "Split view in reports"),
+    ("User", "Open linked documents in a side panel instead of navigating away from the report."),
+    ("Department", "Company"), ("Shift Assignment", "Company"),
+    ("Employee Onboarding", "Boarding Status"),
+}
+
+
 def slots(value):
     return sorted((field, fmt, conv or "") for _, field, fmt, conv in Formatter().parse(value)
                   if field is not None)
@@ -51,7 +65,11 @@ class EducationLocaleTests(unittest.TestCase):
                 self.assertIsNotNone(message)
                 self.assertEqual(message.string, ru)
                 represented.add((message.context, message.id))
-        self.assertEqual({(m.context, m.id) for m in self.catalog if m.id}, represented)
+        self.assertFalse(ADMIN_CONTEXT_KEYS & represented)
+        self.assertEqual({(m.context, m.id) for m in self.catalog if m.id}, represented | ADMIN_CONTEXT_KEYS)
+        for ctx, source in ADMIN_CONTEXT_KEYS:
+            self.assertIsNotNone(self.catalog.get(source, context=ctx))
+            self.assertIsNone(self.catalog.get(source))
 
     def test_context_isolation_and_english_keys(self):
         expected = {
@@ -65,6 +83,12 @@ class EducationLocaleTests(unittest.TestCase):
             ("Student Attendance", "Leave"): "Отсутствие по заявлению",
             ("Student Attendance", "Absent"): "Отсутствует",
             ("Program Enrollment Tool", "Program"): "Образовательная программа",
+            ("Course Scheduling Tool", "Room"): "Кабинет",
+            ("Course Schedule", "Instructor"): "Преподаватель",
+            ("Course Schedule", "amber"): "янтарный",
+            ("Department", "Company"): "Организация",
+            ("Shift Assignment", "Company"): "Организация",
+            ("Employee Onboarding", "Boarding Status"): "Статус адаптации сотрудника",
         }
         for (ctx, source), russian in expected.items():
             with self.subTest(ctx=ctx, source=source):
@@ -111,7 +135,15 @@ class EducationLocaleTests(unittest.TestCase):
                        "internal", "Students HTML"), self.rows)
         self.assertIn(("Student Attendance Tool", "student_attendance_tool.js", "literal", "Fetching...",
                        "unwrapped", "Fetching..."), self.rows)
-        for key in ("students_html", "EDU-ATT-.YYYY.-", "Fetching...", "/desk/program-enrollment-tool"):
+        for option, translated in (("teal", "зелёно-бирюзовый"), ("violet", "сине-фиолетовый"),
+                                   ("amber", "янтарный")):
+            for form in ("Course Schedule", "Course Scheduling Tool"):
+                self.assertIn((form, "class_schedule_color", "option", option, "otkrytie", translated),
+                              self.rows)
+        self.assertIn(("Course Schedule", "naming_series", "option", "EDU-CSH-.YYYY.-",
+                       "code", "EDU-CSH-.YYYY.-"), self.rows)
+        for key in ("students_html", "EDU-ATT-.YYYY.-", "EDU-CSH-.YYYY.-", "Days HTML",
+                    "Fetching...", "/desk/program-enrollment-tool"):
             self.assertIsNone(self.catalog.get(key))
 
 if __name__ == "__main__":

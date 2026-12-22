@@ -1,4 +1,77 @@
 surface	reference	kind	source	coverage	russian
+Course Schedule	DocType.name	title	Course Schedule	otkrytie	Расписание занятий
+Course Schedule	class_schedule_color	label	Class Schedule Color	otkrytie	Цвет занятия
+Course Schedule	class_schedule_color	option	amber	otkrytie	янтарный
+Course Schedule	class_schedule_color	option	blue	frappe	голубой
+Course Schedule	class_schedule_color	option	cyan	frappe	бирюзовый
+Course Schedule	class_schedule_color	option	green	frappe	зеленый
+Course Schedule	class_schedule_color	option	orange	frappe	оранжевый
+Course Schedule	class_schedule_color	option	pink	frappe	розовый
+Course Schedule	class_schedule_color	option	purple	frappe	фиолетовый
+Course Schedule	class_schedule_color	option	red	frappe	красный
+Course Schedule	class_schedule_color	option	teal	otkrytie	зелёно-бирюзовый
+Course Schedule	class_schedule_color	option	violet	otkrytie	сине-фиолетовый
+Course Schedule	class_schedule_color	option	yellow	frappe	жёлтый
+Course Schedule	color	label	Color	frappe	Цвет
+Course Schedule	course	label	Course	hrms	Курс
+Course Schedule	course_schedule.py	message	From Time cannot be greater than To Time.	otkrytie	Время начала не может быть позже времени окончания.
+Course Schedule	course_schedule.py	message	Schedule date selected does not lie within the Academic Term of the Student Group {0}.	otkrytie	Дата занятия не входит в учебный период группы {0}.
+Course Schedule	course_schedule.py	message	Schedule date selected does not lie within the Academic Year of the Student Group {0}.	otkrytie	Дата занятия не входит в учебный год группы {0}.
+Course Schedule	from_time	label	From Time	otkrytie	Время начала
+Course Schedule	instructor	label	Instructor	otkrytie	Преподаватель
+Course Schedule	instructor_name	label	Instructor Name	otkrytie	ФИО преподавателя
+Course Schedule	naming_series	label	Naming Series	frappe	Серия названий
+Course Schedule	naming_series	option	EDU-CSH-.YYYY.-	code	EDU-CSH-.YYYY.-
+Course Schedule	program	label	Program	otkrytie	Образовательная программа
+Course Schedule	room	label	Room	otkrytie	Кабинет
+Course Schedule	schedule_date	label	Schedule Date	otkrytie	Дата занятия
+Course Schedule	student_group	label	Student Group	otkrytie	Учебная группа
+Course Schedule	title	label	Title	frappe	Заголовок
+Course Schedule	to_time	label	To Time	otkrytie	Время окончания
+Course Scheduling Tool	DocType.name	title	Course Scheduling Tool	otkrytie	Составление расписания занятий
+Course Scheduling Tool	academic_term	label	Academic Term	otkrytie	Учебный период
+Course Scheduling Tool	academic_year	label	Academic Year	otkrytie	Учебный год
+Course Scheduling Tool	class_schedule_color	label	Class Schedule Color	otkrytie	Цвет занятия
+Course Scheduling Tool	class_schedule_color	option	amber	otkrytie	янтарный
+Course Scheduling Tool	class_schedule_color	option	blue	frappe	голубой
+Course Scheduling Tool	class_schedule_color	option	cyan	frappe	бирюзовый
+Course Scheduling Tool	class_schedule_color	option	green	frappe	зеленый
+Course Scheduling Tool	class_schedule_color	option	orange	frappe	оранжевый
+Course Scheduling Tool	class_schedule_color	option	pink	frappe	розовый
+Course Scheduling Tool	class_schedule_color	option	purple	frappe	фиолетовый
+Course Scheduling Tool	class_schedule_color	option	red	frappe	красный
+Course Scheduling Tool	class_schedule_color	option	teal	otkrytie	зелёно-бирюзовый
+Course Scheduling Tool	class_schedule_color	option	violet	otkrytie	сине-фиолетовый
+Course Scheduling Tool	class_schedule_color	option	yellow	frappe	жёлтый
+Course Scheduling Tool	course	label	Course	hrms	Курс
+Course Scheduling Tool	course_end_date	label	Course End Date	otkrytie	Дата окончания курса
+Course Scheduling Tool	course_scheduling_tool.js	message	Course	hrms	Курс
+Course Scheduling Tool	course_scheduling_tool.js	message	Course Scheduling Failed	otkrytie	Не удалось запланировать занятия
+Course Scheduling Tool	course_scheduling_tool.js	message	Date	frappe	Дата
+Course Scheduling Tool	course_scheduling_tool.js	message	Following course schedules were created	otkrytie	Созданы следующие записи расписания
+Course Scheduling Tool	course_scheduling_tool.js	message	Friday	frappe	Пятница
+Course Scheduling Tool	course_scheduling_tool.js	message	Monday	frappe	Понедельник
+Course Scheduling Tool	course_scheduling_tool.js	message	Saturday	frappe	Суббота
+Course Scheduling Tool	course_scheduling_tool.js	message	Schedule Course	otkrytie	Запланировать занятия
+Course Scheduling Tool	course_scheduling_tool.js	message	Scheduling...	erpnext	Планирование...
+Course Scheduling Tool	course_scheduling_tool.js	message	Sunday	frappe	Воскресенье
+Course Scheduling Tool	course_scheduling_tool.js	message	There were errors creating Course Schedule	otkrytie	Не удалось создать записи расписания занятий.
+Course Scheduling Tool	course_scheduling_tool.js	message	Thursday	frappe	Четверг
+Course Scheduling Tool	course_scheduling_tool.js	message	Tuesday	frappe	Вторник
+Course Scheduling Tool	course_scheduling_tool.js	message	Wednesday	frappe	Среда
+Course Scheduling Tool	course_scheduling_tool.py	message	Course Start Date cannot be greater than Course End Date.	otkrytie	Дата начала курса не может быть позже даты окончания.
+Course Scheduling Tool	course_scheduling_tool.py	message	Please select at least one day to schedule the course.	otkrytie	Выберите хотя бы один день для занятий.
+Course Scheduling Tool	course_scheduling_tool.py	message	{0} is mandatory	frappe	{0} является обязательным
+Course Scheduling Tool	course_start_date	label	Course Start Date	otkrytie	Дата начала курса
+Course Scheduling Tool	days_html	label	Days HTML	internal	Days HTML
+Course Scheduling Tool	from_time	label	From Time	otkrytie	Время начала
+Course Scheduling Tool	instructor	label	Instructor	otkrytie	Преподаватель
+Course Scheduling Tool	instructor_name	label	Instructor Name	otkrytie	ФИО преподавателя
+Course Scheduling Tool	program	label	Program	otkrytie	Образовательная программа
+Course Scheduling Tool	reschedule	label	Reschedule	otkrytie	Составить расписание заново
+Course Scheduling Tool	room	label	Room	otkrytie	Кабинет
+Course Scheduling Tool	student_group	label	Student Group	otkrytie	Учебная группа
+Course Scheduling Tool	to_time	label	To Time	otkrytie	Время окончания
 Education Sidebar	Absent Student Report	sidebar	Absent Student Report	otkrytie	Отсутствующие обучающиеся
 Education Sidebar	Academic Term	sidebar	Academic Term	otkrytie	Учебный период
 Education Sidebar	Academic Year	sidebar	Academic Year	otkrytie	Учебный год
@@ -16,7 +89,7 @@ Education Sidebar	Course	sidebar	Course	hrms	Курс
 Education Sidebar	Course Activity	sidebar	Course Activity	missing	—
 Education Sidebar	Course Enrollment	sidebar	Course Enrollment	otkrytie	Зачисление на курс
 Education Sidebar	Course Schedule	sidebar	Course Schedule	otkrytie	Расписание занятий
-Education Sidebar	Course Scheduling Tool	sidebar	Course Scheduling Tool	missing	—
+Education Sidebar	Course Scheduling Tool	sidebar	Course Scheduling Tool	otkrytie	Составление расписания занятий
 Education Sidebar	Course wise Assessment Report	sidebar	Course wise Assessment Report	missing	—
 Education Sidebar	Education	sidebar	Home	frappe	Главная
 Education Sidebar	Education Settings	sidebar	Settings	frappe	Настройки
@@ -79,8 +152,8 @@ Education Workspace	Course	shortcuts	Course	hrms	Курс
 Education Workspace	Course Activity	links	Course Activity	missing	—
 Education Workspace	Course Enrollment	links	Course Enrollment	otkrytie	Зачисление на курс
 Education Workspace	Course Schedule	links	Course Schedule	otkrytie	Расписание занятий
-Education Workspace	Course Scheduling Tool	links	Course Scheduling Tool	missing	—
-Education Workspace	Course Scheduling Tool	shortcuts	Course Scheduling Tool	missing	—
+Education Workspace	Course Scheduling Tool	links	Course Scheduling Tool	otkrytie	Составление расписания занятий
+Education Workspace	Course Scheduling Tool	shortcuts	Course Scheduling Tool	otkrytie	Составление расписания занятий
 Education Workspace	Course wise Assessment Report	links	Course wise Assessment Report	missing	—
 Education Workspace	Education Settings	links	Education Settings	missing	—
 Education Workspace	Fee Category	links	Fee Category	missing	—

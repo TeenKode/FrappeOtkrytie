@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 from education_locale_browser import verify_native_education
+from native_admin_locale_browser import verify_native_admin
 
 url, language = sys.argv[1:]
 if urlsplit(url).hostname != "127.0.0.1" or language not in {"en", "ru"}:
@@ -47,5 +48,6 @@ with sync_playwright() as driver:
                 }""", arg=[dt, field, expected])
                 print(f"{language}: {dt}.{field} = {expected}", flush=True)
         verify_native_education(page, language)
+        verify_native_admin(page, language)
     finally:
         browser.close()
