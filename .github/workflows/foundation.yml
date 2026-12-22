@@ -67,5 +67,21 @@ jobs:
           path: ${{ runner.temp }}/runtime-inventory/
           if-no-files-found: error
           retention-days: 14
-      - name: Verify adoption of existing site and isolated old-image restore
-        run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:smoke
+      - name: Extend existing four-app image with one verified local wheel
+        run: |
+          dist="$RUNNER_TEMP/otkrytie-app-only"
+          package=$(python scripts/build_app_package.py "$dist")
+          wheel=$(jq -er .wheel <<< "$package")
+          (cd "$dist" && sha256sum -c SHA256SUMS)
+          digest=$(awk -v f="$(basename "$wheel")" '$2==f {print $1}' "$dist/SHA256SUMS")
+          original=$(docker image inspect -f '{{.Id}}' otkrytie:baseline)
+          bash scripts/build_app_overlay.sh "$original" "$wheel" "$digest" otkrytie:app-only
+      - name: Verify adding only otkrytie, recreated RU/EN, and isolated old-image restore
+        run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
+      - name: Retain tested app-only packages (not a full image or release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tested-otkrytie-app-only
+          path: ${{ runner.temp }}/otkrytie-app-only/
+          if-no-files-found: error
+          retention-days: 14

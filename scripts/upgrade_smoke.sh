@@ -5,6 +5,8 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 upstream=$(cd "${1:?pinned frappe_docker checkout}" && pwd)
 previous=${2:-otkrytie:baseline}
 candidate=${3:-otkrytie:smoke}
+mode=${4-}
+[[ -z $mode || $mode == --app-overlay ]]
 lock_value() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["images"][sys.argv[2]])' "$root/deploy/stack.lock.json" "$1"; }
 expected=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["frappe_docker"])' "$root/deploy/stack.lock.json")
 test "$(git -C "$upstream" rev-parse HEAD)" = "$expected"
@@ -33,6 +35,15 @@ services:
   redis-queue:
     image: $(lock_value redis)
 EOF
+if [[ $mode == --app-overlay ]]; then
+  cat >> "$work/pins.yaml" <<'EOF'
+  frontend:
+    ports:
+      - "127.0.0.1::8080"
+    environment:
+      FRAPPE_SITE_NAME_HEADER: existing-smoke.localhost
+EOF
+fi
 compose() {
   docker compose --env-file /dev/null -p "$1" -f "$upstream/compose.yaml" \
     -f "$upstream/overrides/compose.mariadb.yaml" -f "$upstream/overrides/compose.redis.yaml" \
@@ -64,6 +75,10 @@ dc run --no-deps --rm backend bench --site "$site" execute frappe.desk.page.setu
 dc up -d
 before=$(fixture seed)
 [[ -n $before ]]
+if [[ $mode == --app-overlay ]]; then
+  dc exec -T backend bench version --format json > "$work/live-before.json"
+  dc exec -T backend test ! -e sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo
+fi
 db_container=$(dc ps -q db)
 site_volume=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")
 [[ -n $db_container && -n $site_volume ]]
@@ -95,25 +110,81 @@ tar tf "$work/backup/$private" >/dev/null
 chmod a+rX "$work/backup" "$work/backup/"*
 echo "Four-app site and attachment backup verified"
 use_image "$candidate"
+if [[ $mode == --app-overlay ]]; then
+  dc config --format json | python3 -c '
+import json, sys
+expected = sys.argv[1]
+services = json.load(sys.stdin)["services"]
+for name in sys.argv[2:]:
+    service = services[name]
+    if service["image"] != expected or service.get("pull_policy") != "never":
+        raise SystemExit(f"{name}: not configured to use the exact local overlay")
+' "$candidate" configurator "${apps[@]}"
+fi
 dc stop "${apps[@]}"
 dc run --rm --no-deps configurator
 dc up -d --no-deps --force-recreate backend
+if [[ $mode == --app-overlay ]]; then
+  running=$(dc ps --status running -q frontend websocket queue-short queue-long scheduler)
+  test -z "$running"
+fi
 test "$(dc ps -q db)" = "$db_container"
 test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")" = "$site_volume"
 test "$(fixture old)" = "$before"
+if [[ $mode == --app-overlay ]]; then
+  dc exec -T backend grep -Fx otkrytie sites/apps.txt
+  image_mo=$(docker run --rm --network none --entrypoint sha256sum "$candidate"     /home/frappe/frappe-bench/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
+  test "$(dc exec -T backend readlink sites/assets)" = /home/frappe/frappe-bench/assets
+  test "$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$image_mo"
+  dc exec -T backend bench version --format json > "$work/live-after.json"
+  docker image inspect -f '{{json .RootFS.Layers}}' "$previous" "$candidate" > "$work/overlay-layers.jsonl"
+  v=$(PYTHONPATH="$root/scripts" python3 -c 'from build_app_package import version; print(version())')
+  python3 "$root/scripts/verify_app_overlay.py" "$work/live-before.json" "$work/live-after.json" "$work/overlay-layers.jsonl" "$v"
+fi
 bench install-app otkrytie
 for i in 1 2; do
   bench migrate
   bench execute otkrytie.checks.verify_site
   test "$(fixture updated)" = "$before"
 done
-dc up -d --no-deps "${apps[@]:1}"
+if [[ $mode == --app-overlay ]]; then
+  running=$(dc ps --status running -q frontend websocket queue-short queue-long scheduler)
+  test -z "$running"
+  candidate_backend=$(dc ps -q backend)
+  test -n "$candidate_backend"
+  dc up -d --no-deps --force-recreate "${apps[@]}"
+  recreated_backend=$(dc ps -q backend)
+  test -n "$recreated_backend"
+  test "$recreated_backend" != "$candidate_backend"
+  test "$(dc ps -q db)" = "$db_container"
+  test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}' "$(dc ps -q backend)")" = "$site_volume"
+  test "$(dc exec -T backend readlink sites/assets)" = /home/frappe/frappe-bench/assets
+  test "$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$image_mo"
+  test "$(fixture updated)" = "$before"
+  echo "Baked app catalogue, existing site and records survived service recreation without recompiling."
+else
+  dc up -d --no-deps "${apps[@]:1}"
+fi
 bench set-maintenance-mode off
 candidate_id=$(docker image inspect -f '{{.Id}}' "$candidate")
 for service in "${apps[@]}"; do
   test "$(docker inspect -f '{{.Image}}' "$(dc ps -q "$service")")" = "$candidate_id"
 done
 echo "Existing site, record identities, relations and attachment hashes survived both migrations"
+if [[ $mode == --app-overlay ]]; then
+  endpoint=$(dc port frontend 8080)
+  [[ $endpoint =~ ^127[.]0[.]0[.]1:[0-9]+$ ]]
+  for attempt in {1..45}; do
+    if curl -fsS --max-time 3 "http://$endpoint/api/method/ping" | grep -q '"pong"'; then break; fi
+    if [[ $attempt == 45 ]]; then exit 1; fi
+    sleep 2
+  done
+  for lang in ru en; do
+    bench execute frappe.db.set_value --args "[\"User\",\"Administrator\",\"language\",\"$lang\"]"
+    bench clear-cache
+    SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
+  done
+fi
 
 use_image "$previous"
 rc up -d db redis-cache redis-queue
