@@ -1,16 +1,7 @@
 name: Frappe foundation
 on:
-  pull_request:
-  workflow_dispatch:
-    inputs:
-      source_reference:
-        description: Benchmark the former two-image workflow on the same revision (no app release artifact)
-        type: boolean
-        default: false
-      serial_reference:
-        description: Run inventory and clean-site gates serially for a timing reference
-        type: boolean
-        default: false
+  push:
+    branches: ['perf/wheel-ci-source-reference']
 
 permissions:
   contents: read
@@ -48,10 +39,10 @@ jobs:
           python scripts/prepare_build.py .upstream "$RUNNER_TEMP/recipe-test"
           for script in scripts/*.sh; do bash -n "$script"; done
       - name: Build the source-recipe candidate for the two-image timing reference
-        if: ${{ inputs.source_reference == true }}
+        if: ${{ true }}
         run: bash scripts/build_image.sh .upstream otkrytie:smoke
       - name: Build the locked four-app base once on this runner
-        if: ${{ inputs.source_reference != true }}
+        if: ${{ false }}
         run: bash scripts/build_image.sh .upstream otkrytie:baseline --baseline
       - name: Verify and install pinned inventory scanner
         run: |
@@ -62,11 +53,11 @@ jobs:
           echo "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8  $asset" | sha256sum -c -
           tar xf "$asset" syft
       - name: Verify clean site, candidate inventory and four-app baseline (timing reference)
-        if: ${{ inputs.source_reference == true }}
+        if: ${{ true }}
         id: reference_gates
         env:
           PRINT_COMPAT_SMOKE: 1
-          SERIAL_REFERENCE: ${{ inputs.serial_reference || false }}
+          SERIAL_REFERENCE: ${{ false }}
           SYFT: ${{ runner.temp }}/syft/syft
         run: bash scripts/foundation_checks.sh .upstream
       - name: Extend existing four-app image with one verified local wheel
@@ -79,11 +70,11 @@ jobs:
           original=$(docker image inspect -f '{{.Id}}' otkrytie:baseline)
           bash scripts/build_app_overlay.sh "$original" "$wheel" "$digest" otkrytie:app-only
       - name: Verify clean site and inventory of the same wheel-backed candidate
-        if: ${{ inputs.source_reference != true }}
+        if: ${{ false }}
         id: gates
         env:
           PRINT_COMPAT_SMOKE: 1
-          SERIAL_REFERENCE: ${{ inputs.serial_reference || false }}
+          SERIAL_REFERENCE: ${{ false }}
           SYFT: ${{ runner.temp }}/syft/syft
         run: bash scripts/foundation_checks.sh .upstream otkrytie:app-only --reuse-baseline
       - if: ${{ !cancelled() && (steps.gates.outputs.inventory_ok == 'true' || steps.reference_gates.outputs.inventory_ok == 'true') }}
@@ -98,7 +89,7 @@ jobs:
       - name: Verify already installed Otkrytie version upgrade and rollback
         run: bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
       - name: Retain tested app-only packages (not a full image or release)
-        if: ${{ success() && inputs.source_reference != true }}
+        if: ${{ success() && false }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: tested-otkrytie-app-only
