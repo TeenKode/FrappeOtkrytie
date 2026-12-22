@@ -46,6 +46,10 @@ class VerifyCargoArchiveTests(unittest.TestCase):
                 pack(receipt, workspace, root, two)
                 self.assertEqual(one.read_bytes(), two.read_bytes())
                 self.assertEqual(one.stat().st_mode & 0o777, 0o600)
+                with tarfile.open(one) as bundle:
+                    status = bundle.extractfile("evidence/STATUS.txt").read()
+                    self.assertIn(b"may contain pregenerated objects", status)
+                    self.assertIn(b"not a Frappe image", status)
                 source.write_bytes(b"tampered")
                 self.assertEqual(verify_ledger(ledger, root, offline=True, workers=1)["verified_archives"], 0)
                 with self.assertRaisesRegex(ValueError, "Checksum mismatch"):

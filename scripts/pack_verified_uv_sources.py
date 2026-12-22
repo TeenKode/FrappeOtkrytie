@@ -57,7 +57,8 @@ def pack(receipt, workspace, cache, output, supplementary=None):
     caveat = (
         "Private source-input collection for the observed uv crate set.\n"
         "Not evidence of complete offline reproducibility, complete notice review,\n"
-        "or any clearance for a Frappe container release. No binary included.\n"
+        "or any clearance for a Frappe container release. This is not a Frappe image.\n"
+        "Unmodified upstream source-package archives may contain pregenerated objects.\n"
     ).encode()
     fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     try:
