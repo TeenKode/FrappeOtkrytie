@@ -1,4 +1,6 @@
 """Acceptance checks for core, ERPNext and HRMS native contextual labels."""
+import re
+
 from playwright.sync_api import expect
 
 
@@ -69,7 +71,129 @@ def verify_native_admin(page, language):
     open_current("Employee Onboarding")
     label("boarding_status", "Boarding Status", "Статус адаптации сотрудника")
 
-    # Nearby plain and unselected contexts must not inherit a contextual patch.
-    for raw, context in (("Company", None), ("Company", "Attendance"), ("Dock", None), ("Floating", None)):
-        assert page.evaluate("([key, ctx]) => __(key, null, ctx)", [raw, context]) == raw
+    # The separately reviewed shared Company display term is intentional; the
+    # personal settings patches still do not leak into unselected contexts.
+    label("company", "Company", "Организация")
+    assert page.evaluate("() => cur_frm.fields_dict.company.df.options") == "Company"
+    for raw in ("Dock", "Floating"):
+        assert page.evaluate("key => __(key)", raw) == raw
+    assert page.evaluate("() => __('Company')") == term("Company", "Организация")
     print(f"{language}: native User preferences, ERPNext Department, HRMS Shift Assignment and Employee Onboarding verified; IDs unchanged.", flush=True)
+
+
+    # Administrator's synthetic browser only reads a standard role or opens
+    # unsaved forms. It never adds a permission, assigns a role or imports data.
+    open_current("Role", "Academics User")
+    page.wait_for_function("() => cur_frm?.doc?.name === 'Academics User'")
+    profiles = control("role_profiles_html")
+    expect(profiles.get_by_text(term("Role Profiles that include this role.",
+                                    "Профили, в которые входит эта роль."), exact=True)).to_be_visible()
+
+    page.get_by_role("tab", name=term("Users", "Пользователи"), exact=True).click()
+    users = control("users_html")
+    expect(users.get_by_text(term("Users who have this role.",
+                                 "Пользователи, которым назначена эта роль."), exact=True)).to_be_visible()
+    expect(users.get_by_role("button", name=term("Add User", "Добавить пользователя"), exact=True)).to_be_visible()
+
+    page.get_by_role("tab", name=term("Documents", "Документы"), exact=True).click()
+    docs = control("document_permissions_html")
+    expect(docs.get_by_text(term("DocTypes this role can access.",
+                                "Типы документов, к которым у роли есть доступ."), exact=True)).to_be_visible()
+    expect(docs.get_by_role("button", name=term("Add Permission", "Добавить разрешение"), exact=True)).to_be_visible()
+    assert page.evaluate("() => cur_frm.doc.name") == "Academics User"
+
+    open_current("User Permission")
+    label("apply_to_all_doctypes", "Apply To All Document Types", "Применить ко всем типам документов")
+    assert page.evaluate("""() => {
+        const {user, allow} = cur_frm.fields_dict;
+        return [user.df.options, allow.df.options];
+    }""") == ["User", "DocType"]
+
+    open_current("Custom Field")
+    label("fieldtype", "Field Type", "Тип поля")
+    types = control("fieldtype").locator("select")
+    for raw, ru in (("Attachment Gallery", "Галерея вложений"), ("Vue Component", "Компонент Vue")):
+        expect(types.locator(f'option[value="{raw}"]')).to_have_text(term(raw, ru))
+    types.select_option("Data")
+    label("in_import_template", "Include in Import Template", "Включать в шаблон импорта")
+    help_text("in_import_template", "Enable this option to include the field in the data import template",
+              "Включает поле в шаблон импорта данных.")
+    types.select_option("Attachment Gallery")
+    page.wait_for_function("() => cur_frm.doc.fieldtype === 'Attachment Gallery'")
+    # Native condition should hide the setting for galleries; leave the form unsaved.
+    expect(control("in_import_template")).to_have_count(0)
+
+    open_current("Data Import")
+    wizard = page.locator(".page-container:visible .data-import-wizard-root").first
+    expect(wizard.get_by_text(term("Import settings", "Настройки импорта"), exact=True)).to_be_visible()
+    expect(wizard.get_by_text(term("Select a Document Type to upload a file or Google Sheet.",
+                                   "Выберите тип документа, чтобы загрузить файл или указать Google Таблицу."),
+                              exact=True)).to_be_visible()
+    label("reference_doctype", "Document Type", "Тип документа")
+    modes = control("import_type").locator("select")
+    upsert = "Insert or Update Records"
+    expect(modes.locator(f'option[value="{upsert}"]')).to_have_text(
+        term(upsert, "Создать или обновить записи")
+    )
+    # Select but do not save, upload a file or run the import.
+    modes.select_option(upsert)
+    page.wait_for_function("() => cur_frm.doc.import_type === 'Insert or Update Records'")
+    assert page.evaluate("() => cur_frm.fields_dict.reference_doctype.df.options") == "DocType"
+    print(f"{language}: stock Role permissions, User Permission, Custom Field and Data Import wizard verified.",
+          flush=True)
+
+
+    open_current("Cost Center")
+    label("company", "Company", "Организация")
+    assert page.evaluate("() => cur_frm.fields_dict.company.df.options") == "Company"
+
+    # Instantiate the standard HRMS quick dialog even if the fixture's
+    # quick-entry preference is off. Test native display, never insert.
+    page.evaluate("""async () => {
+        await frappe.ui.form.make_quick_entry('Employee', null, null, null, true, true);
+    }""")
+    intro = term("Just the basics to create the record. Add the rest now or later.",
+                 "Заполните необходимые данные. Остальное можно добавить сейчас или позже.")
+    dialog = page.locator(".modal:visible").filter(has_text=intro).first
+    expect(dialog.get_by_text(intro, exact=True)).to_be_visible()
+    expect(dialog.get_by_text(term("Add more now", "Добавить сведения сейчас"), exact=True)).to_be_visible()
+    company = dialog.locator('.frappe-control[data-fieldname="company"] .control-label').first
+    expect(company).to_be_visible()
+    expect(company).to_have_text(term("Company", "Организация"))
+    assert page.evaluate("() => frappe.quick_entry.fields_dict.company.df.options") == "Company"
+    dialog.locator(".btn-modal-close").click()
+    expect(dialog).to_have_count(0)
+    print(f"{language}: ERPNext Cost Center, HRMS onboarding/quick entry and original Company links verified.",
+          flush=True)
+
+    # Read normal settings forms and a draft only. Do not enable email,
+    # change PDF renderers or numbering, or configure a real holiday calendar.
+    open_current("Notification Type")
+    label("type_name", "Type Name", "Название типа")
+    assert page.evaluate("() => cur_frm.doc.doctype") == "Notification Type"
+    assert page.evaluate("() => __('Type Name')") == "Type Name"
+
+    open_current("Print Settings", "Print Settings")
+    label("print_generated_pdf", "Print the PDF", "Печатать сформированный PDF")
+    label("max_bulk_print_docs", "Max Bulk Print Documents", "Предел числа документов для пакетной печати")
+    renderer = control("pdf_generator").locator("select")
+    expect(renderer.locator('option[value="PlutoPrint"]')).to_have_text("PlutoPrint")
+    assert page.evaluate("() => cur_frm.fields_dict.pdf_generator.df.options.split('\\n')") == [
+        "wkhtmltopdf", "chrome", "PlutoPrint"
+    ]
+
+    open_current("Accounts Settings", "Accounts Settings")
+    naming = page.locator('.page-container:visible [role="tab"][data-fieldname="document_naming_tab"]')
+    expect(naming).to_be_visible()
+    expect(naming).to_have_text(term("Document Naming", "Нумерация документов"))
+    naming.click()
+    expect(naming).to_have_class(re.compile(r"\bactive\b"))
+    expect(control("transaction_naming_html")).to_be_visible()
+    assert page.evaluate("() => cur_frm.doc.name") == "Accounts Settings"
+
+    open_current("Holiday List Assignment")
+    label("from_date", "Assignment Starts From", "Дата начала назначения")
+    assert page.evaluate("() => cur_frm.fields_dict.holiday_list.df.options") == "Holiday List"
+    assert page.evaluate("() => cur_frm.fields_dict.assigned_to.df.options") == "applicable_for"
+    print(f"{language}: native notifications, Print Settings, document naming tab and holiday assignment verified.",
+          flush=True)

@@ -1,0 +1,240 @@
+path	reference	disposition	source	context	catalog_context	russian
+frappe/core/doctype/data_import/data_import.js	line:1046	code_candidate	Importing your data			Импорт данных
+frappe/core/doctype/data_import/data_import.js	line:1047	code_candidate	You can continue other work while this runs. Progress updates will appear here.			Можно продолжать работу. Ход импорта будет показан здесь.
+frappe/core/doctype/data_import/data_import.js	line:105	code_candidate	Successfully inserted {0} and updated {1} out of {2} records.			Из {2} записей создано {0}, обновлено {1}.
+frappe/core/doctype/data_import/data_import.js	line:1051	code_candidate	Import is running. Progress updates will appear shortly.			Импорт запущен. Сведения о ходе работы появятся чуть позже.
+frappe/core/doctype/data_import/data_import.js	line:1052	code_candidate	Fetching latest status...			Обновление статуса…
+frappe/core/doctype/data_import/data_import.js	line:1125	code_candidate	Failed to load the import wizard. Please hard-refresh and try again.			Не удалось загрузить мастер импорта. Обновите страницу с очисткой кэша и повторите попытку.
+frappe/core/doctype/data_import/data_import.js	line:119	code_candidate	Successfully inserted {0}			Создана запись {0}
+frappe/core/doctype/data_import/data_import.js	line:1280	code_candidate	Please select Document Type and Import Type.			Выберите тип документа и способ импорта.
+frappe/core/doctype/data_import/data_import.js	line:1287	code_candidate	Please attach an import file or provide a Google Sheets URL.			Прикрепите файл или укажите ссылку на Google Таблицу.
+frappe/core/doctype/data_import/data_import.js	line:1294	code_candidate	Please attach an import file or provide a Google Sheets URL.			Прикрепите файл или укажите ссылку на Google Таблицу.
+frappe/core/doctype/data_import/data_import.js	line:1332	code_candidate	Start the import before opening the Import step.			Запустите импорт, прежде чем открыть этап «Импорт».
+frappe/core/doctype/data_import/data_import.js	line:1354	code_candidate	Save your changes before importing.			Сохраните изменения перед импортом.
+frappe/core/doctype/data_import/data_import.js	line:1380	code_candidate	Importing your data			Импорт данных
+frappe/core/doctype/data_import/data_import.js	line:1381	code_candidate	You can continue other work while this runs. Progress updates will appear here.			Можно продолжать работу. Ход импорта будет показан здесь.
+frappe/core/doctype/data_import/data_import.js	line:1385	code_candidate	Starting import...			Запуск импорта…
+frappe/core/doctype/data_import/data_import.js	line:1386	code_candidate	Preparing import...			Подготовка к импорту…
+frappe/core/doctype/data_import/data_import.js	line:1391	code_candidate	Starting import...			Запуск импорта…
+frappe/core/doctype/data_import/data_import.js	line:1497	code_candidate	Use 'Download Failed Rows' on the Failed metric, fix the errors and import again.			У показателя ошибок нажмите «Скачать строки с ошибками», исправьте их и запустите импорт снова.
+frappe/core/doctype/data_import/data_import.js	line:1505	code_candidate	Use 'Download Skipped Rows' on the Skipped metric to export the skipped rows.			У показателя пропусков нажмите «Скачать пропущенные строки».
+frappe/core/doctype/data_import/data_import.js	line:1532	code_candidate	Job was not running; status updated.			Задание не выполнялось. Статус обновлён.
+frappe/core/doctype/data_import/data_import.js	line:171	code_candidate	No preview data for this row			Нет данных для просмотра этой строки
+frappe/core/doctype/data_import/data_import.js	line:1951	code_candidate	Failed to load import file			Не удалось загрузить файл импорта
+frappe/core/doctype/data_import/data_import.js	line:2044	code_candidate	Failed to load import file			Не удалось загрузить файл импорта
+frappe/core/doctype/data_import/data_import.js	line:2357	code_candidate	Skip Row			Пропустить строку
+frappe/core/doctype/data_import/data_import.js	line:2357	code_candidate	Undo Skip			Отменить пропуск
+frappe/core/doctype/data_import/data_import.js	line:237	code_candidate	1 row			1 строка
+frappe/core/doctype/data_import/data_import.js	line:238	code_candidate	{0} rows			Строк: {0}
+frappe/core/doctype/data_import/data_import.js	line:240	code_candidate	Undo skip			Отменить пропуск
+frappe/core/doctype/data_import/data_import.js	line:2403	code_candidate	Some columns have invalid values. Map them to valid values below, or skip the rows that have them. Affected columns: {0}.			В некоторых столбцах есть недопустимые значения. Сопоставьте их с допустимыми ниже или пропустите соответствующие строки. Столбцы: {0}.
+frappe/core/doctype/data_import/data_import.js	line:2451	code_candidate	Undo Skip Duplicates			Отменить пропуск дублей
+frappe/core/doctype/data_import/data_import.js	line:2452	code_candidate	Keep Row {0}, Skip Rest			Оставить строку {0}, остальные пропустить
+frappe/core/doctype/data_import/data_import.js	line:2493	code_candidate	Row errors			Ошибки в строках
+frappe/core/doctype/data_import/data_import.js	line:2497	code_candidate	Mapping warnings			Предупреждения о сопоставлении
+frappe/core/doctype/data_import/data_import.js	line:2501	code_candidate	Column warnings			Предупреждения по столбцам
+frappe/core/doctype/data_import/data_import.js	line:259	code_candidate	Or skip rows instead			Или пропустите строки
+frappe/core/doctype/data_import/data_import.js	line:260	code_candidate	Skip every row that has one of these values. Skipped rows are not imported.			Строки с такими значениями будут пропущены и не попадут в импорт.
+frappe/core/doctype/data_import/data_import.js	line:2699	code_candidate	Import failed			Не удалось выполнить импорт
+frappe/core/doctype/data_import/data_import.js	line:2705	code_candidate	Import failed			Не удалось выполнить импорт
+frappe/core/doctype/data_import/data_import.js	line:2783	code_candidate	No failed log entries			В журнале нет неудачных операций
+frappe/core/doctype/data_import/data_import.js	line:2785	code_candidate	No successful log entries			В журнале нет успешных операций
+frappe/core/doctype/data_import/data_import.js	line:2786	code_candidate	No rows were imported			Ни одна строка не импортирована
+frappe/core/doctype/data_import/data_import.js	line:2815	code_candidate	Go to list			Перейти к списку
+frappe/core/doctype/data_import/data_import.js	line:2830	code_candidate	Download Skipped Rows			Скачать пропущенные строки
+frappe/core/doctype/data_import/data_import.js	line:2842	code_candidate	Download Failed Rows			Скачать строки с ошибками
+frappe/core/doctype/data_import/data_import.js	line:2848	code_candidate	Total rows			Всего строк
+frappe/core/doctype/data_import/data_import.js	line:2851	code_candidate	Inserted			Создано
+frappe/core/doctype/data_import/data_import.js	line:2866	code_candidate	Started by			Кто запустил
+frappe/core/doctype/data_import/data_import.js	line:2867	code_candidate	Started on			Когда запущено
+frappe/core/doctype/data_import/data_import.js	line:2868	code_candidate	Last modified by			Кто изменил последним
+frappe/core/doctype/data_import/data_import.js	line:2869	code_candidate	Last modified on			Последнее изменение
+frappe/core/doctype/data_import/data_import.js	line:2912	code_candidate	Filter import log			Фильтр журнала импорта
+frappe/core/doctype/data_import/data_import.js	line:2916	code_candidate	All ({0})			Все ({0})
+frappe/core/doctype/data_import/data_import.js	line:2920	code_candidate	Success ({0})			Успешные ({0})
+frappe/core/doctype/data_import/data_import.js	line:2924	code_candidate	Failed ({0})			С ошибками ({0})
+frappe/core/doctype/data_import/data_import.js	line:3000	code_candidate	Importing your data			Импорт данных
+frappe/core/doctype/data_import/data_import.js	line:3003	code_candidate	You can continue other work while this runs. Progress updates will appear here.			Можно продолжать работу. Ход импорта будет показан здесь.
+frappe/core/doctype/data_import/data_import.js	line:3008	code_candidate	Import is running. Progress updates will appear shortly.			Импорт запущен. Сведения о ходе работы появятся чуть позже.
+frappe/core/doctype/data_import/data_import.js	line:3017	code_candidate	Importing row {0} of {1}			Импорт строки {0} из {1}
+frappe/core/doctype/data_import/data_import.js	line:3039	code_candidate	Inserted			Создано
+frappe/core/doctype/data_import/data_import.js	line:3102	code_candidate	Live activity updates will appear here.			Здесь будут появляться сведения о ходе импорта.
+frappe/core/doctype/data_import/data_import.js	line:3117	code_candidate	Progress summary			Сводка по импорту
+frappe/core/doctype/data_import/data_import.js	line:3124	code_candidate	Recent activity			Последние операции
+frappe/core/doctype/data_import/data_import.js	line:3202	code_candidate	Import log			Журнал импорта
+frappe/core/doctype/data_import/data_import.js	line:538	code_candidate	Failed to load import file			Не удалось загрузить файл импорта
+frappe/core/doctype/data_import/data_import.js	line:557	code_candidate	Could not load import file			Не удалось загрузить файл импорта
+frappe/core/doctype/data_import/data_import.js	line:663	code_candidate	Loading import log			Загрузка журнала импорта
+frappe/core/doctype/data_import/data_import.js	line:692	code_candidate	Loading import preview...			Загрузка предварительного просмотра…
+frappe/core/doctype/data_import/data_import.js	line:707	code_candidate	Loading tree preview...			Загрузка предварительного просмотра дерева…
+frappe/core/doctype/data_import/data_import.js	line:827	code_candidate	Import could not start. Please resolve the errors in the import file.			Не удалось запустить импорт. Исправьте ошибки в файле.
+frappe/core/doctype/data_import/data_import.js	line:897	code_candidate	Importing your data			Импорт данных
+frappe/core/doctype/data_import/data_import.js	line:898	code_candidate	You can continue other work while this runs. Progress updates will appear here.			Можно продолжать работу. Ход импорта будет показан здесь.
+frappe/core/doctype/data_import/data_import.js	line:907	code_candidate	Finishing up...			Завершение…
+frappe/core/doctype/data_import/data_import.js	line:94	code_candidate	Importing or updating {0} of {1}, {2}			Создание или обновление: {0} из {1}, {2}
+frappe/core/doctype/data_import/data_import.js	line:959	code_candidate	.csv, .xlsx up to {0} MB			.csv и .xlsx до {0} МБ
+frappe/core/doctype/data_import/data_import.json	fields/import_type/option	visible_metadata	Insert or Update Records	Data Import	Data Import	Создать или обновить записи
+frappe/core/doctype/data_import/data_import.json	fields/value_mappings_section/label	visible_metadata	Value Mappings	Data Import	Data Import	Сопоставление значений
+frappe/core/doctype/data_import/data_import.py	line:124	code_candidate	None of the columns in your file match {0}. Check that it is the right file; if it is, map its columns to {0} fields in the next step.			Ни один столбец файла не соответствует полям «{0}». Проверьте, что выбран нужный файл. Если файл верный, сопоставьте столбцы с полями «{0}» на следующем шаге.
+frappe/core/doctype/data_import/data_import.py	line:296	code_candidate	Job was not running; status updated.			Задание не выполнялось. Статус обновлён.
+frappe/core/doctype/data_import/data_import_list.js	line:36	code_candidate	Upsert			Создание и обновление
+frappe/core/doctype/data_import/importer.py	line:1352	code_candidate	Duplicate ID {0} in rows {1}			Идентификатор {0} повторяется в строках {1}
+frappe/core/doctype/data_import/importer.py	line:1375	code_candidate	Circular parent reference for {0}			У записи {0} циклическая ссылка на родительскую запись
+frappe/core/doctype/data_import/importer.py	line:1401	code_candidate	Parent {0} not found in file			В файле нет родительской записи {0}
+frappe/core/doctype/data_import/importer.py	line:1435	code_candidate	{0} has children but Is Group is 0 — parent must be a group node			У записи {0} есть дочерние элементы, но она не отмечена как группа. Родительская запись должна быть группой.
+frappe/core/doctype/data_import/importer.py	line:1576	code_candidate	This row has fewer cells than the header — check for missing commas or columns			В строке меньше ячеек, чем в заголовке. Проверьте разделители и столбцы.
+frappe/core/doctype/data_import/importer.py	line:1578	code_candidate	This row has more cells than the header — check for extra commas or columns			В строке больше ячеек, чем в заголовке. Проверьте, нет ли лишних разделителей или столбцов.
+frappe/core/doctype/data_import/importer.py	line:1664	code_candidate	"""{0}"" is not a valid date. Use {1}"			«{0}» не является допустимой датой. Используйте формат {1}.
+frappe/core/doctype/data_import/importer.py	line:1680	code_candidate	"""{0}"" is not a valid datetime. Use {1}"			«{0}» не является допустимым значением даты и времени. Используйте формат {1}.
+frappe/core/doctype/data_import/importer.py	line:1694	code_candidate	"""{0}"" is not valid. Use duration format: d h m s"			«{0}» недопустимо. Формат длительности: d h m s.
+frappe/core/doctype/data_import/importer.py	line:1711	code_candidate	"""{0}"" is not a valid number, or could mean two numbers. Write it like {1}"			«{0}» не является допустимым числом или допускает два толкования. Запишите его в формате {1}.
+frappe/core/doctype/data_import/importer.py	line:1940	code_candidate	"""{0}"" does not match any field. Map it in the Preview step, otherwise it will be ignored."			«{0}» не соответствует ни одному полю. Назначьте поле на этапе просмотра, иначе столбец будет пропущен.
+frappe/core/doctype/data_import/importer.py	line:285	code_candidate	Skipped row {0}			Строка {0} пропущена
+frappe/core/doctype/data_import/importer.py	line:297	code_candidate	Already imported row {0}			Строка {0} уже импортирована
+frappe/core/doctype/data_import/importer.py	line:505	code_candidate	Inserted			Создано
+frappe/core/doctype/data_import/importer.py	line:509	code_candidate	Imported			Импортировано
+frappe/core/doctype/data_import/importer.py	line:530	code_candidate	Row validation failed			Строка не прошла проверку
+frappe/core/doctype/data_import/importer.py	line:530	code_candidate	Row {0} failed			Ошибка в строке {0}
+frappe/core/doctype/data_import/importer.py	line:915	code_candidate	Sr. No			№ п/п
+frappe/core/doctype/data_import/value_mapping.py	line:318	code_candidate	rows {0}			строки {0}
+frappe/core/doctype/data_import/value_mapping.py	line:322	code_candidate	"""{0}"" is not a valid {1} — {2}"			«{0}» не является допустимым значением для «{1}»: {2}
+frappe/core/doctype/data_import/value_mapping.py	line:326	code_candidate	"""{0}"" is not valid — {1}"			«{0}» недопустимо: {1}
+frappe/core/doctype/data_import/value_mapping.py	line:331	code_candidate	Allowed: {0}			Допустимые значения: {0}
+frappe/core/doctype/data_import_log/data_import_log.json	fields/import_action/label	visible_metadata	Import Action	Data Import Log	Data Import Log	Действие при импорте
+frappe/core/doctype/data_import_skipped_row/data_import_skipped_row.json	fields/row_data/label	visible_metadata	Row Data	Data Import Skipped Row	Data Import Skipped Row	Данные строки
+frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json	fields/no_of_rows/label	visible_metadata	No. of Rows	Data Import Value Mapping	Data Import Value Mapping	Количество строк
+frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json	fields/row_numbers/label	visible_metadata	Row Numbers	Data Import Value Mapping	Data Import Value Mapping	Номера строк
+frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json	fields/source_value/label	visible_metadata	Value in File	Data Import Value Mapping	Data Import Value Mapping	Значение в файле
+frappe/core/doctype/data_import_value_mapping/data_import_value_mapping.json	fields/target_value/label	visible_metadata	Map To	Data Import Value Mapping	Data Import Value Mapping	Заменить на
+frappe/core/doctype/docfield/docfield.json	fields/fieldtype/option	visible_metadata	Attachment Gallery	DocField	DocField	Галерея вложений
+frappe/core/doctype/docfield/docfield.json	fields/fieldtype/option	visible_metadata	Vue Component	DocField	DocField	Компонент Vue
+frappe/core/doctype/docfield/docfield.json	fields/in_import_template/description	visible_metadata	Enable this option to include the field in the data import template	DocField	DocField	Включает поле в шаблон импорта данных.
+frappe/core/doctype/docfield/docfield.json	fields/in_import_template/label	visible_metadata	Include in Import Template	DocField	DocField	Включать в шаблон импорта
+frappe/core/doctype/docfield/docfield.json	fields/link_filters/description	visible_metadata	Filters applied to Link queries and Attachment Gallery files.	DocField	DocField	Фильтры поиска в полях связи и отбора файлов в галерее вложений.
+frappe/core/doctype/role/role.js	line:137	code_candidate	Save the role first to view this information.			Чтобы увидеть эти сведения, сначала сохраните роль.
+frappe/core/doctype/role/role.js	line:172	code_candidate	Role Profiles that include this role.			Профили, в которые входит эта роль.
+frappe/core/doctype/role/role.js	line:173	code_candidate	No Role Profiles include this role.			Эта роль не входит ни в один профиль.
+frappe/core/doctype/role/role.js	line:203	code_candidate	Users who have this role.			Пользователи, которым назначена эта роль.
+frappe/core/doctype/role/role.js	line:204	code_candidate	No users have this role.			Эта роль не назначена ни одному пользователю.
+frappe/core/doctype/role/role.js	line:205	code_candidate	Add User			Добавить пользователя
+frappe/core/doctype/role/role.js	line:253	code_candidate	Add User to {0}			Добавить пользователя в роль «{0}»
+frappe/core/doctype/role/role.js	line:282	code_candidate	User added.			Пользователь добавлен.
+frappe/core/doctype/role/role.js	line:287	code_candidate	Failed to add user.			Не удалось добавить пользователя.
+frappe/core/doctype/role/role.js	line:297	code_candidate	Create New User			Создать пользователя
+frappe/core/doctype/role/role.js	line:311	code_candidate	Leave empty to grant {0} directly.			Оставьте поле пустым, чтобы назначить роль «{0}» напрямую.
+frappe/core/doctype/role/role.js	line:333	code_candidate	User created.			Пользователь создан.
+frappe/core/doctype/role/role.js	line:338	code_candidate	Failed to create user.			Не удалось создать пользователя.
+frappe/core/doctype/role/role.js	line:361	code_candidate	Role Managed by Role Profile			Роль назначена через профиль
+frappe/core/doctype/role/role.js	line:364	code_candidate	{0}'s roles come from the Role Profile {1}. Edit that to change this.			Роли пользователя {0} заданы профилем «{1}». Чтобы их изменить, отредактируйте профиль.
+frappe/core/doctype/role/role.js	line:402	code_candidate	Remove {0} from this role?			Убрать пользователя {0} из этой роли?
+frappe/core/doctype/role/role.js	line:427	code_candidate	DocTypes this role can access.			Типы документов, к которым у роли есть доступ.
+frappe/core/doctype/role/role.js	line:428	code_candidate	No documents added.			Нет добавленных типов документов.
+frappe/core/doctype/role/role.js	line:430	code_candidate	No documents found.			Типы документов не найдены.
+frappe/core/doctype/role/role.js	line:431	code_candidate	Add Permission			Добавить разрешение
+frappe/core/doctype/role/role.js	line:467	code_candidate	Only if Creator			Только для создателя
+frappe/core/doctype/role/role.js	line:554	code_candidate	Permission row not found after conversion. Please refresh.			После преобразования не найдена строка разрешения. Обновите страницу.
+frappe/core/doctype/role/role.js	line:611	code_candidate	Remove this role's access to {0}?			Закрыть для этой роли доступ к «{0}»?
+frappe/core/doctype/role/role.js	line:622	code_candidate	Add {0} Access to {1}			Дать роли «{1}» доступ к «{0}»
+frappe/core/doctype/role/role.js	line:638	code_candidate	Access added.			Доступ предоставлен.
+frappe/core/doctype/role/role.js	line:643	code_candidate	Failed to add access.			Не удалось предоставить доступ.
+frappe/core/doctype/role/role.js	line:683	code_candidate	Reports this role can access.			Отчёты, к которым у роли есть доступ.
+frappe/core/doctype/role/role.js	line:684	code_candidate	This role does not have access to any reports.			У роли нет доступа к отчётам.
+frappe/core/doctype/role/role.js	line:686	code_candidate	No reports found.			Отчёты не найдены.
+frappe/core/doctype/role/role.js	line:687	code_candidate	Add Report			Добавить отчёт
+frappe/core/doctype/role/role.js	line:71	code_candidate	Could not load this section. Please refresh the page.			Не удалось загрузить раздел. Обновите страницу.
+frappe/core/doctype/role/role.js	line:713	code_candidate	Pages this role can access.			Страницы, к которым у роли есть доступ.
+frappe/core/doctype/role/role.js	line:714	code_candidate	This role does not have access to any pages.			У роли нет доступа к страницам.
+frappe/core/doctype/role/role.js	line:716	code_candidate	No pages found.			Страницы не найдены.
+frappe/core/doctype/role/role.js	line:717	code_candidate	Add Page			Добавить страницу
+frappe/core/doctype/role/role.js	line:744	code_candidate	Workspaces this role can access.			Рабочие пространства, к которым у роли есть доступ.
+frappe/core/doctype/role/role.js	line:745	code_candidate	This role does not have access to any workspaces.			У роли нет доступа к рабочим пространствам.
+frappe/core/doctype/role/role.js	line:747	code_candidate	No workspaces found.			Рабочие пространства не найдены.
+frappe/core/doctype/role/role.js	line:748	code_candidate	Add Workspace			Добавить рабочее пространство
+frappe/core/doctype/user/user.py	line:1397	code_candidate	Set your first password from a signed-in browser.			Задайте первый пароль в браузере, в котором вы вошли в систему.
+frappe/core/doctype/user/user.py	line:1399	code_candidate	Enter a password.			Введите пароль.
+frappe/core/doctype/user/user.py	line:1399	code_candidate	Invalid Password			Недопустимый пароль
+frappe/core/doctype/user/user.py	line:1403	code_candidate	You already have a password. Change it from your settings.			У вас уже есть пароль. Вы можете изменить его в настройках.
+frappe/core/doctype/user/user.py	line:1802	code_candidate	Bulk role assignment is limited to 500 users at a time.			За один раз роли можно назначить не более чем 500 пользователям.
+frappe/core/doctype/user/user.py	line:1813	code_candidate	Role assignment for {0} users has been queued in the background.			Назначение ролей поставлено в очередь. Пользователей: {0}.
+frappe/core/doctype/user/user.py	line:1819	code_candidate	Roles successfully added to {0} users.			Роли назначены. Пользователей: {0}.
+frappe/core/doctype/user/user.py	line:1834	code_candidate	Bulk role unassignment is limited to 500 users at a time.			За один раз роли можно убрать не более чем у 500 пользователей.
+frappe/core/doctype/user/user.py	line:1845	code_candidate	Role removal for {0} users has been queued in the background.			Снятие ролей поставлено в очередь. Пользователей: {0}.
+frappe/core/doctype/user/user.py	line:1851	code_candidate	Roles successfully removed from {0} users.			Роли сняты. Пользователей: {0}.
+frappe/core/doctype/user/user.py	line:425	code_candidate	Your password was changed by {0}			Ваш пароль изменил пользователь {0}.
+frappe/core/doctype/user/user.py	line:754	code_candidate	A pending rename involving {0} is still being applied. Please try again later.			Переименование «{0}» ещё идёт. Повторите попытку позже.
+frappe/core/doctype/user/user.py	line:772	code_candidate	{0} is not a valid email address.			«{0}» не является допустимым адресом электронной почты.
+frappe/core/doctype/user/user_list.js	line:26	code_candidate	Select records to update roles			Выберите пользователей, которым нужно изменить роли
+frappe/core/doctype/user/user_list.js	line:73	code_candidate	Add to {0} Users			Назначить роли. Пользователей: {0}
+frappe/core/doctype/user/user_list.js	line:78	code_candidate	Remove Roles			Убрать роли
+frappe/core/doctype/user/user_list.js	line:80	code_candidate	Remove Roles			Убрать роли
+frappe/core/doctype/user/user_list.js	line:81	code_candidate	Remove from {0} Users			Убрать роли. Пользователей: {0}
+frappe/custom/doctype/custom_field/custom_field.json	fields/fieldtype/option	visible_metadata	Attachment Gallery	Custom Field	Custom Field	Галерея вложений
+frappe/custom/doctype/custom_field/custom_field.json	fields/fieldtype/option	visible_metadata	Vue Component	Custom Field	Custom Field	Компонент Vue
+frappe/custom/doctype/custom_field/custom_field.json	fields/in_import_template/description	visible_metadata	Enable this option to include the field in the data import template	Custom Field	Custom Field	Включает поле в шаблон импорта данных.
+frappe/custom/doctype/custom_field/custom_field.json	fields/in_import_template/label	visible_metadata	Include in Import Template	Custom Field	Custom Field	Включать в шаблон импорта
+frappe/custom/doctype/custom_field/custom_field.json	fields/link_filters/description	visible_metadata	Filters applied to Link queries and Attachment Gallery files.	Custom Field	Custom Field	Фильтры поиска в полях связи и отбора файлов в галерее вложений.
+frappe/custom/doctype/customize_form/customize_form.json	fields/allow_bulk_edit/description	visible_metadata	Enable bulk edit for child table fields in Form view.	Customize Form	Customize Form	Разрешает массово редактировать поля дочерних таблиц на форме.
+frappe/custom/doctype/customize_form/customize_form.json	fields/enable_upload_first_workflow/description	visible_metadata	Allow users to upload documents first and attach them to a new document using the Upload First workflow.	Customize Form	Customize Form	Пользователи смогут сначала загрузить файлы, а затем прикрепить их к новой записи.
+frappe/custom/doctype/customize_form/customize_form.json	fields/enable_upload_first_workflow/label	visible_metadata	Enable Upload First Workflow	Customize Form	Customize Form	Разрешить загрузку файлов до создания записи
+frappe/custom/doctype/customize_form/customize_form.json	fields/link_display_mode/description	visible_metadata	How Link fields to this DocType load their options. Search: fetch matches as the user types. Select: load the whole list once, without a search box (for short lists).	Customize Form	Customize Form	Как поля связи с этим типом документа получают варианты. «Поиск»: загружать совпадения по мере ввода. «Выбор»: сразу показывать весь список без строки поиска. Подходит для коротких списков.
+frappe/custom/doctype/customize_form/customize_form.json	fields/link_display_mode/label	visible_metadata	Link Display Mode	Customize Form	Customize Form	Режим выбора связанной записи
+frappe/custom/doctype/customize_form/customize_form.json	fields/show_image_in_link/description	visible_metadata	Show the Image Field as an avatar in Link field dropdowns.	Customize Form	Customize Form	Показывает изображение из записи рядом с её названием в списке вариантов поля связи.
+frappe/custom/doctype/customize_form/customize_form.json	fields/show_image_in_link/label	visible_metadata	Show Image in Link Fields	Customize Form	Customize Form	Показывать изображения в полях связи
+frappe/custom/doctype/customize_form_field/customize_form_field.json	fields/fieldtype/option	visible_metadata	Attachment Gallery	Customize Form Field	Customize Form Field	Галерея вложений
+frappe/custom/doctype/customize_form_field/customize_form_field.json	fields/fieldtype/option	visible_metadata	Vue Component	Customize Form Field	Customize Form Field	Компонент Vue
+frappe/custom/doctype/customize_form_field/customize_form_field.json	fields/in_import_template/description	visible_metadata	Enable this option to include the field in the data import template	Customize Form Field	Customize Form Field	Включает поле в шаблон импорта данных.
+frappe/custom/doctype/customize_form_field/customize_form_field.json	fields/in_import_template/label	visible_metadata	Include in Import Template	Customize Form Field	Customize Form Field	Включать в шаблон импорта
+frappe/custom/doctype/customize_form_field/customize_form_field.json	fields/link_filters/description	visible_metadata	Filters applied to Link queries and Attachment Gallery files.	Customize Form Field	Customize Form Field	Фильтры поиска в полях связи и отбора файлов в галерее вложений.
+frappe/desk/doctype/desktop_settings/desktop_settings.json	fields/desktop_page/description	visible_metadata	Apps shows the hook-driven apps screen. Desktop Icons shows the arrangeable desktop icon grid instead.	Desktop Settings	Desktop Settings	«Приложения» открывает штатный экран приложений. «Значки рабочего стола» открывает сетку значков, которые можно переставлять.
+frappe/desk/doctype/desktop_settings/desktop_settings.json	fields/desktop_page/label	visible_metadata	Desktop Page	Desktop Settings	Desktop Settings	Вид рабочего стола
+frappe/desk/doctype/desktop_settings/desktop_settings.json	fields/desktop_page/option	visible_metadata	Desktop Icons	Desktop Settings	Desktop Settings	Значки рабочего стола
+frappe/flow/doctype/flow_tool/flow_tool.json	fields/type/option	visible_metadata	Imported	Flow Tool		Импортировано
+frappe/public/js/data_import_wizard.bundle.js	line:1001	code_candidate	This import is complete. There are no pending warnings or mapping issues.			Импорт завершён. Нерешённых предупреждений и ошибок сопоставления нет.
+frappe/public/js/data_import_wizard.bundle.js	line:1005	code_candidate	No warnings or mapping issues were found. You can continue to import.			Нет предупреждений и ошибок сопоставления. Можно продолжить импорт.
+frappe/public/js/data_import_wizard.bundle.js	line:1023	code_candidate	No issues to fix			Нет ошибок для исправления
+frappe/public/js/data_import_wizard.bundle.js	line:1041	code_candidate	Fix issues summary			Сводка исправлений
+frappe/public/js/data_import_wizard.bundle.js	line:1043	code_candidate	Rows checked			Проверено строк
+frappe/public/js/data_import_wizard.bundle.js	line:1044	code_candidate	Columns matched			Сопоставлено столбцов
+frappe/public/js/data_import_wizard.bundle.js	line:1045	code_candidate	Rows skipped			Пропущено строк
+frappe/public/js/data_import_wizard.bundle.js	line:1096	code_candidate	Loading preview...			Загрузка предварительного просмотра…
+frappe/public/js/data_import_wizard.bundle.js	line:1189	code_candidate	Start the import before opening the Import step.			Запустите импорт, прежде чем открыть этап «Импорт».
+frappe/public/js/data_import_wizard.bundle.js	line:1190	code_candidate	Complete the earlier steps before continuing.			Завершите предыдущие шаги, чтобы продолжить.
+frappe/public/js/data_import_wizard.bundle.js	line:124	code_candidate	1 row			1 строка
+frappe/public/js/data_import_wizard.bundle.js	line:124	code_candidate	{0} rows			Строк: {0}
+frappe/public/js/data_import_wizard.bundle.js	line:1256	code_candidate	Save your changes before importing.			Сохраните изменения перед импортом.
+frappe/public/js/data_import_wizard.bundle.js	line:373	code_candidate	Import steps			Этапы импорта
+frappe/public/js/data_import_wizard.bundle.js	line:399	code_candidate	Import steps			Этапы импорта
+frappe/public/js/data_import_wizard.bundle.js	line:448	code_candidate	Import settings			Настройки импорта
+frappe/public/js/data_import_wizard.bundle.js	line:491	code_candidate	Select a Document Type to upload a file or Google Sheet.			Выберите тип документа, чтобы загрузить файл или указать Google Таблицу.
+frappe/public/js/data_import_wizard.bundle.js	line:520	code_candidate	File upload			Загрузка файла
+frappe/public/js/data_import_wizard.bundle.js	line:525	code_candidate	Google Sheet			Google Таблица
+frappe/public/js/data_import_wizard.bundle.js	line:587	code_candidate	You have 1 pending {0} import with a file attached.			Есть один незавершённый импорт типа «{0}» с прикреплённым файлом.
+frappe/public/js/data_import_wizard.bundle.js	line:588	code_candidate	You have {0} pending {1} imports with files attached.			Незавершённые импорты типа «{1}» с прикреплёнными файлами: {0}.
+frappe/public/js/data_import_wizard.bundle.js	line:593	code_candidate	Review pending imports			Просмотреть незавершённые импорты
+frappe/public/js/data_import_wizard.bundle.js	line:6	code_candidate	Fix issues			Исправление ошибок
+frappe/public/js/data_import_wizard.bundle.js	line:725	code_candidate	Drag a CSV or Excel file here, or click to browse			Перетащите сюда файл CSV или Excel либо нажмите, чтобы выбрать файл.
+frappe/public/js/data_import_wizard.bundle.js	line:79	code_candidate	Sr. No			№ п/п
+frappe/public/js/data_import_wizard.bundle.js	line:86	code_candidate	.csv, .xlsx up to {0} MB			.csv и .xlsx до {0} МБ
+frappe/public/js/data_import_wizard.bundle.js	line:984	code_candidate	Checking import file for issues...			Проверка файла на ошибки…
+frappe/public/js/data_import_wizard.bundle.js	line:999	code_candidate	Attach an import file to validate rows and mappings.			Прикрепите файл, чтобы проверить строки и сопоставление полей.
+frappe/public/js/frappe/data_import/import_preview.js	line:379	code_candidate	Not imported:			Не импортировано:
+frappe/public/js/frappe/data_import/import_preview.js	line:491	code_candidate	Showing first {0} rows of {1}			Показано первых {0} строк из {1}
+frappe/public/js/frappe/data_import/import_preview.js	line:493	code_candidate	1 row			1 строка
+frappe/public/js/frappe/data_import/import_preview.js	line:493	code_candidate	Showing all {0} rows			Показаны все строки: {0}
+frappe/public/js/frappe/data_import/import_preview.js	line:5	code_candidate	Sr. No			№ п/п
+frappe/public/js/frappe/data_import/import_preview.js	line:712	code_candidate	Select format			Выберите формат
+frappe/public/js/frappe/data_import/import_preview.js	line:718	code_candidate	Select date format			Выберите формат даты
+frappe/public/js/frappe/data_import/import_preview.js	line:743	code_candidate	Select date format			Выберите формат даты
+frappe/public/js/frappe/data_import/import_preview.js	line:745	code_candidate	{0} (detected)			{0} (определён автоматически)
+frappe/public/js/frappe/data_import/import_preview.js	line:770	code_candidate	Map each file column to a field. Save to apply changes.			Сопоставьте столбцы файла с полями и сохраните изменения.
+frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:173	code_candidate	Permission row not found after conversion. Please refresh.			После преобразования не найдена строка разрешения. Обновите страницу.
+frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js	line:100	code_candidate	Add User Permission			Добавить разрешение пользователя
+frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js	line:167	code_candidate	User permission added			Разрешение пользователя добавлено
+frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js	line:29	code_candidate	No user permissions yet.			Пока нет разрешений пользователей.
+frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js	line:5	code_candidate	Restrict specific users to specific {0} records.			Ограничьте доступ выбранных пользователей к отдельным записям типа «{0}».
+frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js	line:57	code_candidate	Delete this user permission?			Удалить это разрешение пользователя?
+frappe/public/js/frappe/form/doctype_settings/tabs/user_permissions.js	line:90	code_candidate	All DocTypes			Все типы документов
+frappe/public/js/frappe/form/grid_import.js	line:251	code_candidate	File upload			Загрузка файла
+frappe/public/js/frappe/form/grid_import.js	line:252	code_candidate	Google Sheet			Google Таблица
+frappe/public/js/frappe/form/sidebar/attachments.js	line:222	code_candidate	Loading preview...			Загрузка предварительного просмотра…
+frappe/public/js/frappe/ui/permission_dialog.js	line:311	code_candidate	Only if Creator			Только для создателя

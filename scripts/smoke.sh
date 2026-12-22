@@ -70,6 +70,17 @@ for lang in ru en; do
   "${dc[@]}" exec -T backend bench --site "$site" clear-cache
   SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
 done
+# Separate native secretary role and records on this disposable clean site only.
+# The browser's authenticated actor is never Administrator for this workflow.
+secretary_password=$(python3 -c 'import secrets; print(secrets.token_hex(24))')
+if [[ ${GITHUB_ACTIONS:-false} == true ]]; then printf '::add-mask::%s\n' "$secretary_password"; fi
+secretary_fixture=$(
+  "${dc[@]}" exec -T -e "SMOKE_SECRETARY_PASSWORD=$secretary_password" backend \
+    env/bin/python - "$site" <"$root/scripts/secretary_fixture.py" | sed -n 's/^OTKRYTIE_SECRETARY //p'
+)
+test -n "$secretary_fixture"
+SMOKE_SECRETARY_FIXTURE="$secretary_fixture" SMOKE_SECRETARY_PASSWORD="$secretary_password" \
+  python3 "$root/scripts/secretary_smoke.py" "http://$endpoint"
 # Test print compatibility only on this disposable site and only when explicitly selected.
 if [[ ${PRINT_COMPAT_SMOKE:-0} == 1 ]]; then
   if [[ ${GITHUB_ACTIONS:-false} == true ]]; then printf '::add-mask::%s\n' "$admin"; fi

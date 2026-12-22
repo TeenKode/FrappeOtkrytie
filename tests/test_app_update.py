@@ -9,6 +9,7 @@ from unittest.mock import MagicMock, patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import app_update as cli
+import app_update_release as releases
 from app_update_release import relation
 from app_update_backup import backup_destination, copy_inputs, archive, rehearse, FINGERPRINT
 
@@ -20,6 +21,77 @@ class UpdateTests(unittest.TestCase):
         for bad in ("0.1.0.dev0","0.1.0.dev4","0.1.1.dev1","0.1.0","0.1.0.dev01"):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 relation("0.1.0.dev2",bad)
+
+    def test_historical_tag_survives_channel_advance(self):
+        # Stop at the public tag lookup: use an immutable historical manifest
+        # for --tag, and simulate a newer approved release on mutable main.
+        d3 = "0.1.0.dev3"
+        tag = "app-v0.1.0-dev.3"
+        source = "3a3221caf5ec2ee700d2ec531ac51c7524c98402"
+        wheel = "b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728"
+        sums = "0a6390f44762fa82eda545755fdee8d62ad38c9884543f05084b1c316d8d6660"
+        activation = "08e465b1473556cf829a4211e90fdf51ea3f3965"
+        class TagFetch(Exception):
+            pass
+
+        def simulate(pin, expected_ref, drift=None):
+            refs = []
+            def fake(*args):
+                if "fetch" in args:
+                    ref = args[-1]
+                    if ref.startswith("refs/tags/"):
+                        raise TagFetch(ref)
+                    refs.append(ref)
+                if "show" in args:
+                    historical = refs == [activation]
+                    ver = d3 if historical else "0.1.0.dev4"
+                    files = {f"otkrytie-{ver}-py3-none-any.whl": wheel, f"otkrytie-{ver}.tar.gz": "a"*64,
+                             "SHA256SUMS": sums}
+                    record = dict(schema=1,approved=True,version=ver,tag=tag if historical else "app-v0.1.0-dev.4",
+                                  source_revision=source,audited_head="a"*40,workflow_run_id=1,workflow_attempt=1,
+                                  artifact_id=1,artifact_sha256="a"*64,files=files)
+                    if drift == "source": record["source_revision"] = "a"*40
+                    if drift == "wheel": files[f"otkrytie-{ver}-py3-none-any.whl"] = "a"*64
+                    if drift == "sums": files["SHA256SUMS"] = "a"*64
+                    return json.dumps(record)
+                return ""
+            error = ValueError if drift else TagFetch
+            message = "Historical preview pin differs" if drift else "refs/tags/" + (tag if pin else "app-v0.1.0-dev.4")
+            with tempfile.TemporaryDirectory() as t, patch.object(releases,"command",side_effect=fake):
+                with self.assertRaisesRegex(error,message):
+                    releases.select(Path(t),pin)
+            self.assertEqual(refs,[expected_ref])
+
+        simulate(None,"refs/heads/main")
+        simulate(tag,activation)
+        for drift in ("source","wheel","sums"):
+            with self.subTest(drift=drift):
+                simulate(tag,activation,drift)
+
+    def test_manual_dev3_no_receipt_requires_exact_published_provenance(self):
+        source = "3a3221caf5ec2ee700d2ec531ac51c7524c98402"
+        wheel = "b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728"
+        upstream = {"frappe":"16"}
+        with tempfile.TemporaryDirectory() as t, patch.object(cli,"STATE",Path(t)), \
+                patch.object(cli,"backup_destination",return_value=Path(t)), patch.object(cli,"docker") as docker:
+            for revision,digest,target,expect in (
+                (source,wheel,"0.1.0.dev4",None), ("a"*40,wheel,"0.1.0.dev4","provenance"),
+                (source,"b"*64,"0.1.0.dev4","provenance"), (source,wheel,"0.1.0.dev5","skipped")):
+                with self.subTest(revision=revision,digest=digest,target=target):
+                    stack = MagicMock()
+                    stack.retag_override.return_value = (b"old",b"new")
+                    a = dict(version=target,tag="synthetic-next",source_revision="c"*40,
+                             files={f"otkrytie-{target}-py3-none-any.whl":"d"*64})
+                    labels = {cli.PREFIX+"wheel-sha256":digest, "org.opencontainers.image.revision":revision}
+                    state = ({}, "old:tag","old",labels,"sha256:"+"c"*64,"orig",dict(upstream,otkrytie="0.1.0.dev3"),"sites")
+                    if expect:
+                        with self.assertRaisesRegex(ValueError,expect):
+                            cli.transact(stack,upstream,state,a,None,None,True)
+                        stack.retag_override.assert_not_called()
+                    else:
+                        cli.transact(stack,upstream,state,a,None,None,True)
+                        stack.retag_override.assert_called_once()
+            docker.assert_not_called()
 
     def test_no_local_fallback(self):
         with tempfile.TemporaryDirectory() as t, self.assertRaisesRegex(ValueError,"independent"):

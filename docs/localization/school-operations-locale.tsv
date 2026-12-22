@@ -1,0 +1,159 @@
+path	reference	disposition	source	context	catalog_context	russian
+erpnext/accounts/doctype/accounts_settings/accounts_settings.json	fields/document_naming_tab/label	visible_metadata	Document Naming	Accounts Settings	Accounts Settings	Нумерация документов
+erpnext/accounts/doctype/accounts_settings/accounts_settings.json	fields/merge_similar_account_heads/description	visible_metadata	Merge rows with the same account head in the ledger for Journal Entries and Payment Entries only.	Accounts Settings	Accounts Settings	Объединять строки с одним и тем же счётом в книге учёта только для бухгалтерских записей и платежей.
+erpnext/buying/doctype/buying_settings/buying_settings.js	line:75	code_candidate	Purchase Order Required for Purchase Invoice & Receipt Creation			Заказ поставщику обязателен для счёта поставщика и поступления
+erpnext/buying/doctype/buying_settings/buying_settings.js	line:82	code_candidate	Purchase Receipt Required for Purchase Invoice Creation			Поступление обязательно для счёта поставщика
+erpnext/buying/doctype/buying_settings/buying_settings.json	fields/document_naming_tab/label	visible_metadata	Document Naming	Buying Settings	Buying Settings	Нумерация документов
+erpnext/buying/doctype/buying_settings/buying_settings.json	fields/use_transaction_date_exchange_rate/description	visible_metadata	While making a Purchase Receipt or Purchase Invoice from a Purchase Order, use the exchange rate on its posting date rather than inheriting it from the Purchase Order.	Buying Settings	Buying Settings	При создании поступления или счёта поставщика на основании заказа брать курс на дату проводки нового документа, а не переносить его из заказа.
+erpnext/selling/doctype/selling_settings/selling_settings.json	description	visible_metadata	How quotations, sales orders and pricing work.			Настройки коммерческих предложений, заказов покупателей и цен.
+erpnext/selling/doctype/selling_settings/selling_settings.json	fields/default_naming_tab/label	visible_metadata	Document Naming	Selling Settings	Selling Settings	Нумерация документов
+erpnext/selling/doctype/selling_settings/selling_settings.json	fields/sales_update_frequency/description	visible_metadata	The frequency at which project progress and company transaction details will be updated. Set it to daily or monthly if you post a lot of transactions. Daily refreshes nightly; Monthly refreshes on the 1st of each month.	Selling Settings	Selling Settings	Частота обновления хода проектов и сведений об операциях организации. Если операций много, выберите обновление раз в день или раз в месяц. Ежедневное обновление выполняется ночью, ежемесячное — в первый день месяца.
+erpnext/setup/workspace/home/home.json	number_cards/14/label	visible_metadata	Failed Scheduled Jobs			Запланированные задания с ошибками
+erpnext/stock/doctype/stock_settings/stock_settings.json	description	visible_metadata	How items, warehouses and stock transactions work.			Настройки номенклатуры, складов и складских операций.
+erpnext/stock/doctype/stock_settings/stock_settings.json	fields/document_naming_tab/label	visible_metadata	Document Naming	Stock Settings	Stock Settings	Нумерация документов
+frappe/core/dashboard_chart/notifications_by_type/notifications_by_type.json	chart_name	visible_metadata	Notifications By Type			Уведомления по типам
+frappe/core/doctype/system_settings/system_settings.json	fields/allow_clearing_link_fields/description	visible_metadata	Adds a clear (×) button to Link fields when Combobox fields are off. Combobox fields always show it.	System Settings	System Settings	Показывает кнопку очистки (×) в полях связи, если режим полей со списком выключен. В полях со списком кнопка видна всегда.
+frappe/core/doctype/system_settings/system_settings.json	fields/allowed_doctypes_for_guest_uploads/description	visible_metadata	Provide a list of allowed Doctypes for file uploads. Each line should contain one allowed Doctype. If unset, uploads to all doctypes are allowed. Example: <br>User<br>Item<br>Quotation	System Settings	System Settings	Укажите типы документов, для которых разрешена загрузка файлов: по одному в строке. Если список пуст, загрузка разрешена для всех типов. Пример: <br>User<br>Item<br>Quotation
+frappe/core/doctype/system_settings/system_settings.json	fields/allowed_doctypes_for_guest_uploads/label	visible_metadata	Allowed Doctypes for Guest Uploads	System Settings	System Settings	Типы документов, в которые гости могут загружать файлы
+frappe/core/doctype/system_settings/system_settings.json	fields/dashboards/description	visible_metadata	How the standard dashboards that ship an Insights version open. Without the Insights app, they open classic.	System Settings	System Settings	Определяет, как открываются стандартные панели, у которых есть версия для Insights. Без приложения Insights открывается классическая панель.
+frappe/core/doctype/system_settings/system_settings.json	fields/dashboards/option	visible_metadata	Classic	System Settings	System Settings	Классическая панель
+frappe/core/doctype/system_settings/system_settings.json	fields/enable_combobox_link_field/description	visible_metadata	Use the new Combobox for Link, Autocomplete and MultiSelect fields.	System Settings	System Settings	Использовать новые поля со списком для полей связи, автодополнения и множественного выбора.
+frappe/core/doctype/system_settings/system_settings.json	fields/enable_combobox_link_field/label	visible_metadata	Enable Combobox Fields (Beta)	System Settings	System Settings	Включить новые поля со списком (бета)
+frappe/core/doctype/system_settings/system_settings.json	fields/enable_snapshot_reports/label	visible_metadata	Enable Snapshot Reports	System Settings	System Settings	Включить отчёты со снимками данных
+frappe/core/doctype/system_settings/system_settings.json	fields/snapshot_reports_section/label	visible_metadata	Snapshot Reports	System Settings	System Settings	Отчёты со снимками данных
+frappe/core/doctype/system_settings/system_settings.json	fields/submission_queue_timeout/description	visible_metadata	Maximum time in seconds that a document queued for submission or cancellation can run in the background. Cannot be more than 3600 seconds (1 hour).	System Settings	System Settings	Максимальное время фонового проведения или отмены проведения документа из очереди, в секундах. Не более 3600 секунд (1 час).
+frappe/core/doctype/system_settings/system_settings.json	fields/submission_queue_timeout/label	visible_metadata	Submission Queue Timeout	System Settings	System Settings	Время проведения документов в очереди
+frappe/core/doctype/system_settings/system_settings.json	fields/sync_timeout/label	visible_metadata	Sync Timeout (Seconds)	System Settings	System Settings	Время ожидания синхронизации (секунды)
+frappe/core/doctype/system_settings/system_settings.json	fields/use_classic_charts/description	visible_metadata	Draw charts the way earlier versions did. Sites updated from an earlier version start with this on.	System Settings	System Settings	Строить диаграммы как в предыдущих версиях. После обновления со старой версии параметр включён по умолчанию.
+frappe/core/doctype/system_settings/system_settings.json	fields/use_classic_charts/label	visible_metadata	Use Classic Charts	System Settings	System Settings	Использовать классические диаграммы
+frappe/core/doctype/system_settings/system_settings.py	line:248	code_candidate	{0} cannot be more than {1} seconds (1 hour)			Значение «{0}» не может превышать {1} секунд (1 час).
+frappe/core/doctype/system_settings/system_settings.py	line:249	code_candidate	Invalid Submission Queue Timeout			Недопустимое время обработки документов в очереди
+frappe/core/number_card/active_rq_worker/active_rq_worker.json	label	visible_metadata	Active RQ Worker			Активные обработчики RQ
+frappe/core/number_card/failed_scheduled_jobs/failed_scheduled_jobs.json	label	visible_metadata	Failed Scheduled Jobs			Запланированные задания с ошибками
+frappe/core/number_card/scheduled_jobs/scheduled_jobs.json	label	visible_metadata	Scheduled Jobs			Запланированные задания
+frappe/desk/doctype/notification_log/notification_log.json	fields/app/description	visible_metadata	App that produced this notification; used to scope app-specific panels. Derived from the reference document when not set explicitly.	Notification Log	Notification Log	Приложение, которое создало уведомление. Используется для отбора уведомлений в панелях приложений. Если не задано, определяется по связанному документу.
+frappe/desk/doctype/notification_log/notification_log.json	fields/email_section/description	visible_metadata	What the recipient receives by email when this notification fires. Mirrors Title/Description by default; set these to make the email differ from the in-app text.			Что получает адресат по электронной почте при срабатывании уведомления. По умолчанию используются его заголовок и описание. Заполните эти поля, чтобы текст письма отличался от текста в приложении.
+frappe/desk/doctype/notification_log/notification_log.json	fields/recipient_section/label	visible_metadata	Recipient & Status	Notification Log	Notification Log	Получатель и статус
+frappe/desk/doctype/notification_type/notification_type.js	line:13	code_candidate	Enable Email Notifications for All Users			Включить уведомления по почте для всех пользователей
+frappe/desk/doctype/notification_type/notification_type.js	line:16	code_candidate	Email everyone for <b>{0}</b> notifications? This adds it to every user's email preferences. Users can still opt out individually afterwards.			Включить уведомления типа <b>{0}</b> по почте для всех пользователей? Этот тип будет добавлен в почтовые настройки каждого пользователя. Пользователи смогут отключить его самостоятельно.
+frappe/desk/doctype/notification_type/notification_type.json	fields/type_name/label	visible_metadata	Type Name	Notification Type	Notification Type	Название типа
+frappe/desk/doctype/notification_type/notification_type.json	name	visible_metadata	Notification Type			Тип уведомления
+frappe/desk/doctype/notification_type/notification_type.py	line:104	code_candidate	Enabling email for {0} across all users in the background.			Уведомления типа «{0}» включаются для всех пользователей в фоновом режиме.
+frappe/desk/doctype/notification_type/notification_type.py	line:42	code_candidate	{0} is a built-in Notification Type and cannot be deleted. Disable it instead.			«{0}» — встроенный тип уведомлений. Его нельзя удалить, но можно отключить.
+frappe/desk/doctype/notification_type/notification_type.py	line:93	code_candidate	Enable the notification type before emailing it to users.			Включите этот тип уведомлений, прежде чем включать его рассылку пользователям.
+frappe/desk/doctype/notification_type/notification_type.py	line:96	code_candidate	{0} never sends email, so it cannot be enabled for users.			Уведомления типа «{0}» не отправляются по почте. Включить их рассылку пользователям нельзя.
+frappe/desk/doctype/notification_type_preference/notification_type_preference.json	fields/notification_type/label	visible_metadata	Notification Type	Notification Type Preference		Тип уведомления
+frappe/email/doctype/notification/notification.json	fields/email_template/description	visible_metadata	Send this notification's content from an Email Template instead of Subject/Message.	Notification	Notification	Для этого уведомления брать текст из шаблона письма, а не из полей темы и сообщения.
+frappe/email/doctype/notification/notification.json	fields/notification_type/description	visible_metadata	Category for the in-app notification. Used for filtering and per-user email preferences.	Notification	Notification	Категория уведомления в приложении. Используется в фильтрах и пользовательских настройках уведомлений по почте.
+frappe/email/doctype/notification/notification.json	fields/notification_type/label	visible_metadata	Notification Type	Notification		Тип уведомления
+frappe/email/doctype/notification/notification.py	line:181	code_candidate	Email Template can only be used with the Email channel			Шаблон письма можно использовать только для канала «Электронная почта».
+frappe/email/doctype/notification/notification.py	line:186	code_candidate	Email Template {0} has no content to send			В шаблоне письма «{0}» нет текста для отправки.
+frappe/email/doctype/notification/notification.py	line:471	code_candidate	Email Template {0} has no content to send			В шаблоне письма «{0}» нет текста для отправки.
+frappe/printing/doctype/print_format/print_format.js	line:215	code_candidate	{0} is the default print format for {1}. Disabling it will remove it as the default. Do you want to continue?			«{0}» — печатная форма по умолчанию для «{1}». Если её отключить, она перестанет использоваться по умолчанию. Продолжить?
+frappe/printing/doctype/print_format/print_format.json	fields/access_section/label	visible_metadata	Access	Print Format	Print Format	Доступ
+frappe/printing/doctype/print_format/print_format.json	fields/custom_format/description	visible_metadata	Write the format by hand in HTML and Jinja.	Print Format	Print Format	Написать шаблон вручную с помощью HTML и Jinja.
+frappe/printing/doctype/print_format/print_format.json	fields/label_color/label	visible_metadata	Label Color	Print Format	Print Format	Цвет подписей
+frappe/printing/doctype/print_format/print_format.json	fields/paper_size/description	visible_metadata	Empty uses the size in Print Settings. A receipt size prints one page as tall as the content.	Print Format	Print Format	Если поле пустое, используется размер из настроек печати. При выборе размера чека печатается одна страница высотой по содержимому.
+frappe/printing/doctype/print_format/print_format.json	fields/paper_size/label	visible_metadata	Paper Size	Print Format	Print Format	Размер бумаги
+frappe/printing/doctype/print_format/print_format.json	fields/paper_size/option	visible_metadata	Receipt 58 mm	Print Format	Print Format	Чек 58 мм
+frappe/printing/doctype/print_format/print_format.json	fields/paper_size/option	visible_metadata	Receipt 80 mm	Print Format	Print Format	Чек 80 мм
+frappe/printing/doctype/print_format/print_format.json	fields/print_format_builder_beta/label	visible_metadata	Print Format Editor	Print Format	Print Format	Редактор печатных форм
+frappe/printing/doctype/print_format/print_format.json	fields/raw_printing/description	visible_metadata	Send raw ESC/POS commands to a label or thermal printer.	Print Format	Print Format	Отправлять команды ESC/POS напрямую на принтер этикеток или термопринтер.
+frappe/printing/doctype/print_format/print_format.json	fields/roles/description	visible_metadata	If set, only users with one of these roles can print with this format.	Print Format	Print Format	Если указаны роли, использовать эту печатную форму смогут только пользователи с одной из этих ролей.
+frappe/printing/doctype/print_format/print_format.json	fields/show_label_colon/description	visible_metadata	"Show a colon after field labels (e.g. ""Name:""), matching the older print style."	Print Format	Print Format	Добавлять двоеточие после подписи поля (например, «Имя:»), как в прежнем стиле печати.
+frappe/printing/doctype/print_format/print_format.json	fields/show_label_colon/label	visible_metadata	Show Colon After Field Labels	Print Format	Print Format	Двоеточие после подписей полей
+frappe/printing/doctype/print_format/print_format.json	fields/standard/description	visible_metadata	Ship as files in an app, tracked in git. Developer mode only; duplicate to edit.	Print Format	Print Format	Хранить форму в файлах приложения под контролем Git. Только для режима разработчика. Для правки создайте копию.
+frappe/printing/doctype/print_format/print_format.json	fields/value_color/label	visible_metadata	Value Color	Print Format	Print Format	Цвет значений
+frappe/printing/doctype/print_format/print_format_list.js	line:63	code_candidate	The Print Format Editor is visual. HTML is hand-written.			Редактор печатных форм позволяет работать визуально. В режиме HTML код нужно писать вручную.
+frappe/printing/doctype/print_format/print_format_list.js	line:72	code_candidate	JS renders in the browser. Jinja renders on the server.			JS выполняется в браузере, а Jinja — на сервере.
+frappe/printing/doctype/print_format/print_format_list.js	line:97	code_candidate	New Print Format			Новая печатная форма
+frappe/printing/doctype/print_settings/print_settings.json	fields/max_bulk_print_docs/description	visible_metadata	Maximum number of documents that can be combined into a single bulk PDF export.	Print Settings	Print Settings	Сколько документов можно объединить в один PDF при пакетном экспорте.
+frappe/printing/doctype/print_settings/print_settings.json	fields/max_bulk_print_docs/label	visible_metadata	Max Bulk Print Documents	Print Settings	Print Settings	Предел числа документов для пакетной печати
+frappe/printing/doctype/print_settings/print_settings.json	fields/max_concurrent_bulk_exports/description	visible_metadata	Maximum number of bulk PDF export jobs a single user can have queued or running at once.	Print Settings	Print Settings	Сколько заданий пакетного экспорта PDF у одного пользователя могут одновременно выполняться или ждать в очереди.
+frappe/printing/doctype/print_settings/print_settings.json	fields/max_concurrent_bulk_exports/label	visible_metadata	Max Concurrent Bulk Exports Per User	Print Settings	Print Settings	Предел заданий пакетного экспорта на пользователя
+frappe/printing/doctype/print_settings/print_settings.json	fields/print_generated_pdf/description	visible_metadata	The Print button prints the generated PDF instead of the page preview, so the printout matches the downloaded PDF.	Print Settings	Print Settings	Кнопка «Печать» отправляет на принтер сформированный PDF, а не предварительный просмотр. Распечатка будет соответствовать скачанному файлу.
+frappe/printing/doctype/print_settings/print_settings.json	fields/print_generated_pdf/label	visible_metadata	Print the PDF	Print Settings	Print Settings	Печатать сформированный PDF
+frappe/printing/page/print/print.js	line:206	code_candidate	Paper Size			Размер бумаги
+frappe/public/js/desktop_icons.bundle.js	line:274	code_candidate	Edit Layout			Изменить расположение
+frappe/public/js/desktop_icons.bundle.js	line:691	code_candidate	Create Folder			Создать папку
+frappe/public/js/desktop_icons.bundle.js	line:699	code_candidate	Add To Folder			Добавить в папку
+frappe/public/js/frappe/file_uploader/FileUploader.vue	line:407	code_candidate	"File ""{0}"" was skipped because only {1} uploads are allowed for DocType ""{2}"""			Файл «{0}» пропущен: предел загрузки для типа документа «{2}» — {1}.
+frappe/public/js/frappe/file_uploader/FileUploader.vue	line:413	code_candidate	"File ""{0}"" was skipped because only {1} uploads are allowed"			Файл «{0}» пропущен: предел числа загружаемых файлов — {1}.
+frappe/public/js/frappe/file_uploader/FileUploader.vue	line:506	code_candidate	"File ""{0}"" was skipped because size exceeds {1} MB"			Файл «{0}» пропущен: его размер превышает {1} МБ.
+frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:107	code_candidate	New Print Format			Новая печатная форма
+frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:34	code_candidate	New Print Format			Новая печатная форма
+frappe/public/js/frappe/ui/naming_series.js	line:7	code_candidate	Document Naming			Нумерация документов
+frappe/system/workspace/system/system.json	charts/1/label	visible_metadata	Notifications By Type			Уведомления по типам
+frappe/system/workspace/system/system.json	number_cards/1/label	visible_metadata	Scheduled Jobs			Запланированные задания
+frappe/system/workspace/system/system.json	number_cards/2/label	visible_metadata	Failed Scheduled Jobs			Запланированные задания с ошибками
+frappe/utils/file_manager.py	line:417	code_candidate	You need write permissions to add attachments to this record.			Чтобы добавить вложения к этой записи, нужно право на изменение записи.
+frappe/utils/file_manager.py	line:426	code_candidate	You don't have permission to read/attach the file {0}.			У вас нет прав на чтение или прикрепление файла «{0}».
+hrms/desktop_icon/hr_setup.json	label	visible_metadata	HR Setup			Настройки кадрового учёта
+hrms/expenses/workspace/expenses/expenses.json	number_cards/0/label	visible_metadata	Expense Claims (This Month)			Заявления на возмещение расходов за месяц
+hrms/expenses/workspace/expenses/expenses.json	number_cards/1/label	visible_metadata	Approved Claims (This Month)			Согласованные заявления на возмещение за месяц
+hrms/expenses/workspace/expenses/expenses.json	number_cards/2/label	visible_metadata	Rejected Claims (This Month)			Отклонённые заявления на возмещение за месяц
+hrms/hr/dashboard_chart/claims_by_type/claims_by_type.json	chart_name	visible_metadata	Claims by Type			Заявления на возмещение расходов по типам
+hrms/hr/dashboard_chart/department_wise_employee_count/department_wise_employee_count.json	chart_name	visible_metadata	Department Wise Employee Count			Численность сотрудников по подразделениям
+hrms/hr/dashboard_chart/department_wise_expense_claims/department_wise_expense_claims.json	chart_name	visible_metadata	Department wise Expense Claims			Заявления на возмещение расходов по подразделениям
+hrms/hr/dashboard_chart/department_wise_timesheet_hours/department_wise_timesheet_hours.json	chart_name	visible_metadata	Department wise Timesheet Hours			Часы по табелям в разрезе подразделений
+hrms/hr/dashboard_chart/designation_wise_employee_count/designation_wise_employee_count.json	chart_name	visible_metadata	Designation Wise Employee Count			Численность сотрудников по должностям
+hrms/hr/dashboard_chart/employee_advance_status/employee_advance_status.json	chart_name	visible_metadata	Employee Advance Status			Авансы сотрудников по статусам
+hrms/hr/dashboard_chart/employees_by_age/employees_by_age.json	chart_name	visible_metadata	Employees by Age			Сотрудники по возрасту
+hrms/hr/dashboard_chart/employees_by_branch/employees_by_branch.json	chart_name	visible_metadata	Employees by Branch			Сотрудники по филиалам
+hrms/hr/dashboard_chart/employees_by_grade/employees_by_grade.json	chart_name	visible_metadata	Employees by Grade			Сотрудники по категориям
+hrms/hr/dashboard_chart/employees_by_type/employees_by_type.json	chart_name	visible_metadata	Employees by Type			Сотрудники по типам занятости
+hrms/hr/dashboard_chart/hiring_vs_attrition_count/hiring_vs_attrition_count.json	chart_name	visible_metadata	Hiring vs Attrition Count			Число принятых и уволенных сотрудников
+hrms/hr/dashboard_chart/leave_applications_by_type/leave_applications_by_type.json	chart_name	visible_metadata	Leave Applications by Type			Заявления на отпуск по типам
+hrms/hr/dashboard_chart/shift_assignment_breakup/shift_assignment_breakup.json	chart_name	visible_metadata	Shift Assignment Breakup			Распределение назначений смен
+hrms/hr/dashboard_chart/timesheet_activity_breakup/timesheet_activity_breakup.json	chart_name	visible_metadata	Timesheet Activity Breakup			Распределение работ по табелям
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json	fields/from_date/label	visible_metadata	Assignment Starts From	Holiday List Assignment	Holiday List Assignment	Дата начала назначения
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json	fields/holiday_list_end/label	visible_metadata	Holiday List End	Holiday List Assignment	Holiday List Assignment	Дата окончания календаря
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json	fields/holiday_list_start/label	visible_metadata	Holiday List Start	Holiday List Assignment	Holiday List Assignment	Дата начала календаря
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json	name	visible_metadata	Holiday List Assignment			Назначение календаря выходных
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py	line:33	code_candidate	Holiday List Assignment for {0} already exists for date {1}: {2}			Для «{0}» на дату {1} уже есть назначение календаря выходных: {2}.
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py	line:39	code_candidate	Duplicate Assignment			Повторное назначение
+hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py	line:48	code_candidate	Assignment start date cannot be outside holiday list dates			Дата начала назначения должна входить в период календаря выходных.
+hrms/hr/number_card/approved_claims_(this_month)/approved_claims_(this_month).json	label	visible_metadata	Approved Claims (This Month)			Согласованные заявления на возмещение за месяц
+hrms/hr/number_card/early_exit_(this_month)/early_exit_(this_month).json	label	visible_metadata	Early Exit (This Month)			Ранние уходы за месяц
+hrms/hr/number_card/employee_exits_(this_year)/employee_exits_(this_year).json	label	visible_metadata	Employee Exits (This Year)			Уволенные сотрудники за год
+hrms/hr/number_card/employees_joining_(this_quarter)/employees_joining_(this_quarter).json	label	visible_metadata	Employees Joining (This Quarter)			Принятые сотрудники за квартал
+hrms/hr/number_card/employees_relieving_(this_quarter)/employees_relieving_(this_quarter).json	label	visible_metadata	Employees Relieving (This Quarter)			Уволенные сотрудники за квартал
+hrms/hr/number_card/expense_claims_(this_month)/expense_claims_(this_month).json	label	visible_metadata	Expense Claims (This Month)			Заявления на возмещение расходов за месяц
+hrms/hr/number_card/holidays_in_this_month/holidays_in_this_month.json	label	visible_metadata	Holidays in this month			Выходные и праздники в этом месяце
+hrms/hr/number_card/late_entry_(this_month)/late_entry_(this_month).json	label	visible_metadata	Late Entry (This Month)			Опоздания за месяц
+hrms/hr/number_card/new_hires_(this_year)/new_hires_(this_year).json	label	visible_metadata	New Hires (This Year)			Принятые сотрудники за год
+hrms/hr/number_card/onboardings_(this_month)/onboardings_(this_month).json	label	visible_metadata	Onboardings (This Month)			Адаптация сотрудников за месяц
+hrms/hr/number_card/promotions_(this_month)/promotions_(this_month).json	label	visible_metadata	Promotions (This Month)			Повышения за месяц
+hrms/hr/number_card/rejected_claims_(this_month)/rejected_claims_(this_month).json	label	visible_metadata	Rejected Claims (This Month)			Отклонённые заявления на возмещение за месяц
+hrms/hr/number_card/separations_(this_month)/separations_(this_month).json	label	visible_metadata	Separations (This Month)			Оформление увольнений за месяц
+hrms/hr/number_card/total_absent_(this_month)/total_absent_(this_month).json	label	visible_metadata	Total Absent (This Month)			Отметки «Отсутствует» за месяц
+hrms/hr/number_card/total_employees/total_employees.json	label	visible_metadata	Active Employees			Действующие сотрудники
+hrms/hr/number_card/total_present_(this_month)/total_present_(this_month).json	label	visible_metadata	Total Present (This Month)			Отметки «Присутствует» за месяц
+hrms/hr/number_card/trainings_(this_month)/trainings_(this_month).json	label	visible_metadata	Trainings (This Month)			Обучение сотрудников за месяц
+hrms/hr/number_card/transfers_(this_month)/transfers_(this_month).json	label	visible_metadata	Transfers (This Month)			Переводы за месяц
+hrms/hr_setup/sidebar/hr_setup/hr_setup.json	title	visible_metadata	HR Setup			Настройки кадрового учёта
+hrms/hr_setup/workspace/hr_setup/hr_setup.json	charts/0/label	visible_metadata	Department Wise Employee Count			Численность сотрудников по подразделениям
+hrms/hr_setup/workspace/hr_setup/hr_setup.json	label	visible_metadata	HR Setup			Настройки кадрового учёта
+hrms/hr_setup/workspace/hr_setup/hr_setup.json	number_cards/0/label	visible_metadata	Total Employees			Всего сотрудников
+hrms/hr_setup/workspace/hr_setup/hr_setup.json	number_cards/1/label	visible_metadata	Employees Joining (This Quarter)			Принятые сотрудники за квартал
+hrms/hr_setup/workspace/hr_setup/hr_setup.json	number_cards/2/label	visible_metadata	Employees Relieving (This Quarter)			Уволенные сотрудники за квартал
+hrms/hr_setup/workspace/hr_setup/hr_setup.json	title	visible_metadata	HR Setup			Настройки кадрового учёта
+hrms/leaves/sidebar/leaves/leaves.json	items/10/label	visible_metadata	Leave Setup			Настройки отпусков
+hrms/leaves/sidebar/leaves/leaves.json	items/17/label	visible_metadata	Leave Balance Summary			Сводка об остатках отпусков
+hrms/leaves/sidebar/leaves/leaves.json	items/9/label	visible_metadata	Holiday List Assignment			Назначение календаря выходных
+hrms/leaves/workspace/leaves/leaves.json	charts/0/label	visible_metadata	Leave Applications by Type			Заявления на отпуск по типам
+hrms/leaves/workspace/leaves/leaves.json	number_cards/2/label	visible_metadata	Holidays in this month			Выходные и праздники в этом месяце
+hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json	items/13/label	visible_metadata	Shift Setup			Настройки смен
+hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json	items/26/label	visible_metadata	Employee Hours Utilization			Использование рабочего времени сотрудников
+hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json	items/8/label	visible_metadata	Shift Assignments			Назначения смен
+hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json	number_cards/0/label	visible_metadata	Total Present (This Month)			Отметки «Присутствует» за месяц
+hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json	number_cards/1/label	visible_metadata	Total Absent (This Month)			Отметки «Отсутствует» за месяц
+hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json	number_cards/2/label	visible_metadata	Late Entry (This Month)			Опоздания за месяц
+hrms/tenure/workspace/tenure/tenure.json	charts/0/label	visible_metadata	Hiring vs Attrition Count			Число принятых и уволенных сотрудников
+hrms/tenure/workspace/tenure/tenure.json	number_cards/0/label	visible_metadata	New Hires (This Year)			Принятые сотрудники за год
+hrms/tenure/workspace/tenure/tenure.json	number_cards/1/label	visible_metadata	Employee Exits (This Year)			Уволенные сотрудники за год
+hrms/tenure/workspace/tenure/tenure.json	number_cards/2/label	visible_metadata	Promotions (This Month)			Повышения за месяц
+hrms/workspace_sidebar/hr_setup.json	title	visible_metadata	HR Setup			Настройки кадрового учёта
+hrms/workspace_sidebar/leaves.json	items/12/label	visible_metadata	Holiday List Assignment			Назначение календаря выходных
+hrms/workspace_sidebar/leaves.json	items/8/label	visible_metadata	Leave Balance Summary			Сводка об остатках отпусков
+hrms/workspace_sidebar/shift_&_attendance.json	items/13/label	visible_metadata	Employee Hours Utilization			Использование рабочего времени сотрудников

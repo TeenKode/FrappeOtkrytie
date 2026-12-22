@@ -961,7 +961,7 @@ Student Applicant Web Form	application_date	label	Application Date	otkrytie	Да
 Student Applicant Web Form	application_status	label	Application Status	hidden	Application Status
 Student Applicant Web Form	blood_group	label	Blood Group	erpnext	Группа крови
 Student Applicant Web Form	city	label	City	frappe	Город
-Student Applicant Web Form	company	label	Company	missing	—
+Student Applicant Web Form	company	label	Company	otkrytie	Организация
 Student Applicant Web Form	country	label	Country	frappe	Страна
 Student Applicant Web Form	date_of_birth	label	Date of Birth	erpnext	Дата рождения
 Student Applicant Web Form	first_name	label	First Name	frappe	Имя

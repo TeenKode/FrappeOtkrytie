@@ -26,10 +26,10 @@ services:
     environment:
       FRAPPE_SITE_NAME_HEADER: $site
   websocket: *app
-  queue-long:
+  queue-long: *app
+  queue-short:
     <<: *app
     restart: unless-stopped
-  queue-short: *app
   scheduler: *app
   cron:
     init: true  # model a cron daemon which handles TERM, not sleep as PID 1
@@ -48,8 +48,12 @@ c=(docker compose --env-file "$w/empty.env" -p "$project")
 for f in "${files[@]}"; do c+=(-f "$f"); done
 c+=(-f "$w/app.override.yml")
 "${c[@]}" up -d --no-deps --force-recreate backend frontend websocket queue-short queue-long scheduler cron
-"${c[@]}" stop queue-long  # deliberately remains off
-old_queue=$("${c[@]}" ps -a -q queue-long)
+# Frappe migrate queues a search-index rebuild on long; the stock long
+# worker covers all three queues. Keep it; deliberately leave the redundant
+# short worker stopped so successive real migrations can drain normally.
+test "$(docker inspect -f '{{json .Config.Cmd}}' "$("${c[@]}" ps -q queue-long)")" = '["bench","worker","--queue","long,default,short"]'
+"${c[@]}" stop queue-short
+old_queue=$("${c[@]}" ps -a -q queue-short)
 test -n "$old_queue"
 "${c[@]}" exec -T backend bench --site "$site" set-maintenance-mode off
 before=$("${c[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scripts/upgrade_fixture.py" | sed -n 's/^OTKRYTIE_FIXTURE //p')
@@ -63,17 +67,57 @@ printf '%s\n' '#!/bin/sh' 'echo '"'"'{"filesystems":[{"target":"/ci","fstype":"n
 chmod +x "$w/bin/findmnt"
 export PATH="$w/bin:$PATH"
 "${cli[@]}" init --project "$project" --site "$site" "${flags[@]}" --override "$w/app.override.yml" --env-file "$w/empty.env" --backup-dir "$w/backup"
-"${cli[@]}" apply --tag app-v0.1.0-dev.2
-ids=$("${c[@]}" ps -q)
-"${cli[@]}" apply --tag app-v0.1.0-dev.2
-test "$ids" = "$("${c[@]}" ps -q)"
-test "$infra" = "$("${c[@]}" ps -q db redis-cache redis-queue)"
-test -z "$("${c[@]}" ps --status running -q queue-long)"
-test "$old_queue" = "$("${c[@]}" ps -a -q queue-long)"
-test -n "$("${c[@]}" ps --status running -q cron)"
-after=$("${c[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scripts/upgrade_fixture.py" | sed -n 's/^OTKRYTIE_FIXTURE //p')
-test "$before" = "$after"
-echo "Installed updater entry point: real dev1 -> published dev2, isolated restore, stopped service preserved, second run no-op."
+# One configured site, one persistent updater state and one originally stopped
+# worker throughout. Never re-initialize or recreate the fixture between hops.
+assert_fixture() {
+  test "$infra" = "$("${c[@]}" ps -q db redis-cache redis-queue)"
+  test -z "$("${c[@]}" ps --status running -q queue-short)"
+  test "$old_queue" = "$("${c[@]}" ps -a -q queue-short)"
+  test -n "$("${c[@]}" ps --status running -q cron)"
+  test "$base_id" = "$(docker image inspect -f '{{.Id}}' "$original")"
+  local after
+  after=$("${c[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scripts/upgrade_fixture.py" | sed -n 's/^OTKRYTIE_FIXTURE //p')
+  test "$before" = "$after"
+}
+assert_hop() {
+  local ver=$1 revision=$2 wheel=$3 count=$4; shift 4
+  local previous_image candidate ids receipt
+  previous_image=$(docker inspect -f '{{.Image}}' "$("${c[@]}" ps -q backend)")
+  "${cli[@]}" "$@"
+  candidate=$(docker inspect -f '{{.Image}}' "$("${c[@]}" ps -q backend)")
+  test "$candidate" != "$previous_image"
+  test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$candidate")" = "$revision"
+  test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.wheel-sha256" }}' "$candidate")" = "$wheel"
+  test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$candidate")" = "$base_id"
+  ids=$("${c[@]}" ps -q)
+  "${cli[@]}" "$@" | tee "$w/noop.log"
+  grep -Fx "Already current: $ver. No services, images or data changed." "$w/noop.log"
+  test "$ids" = "$("${c[@]}" ps -q)"
+  assert_fixture
+  receipt=$(jq -sre --arg old "$previous_image" --arg new "$candidate" --arg src "$revision" --arg sha "$wheel" --argjson n "$count" '
+    select(length == $n) | map(select(.phase == "complete" and .old == $old and .candidate == $new and .revision == $src and .wheel == $sha))
+    | select(length == 1) | .[0].run' "$w/state"/receipt-*.json)
+  test -s "$w/backup/$receipt/checksums.json"
+  jq -e --arg base "$base_id" --arg old "$previous_image" '.original_id == $base and .retained_id == $old' "$w/backup/$receipt/recovery.json"
+  test "$(find "$w/backup" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq "$count"
+  echo "Verified published $ver: $revision, wheel $wheel; isolated restore, fixture/infra preserved; repeat was a no-op."
+}
+assert_hop 0.1.0.dev2 84c93dd4b2f06a7da1904b062c5138862ce4f0b9 5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b 1 apply --tag app-v0.1.0-dev.2
+
+# Bare CLI follows official main (NOT /releases/latest). This historical hop is
+# valid only while the live approved channel is exactly dev3. A new channel
+# must get its own adjacent fixture; don't turn this into dev2 -> dev4.
+git init -q "$w/channel"
+git -C "$w/channel" fetch -q --no-tags --depth=1 https://github.com/TeenKode/FrappeOtkrytie.git refs/heads/main
+approval=deploy/app-only/release-approved.json
+git -C "$w/channel" show "FETCH_HEAD:$approval" > "$w/channel.json"
+if jq -e '.approved == true and .tag == "app-v0.1.0-dev.3"' "$w/channel.json" >/dev/null; then
+  # Pin the entire approved post-publication manifest, not just its version.
+  test "$(git -C "$w/channel" rev-parse "FETCH_HEAD:$approval")" = 877e83d8869f7bc80d0147e3c08a9c785de9391f
+  assert_hop 0.1.0.dev3 3a3221caf5ec2ee700d2ec531ac51c7524c98402 b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728 2
+else
+  echo "Live approved channel is not dev3; dev1 -> pinned dev2 passed, bare dev2 -> dev3 not exercised."
+fi
 # The caller owns this isolated project's teardown. Drop just the fixture-only
 # cron first, since it is not present in its original Compose definition.
 "${c[@]}" rm --stop --force -v cron

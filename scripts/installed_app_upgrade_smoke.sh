@@ -18,6 +18,7 @@ original=$(docker image inspect -f '{{.Id}}' "$baseline")
 nonce=$(python3 -c 'import secrets; print(secrets.token_hex(8))')
 build_predecessor() {
   local next_version=$1 destination=$2 plan prior_release published prior_wheel prior_sha dir
+  local archive archive_sha
   plan=$(python3 "$root/scripts/installed_release_plan.py" "$next_version")
   plan_value() {
     python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1" <<< "$plan"
@@ -32,6 +33,15 @@ build_predecessor() {
   curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 \
     "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$prior_release/$prior_wheel" -o "$dir/$prior_wheel"
   printf '%s  %s\n' "$prior_sha" "$prior_wheel" | (cd "$dir"; sha256sum --check --strict)
+  # The dev3 predecessor also pins the public sdist. The wheel alone feeds
+  # Docker; the exact pinned Git revision supplies its original build recipe.
+  if jq -e 'has("source_archive")' <<< "$plan" >/dev/null; then
+    archive=$(plan_value source_archive)
+    archive_sha=$(plan_value source_archive_sha256)
+    curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 \
+      "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$prior_release/$archive" -o "$dir/$archive"
+    printf '%s  %s\n' "$archive_sha" "$archive" | (cd "$dir"; sha256sum --check --strict)
+  fi
   git init -q "$dir/source"
   git -C "$dir/source" fetch --no-tags --depth=1 https://github.com/TeenKode/FrappeOtkrytie.git "$published"
   git -C "$dir/source" checkout --detach --quiet FETCH_HEAD
@@ -45,8 +55,9 @@ build_predecessor() {
 prior_tag="otkrytie:installed-predecessor-$nonce"
 build_predecessor "$candidate_version" "$prior_tag"
 cli_tag=""
-if [[ $candidate_version == 0.1.0.dev3 ]]; then
-  # Retain the real public CLI transition independently of the dev3 candidate.
+if [[ $candidate_version == 0.1.0.dev3 || $candidate_version == 0.1.0.dev4 ]]; then
+  # Keep the public CLI canary independent from the unpublished candidate.
+  # It starts from dev1 and can follow only actual published releases.
   cli_tag="otkrytie:published-dev1-cli-$nonce"
   build_predecessor 0.1.0.dev2 "$cli_tag"
 fi

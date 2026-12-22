@@ -15,7 +15,7 @@ import time
 
 from app_release_guard import require
 from app_update_backup import archive, archive_images, backup_destination, rehearse, sha
-from app_update_release import relation, select
+from app_update_release import HISTORICAL, relation, select
 
 STATE = Path("/var/lib/otkrytie-update")
 APPS = ("backend", "frontend", "websocket", "queue-short", "queue-long", "scheduler")
@@ -327,7 +327,7 @@ def transact(s, versions, state, a, src, dist, plan):
     prior_version = live_versions["otkrytie"]
     known = {
         "0.1.0.dev1": ("465ec7a97960112ea3d84f97c14aa71040831543","b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5"),
-        "0.1.0.dev2": ("84c93dd4b2f06a7da1904b062c5138862ce4f0b9","5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b"),
+        **{v:(r["source"],r["wheel"]) for v,r in HISTORICAL.items()},
     }
     expected = known.get(prior_version)
     for receipt in STATE.glob("receipt-*.json"):
