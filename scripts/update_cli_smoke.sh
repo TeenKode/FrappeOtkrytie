@@ -26,10 +26,10 @@ services:
     environment:
       FRAPPE_SITE_NAME_HEADER: $site
   websocket: *app
-  queue-long:
+  queue-long: *app
+  queue-short:
     <<: *app
     restart: unless-stopped
-  queue-short: *app
   scheduler: *app
   cron:
     init: true  # model a cron daemon which handles TERM, not sleep as PID 1
@@ -48,8 +48,12 @@ c=(docker compose --env-file "$w/empty.env" -p "$project")
 for f in "${files[@]}"; do c+=(-f "$f"); done
 c+=(-f "$w/app.override.yml")
 "${c[@]}" up -d --no-deps --force-recreate backend frontend websocket queue-short queue-long scheduler cron
-"${c[@]}" stop queue-long  # deliberately remains off
-old_queue=$("${c[@]}" ps -a -q queue-long)
+# Frappe migrate queues a search-index rebuild on long; the stock long
+# worker covers all three queues. Keep it; deliberately leave the redundant
+# short worker stopped so successive real migrations can drain normally.
+test "$(docker inspect -f '{{json .Config.Cmd}}' "$("${c[@]}" ps -q queue-long)")" = '["bench","worker","--queue","long,default,short"]'
+"${c[@]}" stop queue-short
+old_queue=$("${c[@]}" ps -a -q queue-short)
 test -n "$old_queue"
 "${c[@]}" exec -T backend bench --site "$site" set-maintenance-mode off
 before=$("${c[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scripts/upgrade_fixture.py" | sed -n 's/^OTKRYTIE_FIXTURE //p')
@@ -67,8 +71,8 @@ export PATH="$w/bin:$PATH"
 # worker throughout. Never re-initialize or recreate the fixture between hops.
 assert_fixture() {
   test "$infra" = "$("${c[@]}" ps -q db redis-cache redis-queue)"
-  test -z "$("${c[@]}" ps --status running -q queue-long)"
-  test "$old_queue" = "$("${c[@]}" ps -a -q queue-long)"
+  test -z "$("${c[@]}" ps --status running -q queue-short)"
+  test "$old_queue" = "$("${c[@]}" ps -a -q queue-short)"
   test -n "$("${c[@]}" ps --status running -q cron)"
   test "$base_id" = "$(docker image inspect -f '{{.Id}}' "$original")"
   local after
