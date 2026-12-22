@@ -17,10 +17,11 @@ DOCTYPES = ("Student", "Guardian", "Program Enrollment", "Student Group",
             "Student Guardian", "Guardian Student", "Student Group Student",
             "Student Batch Name", "Program Enrollment Tool", "Program Enrollment Tool Student",
             "Student Group Creation Tool", "Student Group Creation Tool Course", "Student Attendance Tool",
-            "Student Attendance")
-OPERATIONS_TOOLS = ("Program Enrollment Tool", "Student Group Creation Tool", "Student Attendance Tool")
+            "Student Attendance", "Course Schedule", "Course Scheduling Tool")
+OPERATIONS_TOOLS = ("Program Enrollment Tool", "Student Group Creation Tool", "Student Attendance Tool",
+                    "Course Scheduling Tool")
 PY_MESSAGES = ("Student Group", "Program Enrollment Tool", "Student Group Creation Tool",
-               "Student Attendance")
+               "Student Attendance", "Course Schedule", "Course Scheduling Tool")
 # Deliberately limited to literal gettext calls in the three pinned client controllers.
 JS_GETTEXT = re.compile(r"""(?<![\w.])__\(\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*(?=[,)])""")
 APPS = ("frappe", "erpnext", "education", "hrms")
@@ -28,7 +29,7 @@ COLUMNS = ("surface", "reference", "kind", "source", "coverage", "russian")
 # Do not treat identifier patterns, international codes or empty rendering anchors
 # as staff-facing English words. The raw enum storage values are never renamed.
 CODED_FIELDS = {("Student", "blood_group"), ("Student", "naming_series"),
-                ("Student Attendance", "naming_series")}
+                ("Student Attendance", "naming_series"), ("Course Schedule", "naming_series")}
 # Known visible strings with no gettext call; these cannot be fixed in an app PO.
 UNWRAPPED = ("Student Attendance Tool", "student_attendance_tool.js", "Fetching...")
 
