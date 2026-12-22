@@ -89,6 +89,13 @@ class EducationLocaleTests(unittest.TestCase):
         self.assertEqual(example.format("7", "А", "Б"),
                          "Обучающийся А (номер в списке: 7) не зачислен в поток Б.")
 
+    def test_company_holiday_list_keeps_erpnext_global_translation(self):
+        source = "Please set a default Holiday List for Company {0}"
+        self.assertIsNone(self.catalog.get(source))
+        self.assertIn(("Student Attendance", "student_attendance.py", "message", source,
+                       "erpnext", "Пожалуйста, установите список праздников по умолчанию для компании {0}"),
+                      self.rows)
+
     def test_workspace_disambiguates_list_and_tool_destinations(self):
         workspace = {(ref, ru) for section, ref, kind, key, _, ru in self.rows
                      if section == "Education Workspace" and kind == "links" and key == "Program Enrollment"}

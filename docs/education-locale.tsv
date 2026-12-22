@@ -260,7 +260,7 @@ Student Attendance	student_attendance.py	message	Attendance cannot be marked for
 Student Attendance	student_attendance.py	message	Attendance cannot be marked outside of Academic Year {0}	inactive	Attendance cannot be marked outside of Academic Year {0}
 Student Attendance	student_attendance.py	message	Duplicate Entry	frappe	Дублировать запись
 Student Attendance	student_attendance.py	message	Mandatory Fields	missing	—
-Student Attendance	student_attendance.py	message	Please set a default Holiday List for Company {0}	otkrytie	Назначьте основной календарь нерабочих дней для организации {0}.
+Student Attendance	student_attendance.py	message	Please set a default Holiday List for Company {0}	erpnext	Пожалуйста, установите список праздников по умолчанию для компании {0}
 Student Attendance	student_attendance.py	message	Student Attendance record {0} already exists against the Student {1}	otkrytie	Для обучающегося {1} уже есть запись посещаемости {0}.
 Student Attendance	student_attendance.py	message	Student {0}: {1} does not belong to Student Group {2}	otkrytie	Обучающийся {0}: {1} не входит в учебную группу {2}.
 Student Attendance	student_attendance.py	message	{0} or {1} is mandatory	missing	—
