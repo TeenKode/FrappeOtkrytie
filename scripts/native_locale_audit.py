@@ -5,7 +5,7 @@ import argparse
 import ast
 from collections import Counter, defaultdict
 import csv
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
@@ -40,6 +40,17 @@ STRUCTURES = {
     "onboarding_step": "navigation", "list_filter": "navigation", "kanban_board": "form",
 }
 FORM_KINDS = {"form", "navigation", "report", "portal_form"}
+REVIEWED_NON_PROSE = {"standard_timezone_id", "account_chart_id", "raw_ratio_id", "neutral_product_name"}
+ACCOUNT_CHART_PATH = re.compile(
+    r"erpnext/accounts/doctype/account/chart_of_accounts/(?:verified|unverified)/[^/]+[.]json"
+)
+FRAPPE_PRODUCT_NAMES = {
+    ("frappe/core/doctype/system_settings/system_settings.json", "fields/dashboards/option", "Insights"),
+    ("frappe/core/doctype/system_settings/system_settings.json", "fields/frappectl_section/label", "frappectl"),
+    ("frappe/printing/doctype/print_format/print_format.json", "fields/pdf_generator/option", "PlutoPrint"),
+    ("frappe/printing/doctype/print_format/print_format.json", "fields/pdf_generator/option", "Typst"),
+    ("frappe/printing/doctype/print_settings/print_settings.json", "fields/pdf_generator/option", "PlutoPrint"),
+}
 MESSAGE_CALLS = {"msgprint", "throw", "alert", "show_alert", "show_error",
                  "set_intro", "show_progress", "frappe.msgprint", "frappe.throw",
                  "frappe.show_alert", "frappe.show_progress", "frappe.show_error"}
@@ -138,7 +149,7 @@ class Catalogue:
             flags.append("multiple_catalog_contexts")
         if len(self.key_shapes.get(flat(keytext, source.context), ())) > 1:
             flags.append("flat_key_collision")
-        if source.disposition in {"internal_id", "observability", "source_data", "conditional_hidden"}:
+        if source.disposition in {"internal_id", "observability", "source_data", "conditional_hidden"} | REVIEWED_NON_PROSE:
             status = "excluded"
         elif source.disposition in {"dynamic", "unwrapped_candidate"}:
             status = source.disposition
@@ -465,7 +476,30 @@ def from_official_pot(root, sources):
                                    msg.id, msg.context or "", "catalog_candidate"))
 
 
-def inspect_sources(root, catalog, revisions):
+def classify_reviewed_non_prose(source):
+    """Classify only pinned occurrences whose displayed values are not localized prose."""
+    if source.app == "frappe":
+        if source.disposition == "visible_metadata":
+            if (source.path == "frappe/core/web_form/edit_profile/edit_profile.json"
+                    and source.reference == "web_form_fields/time_zone/option"):
+                # Includes aliases without "/" (e.g. UTC, Poland, W-SU). The
+                # caption remains visible_metadata and the Select value remains exact.
+                return replace(source, disposition="standard_timezone_id")
+            if (source.path, source.reference, source.text) in FRAPPE_PRODUCT_NAMES:
+                return replace(source, disposition="neutral_product_name")
+        if (source.disposition == "code_candidate" and source.context == "Image Cropper"
+                and source.path == "frappe/public/js/frappe/file_uploader/ImageCropper.vue"
+                and source.text in {"1:1", "4:3", "16:9"}):
+            return replace(source, disposition="raw_ratio_id")
+    if (source.app == "erpnext" and source.disposition == "visible_metadata"
+            and source.reference == "name" and ACCOUNT_CHART_PATH.fullmatch(source.path)):
+        # The chart loader uses content["name"] as the raw lookup key.
+        # This does not exclude any chart field label or ordinary Standard option.
+        return replace(source, disposition="account_chart_id")
+    return source
+
+
+def inspect_sources(root, catalog, revisions, *, classify_technical=False):
     issues = {app: Counter() for app in APPS}
     native_js_file = root / "frappe/frappe/gettext/extractors/javascript.py"
     native_js = runpy.run_path(str(native_js_file))["extract_javascript"]
@@ -474,17 +508,19 @@ def inspect_sources(root, catalog, revisions):
     records = []
     for source in sorted(sources, key=lambda row: (row.app, row.module, row.path, row.surface,
                                                    row.reference, row.context, row.text, row.disposition)):
+        if classify_technical:
+            source = classify_reviewed_non_prose(source)
         status, hit, flags = catalog.resolve(source)
         records.append(asdict(source) | {"status": status, "origin": hit.app if hit else "",
                                          "russian": hit.text if hit else "", "flags": ",".join(flags)})
-    return records, summary(records, issues, catalog, revisions)
+    return records, summary(records, issues, catalog, revisions, classify_technical=classify_technical)
 
 
 def tally(items):
     return dict(sorted(Counter(items).items()))
 
 
-def summary(rows, issues, catalog, revisions):
+def summary(rows, issues, catalog, revisions, *, classify_technical=False):
     visibility = defaultdict(list)
     for row in rows:
         if row["disposition"] == "visible_metadata":
@@ -515,12 +551,21 @@ def summary(rows, issues, catalog, revisions):
             },
             "scan_errors": dict(sorted(issues[app].items())),
         }
-    return {
-        "schema": 1, "revisions": revisions, "catalog_layer_order": list(LAYER_ORDER),
+    report = {
+        "schema": 2 if classify_technical else 1, "revisions": revisions, "catalog_layer_order": list(LAYER_ORDER),
         "catalog_counts": catalog.counts, "apps": apps, "visible_metadata_rows": len(visible),
         "visible_distinct_app_source_context_keys": len(visible_keys), "static_gates": gates,
         "static_gates_green": not any(gates.values()), "runtime_coverage_known": False,
     }
+    if classify_technical:
+        report["reviewed_non_prose"] = {
+            "by_kind": tally(r["disposition"] for r in rows if r["disposition"] in REVIEWED_NON_PROSE),
+            "by_app": {app: tally(r["disposition"] for r in rows
+                                  if r["app"] == app and r["disposition"] in REVIEWED_NON_PROSE)
+                       for app in APPS},
+            "inputs_unchanged": True,
+        }
+    return report
 
 
 def check_sources(source, revisions, archive_source):
@@ -550,6 +595,8 @@ def main():
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--rows", type=Path, help="Write all occurrence rows as a TSV (not committed)")
     parser.add_argument("--check-summary", type=Path)
+    parser.add_argument("--classify-technical", action="store_true",
+                        help="Report the revised prose-only scope; omit to reproduce historical schema 1")
     parser.add_argument("--require-complete", action="store_true",
                         help="Exit nonzero for unresolved static gates; no runtime claim even if green")
     args = parser.parse_args()
@@ -562,7 +609,7 @@ def main():
     if not args.local_po.is_file():
         raise ValueError("Pass the exact project Russian PO used for this measurement")
     catalog.load("otkrytie", ROOT / "otkrytie", direct_po=args.local_po)
-    rows, report = inspect_sources(args.apps, catalog, revisions)
+    rows, report = inspect_sources(args.apps, catalog, revisions, classify_technical=args.classify_technical)
     serialized = json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     if args.rows:
         with args.rows.open("w", encoding="utf-8", newline="") as f:

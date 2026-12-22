@@ -104,20 +104,24 @@ assert_hop() {
 }
 assert_hop 0.1.0.dev2 84c93dd4b2f06a7da1904b062c5138862ce4f0b9 5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b 1 apply --tag app-v0.1.0-dev.2
 
-# Bare CLI follows official main (NOT /releases/latest). This historical hop is
-# valid only while the live approved channel is exactly dev3. A new channel
-# must get its own adjacent fixture; don't turn this into dev2 -> dev4.
+# Keep both historical transitions after main has advanced. Each uses the
+# real immutable public artifact, on the same fixture and updater state.
+assert_hop 0.1.0.dev3 3a3221caf5ec2ee700d2ec531ac51c7524c98402 b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728 2 apply --tag app-v0.1.0-dev.3
+
+# Bare CLI follows only approved main (NOT /releases/latest). Once the
+# public channel advances, use exact historical dev4 instead of skipping it
+# or applying an unpublished candidate. An unexpected dev4 manifest fails.
 git init -q "$w/channel"
 git -C "$w/channel" fetch -q --no-tags --depth=1 https://github.com/TeenKode/FrappeOtkrytie.git refs/heads/main
 approval=deploy/app-only/release-approved.json
 git -C "$w/channel" show "FETCH_HEAD:$approval" > "$w/channel.json"
-if jq -e '.approved == true and .tag == "app-v0.1.0-dev.3"' "$w/channel.json" >/dev/null; then
-  # Pin the entire approved post-publication manifest, not just its version.
-  test "$(git -C "$w/channel" rev-parse "FETCH_HEAD:$approval")" = 877e83d8869f7bc80d0147e3c08a9c785de9391f
-  assert_hop 0.1.0.dev3 3a3221caf5ec2ee700d2ec531ac51c7524c98402 b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728 2
+dev4_args=()
+if jq -e '.approved == true and .tag == "app-v0.1.0-dev.4"' "$w/channel.json" >/dev/null; then
+  test "$(git -C "$w/channel" rev-parse "FETCH_HEAD:$approval")" = 992d09d23ee5141d7cbe397b07700a90cec0cae2
 else
-  echo "Live approved channel is not dev3; dev1 -> pinned dev2 passed, bare dev2 -> dev3 not exercised."
+  dev4_args=(apply --tag app-v0.1.0-dev.4)
 fi
+assert_hop 0.1.0.dev4 2109a99826ea5eb22dd787e3509dc8c4b2a733b5 573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a 3 "${dev4_args[@]}"
 # The caller owns this isolated project's teardown. Drop just the fixture-only
 # cron first, since it is not present in its original Compose definition.
 "${c[@]}" rm --stop --force -v cron

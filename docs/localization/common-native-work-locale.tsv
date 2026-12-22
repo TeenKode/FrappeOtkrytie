@@ -1,0 +1,287 @@
+path	reference	disposition	source	context	catalog_context	russian
+erpnext/accounts/doctype/pos_invoice_item/pos_invoice_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	POS Invoice Item	POS Invoice Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/accounts/doctype/pos_invoice_item/pos_invoice_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	POS Invoice Item	POS Invoice Item	Дополнительная скидка на складскую единицу
+erpnext/accounts/doctype/purchase_invoice_item/purchase_invoice_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Purchase Invoice Item	Purchase Invoice Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/accounts/doctype/purchase_invoice_item/purchase_invoice_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Purchase Invoice Item	Purchase Invoice Item	Дополнительная скидка на складскую единицу
+erpnext/accounts/doctype/sales_invoice_item/sales_invoice_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Sales Invoice Item	Sales Invoice Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/accounts/doctype/sales_invoice_item/sales_invoice_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Sales Invoice Item	Sales Invoice Item	Дополнительная скидка на складскую единицу
+erpnext/assets/doctype/asset/asset.json	description	visible_metadata	Something your business owns and uses over time, like a machine or a laptop.			То, чем владеет и пользуется организация длительное время, например станок или ноутбук.
+erpnext/assets/doctype/asset/asset.json	fields/value_adjustment_amount/description	visible_metadata	Net change from Asset Value Adjustments	Asset	Asset	Итоговое изменение стоимости по документам корректировки
+erpnext/assets/doctype/asset/asset.json	fields/value_adjustment_amount/label	visible_metadata	Value Adjustment Amount	Asset	Asset	Сумма корректировки стоимости
+erpnext/assets/doctype/asset/asset.py	line:1625	code_candidate	All quantities of Item {0} in {1} are already linked to Assets.			Всё количество позиции «{0}» в документе «{1}» уже связано с активами.
+erpnext/assets/doctype/asset/asset.py	line:1628	code_candidate	No Available Purchase Row			Нет свободной строки закупки
+erpnext/assets/doctype/asset/asset.py	line:1662	code_candidate	Asset {0} cannot be split, as it is {1}			Актив «{0}» нельзя разделить: его статус — «{1}».
+erpnext/assets/doctype/asset/asset.py	line:1666	code_candidate	Split Quantity must be greater than zero			Количество для разделения должно быть больше нуля.
+erpnext/assets/doctype/asset_capitalization/asset_capitalization.json	description	visible_metadata	Turns stock items or services into an asset, or one asset into another.			Создаёт актив из складских позиций или услуг либо преобразует один актив в другой.
+erpnext/assets/doctype/asset_category/asset_category.json	description	visible_metadata	Groups assets that share accounts and depreciation rules.			Объединяет активы с одинаковыми счетами учёта и правилами амортизации.
+erpnext/assets/doctype/asset_depreciation_schedule/asset_depreciation_schedule.json	description	visible_metadata	When an asset depreciates, and by how much.			Показывает сроки и суммы амортизации актива.
+erpnext/assets/doctype/asset_finance_book/asset_finance_book.json	fields/value_adjustment_amount/description	visible_metadata	Net change from Asset Value Adjustments	Asset Finance Book	Asset Finance Book	Итоговое изменение стоимости по документам корректировки
+erpnext/assets/doctype/asset_finance_book/asset_finance_book.json	fields/value_adjustment_amount/label	visible_metadata	Value Adjustment Amount	Asset Finance Book	Asset Finance Book	Сумма корректировки стоимости
+erpnext/assets/doctype/asset_maintenance/asset_maintenance.json	description	visible_metadata	The upkeep tasks an asset needs, and who does them.			Работы по обслуживанию актива и ответственные за них.
+erpnext/assets/doctype/asset_maintenance_log/asset_maintenance_log.json	description	visible_metadata	A record of maintenance done on an asset.			Запись о выполненном обслуживании актива.
+erpnext/assets/doctype/asset_maintenance_team/asset_maintenance_team.json	description	visible_metadata	The people responsible for maintaining assets.			Сотрудники, ответственные за обслуживание активов.
+erpnext/assets/doctype/asset_movement/asset_movement.json	description	visible_metadata	Moves an asset to another location or person.			Перемещает актив в другое место или передаёт другому сотруднику.
+erpnext/assets/doctype/asset_repair/asset_repair.json	description	visible_metadata	A repair made to an asset, and what it cost.			Ремонт актива и затраты на него.
+erpnext/assets/doctype/asset_shift_allocation/asset_shift_allocation.json	description	visible_metadata	Changes how many shifts an asset works, which changes its depreciation.			Меняет число смен работы актива и, соответственно, его амортизацию.
+erpnext/assets/doctype/asset_shift_allocation/asset_shift_allocation.json	fields/previous_depreciation_schedule/description	visible_metadata	The depreciation schedule this allocation replaced, restored when the allocation is cancelled	Asset Shift Allocation	Asset Shift Allocation	График амортизации, заменённый этим назначением. Восстанавливается при его отмене.
+erpnext/assets/doctype/asset_shift_allocation/asset_shift_allocation.json	fields/previous_depreciation_schedule/label	visible_metadata	Previous Depreciation Schedule	Asset Shift Allocation	Asset Shift Allocation	Предыдущий график амортизации
+erpnext/assets/doctype/asset_shift_factor/asset_shift_factor.json	description	visible_metadata	How much faster an asset depreciates on a given shift.			Во сколько раз быстрее начисляется амортизация актива при работе в данном режиме смен.
+erpnext/assets/doctype/asset_value_adjustment/asset_value_adjustment.json	description	visible_metadata	Changes an asset's value outside its depreciation.			Меняет стоимость актива независимо от амортизации.
+erpnext/buying/dashboard_chart/material_request_analysis/material_request_analysis.json	chart_name	visible_metadata	Material Request Analysis			Анализ заявок на материалы
+erpnext/buying/dashboard_chart/top_suppliers/top_suppliers.json	chart_name	visible_metadata	Top Suppliers			Ведущие поставщики
+erpnext/buying/doctype/purchase_order/purchase_order.json	description	visible_metadata	An order you place with a supplier.			Заказ на товары или услуги, который вы оформляете поставщику.
+erpnext/buying/doctype/purchase_order_item/purchase_order_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Purchase Order Item	Purchase Order Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/buying/doctype/purchase_order_item/purchase_order_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Purchase Order Item	Purchase Order Item	Дополнительная скидка на складскую единицу
+erpnext/buying/doctype/request_for_quotation/request_for_quotation.json	description	visible_metadata	Ask suppliers for prices on the items you need.			Запрос цен у поставщиков на нужные товары или услуги.
+erpnext/buying/doctype/supplier/supplier.json	description	visible_metadata	A company or person you buy goods or services from.			Организация или человек, у которых вы покупаете товары или услуги.
+erpnext/buying/doctype/supplier_quotation/supplier_quotation.json	description	visible_metadata	Prices a supplier offered you.			Цены, которые предложил поставщик.
+erpnext/buying/doctype/supplier_quotation_item/supplier_quotation_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Supplier Quotation Item	Supplier Quotation Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/buying/doctype/supplier_quotation_item/supplier_quotation_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Supplier Quotation Item	Supplier Quotation Item	Дополнительная скидка на складскую единицу
+erpnext/buying/number_card/average_order_values/average_order_values.json	label	visible_metadata	Average Order Values			Средняя сумма заказа
+erpnext/buying/number_card/purchase_orders_count/purchase_orders_count.json	label	visible_metadata	Purchase Orders Count			Количество заказов поставщикам
+erpnext/projects/doctype/project/project.js	line:147	code_candidate	Save the Project first to add and view its Tasks.			Сохраните проект, чтобы добавлять и просматривать его задачи.
+erpnext/projects/doctype/project/project.js	line:178	code_candidate	No Tasks in this Project yet.			В этом проекте пока нет задач.
+erpnext/projects/doctype/project/project.js	line:323	code_candidate	Cancel task {0}?			Отменить задачу «{0}»?
+erpnext/projects/doctype/project/project.js	line:484	code_candidate	Expected start			Плановое начало
+erpnext/projects/doctype/project/project.js	line:490	code_candidate	Expected end			Плановое завершение
+erpnext/projects/doctype/project/project.js	line:495	code_candidate	Expected hours			Плановое время, ч
+erpnext/projects/doctype/project/project.js	line:497	code_candidate	{0} h logged			Учтено часов: {0}
+erpnext/projects/doctype/project/project.js	line:517	code_candidate	Task updated			Задача обновлена
+erpnext/projects/doctype/project/project.js	line:521	code_candidate	Cancel task {0}?			Отменить задачу «{0}»?
+erpnext/projects/doctype/project/project.js	line:658	code_candidate	No budgets for this project			У этого проекта пока нет бюджетов
+erpnext/projects/doctype/project/project.js	line:672	code_candidate	Add budget			Добавить бюджет
+erpnext/projects/doctype/project/project.js	line:702	code_candidate	Distribution frequency			Периодичность распределения
+erpnext/projects/doctype/project/project.js	line:712	code_candidate	Set estimate			Задать оценку
+erpnext/projects/doctype/project/project.js	line:717	code_candidate	Estimated cost			Оценка затрат
+erpnext/projects/doctype/project/project.js	line:724	code_candidate	Enter an amount above zero.			Введите сумму больше нуля.
+erpnext/projects/doctype/project/project.js	line:743	code_candidate	Add budget			Добавить бюджет
+erpnext/projects/doctype/project/project.js	line:774	code_candidate	Distribution frequency			Периодичность распределения
+erpnext/projects/doctype/project/project.js	line:782	code_candidate	Distribute equally			Распределить поровну
+erpnext/projects/doctype/project/project.js	line:791	code_candidate	From fiscal year			С финансового года
+erpnext/projects/doctype/project/project.js	line:800	code_candidate	To fiscal year			По финансовый год
+erpnext/projects/doctype/project/project.js	line:809	code_candidate	Amount per period			Сумма за период
+erpnext/projects/doctype/project/project.js	line:830	code_candidate	When spending goes over			Если расходы превышают бюджет
+erpnext/projects/doctype/project/project.js	line:846	code_candidate	Booking the expense			Проведение расходов
+erpnext/projects/doctype/project/project.js	line:852	code_candidate	Add budget			Добавить бюджет
+erpnext/projects/doctype/project/project.js	line:861	code_candidate	The periods add up to {0}, but the budget is {1}			Сумма по периодам составляет {0}, а бюджет — {1}.
+erpnext/projects/doctype/project/project.js	line:872	code_candidate	Budget added			Бюджет добавлен
+erpnext/projects/doctype/project/project.js	line:928	code_candidate	The project runs past the last fiscal year set up			Проект заканчивается после последнего настроенного финансового года.
+erpnext/projects/doctype/project/project.js	line:929	code_candidate	One amount for all these years			Одна сумма на все эти годы
+erpnext/projects/doctype/project/project.json	description	visible_metadata	A piece of work with tasks, time and costs.			Работа, для которой ведут задачи, время и затраты.
+erpnext/projects/doctype/project/project.json	fields/actual_end_date/label	visible_metadata	Actual End date (via Timesheet)	Project	Project	Фактическое завершение по табелю
+erpnext/projects/doctype/project/project.json	fields/actual_start_date/label	visible_metadata	Actual Start date (via Timesheet)	Project	Project	Фактическое начало по табелю
+erpnext/projects/doctype/project/project.json	fields/actual_time/label	visible_metadata	Actual Time in hours (via Timesheet)	Project	Project	Фактическое время по табелю, ч
+erpnext/projects/doctype/project/project.json	fields/collect_progress/description	visible_metadata	Emails the users in Portal users on the schedule below, asking for a status update. Needs email accounts set up for sending and receiving.	Project	Project	По расписанию ниже запрашивает статус по почте у пользователей портала. Нужны настроенные почтовые учётные записи для отправки и получения.
+erpnext/projects/doctype/project/project.json	fields/collect_progress/label	visible_metadata	Email users for progress updates	Project	Project	Запрашивать ход работ по почте
+erpnext/projects/doctype/project/project.json	fields/costing_dashboard/label	visible_metadata	Costing Dashboard	Project	Project	Сводка затрат
+erpnext/projects/doctype/project/project.json	fields/daily_time_to_send/label	visible_metadata	Daily time to send	Project	Project	Ежедневное время отправки
+erpnext/projects/doctype/project/project.json	fields/expected_end_date/label	visible_metadata	Expected End date	Project	Project	Плановая дата завершения
+erpnext/projects/doctype/project/project.json	fields/expected_start_date/label	visible_metadata	Expected Start date	Project	Project	Плановая дата начала
+erpnext/projects/doctype/project/project.json	fields/first_email/label	visible_metadata	First email	Project	Project	Первое письмо
+erpnext/projects/doctype/project/project.json	fields/frequency/label	visible_metadata	Frequency to collect progress	Project	Project	Периодичность запросов о ходе работ
+erpnext/projects/doctype/project/project.json	fields/from_time/label	visible_metadata	From time	Project	Project	Время начала
+erpnext/projects/doctype/project/project.json	fields/monitor_progress_tab/label	visible_metadata	Progress updates	Project	Project	Сведения о ходе работ
+erpnext/projects/doctype/project/project.json	fields/overview_dashboard/label	visible_metadata	Overview Dashboard	Project	Project	Обзор проекта
+erpnext/projects/doctype/project/project.json	fields/second_email/label	visible_metadata	Second email	Project	Project	Второе письмо
+erpnext/projects/doctype/project/project.json	fields/to_time/label	visible_metadata	To time	Project	Project	Время окончания
+erpnext/projects/doctype/project/project.json	fields/total_billable_amount/label	visible_metadata	Total Billable amount (via Timesheet)	Project	Project	Общая сумма к выставлению по табелю
+erpnext/projects/doctype/project/project.json	fields/total_billed_amount/label	visible_metadata	Total Billed amount (via Sales Invoice)	Project	Project	Всего выставлено покупателям по счетам
+erpnext/projects/doctype/project/project.json	fields/total_consumed_material_cost/label	visible_metadata	Total Consumed Material Cost	Project	Project	Общая стоимость израсходованных материалов
+erpnext/projects/doctype/project/project.json	fields/total_sales_amount/label	visible_metadata	Total Sales amount (via Sales Order)	Project	Project	Общая сумма заказов покупателей
+erpnext/projects/doctype/project/project.json	fields/weekly_time_to_send/label	visible_metadata	Weekly time to send	Project	Project	Еженедельное время отправки
+erpnext/projects/doctype/project/project.py	line:128	code_candidate	Project Template {0} is disabled			Шаблон проекта «{0}» отключён.
+erpnext/projects/doctype/project/project.py	line:334	code_candidate	Project {0} is only {1} complete. Complete or cancel its tasks first.			Проект «{0}» выполнен только на {1}. Сначала завершите или отмените его задачи.
+erpnext/projects/doctype/project/project.py	line:337	code_candidate	Cannot set Project to Completed			Нельзя завершить проект
+erpnext/projects/doctype/project/project.py	line:673	code_candidate	Save the Project before duplicating it			Сохраните проект перед созданием копии.
+erpnext/projects/doctype/project/project.py	line:963	code_candidate	Tasks cannot be sorted by {0} {1}			Не удалось отсортировать задачи по «{0} {1}».
+erpnext/selling/doctype/quotation_item/quotation_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Quotation Item	Quotation Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/selling/doctype/quotation_item/quotation_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Quotation Item	Quotation Item	Дополнительная скидка на складскую единицу
+erpnext/selling/doctype/sales_order_item/sales_order_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Sales Order Item	Sales Order Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/selling/doctype/sales_order_item/sales_order_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Sales Order Item	Sales Order Item	Дополнительная скидка на складскую единицу
+erpnext/setup/workspace/home/home.json	number_cards/0/label	visible_metadata	Sales Invoiced			Сумма выставленных счетов покупателям
+erpnext/setup/workspace/home/home.json	number_cards/1/label	visible_metadata	Payments Received			Сумма полученных платежей
+erpnext/setup/workspace/home/home.json	number_cards/2/label	visible_metadata	Purchases Billed			Сумма счетов поставщиков
+erpnext/setup/workspace/home/home.json	number_cards/3/label	visible_metadata	Payments Made			Сумма исходящих платежей
+erpnext/setup/workspace/home/home.json	number_cards/4/label	visible_metadata	Orders to Deliver			Заказы к отгрузке
+erpnext/setup/workspace/home/home.json	number_cards/5/label	visible_metadata	Orders to Bill			Заказы покупателей к выставлению счёта
+erpnext/setup/workspace/home/home.json	number_cards/6/label	visible_metadata	Purchases to Receive			Заказы поставщикам к получению
+erpnext/setup/workspace/home/home.json	number_cards/7/label	visible_metadata	Purchases to Bill			Заказы поставщикам, по которым ждём счёт
+erpnext/setup/workspace/home/home.json	quick_lists/0/label	visible_metadata	Overdue Sales Invoices			Просроченные счета покупателям
+erpnext/setup/workspace/home/home.json	quick_lists/1/label	visible_metadata	Open ToDos			Открытые задачи
+erpnext/setup/workspace/home/home.json	shortcuts/2/label	visible_metadata	New Payment Entry			Создать платёж
+erpnext/setup/workspace/home/home.json	shortcuts/3/label	visible_metadata	New Journal Entry			Создать бухгалтерскую запись
+erpnext/setup/workspace/home/home.json	shortcuts/4/label	visible_metadata	New Customer			Добавить покупателя
+erpnext/setup/workspace/home/home.json	shortcuts/5/label	visible_metadata	New Item			Добавить позицию номенклатуры
+erpnext/stock/doctype/delivery_note_item/delivery_note_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Delivery Note Item	Delivery Note Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/stock/doctype/delivery_note_item/delivery_note_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Delivery Note Item	Delivery Note Item	Дополнительная скидка на складскую единицу
+erpnext/stock/doctype/purchase_receipt_item/purchase_receipt_item.json	fields/mapped_additional_discount_amount/description	visible_metadata	Tax-exclusive additional discount carried from a source document, per stock unit.	Purchase Receipt Item	Purchase Receipt Item	Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа.
+erpnext/stock/doctype/purchase_receipt_item/purchase_receipt_item.json	fields/mapped_additional_discount_amount/label	visible_metadata	Additional Discount per Stock Unit	Purchase Receipt Item	Purchase Receipt Item	Дополнительная скидка на складскую единицу
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/added_roles/description	visible_metadata	Roles granted access on top of the app-shipped roles.	Custom Workspace	Custom Workspace	Роли, которым разрешён доступ в дополнение к ролям, предусмотренным приложением.
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/added_roles/label	visible_metadata	Added Roles	Custom Workspace	Custom Workspace	Добавленные роли
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/appearance_section/label	visible_metadata	Appearance	Custom Workspace	Custom Workspace	Оформление
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/content/description	visible_metadata	The site's editor.js block layout for this workspace, shown verbatim. Once set, the app's later changes to this workspace's layout stop reaching the site; roles, icon and visibility keep updating. Managed by the workspace editor.	Custom Workspace	Custom Workspace	Блочная разметка editor.js для этого сайта, отображаемая без изменений. После её настройки новые версии разметки из приложения не применяются к сайту. Роли, значок и видимость по-прежнему обновляются. Разметка управляется в редакторе рабочего пространства.
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/icon/description	visible_metadata	Leave blank to inherit the app-shipped icon.	Custom Workspace	Custom Workspace	Оставьте пустым, чтобы использовать значок из приложения.
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/indicator_color/description	visible_metadata	Leave blank to inherit the app-shipped color.	Custom Workspace	Custom Workspace	Оставьте пустым, чтобы использовать цвет из приложения.
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/override_sequence/label	visible_metadata	Override Sidebar Position	Custom Workspace	Custom Workspace	Задать своё положение в боковом меню
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/removed_roles/description	visible_metadata	App-shipped roles whose access is revoked on this site.	Custom Workspace	Custom Workspace	Роли из приложения, которым отключён доступ на этом сайте.
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/removed_roles/label	visible_metadata	Removed Roles	Custom Workspace	Custom Workspace	Исключённые роли
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/sequence_id/label	visible_metadata	Sidebar Position	Custom Workspace	Custom Workspace	Положение в боковом меню
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/visibility/description	visible_metadata	"Override whether the standard workspace is shown. ""Inherit"" keeps the app-shipped value."	Custom Workspace	Custom Workspace	Управляет видимостью стандартного рабочего пространства. «Как в приложении» сохраняет значение из приложения.
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/visibility/option	visible_metadata	Inherit	Custom Workspace	Custom Workspace	Как в приложении
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/visibility/option	visible_metadata	Visible	Custom Workspace	Custom Workspace	Видно
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/widgets/description	visible_metadata	Item definitions (shortcuts / charts / cards ...) backing blocks the site added, so they can be rendered. Managed by the workspace editor.	Custom Workspace	Custom Workspace	Настройки ярлыков, диаграмм, карточек и других элементов, нужные для вывода блоков, добавленных на сайте. Управляются в редакторе рабочего пространства.
+frappe/desk/doctype/custom_workspace/custom_workspace.json	fields/widgets/label	visible_metadata	Added Widgets	Custom Workspace	Custom Workspace	Добавленные виджеты
+frappe/desk/doctype/custom_workspace/custom_workspace.py	line:285	code_candidate	You need to be Workspace Manager to reset a workspace.			Для сброса настроек рабочего пространства нужна роль Workspace Manager.
+frappe/desk/doctype/custom_workspace/custom_workspace.py	line:73	code_candidate	Only standard (app-shipped) workspaces can be customized.			Так настраиваются только стандартные рабочие пространства, входящие в приложение.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/card_fields/description	visible_metadata	Fields shown on each card, in order. Set an Icon to show it on the card (label on hover); leave Icon empty to show the Label text. Leave the table empty to auto-pick.	Kanban Board	Kanban Board	Поля карточки по порядку. Если выбран значок, подпись видна при наведении. Без значка выводится текст подписи. Оставьте таблицу пустой для автоматического подбора.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/card_fields/label	visible_metadata	Card Fields	Kanban Board	Kanban Board	Поля карточки
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/footer_date_field/description	visible_metadata	Which timestamp to show in the card footer.	Kanban Board	Kanban Board	Какую дату и время показывать внизу карточки.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/footer_date_field/label	visible_metadata	Footer Date	Kanban Board	Kanban Board	Дата внизу карточки
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/group_by_fields/description	visible_metadata	Fields the board can group cards by (swimlanes). New boards are pre-filled with the doctype's Select fields (except the column field). Add Link fields to offer more groupings; leave empty to hide the Group button.	Kanban Board	Kanban Board	Поля, по которым можно разделить карточки на дорожки. Для новой доски подставляются поля выбора, кроме поля столбца. Добавьте поля связи, чтобы расширить список группировок, или оставьте пустым, чтобы скрыть кнопку группировки.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/group_by_fields/label	visible_metadata	Swimlanes	Kanban Board	Kanban Board	Дорожки
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/image_field/description	visible_metadata	Attach Image field shown as a thumbnail before the card title.	Kanban Board	Kanban Board	Поле с изображением, которое показывается миниатюрой перед заголовком карточки.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/preview_fields/description	visible_metadata	Fields shown in the card hover preview, in order. Icon and Label behave the same as Card Fields. Leave empty to use the doctype's preview fields, then card fields.	Kanban Board	Kanban Board	Поля предварительного просмотра карточки при наведении, по порядку. Значки и подписи работают как для полей карточки. Если список пуст, используются поля просмотра типа документа, а если их нет — поля карточки.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/preview_fields/label	visible_metadata	Preview Fields	Kanban Board	Kanban Board	Поля предварительного просмотра
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/section_break_new_kanban/description	visible_metadata	Layout and fields used by the new Kanban experience for this board.			Разметка и поля этой доски для нового режима канбана.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/section_break_new_kanban/label	visible_metadata	New Kanban	Kanban Board	Kanban Board	Новый канбан
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/section_break_new_kanban_fields/label	visible_metadata	Card and Preview Fields	Kanban Board	Kanban Board	Поля карточки и предварительного просмотра
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/show_assigned_to/description	visible_metadata	Show the assignee stack and Assign control on cards and in the hover preview.	Kanban Board	Kanban Board	Показывать ответственных и кнопку назначения на карточках и в предварительном просмотре.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/show_assigned_to/label	visible_metadata	Show Assigned To	Kanban Board	Kanban Board	Показывать ответственных
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/show_tags_on_card/description	visible_metadata	Show document tags on cards (left of footer date), using the standard colored tag style.	Kanban Board	Kanban Board	Показывать на карточках стандартные цветные метки документа слева от даты.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/show_tags_on_card/label	visible_metadata	Show Tags on Cards	Kanban Board	Kanban Board	Показывать метки на карточках
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/title_field/description	visible_metadata	Field shown as the card title: ID or a text field.	Kanban Board	Kanban Board	Поле заголовка карточки: ID или текстовое поле.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/use_kanban_v2/description	visible_metadata	Open this board in the new Kanban experience. When off, the classic Kanban is used. Same List / Kanban route either way.	Kanban Board	Kanban Board	Открывать доску в новом канбане. Если выключено, используется классический режим. Адрес списка и канбана не меняется.
+frappe/desk/doctype/kanban_board/kanban_board.json	fields/use_kanban_v2/label	visible_metadata	Use Kanban v2 (New Experience)	Kanban Board	Kanban Board	Использовать новый канбан v2
+frappe/desk/doctype/kanban_board/kanban_board.py	line:101	code_candidate	Standard Kanban Boards can only be deleted in developer mode			Удалять стандартные доски канбана можно только в режиме разработчика.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:114	code_candidate	A standard Kanban Board cannot be renamed			Нельзя переименовать стандартную доску канбана.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:301	code_candidate	Board name is required			Укажите название доски.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:435	code_candidate	Invalid group field			Недопустимое поле группировки
+frappe/desk/doctype/kanban_board/kanban_board.py	line:440	code_candidate	Invalid group field			Недопустимое поле группировки
+frappe/desk/doctype/kanban_board/kanban_board.py	line:516	code_candidate	Column name is required			Укажите название столбца.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:58	code_candidate	Standard Kanban Boards can only be changed in developer mode			Изменять стандартные доски канбана можно только в режиме разработчика.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:65	code_candidate	Only a new Kanban Board can be made standard			Сделать стандартной можно только новую доску канбана.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:68	code_candidate	Module is required for a standard Kanban Board			Для стандартной доски канбана нужно указать модуль.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:71	code_candidate	A standard Kanban Board cannot be private			Стандартная доска канбана не может быть личной.
+frappe/desk/doctype/kanban_board/kanban_board.py	line:75	code_candidate	A standard Kanban Board must use Kanban v2			Стандартная доска должна использовать канбан v2.
+frappe/desk/doctype/workspace/workspace.json	fields/module/description	visible_metadata	The module this workspace belongs to. Decides which module's dock entry and sidebar it appears under.	Workspace	Workspace	Модуль рабочего пространства. Определяет, в каком разделе панели навигации и бокового меню оно появится.
+frappe/public/js/form_builder/components/Tabs.vue	line:136	code_candidate	Page {0}			Страница {0}
+frappe/public/js/frappe/data_import/data_exporter.js	line:378	code_candidate	Depends on: {0}			Зависит от: {0}
+frappe/public/js/frappe/form/template_manager.js	line:359	code_candidate	Page {0}			Страница {0}
+frappe/public/js/frappe/web_form/web_form.js	line:318	code_candidate	Form pages			Страницы формы
+frappe/public/js/frappe/web_form/web_form.js	line:329	code_candidate	Page {0}			Страница {0}
+frappe/website/doctype/web_form/web_form.js	line:450	code_candidate	No fields are available from {0}.			В типе документа «{0}» нет доступных полей.
+frappe/website/doctype/web_form/web_form.js	line:458	code_candidate	Get Fields from {0}			Получить поля из «{0}»
+frappe/website/doctype/web_form/web_form.js	line:670	code_candidate	Not a field in {0}. Unselect to remove it.			В типе документа «{0}» такого поля нет. Снимите отметку, чтобы убрать поле.
+frappe/website/doctype/web_form/web_form.js	line:673	code_candidate	Hidden in {0}. If you unselect it, Get Fields cannot add it back.			Поле скрыто в «{0}». Если снять отметку, команда «Получить поля» не сможет вернуть его.
+frappe/website/doctype/web_form/web_form.js	line:677	code_candidate	A Web Form cannot show this {0} field. Unselect to remove it.			Веб-форма не может показать поле типа «{0}». Снимите отметку, чтобы убрать его.
+frappe/website/doctype/web_form/web_form.js	line:751	code_candidate	Too Many Pages			Слишком много страниц
+frappe/website/doctype/web_form/web_form.js	line:752	code_candidate	There can be only 10 pages in a Web Form			В веб-форме может быть не больше 10 страниц.
+frappe/website/doctype/web_form/web_form.js	line:948	code_candidate	Depends on: {0}			Зависит от: {0}
+frappe/website/doctype/web_form/web_form.json	fields/custom_css/description	visible_metadata	"For help see <a href=""https://docs.frappe.io/framework/user/en/web-form/customization#custom-css"" target=""_blank"" rel=""noopener noreferrer"">Web Form Custom CSS</a>"	Web Form	Web Form	"См. справку: <a href=""https://docs.frappe.io/framework/user/en/web-form/customization#custom-css"" target=""_blank"" rel=""noopener noreferrer"">Стили CSS для веб-формы</a>"
+frappe/website/doctype/web_form/web_form.json	fields/embedding_section/label	visible_metadata	Embedding	Web Form	Web Form	Встраивание
+frappe/website/doctype/web_form/web_form.json	fields/form_settings_section/label	visible_metadata	Submission	Web Form	Web Form	Отправка
+frappe/website/doctype/web_form/web_form.json	fields/introduction_text/placeholder	visible_metadata	Add a short description to tell users what this form is for...			Кратко объясните, для чего нужна эта форма…
+frappe/website/doctype/web_form/web_form.json	fields/is_standard/description	visible_metadata	If enabled, Frappe exports the form to the module folder.	Web Form	Web Form	Если включено, Frappe экспортирует форму в папку модуля.
+frappe/website/doctype/web_form/web_form.json	fields/key_required/description	visible_metadata	If enabled, the web form can only be used with a Key from a corresponding <b>Web Form Request</b>.	Web Form	Web Form	Если включено, для доступа к веб-форме нужен ключ из соответствующего <b>запроса веб-формы</b>.
+frappe/website/doctype/web_form/web_form.json	fields/key_required/label	visible_metadata	Key required	Web Form	Web Form	Требуется ключ
+frappe/website/doctype/web_form/web_form.json	fields/list_title/label	visible_metadata	List title	Web Form	Web Form	Заголовок списка
+frappe/website/doctype/web_form/web_form.json	fields/login_required/description	visible_metadata	Shows respondent permissions and list settings.	Web Form	Web Form	Показывает настройки прав участников и списка.
+frappe/website/doctype/web_form/web_form.json	fields/meta_description/description	visible_metadata	Defaults to the first 140 characters of the introduction.	Web Form	Web Form	По умолчанию используются первые 140 символов введения.
+frappe/website/doctype/web_form/web_form.json	fields/meta_section/description	visible_metadata	Control how this form looks in search results and shared links.			Настройте, как форма будет представлена в результатах поиска и при отправке ссылки.
+frappe/website/doctype/web_form/web_form.json	fields/meta_title/description	visible_metadata	Defaults to the form title.	Web Form	Web Form	По умолчанию используется заголовок формы.
+frappe/website/doctype/web_form/web_form.json	fields/section_break_3/description	visible_metadata	Show respondents a list of their responses.			Показывать участникам список их ответов.
+frappe/website/doctype/web_form/web_form.json	fields/section_break_4/label	visible_metadata	Page Display	Web Form	Web Form	Внешний вид страницы
+frappe/website/doctype/web_form/web_form.json	fields/section_break_5/label	visible_metadata	Respondent Permissions	Web Form	Web Form	Права участников
+frappe/website/doctype/web_form/web_form.py	line:1165	code_candidate	You must login to use this form			Войдите, чтобы воспользоваться этой формой.
+frappe/website/doctype/web_form/web_form.py	line:1175	code_candidate	Invalid Web Form Request			Недействительный запрос веб-формы
+frappe/website/doctype/web_form/web_form.py	line:123	code_candidate	{0}: Link field cannot reference DocType {1} without Guest read permission			«{0}»: поле связи не может ссылаться на тип документа «{1}», если у роли Guest нет права чтения.
+frappe/website/doctype/web_form/web_form.py	line:147	code_candidate	The web form skips these pages, because they have no visible fields: {0}			Веб-форма пропускает страницы без видимых полей: {0}.
+frappe/website/doctype/web_form/web_form.py	line:152	code_candidate	The rest of the form is saved.			Остальная часть формы сохранена.
+frappe/website/doctype/web_form/web_form.py	line:153	code_candidate	Empty Page			Пустая страница
+frappe/website/doctype/web_form/web_form.py	line:168	code_candidate	Page {0}			Страница {0}
+frappe/website/doctype/web_form/web_form.py	line:561	code_candidate	Invalid Web Form Request			Недействительный запрос веб-формы
+frappe/website/doctype/web_form/web_form.py	line:946	code_candidate	You must login to use this form			Войдите, чтобы воспользоваться этой формой.
+frappe/website/doctype/web_form_request/web_form_request.py	line:226	code_candidate	Invalid Web Form Request			Недействительный запрос веб-формы
+frappe/website/doctype/web_form_request/web_form_request.py	line:238	code_candidate	Invalid Web Form Request			Недействительный запрос веб-формы
+hrms/expenses/module_onboarding/expenses_onboarding/expenses_onboarding.json	title	visible_metadata	Settle employee expenses			Возмещать расходы сотрудников
+hrms/hr/dashboard_chart/job_applicant_pipeline/job_applicant_pipeline.json	chart_name	visible_metadata	Job Applicant Pipeline			Этапы подбора кандидатов
+hrms/hr/doctype/appointment_letter/appointment_letter.js	line:108	code_candidate	Please find attached your letter of appointment with {0}, which sets out the terms and conditions of your employment.			Во вложении — письмо о назначении в организацию «{0}» с условиями работы.
+hrms/hr/doctype/appointment_letter/appointment_letter.js	line:110	code_candidate	Please sign and return a copy of the letter as a token of your acceptance.			В знак согласия подпишите и верните копию письма.
+hrms/hr/doctype/appointment_letter/appointment_letter.js	line:22	code_candidate	Email Appointment Letter			Отправить письмо о назначении по почте
+hrms/hr/doctype/appointment_letter/appointment_letter.js	line:95	code_candidate	Letter of Appointment - {0}			Письмо о назначении: {0}
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/appointment_letter_template/description	visible_metadata	Picking a template replaces the letter body with the template's text.	Appointment Letter	Appointment Letter	При выборе шаблона текст письма заменяется текстом из шаблона.
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/job_offer/description	visible_metadata	Role, pay, leave, probation and notice print from this offer.	Appointment Letter	Appointment Letter	Из этого предложения в печатную форму подставляются должность, оплата, отпуск, испытание и срок предупреждения.
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/letter_body/description	visible_metadata	Use placeholders like {{ ctc }} or {{ appointment_date }}. The Print & Email preview shows the real values.	Appointment Letter	Appointment Letter	Используйте поля подстановки, например {{ ctc }} и {{ appointment_date }}. Фактические значения видны в предварительном просмотре на вкладке «Печать и отправка письма».
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/letter_body/label	visible_metadata	Letter Body	Appointment Letter	Appointment Letter	Текст письма
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/letter_date/label	visible_metadata	Letter Date	Appointment Letter	Appointment Letter	Дата письма
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/printing_tab/label	visible_metadata	Print & Email	Appointment Letter	Appointment Letter	Печать и отправка письма
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/signature/label	visible_metadata	Sign to show on appointment letter	Appointment Letter	Appointment Letter	Подпись для письма о назначении
+hrms/hr/doctype/appointment_letter/appointment_letter.json	fields/terms_of_appointment_tab/label	visible_metadata	Terms of Appointment	Appointment Letter	Appointment Letter	Условия назначения
+hrms/hr/doctype/hr_settings/hr_settings.json	fields/enable_multi_currency_expense_claim/description	visible_metadata	Allow expense claims to be raised in a currency other than the company currency	HR Settings	HR Settings	Разрешать заявления на возмещение расходов в валюте, отличной от валюты организации.
+hrms/hr/doctype/hr_settings/hr_settings.json	fields/enable_multi_currency_expense_claim/label	visible_metadata	Enable Multi-Currency Expense Claims	HR Settings	HR Settings	Разрешить возмещение расходов в разных валютах
+hrms/hr/doctype/hr_settings/hr_settings.json	fields/expenses_settings_section/label	visible_metadata	Expenses Settings	HR Settings	HR Settings	Настройки расходов
+hrms/hr/doctype/hr_settings/hr_settings.json	fields/leave_settings_section/label	visible_metadata	Leave Settings	HR Settings	HR Settings	Настройки отпусков
+hrms/hr/doctype/hr_settings/hr_settings.json	fields/shift_and_attendance_tab/label	visible_metadata	Shift and Attendance	HR Settings	HR Settings	Смены и посещаемость
+hrms/hr/doctype/hr_settings/hr_settings.json	fields/show_org_chart_to_all_employees/description	visible_metadata	When unchecked, only users who can read all employees, such as HR, see the chart	HR Settings	HR Settings	Если выключено, схему видят только пользователи с правом читать карточки всех сотрудников, например кадровики.
+hrms/hr/doctype/hr_settings/hr_settings.json	fields/show_org_chart_to_all_employees/label	visible_metadata	Show Organizational Chart to All Employees	HR Settings	HR Settings	Показывать организационную структуру всем сотрудникам
+hrms/hr/doctype/hr_settings/hr_settings.py	line:92	code_candidate	Employees will miss holiday reminders from {0} until {1}. <br> Do you want to proceed with this change?			Сотрудники не получат напоминания о выходных и праздниках с {0} по {1}. <br> Продолжить?
+hrms/hr/doctype/hr_settings/hr_settings.py	line:95	code_candidate	Confirm change in Frequency			Подтвердите изменение периодичности
+hrms/hr/doctype/job_offer/job_offer.js	line:151	code_candidate	Email Offer Letter			Отправить предложение о работе по почте
+hrms/hr/doctype/job_offer/job_offer.js	line:151	code_candidate	Resend Offer Letter			Отправить предложение о работе повторно
+hrms/hr/doctype/job_offer/job_offer.js	line:162	code_candidate	Offer of Employment - {0}			Предложение о работе: {0}
+hrms/hr/doctype/job_offer/job_offer.js	line:184	code_candidate	We are delighted to offer you the position of {0} at {1}. Please find attached your offer letter, which sets out the details of your role and compensation.			Предлагаем вам должность «{0}» в организации «{1}». Во вложении — предложение с описанием обязанностей и условий оплаты.
+hrms/hr/doctype/job_offer/job_offer.js	line:189	code_candidate	This offer is valid until {0}. Please review the letter and confirm your acceptance by then.			Предложение действует до {0}. Ознакомьтесь с письмом и подтвердите согласие до этой даты.
+hrms/hr/doctype/job_offer/job_offer.js	line:191	code_candidate	Please review the letter and confirm your acceptance at the earliest.			Ознакомьтесь с письмом и сообщите о своём решении, как только сможете.
+hrms/hr/doctype/job_offer/job_offer.js	line:193	code_candidate	We look forward to welcoming you on {0}.			Будем рады видеть вас {0}.
+hrms/hr/doctype/job_offer/job_offer.js	line:194	code_candidate	We look forward to welcoming you to the team.			Будем рады видеть вас в нашей команде.
+hrms/hr/doctype/job_offer/job_offer.js	line:322	code_candidate	CTC set to {0}, the closest this salary structure can produce.			Установлена полная стоимость работника {0}: это ближайшая сумма, которую позволяет получить эта структура оплаты.
+hrms/hr/doctype/job_offer/job_offer.json	fields/calculate_component_amount_from/label	visible_metadata	Calculate Component Amount From	Job Offer	Job Offer	База расчёта суммы компонента
+hrms/hr/doctype/job_offer/job_offer.json	fields/calculate_component_amount_from/option	visible_metadata	Base and Variable	Job Offer	Job Offer	Основная и переменная части
+hrms/hr/doctype/job_offer/job_offer.json	fields/compensation_tab/label	visible_metadata	Compensation	Job Offer	Job Offer	Оплата труда
+hrms/hr/doctype/job_offer/job_offer.json	fields/ctc/label	visible_metadata	Total Cost to Company (CTC)	Job Offer	Job Offer	Полная стоимость работника для организации (CTC)
+hrms/hr/doctype/job_offer/job_offer.json	fields/ctc_breakup/label	visible_metadata	CTC Break-up	Job Offer	Job Offer	Состав полной стоимости работника (CTC)
+hrms/hr/doctype/job_offer/job_offer.json	fields/employment_policy_tab/label	visible_metadata	Employment Policy	Job Offer	Job Offer	Условия работы
+hrms/hr/doctype/job_offer/job_offer.json	fields/leave_policy_tab/label	visible_metadata	Leave & Holidays	Job Offer	Job Offer	Отпуска и выходные
+hrms/hr/doctype/job_offer/job_offer.json	fields/notice_number_of_days/label	visible_metadata	Notice Period (Days)	Job Offer	Job Offer	Срок предупреждения, дней
+hrms/hr/doctype/job_offer/job_offer.json	fields/notice_period_during_probation/label	visible_metadata	Notice Period During Probation (Days)	Job Offer	Job Offer	Срок предупреждения в испытательный период, дней
+hrms/hr/doctype/job_offer/job_offer.json	fields/offer_letter_preview/description	visible_metadata	You can email this offer letter to the applicant once the job offer is submitted.	Job Offer	Job Offer	После проведения предложения можно отправить письмо кандидату по электронной почте.
+hrms/hr/doctype/job_offer/job_offer.json	fields/offer_valid_till/label	visible_metadata	Offer Valid Till	Job Offer	Job Offer	Предложение действительно до
+hrms/hr/doctype/job_offer/job_offer.json	fields/printing_tab/label	visible_metadata	Print & Email	Job Offer	Job Offer	Печать и отправка письма
+hrms/hr/doctype/job_offer/job_offer.json	fields/probation_period_days/label	visible_metadata	Probation Period (Days)	Job Offer	Job Offer	Испытательный срок, дней
+hrms/hr/doctype/job_offer/job_offer.json	fields/role_and_joining_tab/label	visible_metadata	Role & Joining	Job Offer	Job Offer	Должность и начало работы
+hrms/hr/doctype/job_offer/job_offer.json	fields/section_break_4/label	visible_metadata	Additional Terms	Job Offer	Job Offer	Дополнительные условия
+hrms/hr/doctype/job_offer/job_offer.json	fields/signature/label	visible_metadata	Sign to show on offer letter	Job Offer	Job Offer	Подпись для письма с предложением
+hrms/hr/doctype/job_offer/job_offer.json	fields/status/option	visible_metadata	Ready to Send	Job Offer	Job Offer	Готово к отправке
+hrms/hr/doctype/job_offer/job_offer.json	fields/total_public_holidays/description	visible_metadata	Holidays in the year other than weekly offs	Job Offer	Job Offer	Праздничные дни в году без учёта еженедельных выходных.
+hrms/hr/doctype/job_offer/job_offer.json	fields/total_public_holidays/label	visible_metadata	Public Holidays	Job Offer	Job Offer	Праздничные дни
+hrms/hr/doctype/job_offer/job_offer.json	fields/weekly_off_days/description	visible_metadata	Comma separated, for example: Saturday, Sunday	Job Offer	Job Offer	Через запятую, например: Saturday, Sunday.
+hrms/hr/doctype/job_offer/job_offer.py	line:87	code_candidate	Job Offer {0} already exists for {1}			Для «{1}» уже есть предложение о работе «{0}».
+hrms/hr/doctype/leave_type/leave_type.json	fields/applicable_after/description	visible_metadata	Minimum calendar days required since Date of Joining to apply for this leave	Leave Type	Leave Type	Сколько календарных дней должно пройти с даты начала работы, чтобы сотрудник мог подать заявление на этот отпуск.
+hrms/hr/doctype/leave_type/leave_type.json	fields/applicable_after/label	visible_metadata	Allow Leave Application After (Calendar Days)	Leave Type	Leave Type	Минимальный срок работы до заявления на отпуск, календарных дней
+hrms/hr/doctype/leave_type/leave_type.json	fields/is_optional_leave/label	visible_metadata	Leave for optional holiday	Leave Type	Leave Type	Отпуск на дополнительный праздничный день
+hrms/hr/number_card/appraisals_(this_year)/appraisals_(this_year).json	label	visible_metadata	Appraisals (This Year)			Оценки сотрудников за год
+hrms/hr/number_card/goals_in_progress/goals_in_progress.json	label	visible_metadata	Goals In Progress			Цели в работе
+hrms/hr/number_card/job_offers_(this_month)/job_offers_(this_month).json	label	visible_metadata	Job Offers (This Month)			Предложения о работе за месяц
+hrms/hr/number_card/ongoing_appraisal_cycles/ongoing_appraisal_cycles.json	label	visible_metadata	Ongoing Appraisal Cycles			Текущие периоды оценки
+hrms/hr_setup/onboarding_step/complete_expenses_onboarding/complete_expenses_onboarding.json	description	visible_metadata	Approve an expense claim and pay the employee back.			Согласуйте заявление на возмещение расходов и выплатите деньги сотруднику.
+hrms/hr_setup/onboarding_step/complete_expenses_onboarding/complete_expenses_onboarding.json	title	visible_metadata	Settle employee expenses			Возмещать расходы сотрудников
+hrms/hr_setup/onboarding_step/complete_leaves_onboarding/complete_leaves_onboarding.json	description	visible_metadata	Set your holidays and leave types, give leave and approve a request.			Настройте календарь и виды отпусков, начислите отпуск и согласуйте заявление.
+hrms/hr_setup/onboarding_step/complete_leaves_onboarding/complete_leaves_onboarding.json	title	visible_metadata	Manage time off			Учитывать отпуска
+hrms/hr_setup/onboarding_step/complete_performance_onboarding/complete_performance_onboarding.json	description	visible_metadata	Set up what employees are measured on and run an appraisal cycle.			Настройте критерии оценки сотрудников и начните период оценки.
+hrms/hr_setup/onboarding_step/complete_performance_onboarding/complete_performance_onboarding.json	title	visible_metadata	Review performance			Оценивать результаты работы
+hrms/hr_setup/onboarding_step/complete_recruitment_onboarding/complete_recruitment_onboarding.json	description	visible_metadata	Open a job, add an applicant and make them an offer.			Создайте вакансию, добавьте кандидата и сделайте ему предложение о работе.
+hrms/hr_setup/onboarding_step/complete_recruitment_onboarding/complete_recruitment_onboarding.json	title	visible_metadata	Hire your first employee			Оформить первого сотрудника
+hrms/hr_setup/onboarding_step/complete_shift_and_attendance_onboarding/complete_shift_and_attendance_onboarding.json	description	visible_metadata	Define a shift, put an employee on it and mark their attendance.			Настройте смену, назначьте на неё сотрудника и отметьте его посещаемость.
+hrms/hr_setup/onboarding_step/complete_shift_and_attendance_onboarding/complete_shift_and_attendance_onboarding.json	title	visible_metadata	Track attendance and shifts			Учитывать посещаемость и смены
+hrms/hr_setup/onboarding_step/complete_tenure_onboarding/complete_tenure_onboarding.json	description	visible_metadata	Track the joining tasks for a new hire and the exit tasks when someone leaves.			Отслеживайте задачи при приёме нового сотрудника и при увольнении.
+hrms/hr_setup/onboarding_step/complete_tenure_onboarding/complete_tenure_onboarding.json	title	visible_metadata	Welcome and see off employees			Адаптация и увольнение сотрудников
+hrms/leaves/module_onboarding/leaves_onboarding/leaves_onboarding.json	title	visible_metadata	Manage time off			Учитывать отпуска
+hrms/performance/module_onboarding/performance_onboarding/performance_onboarding.json	title	visible_metadata	Review performance			Оценивать результаты работы
+hrms/performance/workspace/performance/performance.json	number_cards/0/label	visible_metadata	Ongoing Appraisal Cycles			Текущие периоды оценки
+hrms/performance/workspace/performance/performance.json	number_cards/1/label	visible_metadata	Appraisals (This Year)			Оценки сотрудников за год
+hrms/performance/workspace/performance/performance.json	number_cards/2/label	visible_metadata	Goals In Progress			Цели в работе
+hrms/recruitment/module_onboarding/recruitment_onboarding/recruitment_onboarding.json	title	visible_metadata	Hire your first employee			Оформить первого сотрудника
+hrms/recruitment/workspace/recruitment/recruitment.json	charts/0/label	visible_metadata	Job Applicant Pipeline			Этапы подбора кандидатов
+hrms/recruitment/workspace/recruitment/recruitment.json	number_cards/2/label	visible_metadata	Job Offers (This Month)			Предложения о работе за месяц
+hrms/shift_and_attendance/module_onboarding/shift_and_attendance_onboarding/shift_and_attendance_onboarding.json	title	visible_metadata	Track attendance and shifts			Учитывать посещаемость и смены
+hrms/tenure/module_onboarding/tenure_onboarding/tenure_onboarding.json	title	visible_metadata	Welcome and see off employees			Адаптация и увольнение сотрудников

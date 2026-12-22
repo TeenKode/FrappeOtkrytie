@@ -71,12 +71,14 @@ class EducationLocaleTests(unittest.TestCase):
         scoped = {(ctx or None, text) for ctx, text in frappe_admin_keys()}
         business = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="organization-hr")}
         operations = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="school-operations")}
-        self.assertFalse((scoped | business | operations) & ADMIN_CONTEXT_KEYS)
+        common = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="common-native-work")}
+        self.assertFalse((scoped | business | operations | common) & ADMIN_CONTEXT_KEYS)
+        self.assertFalse(common & (represented | scoped | business | operations))
         self.assertFalse(operations & (represented | scoped | business))
         self.assertFalse(scoped & represented)
         self.assertEqual(business & represented, {(None, "Company")})
         self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
-                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations)
+                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common)
         for ctx, source in ADMIN_CONTEXT_KEYS:
             self.assertIsNotNone(self.catalog.get(source, context=ctx))
             if source == "Company":

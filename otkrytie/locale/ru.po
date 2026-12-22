@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev4\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev5\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -4481,3 +4481,1484 @@ msgstr "Дата начала календаря"
 #: frappe/public/js/frappe/ui/naming_series.js
 msgid "Document Naming"
 msgstr "Нумерация документов"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Sales Invoiced"
+msgstr "Сумма выставленных счетов покупателям"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Payments Received"
+msgstr "Сумма полученных платежей"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Purchases Billed"
+msgstr "Сумма счетов поставщиков"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Payments Made"
+msgstr "Сумма исходящих платежей"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Orders to Deliver"
+msgstr "Заказы к отгрузке"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Orders to Bill"
+msgstr "Заказы покупателей к выставлению счёта"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Purchases to Receive"
+msgstr "Заказы поставщикам к получению"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Purchases to Bill"
+msgstr "Заказы поставщикам, по которым ждём счёт"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Overdue Sales Invoices"
+msgstr "Просроченные счета покупателям"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "Open ToDos"
+msgstr "Открытые задачи"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "New Payment Entry"
+msgstr "Создать платёж"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "New Journal Entry"
+msgstr "Создать бухгалтерскую запись"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "New Customer"
+msgstr "Добавить покупателя"
+
+#. Otkrytie common native work
+#: erpnext/setup/workspace/home/home.json
+msgid "New Item"
+msgstr "Добавить позицию номенклатуры"
+
+#. Otkrytie common native work
+#: erpnext/buying/dashboard_chart/material_request_analysis/material_request_analysis.json
+msgid "Material Request Analysis"
+msgstr "Анализ заявок на материалы"
+
+#. Otkrytie common native work
+#: erpnext/buying/dashboard_chart/top_suppliers/top_suppliers.json
+msgid "Top Suppliers"
+msgstr "Ведущие поставщики"
+
+#. Otkrytie common native work
+#: erpnext/buying/number_card/average_order_values/average_order_values.json
+msgid "Average Order Values"
+msgstr "Средняя сумма заказа"
+
+#. Otkrytie common native work
+#: erpnext/buying/number_card/purchase_orders_count/purchase_orders_count.json
+msgid "Purchase Orders Count"
+msgstr "Количество заказов поставщикам"
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/purchase_order/purchase_order.json
+msgid "An order you place with a supplier."
+msgstr "Заказ на товары или услуги, который вы оформляете поставщику."
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/request_for_quotation/request_for_quotation.json
+msgid "Ask suppliers for prices on the items you need."
+msgstr "Запрос цен у поставщиков на нужные товары или услуги."
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/supplier/supplier.json
+msgid "A company or person you buy goods or services from."
+msgstr "Организация или человек, у которых вы покупаете товары или услуги."
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/supplier_quotation/supplier_quotation.json
+msgid "Prices a supplier offered you."
+msgstr "Цены, которые предложил поставщик."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset/asset.json
+msgid "Something your business owns and uses over time, like a machine or a laptop."
+msgstr "То, чем владеет и пользуется организация длительное время, например станок или ноутбук."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_capitalization/asset_capitalization.json
+msgid "Turns stock items or services into an asset, or one asset into another."
+msgstr "Создаёт актив из складских позиций или услуг либо преобразует один актив в другой."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_category/asset_category.json
+msgid "Groups assets that share accounts and depreciation rules."
+msgstr "Объединяет активы с одинаковыми счетами учёта и правилами амортизации."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_depreciation_schedule/asset_depreciation_schedule.json
+msgid "When an asset depreciates, and by how much."
+msgstr "Показывает сроки и суммы амортизации актива."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_maintenance/asset_maintenance.json
+msgid "The upkeep tasks an asset needs, and who does them."
+msgstr "Работы по обслуживанию актива и ответственные за них."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_maintenance_log/asset_maintenance_log.json
+msgid "A record of maintenance done on an asset."
+msgstr "Запись о выполненном обслуживании актива."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_maintenance_team/asset_maintenance_team.json
+msgid "The people responsible for maintaining assets."
+msgstr "Сотрудники, ответственные за обслуживание активов."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_movement/asset_movement.json
+msgid "Moves an asset to another location or person."
+msgstr "Перемещает актив в другое место или передаёт другому сотруднику."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_repair/asset_repair.json
+msgid "A repair made to an asset, and what it cost."
+msgstr "Ремонт актива и затраты на него."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_shift_allocation/asset_shift_allocation.json
+msgid "Changes how many shifts an asset works, which changes its depreciation."
+msgstr "Меняет число смен работы актива и, соответственно, его амортизацию."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_shift_factor/asset_shift_factor.json
+msgid "How much faster an asset depreciates on a given shift."
+msgstr "Во сколько раз быстрее начисляется амортизация актива при работе в данном режиме смен."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_value_adjustment/asset_value_adjustment.json
+msgid "Changes an asset's value outside its depreciation."
+msgstr "Меняет стоимость актива независимо от амортизации."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset/asset.py
+#, python-brace-format
+msgid "All quantities of Item {0} in {1} are already linked to Assets."
+msgstr "Всё количество позиции «{0}» в документе «{1}» уже связано с активами."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset/asset.py
+msgid "No Available Purchase Row"
+msgstr "Нет свободной строки закупки"
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset/asset.py
+#, python-brace-format
+msgid "Asset {0} cannot be split, as it is {1}"
+msgstr "Актив «{0}» нельзя разделить: его статус — «{1}»."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset/asset.py
+msgid "Split Quantity must be greater than zero"
+msgstr "Количество для разделения должно быть больше нуля."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgid "A piece of work with tasks, time and costs."
+msgstr "Работа, для которой ведут задачи, время и затраты."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Save the Project first to add and view its Tasks."
+msgstr "Сохраните проект, чтобы добавлять и просматривать его задачи."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "No Tasks in this Project yet."
+msgstr "В этом проекте пока нет задач."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+#, python-brace-format
+msgid "Cancel task {0}?"
+msgstr "Отменить задачу «{0}»?"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Expected start"
+msgstr "Плановое начало"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Expected end"
+msgstr "Плановое завершение"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Expected hours"
+msgstr "Плановое время, ч"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+#, python-brace-format
+msgid "{0} h logged"
+msgstr "Учтено часов: {0}"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Task updated"
+msgstr "Задача обновлена"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "No budgets for this project"
+msgstr "У этого проекта пока нет бюджетов"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Add budget"
+msgstr "Добавить бюджет"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Distribution frequency"
+msgstr "Периодичность распределения"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Set estimate"
+msgstr "Задать оценку"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Estimated cost"
+msgstr "Оценка затрат"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Enter an amount above zero."
+msgstr "Введите сумму больше нуля."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Distribute equally"
+msgstr "Распределить поровну"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "From fiscal year"
+msgstr "С финансового года"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "To fiscal year"
+msgstr "По финансовый год"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Amount per period"
+msgstr "Сумма за период"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "When spending goes over"
+msgstr "Если расходы превышают бюджет"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Booking the expense"
+msgstr "Проведение расходов"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+#, python-brace-format
+msgid "The periods add up to {0}, but the budget is {1}"
+msgstr "Сумма по периодам составляет {0}, а бюджет — {1}."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "Budget added"
+msgstr "Бюджет добавлен"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "The project runs past the last fiscal year set up"
+msgstr "Проект заканчивается после последнего настроенного финансового года."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.js
+msgid "One amount for all these years"
+msgstr "Одна сумма на все эти годы"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.py
+#, python-brace-format
+msgid "Project Template {0} is disabled"
+msgstr "Шаблон проекта «{0}» отключён."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.py
+#, python-brace-format
+msgid "Project {0} is only {1} complete. Complete or cancel its tasks first."
+msgstr "Проект «{0}» выполнен только на {1}. Сначала завершите или отмените его задачи."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.py
+msgid "Cannot set Project to Completed"
+msgstr "Нельзя завершить проект"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.py
+msgid "Save the Project before duplicating it"
+msgstr "Сохраните проект перед созданием копии."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.py
+#, python-brace-format
+msgid "Tasks cannot be sorted by {0} {1}"
+msgstr "Не удалось отсортировать задачи по «{0} {1}»."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgid "Layout and fields used by the new Kanban experience for this board."
+msgstr "Разметка и поля этой доски для нового режима канбана."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.py
+msgid "You need to be Workspace Manager to reset a workspace."
+msgstr "Для сброса настроек рабочего пространства нужна роль Workspace Manager."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.py
+msgid "Only standard (app-shipped) workspaces can be customized."
+msgstr "Так настраиваются только стандартные рабочие пространства, входящие в приложение."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "Standard Kanban Boards can only be deleted in developer mode"
+msgstr "Удалять стандартные доски канбана можно только в режиме разработчика."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "A standard Kanban Board cannot be renamed"
+msgstr "Нельзя переименовать стандартную доску канбана."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "Board name is required"
+msgstr "Укажите название доски."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "Invalid group field"
+msgstr "Недопустимое поле группировки"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "Column name is required"
+msgstr "Укажите название столбца."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "Standard Kanban Boards can only be changed in developer mode"
+msgstr "Изменять стандартные доски канбана можно только в режиме разработчика."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "Only a new Kanban Board can be made standard"
+msgstr "Сделать стандартной можно только новую доску канбана."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "Module is required for a standard Kanban Board"
+msgstr "Для стандартной доски канбана нужно указать модуль."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "A standard Kanban Board cannot be private"
+msgstr "Стандартная доска канбана не может быть личной."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.py
+msgid "A standard Kanban Board must use Kanban v2"
+msgstr "Стандартная доска должна использовать канбан v2."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgid "Add a short description to tell users what this form is for..."
+msgstr "Кратко объясните, для чего нужна эта форма…"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgid "Control how this form looks in search results and shared links."
+msgstr "Настройте, как форма будет представлена в результатах поиска и при отправке ссылки."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgid "Show respondents a list of their responses."
+msgstr "Показывать участникам список их ответов."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.js
+#, python-brace-format
+msgid "No fields are available from {0}."
+msgstr "В типе документа «{0}» нет доступных полей."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.js
+#, python-brace-format
+msgid "Get Fields from {0}"
+msgstr "Получить поля из «{0}»"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.js
+#, python-brace-format
+msgid "Not a field in {0}. Unselect to remove it."
+msgstr "В типе документа «{0}» такого поля нет. Снимите отметку, чтобы убрать поле."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.js
+#, python-brace-format
+msgid "Hidden in {0}. If you unselect it, Get Fields cannot add it back."
+msgstr "Поле скрыто в «{0}». Если снять отметку, команда «Получить поля» не сможет вернуть его."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.js
+#, python-brace-format
+msgid "A Web Form cannot show this {0} field. Unselect to remove it."
+msgstr "Веб-форма не может показать поле типа «{0}». Снимите отметку, чтобы убрать его."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.js
+msgid "Too Many Pages"
+msgstr "Слишком много страниц"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.js
+msgid "There can be only 10 pages in a Web Form"
+msgstr "В веб-форме может быть не больше 10 страниц."
+
+#. Otkrytie common native work
+#: frappe/public/js/frappe/data_import/data_exporter.js
+#: frappe/website/doctype/web_form/web_form.js
+#, python-brace-format
+msgid "Depends on: {0}"
+msgstr "Зависит от: {0}"
+
+#. Otkrytie common native work
+#: frappe/public/js/form_builder/components/Tabs.vue
+#: frappe/public/js/frappe/form/template_manager.js
+#: frappe/public/js/frappe/web_form/web_form.js
+#: frappe/website/doctype/web_form/web_form.py
+#, python-brace-format
+msgid "Page {0}"
+msgstr "Страница {0}"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.py
+msgid "You must login to use this form"
+msgstr "Войдите, чтобы воспользоваться этой формой."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.py
+#: frappe/website/doctype/web_form_request/web_form_request.py
+msgid "Invalid Web Form Request"
+msgstr "Недействительный запрос веб-формы"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.py
+#, python-brace-format
+msgid "{0}: Link field cannot reference DocType {1} without Guest read permission"
+msgstr "«{0}»: поле связи не может ссылаться на тип документа «{1}», если у роли Guest нет права чтения."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.py
+#, python-brace-format
+msgid "The web form skips these pages, because they have no visible fields: {0}"
+msgstr "Веб-форма пропускает страницы без видимых полей: {0}."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.py
+msgid "The rest of the form is saved."
+msgstr "Остальная часть формы сохранена."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.py
+msgid "Empty Page"
+msgstr "Пустая страница"
+
+#. Otkrytie common native work
+#: frappe/public/js/frappe/web_form/web_form.js
+msgid "Form pages"
+msgstr "Страницы формы"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+msgid "Email Offer Letter"
+msgstr "Отправить предложение о работе по почте"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+msgid "Resend Offer Letter"
+msgstr "Отправить предложение о работе повторно"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+#, python-brace-format
+msgid "Offer of Employment - {0}"
+msgstr "Предложение о работе: {0}"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+#, python-brace-format
+msgid "We are delighted to offer you the position of {0} at {1}. Please find attached your offer letter, which sets out the details of your role and compensation."
+msgstr "Предлагаем вам должность «{0}» в организации «{1}». Во вложении — предложение с описанием обязанностей и условий оплаты."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+#, python-brace-format
+msgid "This offer is valid until {0}. Please review the letter and confirm your acceptance by then."
+msgstr "Предложение действует до {0}. Ознакомьтесь с письмом и подтвердите согласие до этой даты."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+msgid "Please review the letter and confirm your acceptance at the earliest."
+msgstr "Ознакомьтесь с письмом и сообщите о своём решении, как только сможете."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+#, python-brace-format
+msgid "We look forward to welcoming you on {0}."
+msgstr "Будем рады видеть вас {0}."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+msgid "We look forward to welcoming you to the team."
+msgstr "Будем рады видеть вас в нашей команде."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.py
+#, python-brace-format
+msgid "Job Offer {0} already exists for {1}"
+msgstr "Для «{1}» уже есть предложение о работе «{0}»."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.js
+#, python-brace-format
+msgid "CTC set to {0}, the closest this salary structure can produce."
+msgstr "Установлена полная стоимость работника {0}: это ближайшая сумма, которую позволяет получить эта структура оплаты."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.js
+msgid "Email Appointment Letter"
+msgstr "Отправить письмо о назначении по почте"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.js
+#, python-brace-format
+msgid "Letter of Appointment - {0}"
+msgstr "Письмо о назначении: {0}"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.js
+#, python-brace-format
+msgid "Please find attached your letter of appointment with {0}, which sets out the terms and conditions of your employment."
+msgstr "Во вложении — письмо о назначении в организацию «{0}» с условиями работы."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.js
+msgid "Please sign and return a copy of the letter as a token of your acceptance."
+msgstr "В знак согласия подпишите и верните копию письма."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.py
+#, python-brace-format
+msgid "Employees will miss holiday reminders from {0} until {1}. <br> Do you want to proceed with this change?"
+msgstr "Сотрудники не получат напоминания о выходных и праздниках с {0} по {1}. <br> Продолжить?"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.py
+msgid "Confirm change in Frequency"
+msgstr "Подтвердите изменение периодичности"
+
+#. Otkrytie common native work
+#: hrms/hr/dashboard_chart/job_applicant_pipeline/job_applicant_pipeline.json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
+msgid "Job Applicant Pipeline"
+msgstr "Этапы подбора кандидатов"
+
+#. Otkrytie common native work
+#: hrms/hr/number_card/ongoing_appraisal_cycles/ongoing_appraisal_cycles.json
+#: hrms/performance/workspace/performance/performance.json
+msgid "Ongoing Appraisal Cycles"
+msgstr "Текущие периоды оценки"
+
+#. Otkrytie common native work
+#: hrms/hr/number_card/appraisals_(this_year)/appraisals_(this_year).json
+#: hrms/performance/workspace/performance/performance.json
+msgid "Appraisals (This Year)"
+msgstr "Оценки сотрудников за год"
+
+#. Otkrytie common native work
+#: hrms/hr/number_card/goals_in_progress/goals_in_progress.json
+#: hrms/performance/workspace/performance/performance.json
+msgid "Goals In Progress"
+msgstr "Цели в работе"
+
+#. Otkrytie common native work
+#: hrms/hr/number_card/job_offers_(this_month)/job_offers_(this_month).json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
+msgid "Job Offers (This Month)"
+msgstr "Предложения о работе за месяц"
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_leaves_onboarding/complete_leaves_onboarding.json
+#: hrms/leaves/module_onboarding/leaves_onboarding/leaves_onboarding.json
+msgid "Manage time off"
+msgstr "Учитывать отпуска"
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_shift_and_attendance_onboarding/complete_shift_and_attendance_onboarding.json
+#: hrms/shift_and_attendance/module_onboarding/shift_and_attendance_onboarding/shift_and_attendance_onboarding.json
+msgid "Track attendance and shifts"
+msgstr "Учитывать посещаемость и смены"
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_recruitment_onboarding/complete_recruitment_onboarding.json
+#: hrms/recruitment/module_onboarding/recruitment_onboarding/recruitment_onboarding.json
+msgid "Hire your first employee"
+msgstr "Оформить первого сотрудника"
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_tenure_onboarding/complete_tenure_onboarding.json
+#: hrms/tenure/module_onboarding/tenure_onboarding/tenure_onboarding.json
+msgid "Welcome and see off employees"
+msgstr "Адаптация и увольнение сотрудников"
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_performance_onboarding/complete_performance_onboarding.json
+#: hrms/performance/module_onboarding/performance_onboarding/performance_onboarding.json
+msgid "Review performance"
+msgstr "Оценивать результаты работы"
+
+#. Otkrytie common native work
+#: hrms/expenses/module_onboarding/expenses_onboarding/expenses_onboarding.json
+#: hrms/hr_setup/onboarding_step/complete_expenses_onboarding/complete_expenses_onboarding.json
+msgid "Settle employee expenses"
+msgstr "Возмещать расходы сотрудников"
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_expenses_onboarding/complete_expenses_onboarding.json
+msgid "Approve an expense claim and pay the employee back."
+msgstr "Согласуйте заявление на возмещение расходов и выплатите деньги сотруднику."
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_leaves_onboarding/complete_leaves_onboarding.json
+msgid "Set your holidays and leave types, give leave and approve a request."
+msgstr "Настройте календарь и виды отпусков, начислите отпуск и согласуйте заявление."
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_shift_and_attendance_onboarding/complete_shift_and_attendance_onboarding.json
+msgid "Define a shift, put an employee on it and mark their attendance."
+msgstr "Настройте смену, назначьте на неё сотрудника и отметьте его посещаемость."
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_recruitment_onboarding/complete_recruitment_onboarding.json
+msgid "Open a job, add an applicant and make them an offer."
+msgstr "Создайте вакансию, добавьте кандидата и сделайте ему предложение о работе."
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_tenure_onboarding/complete_tenure_onboarding.json
+msgid "Track the joining tasks for a new hire and the exit tasks when someone leaves."
+msgstr "Отслеживайте задачи при приёме нового сотрудника и при увольнении."
+
+#. Otkrytie common native work
+#: hrms/hr_setup/onboarding_step/complete_performance_onboarding/complete_performance_onboarding.json
+msgid "Set up what employees are measured on and run an appraisal cycle."
+msgstr "Настройте критерии оценки сотрудников и начните период оценки."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Roles granted access on top of the app-shipped roles."
+msgstr "Роли, которым разрешён доступ в дополнение к ролям, предусмотренным приложением."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Added Roles"
+msgstr "Добавленные роли"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Appearance"
+msgstr "Оформление"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "The site's editor.js block layout for this workspace, shown verbatim. Once set, the app's later changes to this workspace's layout stop reaching the site; roles, icon and visibility keep updating. Managed by the workspace editor."
+msgstr "Блочная разметка editor.js для этого сайта, отображаемая без изменений. После её настройки новые версии разметки из приложения не применяются к сайту. Роли, значок и видимость по-прежнему обновляются. Разметка управляется в редакторе рабочего пространства."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Leave blank to inherit the app-shipped icon."
+msgstr "Оставьте пустым, чтобы использовать значок из приложения."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Leave blank to inherit the app-shipped color."
+msgstr "Оставьте пустым, чтобы использовать цвет из приложения."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Override Sidebar Position"
+msgstr "Задать своё положение в боковом меню"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "App-shipped roles whose access is revoked on this site."
+msgstr "Роли из приложения, которым отключён доступ на этом сайте."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Removed Roles"
+msgstr "Исключённые роли"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Sidebar Position"
+msgstr "Положение в боковом меню"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Override whether the standard workspace is shown. \"Inherit\" keeps the app-shipped value."
+msgstr "Управляет видимостью стандартного рабочего пространства. «Как в приложении» сохраняет значение из приложения."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Inherit"
+msgstr "Как в приложении"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Visible"
+msgstr "Видно"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Item definitions (shortcuts / charts / cards ...) backing blocks the site added, so they can be rendered. Managed by the workspace editor."
+msgstr "Настройки ярлыков, диаграмм, карточек и других элементов, нужные для вывода блоков, добавленных на сайте. Управляются в редакторе рабочего пространства."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/custom_workspace/custom_workspace.json
+msgctxt "Custom Workspace"
+msgid "Added Widgets"
+msgstr "Добавленные виджеты"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/workspace/workspace.json
+msgctxt "Workspace"
+msgid "The module this workspace belongs to. Decides which module's dock entry and sidebar it appears under."
+msgstr "Модуль рабочего пространства. Определяет, в каком разделе панели навигации и бокового меню оно появится."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Fields shown on each card, in order. Set an Icon to show it on the card (label on hover); leave Icon empty to show the Label text. Leave the table empty to auto-pick."
+msgstr "Поля карточки по порядку. Если выбран значок, подпись видна при наведении. Без значка выводится текст подписи. Оставьте таблицу пустой для автоматического подбора."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Card Fields"
+msgstr "Поля карточки"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Which timestamp to show in the card footer."
+msgstr "Какую дату и время показывать внизу карточки."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Footer Date"
+msgstr "Дата внизу карточки"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Fields the board can group cards by (swimlanes). New boards are pre-filled with the doctype's Select fields (except the column field). Add Link fields to offer more groupings; leave empty to hide the Group button."
+msgstr "Поля, по которым можно разделить карточки на дорожки. Для новой доски подставляются поля выбора, кроме поля столбца. Добавьте поля связи, чтобы расширить список группировок, или оставьте пустым, чтобы скрыть кнопку группировки."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Swimlanes"
+msgstr "Дорожки"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Attach Image field shown as a thumbnail before the card title."
+msgstr "Поле с изображением, которое показывается миниатюрой перед заголовком карточки."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Fields shown in the card hover preview, in order. Icon and Label behave the same as Card Fields. Leave empty to use the doctype's preview fields, then card fields."
+msgstr "Поля предварительного просмотра карточки при наведении, по порядку. Значки и подписи работают как для полей карточки. Если список пуст, используются поля просмотра типа документа, а если их нет — поля карточки."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Preview Fields"
+msgstr "Поля предварительного просмотра"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "New Kanban"
+msgstr "Новый канбан"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Card and Preview Fields"
+msgstr "Поля карточки и предварительного просмотра"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Show the assignee stack and Assign control on cards and in the hover preview."
+msgstr "Показывать ответственных и кнопку назначения на карточках и в предварительном просмотре."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Show Assigned To"
+msgstr "Показывать ответственных"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Show document tags on cards (left of footer date), using the standard colored tag style."
+msgstr "Показывать на карточках стандартные цветные метки документа слева от даты."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Show Tags on Cards"
+msgstr "Показывать метки на карточках"
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Field shown as the card title: ID or a text field."
+msgstr "Поле заголовка карточки: ID или текстовое поле."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Open this board in the new Kanban experience. When off, the classic Kanban is used. Same List / Kanban route either way."
+msgstr "Открывать доску в новом канбане. Если выключено, используется классический режим. Адрес списка и канбана не меняется."
+
+#. Otkrytie common native work
+#: frappe/desk/doctype/kanban_board/kanban_board.json
+msgctxt "Kanban Board"
+msgid "Use Kanban v2 (New Experience)"
+msgstr "Использовать новый канбан v2"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "For help see <a href=\"https://docs.frappe.io/framework/user/en/web-form/customization#custom-css\" target=\"_blank\" rel=\"noopener noreferrer\">Web Form Custom CSS</a>"
+msgstr "См. справку: <a href=\"https://docs.frappe.io/framework/user/en/web-form/customization#custom-css\" target=\"_blank\" rel=\"noopener noreferrer\">Стили CSS для веб-формы</a>"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Embedding"
+msgstr "Встраивание"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Submission"
+msgstr "Отправка"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "If enabled, Frappe exports the form to the module folder."
+msgstr "Если включено, Frappe экспортирует форму в папку модуля."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "If enabled, the web form can only be used with a Key from a corresponding <b>Web Form Request</b>."
+msgstr "Если включено, для доступа к веб-форме нужен ключ из соответствующего <b>запроса веб-формы</b>."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Key required"
+msgstr "Требуется ключ"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "List title"
+msgstr "Заголовок списка"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Shows respondent permissions and list settings."
+msgstr "Показывает настройки прав участников и списка."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Defaults to the first 140 characters of the introduction."
+msgstr "По умолчанию используются первые 140 символов введения."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Defaults to the form title."
+msgstr "По умолчанию используется заголовок формы."
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Page Display"
+msgstr "Внешний вид страницы"
+
+#. Otkrytie common native work
+#: frappe/website/doctype/web_form/web_form.json
+msgctxt "Web Form"
+msgid "Respondent Permissions"
+msgstr "Права участников"
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset/asset.json
+msgctxt "Asset"
+msgid "Net change from Asset Value Adjustments"
+msgstr "Итоговое изменение стоимости по документам корректировки"
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset/asset.json
+msgctxt "Asset"
+msgid "Value Adjustment Amount"
+msgstr "Сумма корректировки стоимости"
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_finance_book/asset_finance_book.json
+msgctxt "Asset Finance Book"
+msgid "Net change from Asset Value Adjustments"
+msgstr "Итоговое изменение стоимости по документам корректировки"
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_finance_book/asset_finance_book.json
+msgctxt "Asset Finance Book"
+msgid "Value Adjustment Amount"
+msgstr "Сумма корректировки стоимости"
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_shift_allocation/asset_shift_allocation.json
+msgctxt "Asset Shift Allocation"
+msgid "The depreciation schedule this allocation replaced, restored when the allocation is cancelled"
+msgstr "График амортизации, заменённый этим назначением. Восстанавливается при его отмене."
+
+#. Otkrytie common native work
+#: erpnext/assets/doctype/asset_shift_allocation/asset_shift_allocation.json
+msgctxt "Asset Shift Allocation"
+msgid "Previous Depreciation Schedule"
+msgstr "Предыдущий график амортизации"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Actual End date (via Timesheet)"
+msgstr "Фактическое завершение по табелю"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Actual Start date (via Timesheet)"
+msgstr "Фактическое начало по табелю"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Actual Time in hours (via Timesheet)"
+msgstr "Фактическое время по табелю, ч"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Emails the users in Portal users on the schedule below, asking for a status update. Needs email accounts set up for sending and receiving."
+msgstr "По расписанию ниже запрашивает статус по почте у пользователей портала. Нужны настроенные почтовые учётные записи для отправки и получения."
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Email users for progress updates"
+msgstr "Запрашивать ход работ по почте"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Costing Dashboard"
+msgstr "Сводка затрат"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Daily time to send"
+msgstr "Ежедневное время отправки"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Expected End date"
+msgstr "Плановая дата завершения"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Expected Start date"
+msgstr "Плановая дата начала"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "First email"
+msgstr "Первое письмо"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Frequency to collect progress"
+msgstr "Периодичность запросов о ходе работ"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "From time"
+msgstr "Время начала"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Progress updates"
+msgstr "Сведения о ходе работ"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Overview Dashboard"
+msgstr "Обзор проекта"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Second email"
+msgstr "Второе письмо"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "To time"
+msgstr "Время окончания"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Total Billable amount (via Timesheet)"
+msgstr "Общая сумма к выставлению по табелю"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Total Billed amount (via Sales Invoice)"
+msgstr "Всего выставлено покупателям по счетам"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Total Consumed Material Cost"
+msgstr "Общая стоимость израсходованных материалов"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Total Sales amount (via Sales Order)"
+msgstr "Общая сумма заказов покупателей"
+
+#. Otkrytie common native work
+#: erpnext/projects/doctype/project/project.json
+msgctxt "Project"
+msgid "Weekly time to send"
+msgstr "Еженедельное время отправки"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgctxt "HR Settings"
+msgid "Allow expense claims to be raised in a currency other than the company currency"
+msgstr "Разрешать заявления на возмещение расходов в валюте, отличной от валюты организации."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgctxt "HR Settings"
+msgid "Enable Multi-Currency Expense Claims"
+msgstr "Разрешить возмещение расходов в разных валютах"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgctxt "HR Settings"
+msgid "Expenses Settings"
+msgstr "Настройки расходов"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgctxt "HR Settings"
+msgid "Leave Settings"
+msgstr "Настройки отпусков"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgctxt "HR Settings"
+msgid "Shift and Attendance"
+msgstr "Смены и посещаемость"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgctxt "HR Settings"
+msgid "When unchecked, only users who can read all employees, such as HR, see the chart"
+msgstr "Если выключено, схему видят только пользователи с правом читать карточки всех сотрудников, например кадровики."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgctxt "HR Settings"
+msgid "Show Organizational Chart to All Employees"
+msgstr "Показывать организационную структуру всем сотрудникам"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Calculate Component Amount From"
+msgstr "База расчёта суммы компонента"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Base and Variable"
+msgstr "Основная и переменная части"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Compensation"
+msgstr "Оплата труда"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Total Cost to Company (CTC)"
+msgstr "Полная стоимость работника для организации (CTC)"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "CTC Break-up"
+msgstr "Состав полной стоимости работника (CTC)"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Employment Policy"
+msgstr "Условия работы"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Leave & Holidays"
+msgstr "Отпуска и выходные"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Notice Period (Days)"
+msgstr "Срок предупреждения, дней"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Notice Period During Probation (Days)"
+msgstr "Срок предупреждения в испытательный период, дней"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "You can email this offer letter to the applicant once the job offer is submitted."
+msgstr "После проведения предложения можно отправить письмо кандидату по электронной почте."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Offer Valid Till"
+msgstr "Предложение действительно до"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Print & Email"
+msgstr "Печать и отправка письма"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Probation Period (Days)"
+msgstr "Испытательный срок, дней"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Role & Joining"
+msgstr "Должность и начало работы"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Additional Terms"
+msgstr "Дополнительные условия"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Sign to show on offer letter"
+msgstr "Подпись для письма с предложением"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Ready to Send"
+msgstr "Готово к отправке"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Holidays in the year other than weekly offs"
+msgstr "Праздничные дни в году без учёта еженедельных выходных."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Public Holidays"
+msgstr "Праздничные дни"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgctxt "Job Offer"
+msgid "Comma separated, for example: Saturday, Sunday"
+msgstr "Через запятую, например: Saturday, Sunday."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Picking a template replaces the letter body with the template's text."
+msgstr "При выборе шаблона текст письма заменяется текстом из шаблона."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Role, pay, leave, probation and notice print from this offer."
+msgstr "Из этого предложения в печатную форму подставляются должность, оплата, отпуск, испытание и срок предупреждения."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Use placeholders like {{ ctc }} or {{ appointment_date }}. The Print & Email preview shows the real values."
+msgstr "Используйте поля подстановки, например {{ ctc }} и {{ appointment_date }}. Фактические значения видны в предварительном просмотре на вкладке «Печать и отправка письма»."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Letter Body"
+msgstr "Текст письма"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Letter Date"
+msgstr "Дата письма"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Print & Email"
+msgstr "Печать и отправка письма"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Sign to show on appointment letter"
+msgstr "Подпись для письма о назначении"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/appointment_letter/appointment_letter.json
+msgctxt "Appointment Letter"
+msgid "Terms of Appointment"
+msgstr "Условия назначения"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgctxt "Leave Type"
+msgid "Minimum calendar days required since Date of Joining to apply for this leave"
+msgstr "Сколько календарных дней должно пройти с даты начала работы, чтобы сотрудник мог подать заявление на этот отпуск."
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgctxt "Leave Type"
+msgid "Allow Leave Application After (Calendar Days)"
+msgstr "Минимальный срок работы до заявления на отпуск, календарных дней"
+
+#. Otkrytie common native work
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgctxt "Leave Type"
+msgid "Leave for optional holiday"
+msgstr "Отпуск на дополнительный праздничный день"
+
+#. Otkrytie common native work
+#: erpnext/accounts/doctype/pos_invoice_item/pos_invoice_item.json
+msgctxt "POS Invoice Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/accounts/doctype/pos_invoice_item/pos_invoice_item.json
+msgctxt "POS Invoice Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/accounts/doctype/purchase_invoice_item/purchase_invoice_item.json
+msgctxt "Purchase Invoice Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/accounts/doctype/purchase_invoice_item/purchase_invoice_item.json
+msgctxt "Purchase Invoice Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/accounts/doctype/sales_invoice_item/sales_invoice_item.json
+msgctxt "Sales Invoice Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/accounts/doctype/sales_invoice_item/sales_invoice_item.json
+msgctxt "Sales Invoice Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/purchase_order_item/purchase_order_item.json
+msgctxt "Purchase Order Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/purchase_order_item/purchase_order_item.json
+msgctxt "Purchase Order Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/supplier_quotation_item/supplier_quotation_item.json
+msgctxt "Supplier Quotation Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/buying/doctype/supplier_quotation_item/supplier_quotation_item.json
+msgctxt "Supplier Quotation Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/selling/doctype/quotation_item/quotation_item.json
+msgctxt "Quotation Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/selling/doctype/quotation_item/quotation_item.json
+msgctxt "Quotation Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/selling/doctype/sales_order_item/sales_order_item.json
+msgctxt "Sales Order Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/selling/doctype/sales_order_item/sales_order_item.json
+msgctxt "Sales Order Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/stock/doctype/delivery_note_item/delivery_note_item.json
+msgctxt "Delivery Note Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/stock/doctype/delivery_note_item/delivery_note_item.json
+msgctxt "Delivery Note Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie common native work
+#: erpnext/stock/doctype/purchase_receipt_item/purchase_receipt_item.json
+msgctxt "Purchase Receipt Item"
+msgid "Additional Discount per Stock Unit"
+msgstr "Дополнительная скидка на складскую единицу"
+
+#. Otkrytie common native work
+#: erpnext/stock/doctype/purchase_receipt_item/purchase_receipt_item.json
+msgctxt "Purchase Receipt Item"
+msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
+msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."

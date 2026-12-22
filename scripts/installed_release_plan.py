@@ -20,9 +20,15 @@ PREVIOUS = {
         "3a3221caf5ec2ee700d2ec531ac51c7524c98402",
         "b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728",
     ),
+    "0.1.0.dev5": (
+        "0.1.0.dev4",
+        "2109a99826ea5eb22dd787e3509dc8c4b2a733b5",
+        "573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a",
+    ),
 }
 SOURCE_ARCHIVES = {
     "0.1.0.dev3": "41f7d65222083095d5d7e02cd7e6b4c44bdc0a3a6915db084ff1cc038e3d8fee",
+    "0.1.0.dev4": "814c7505bf3006dae3a6c838504f7a20b09c14b2475b60e76329044a0ccaa1fe",
 }
 
 
