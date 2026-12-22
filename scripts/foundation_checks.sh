@@ -17,25 +17,42 @@ timed() {
   if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then printf '%s\n\n' "$msg" >>"$GITHUB_STEP_SUMMARY"; fi
   return "$status"
 }
-inventory() { timed inventory bash "$root/scripts/inventory.sh" otkrytie:smoke "$RUNNER_TEMP/runtime-inventory"; }
+inventory() {
+  timed inventory bash "$root/scripts/inventory.sh" otkrytie:smoke "$RUNNER_TEMP/runtime-inventory" || return "$?"
+  # Keep valid inventory available for diagnosing a separate clean-site/baseline
+  # failure. Do not archive partial input if the inventory itself did not pass.
+  if [[ -n ${GITHUB_OUTPUT:-} ]]; then printf 'inventory_ok=true\n' >>"$GITHUB_OUTPUT"; fi
+}
 clean() { timed clean-site bash "$root/scripts/smoke.sh" "$upstream" otkrytie:smoke; }
 baseline() { timed baseline bash "$root/scripts/build_image.sh" "$upstream" otkrytie:baseline --baseline; }
 
+# Give each lane its own process group. Forward cancellation to all its children
+# (bench, browser, docker compose) and wait for the scripts' EXIT cleanup traps.
+set -m
+pids=()
+stop_lanes() {
+  local status=$1 pid
+  trap '' INT TERM
+  for pid in "${pids[@]}"; do kill -TERM -- "-$pid" 2>/dev/null || :; done
+  for pid in "${pids[@]}"; do wait "$pid" 2>/dev/null || :; done
+  exit "$status"
+}
+trap 'stop_lanes 130' INT
+trap 'stop_lanes 143' TERM
 if [[ $mode == true ]]; then
-  inventory
-  clean
-  baseline
+  (set +m; inventory && clean && baseline) & pids+=("$!")
 else
-  # Wait for inventory before starting the second export: it avoids stacking the
-  # two largest temporary disk users. The separate synthetic site may keep running.
-  clean & clean_pid=$!
-  lane_status=0
-  (inventory && baseline) || lane_status=$?
-  clean_status=0
-  wait "$clean_pid" || clean_status=$?
-  if (( clean_status || lane_status )); then
-    printf 'Mandatory gates failed: clean-site=%d, inventory/baseline=%d\n' "$clean_status" "$lane_status" >&2
-    exit 1
-  fi
+  # Do not run the two largest temporary disk users (Syft and baseline export)
+  # together. The independent clean site may continue while the baseline builds.
+  (set +m; clean) & pids+=("$!")
+  (set +m; inventory && baseline) & pids+=("$!")
 fi
-printf 'Combined gates (%s): %ss elapsed\n' "$([[ $mode == true ]] && echo sequential || echo parallel)" "$SECONDS"
+status=0
+for i in "${!pids[@]}"; do
+  wait "${pids[i]}" || status=$?
+  unset 'pids[i]'
+done
+result="Combined gates ($([[ $mode == true ]] && echo sequential || echo parallel)): ${SECONDS}s elapsed, exit=$status"
+printf '%s\n' "$result"
+if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then printf '%s\n\n' "$result" >>"$GITHUB_STEP_SUMMARY"; fi
+exit "$status"

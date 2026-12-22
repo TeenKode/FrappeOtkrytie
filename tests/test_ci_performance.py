@@ -2,6 +2,8 @@ import copy
 import os
 from pathlib import Path
 import shutil
+import signal
+import time
 import subprocess
 import tempfile
 import unittest
@@ -64,14 +66,45 @@ class MandatoryGateTests(unittest.TestCase):
                     with self.subTest(mode=mode, fail=fail):
                         visited = Path(d) / "visited"
                         visited.unlink(missing_ok=True)
+                        output = Path(d) / "output"
+                        output.unlink(missing_ok=True)
                         env = dict(os.environ, RUNNER_TEMP=d, SERIAL_REFERENCE=mode, FAIL=fail,
-                                   GITHUB_STEP_SUMMARY="")
+                                   GITHUB_STEP_SUMMARY="", GITHUB_OUTPUT=str(output))
                         r = subprocess.run(["bash", launcher, ".upstream"], env=env, capture_output=True)
                         self.assertEqual(r.returncode == 0, not fail, r.stderr)
                         called = visited.read_text().splitlines()
+                        self.assertEqual(output.exists(), "inventory" in called and fail != "inventory")
+                        if output.exists():
+                            self.assertEqual(output.read_text().strip(), "inventory_ok=true")
                         if not fail:
                             self.assertCountEqual(called, ["inventory", "smoke", "build_image"])
                             if mode == "true":
                                 self.assertEqual(called, ["inventory", "smoke", "build_image"])
                         if fail == "inventory":
                             self.assertNotIn("build_image", called)
+
+    def test_term_reaches_both_lanes_and_waits_for_cleanup(self):
+        with tempfile.TemporaryDirectory() as d:
+            scripts = Path(d) / "scripts"
+            scripts.mkdir()
+            launcher = scripts / "foundation_checks.sh"
+            shutil.copy(ROOT / "scripts/foundation_checks.sh", launcher)
+            for name in ("inventory", "smoke"):
+                (scripts / f"{name}.sh").write_text(
+                    f"trap 'echo {name} >> \"$RUNNER_TEMP/cleaned\"' EXIT\n"
+                    f"echo {name} >> \"$RUNNER_TEMP/started\"\nsleep 30\n")
+            env = dict(os.environ, RUNNER_TEMP=d, SERIAL_REFERENCE="false", GITHUB_STEP_SUMMARY="")
+            with subprocess.Popen(["bash", launcher, ".upstream"], env=env,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as p:
+                try:
+                    deadline = time.monotonic() + 8
+                    started = Path(d) / "started"
+                    while not started.is_file() or len(started.read_text().splitlines()) != 2:
+                        self.assertLess(time.monotonic(), deadline, "both lanes must start")
+                        time.sleep(0.025)
+                    p.send_signal(signal.SIGTERM)
+                    self.assertEqual(p.wait(timeout=8), 143)
+                    self.assertCountEqual((Path(d) / "cleaned").read_text().splitlines(), ["inventory", "smoke"])
+                finally:
+                    if p.poll() is None:
+                        p.terminate()
