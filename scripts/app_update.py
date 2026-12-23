@@ -185,6 +185,9 @@ class Stack:
                        'import json,sys;from pathlib import Path;p=Path("sites");c=json.loads((p/"common_site_config.json").read_text());c.update(json.loads((p/sys.argv[1]/"site_config.json").read_text()));print(int(c.get("maintenance_mode",0)))',
                        self.site)
         require(conf == "0", "Existing maintenance window detected: refusing to change its state")
+        inventory = self.dc("exec", "-T", "backend", "cat", "sites/apps.txt").splitlines()
+        require(inventory.count("otkrytie") == 1,
+                "Missing or duplicate otkrytie in sites/apps.txt: check your overlay configurator (not install-app)")
         versions = json.loads(self.bench("execute", "otkrytie.checks.verify_site"))["versions"]
         require(set(json.loads(self.bench("list-apps", "--format", "json"))[self.site]) == set(versions),
                 "Unexpected installed apps; refusing to operate")
@@ -192,7 +195,12 @@ class Stack:
         base = labels.get(PREFIX + "base-image-id", "")
         require(re.fullmatch(ID, base), "Missing original four-app image label")
         original = "otkrytie-four-apps-original:sha-" + base[7:]
-        require(image(original)["Id"] == base, "Original immutable four-app base is unavailable")
+        if self.c.get("backup_mode") == "local":
+            # A classic Engine may remove an alias while retaining the image.
+            # Never overwrite/reconstruct tags implicitly during a read-only plan.
+            require(image(base)["Id"] == base, "Original immutable four-app base is unavailable")
+            require(tag_ids(original), f"Missing local base tag; restore only if still absent: docker image tag {base} {original}")
+        require(image(original)["Id"] == base, "Original immutable four-app base is unavailable/tag moved")
         return rows, appimg, old, labels, base, original, versions, vols[0]["Name"]
 
     def retag_override(self, oldref, tag):
@@ -245,12 +253,91 @@ def verify_candidate(new, base, release, wheel_hash):
             "Candidate did not preserve the entire original filesystem layer chain")
 
 
+def tag_ids(name):
+    return docker("image", "ls", "-q", "--no-trunc", "--filter", "reference=" + name).split()
+
+
 def retain(image_id, name):
-    found = docker("image", "ls", "-q", "--no-trunc", "--filter", "reference=" + name).split()
+    found = tag_ids(name)
     require(not found or found == [image_id], "Reserved image tag has moved: " + name)
     if not found:
         docker("image", "tag", image_id, name)
     require(image(name)["Id"] == image_id, "Could not retain image")
+
+
+PIN_MODE = "docker-pins-v1"
+PIN_LABEL = PREFIX + "local-recovery-image"
+
+
+def pin_name(iid):
+    require(isinstance(iid, str) and re.fullmatch(ID, iid), "Invalid recovery image ID")
+    return "otkrytie-recovery-" + iid[7:]
+
+
+def local_pins(record, create=False):
+    """Stopped, unnetworked references: prevent image prune -a, not container/system prune."""
+    require(record.get("image_storage") == PIN_MODE and record.get("backup_mode") == "local",
+            "Not a local image-pin recovery copy")
+    base, old = record["original_id"], record["retained_id"]
+    images = dict.fromkeys((base, old, record["db_image"], record["redis_image"], record["redis_cache_image"]))
+    names = {iid: pin_name(iid) for iid in images}
+    require(record["original"] == "otkrytie-four-apps-original:sha-" + base[7:]
+            and record["retained"] == "otkrytie-rollback:sha-" + old[7:], "Unexpected recovery tags")
+    refs = {iid:iid for iid in images}
+    # Engine/containerd prune protects the *named reference* used by a
+    # container. A container created by ID alone can preserve a different
+    # alias for the same digest while dropping our recovery alias.
+    refs.update({base:record["original"], old:record["retained"]})
+    for tag, iid in ((record["original"], base), (record["retained"], old)):
+        found = tag_ids(tag)
+        if not found:
+            require(not create, f"Missing recovery tag; restore only if still absent: docker image tag {iid} {tag}")
+            # Exact image ID and pin below remain mandatory. Some classic
+            # engines remove aliases without deleting the pinned image.
+            print(f"Recovery alias absent: {tag}; checking immutable {iid} instead.", flush=True)
+        else:
+            require(found == [iid] and image(tag)["Id"] == iid, "Recovery image tag moved: " + tag)
+    for iid, name in names.items():
+        meta = image(iid)
+        require(meta["Id"] == iid, "Wrong recovery image ID")
+        images[iid] = meta
+        # A deterministic name can already exist. Inspect; never adopt a foreign
+        # container or delete/recreate an object on an ambiguous lookup failure.
+        ids = docker("container", "ls", "-aq", "--no-trunc", "--filter", "name=^/" + name + "$").split()
+        if create and not ids:
+            # Override any inherited VOLUME so Docker does not make anonymous
+            # volumes or copy image directories. Never start these containers.
+            volumes = sorted((meta["Config"].get("Volumes") or {}).keys())
+            require(all(re.fullmatch(r"/[a-zA-Z0-9_./-]+", v) for v in volumes), "Unsupported recovery image volume")
+            ids = [docker("container", "create", "--pull", "never", "--name", name, "--label", PIN_LABEL + "=" + iid,
+                          "--network", "none", "--restart", "no", "--read-only", "--entrypoint", "/bin/true",
+                          *(x for v in volumes for x in ("--tmpfs", v)), refs[iid])]
+        require(len(ids) == 1, "Missing/ambiguous local recovery pin: " + name)
+        row = live(ids[0]); host = row["HostConfig"]
+        require(row["Name"] == "/" + name and row["Image"] == iid and row["State"]["Status"] == "created"
+                and row["Config"]["Image"] == refs[iid] and row["Config"]["Labels"].get(PIN_LABEL) == iid
+                and host["NetworkMode"] == "none"
+                and host["ReadonlyRootfs"] and host["RestartPolicy"]["Name"] == "no"
+                and all(m["Type"] == "tmpfs" for m in row["Mounts"]), "Invalid local recovery pin: " + name)
+    # Config digests include all runtime labels and the complete filesystem
+    # diff-ID sequence. Check provenance and strict ancestry, not mutable names.
+    verify_candidate(images[old], images[base], {"source_revision": record["old_revision"]}, record["old_wheel"])
+
+
+def check_saved_pins(t, *, verify_files=False):
+    dest = Path(t["dest"]); recovery = dest / "recovery.json"
+    manifest = dest / "checksums.json"
+    require(not manifest.is_symlink() and sha(manifest) == t.get("backup_checksum"), "Recovery checksum manifest mismatch")
+    hashes = json.loads(manifest.read_text())
+    require(hashes.get("recovery.json") == sha(recovery), "Recovery metadata checksum mismatch")
+    record = json.loads(recovery.read_text())
+    require(record["retained_id"] == t["old"], "Recovery metadata/receipt mismatch")
+    if verify_files:
+        for rel, expected in hashes.items():
+            file = dest / rel
+            require(file.is_relative_to(dest) and file.resolve(strict=True) == file and file.is_file()
+                    and sha(file) == expected, "Recovery file missing or checksum mismatch")
+    local_pins(record)
 
 
 def phase(t, label):
@@ -340,18 +427,10 @@ def transact(s, versions, state, a, src, dist, plan):
     before, after = s.retag_override(oldref, tag)
     mode = s.c.get("backup_mode", "independent")  # pre-policy configs never opt in
     destroot = backup_destination(s.c["backup_dir"], mode)
-    def capacity(images=True):
+    def capacity():
         if mode == "local":
-            if images:
-                # docker save deduplicates identical layers in old and base.
-                previous, foundation = image(old), image(base)
-                chain = foundation["RootFS"]["Layers"]
-                require(chain and previous["RootFS"]["Layers"][:len(chain)] == chain, "Unexpected previous/base image layers")
-                size = previous["Size"]
-                require(isinstance(size, int) and size > 0, "Missing old image size")
-            else:
-                size = 0  # the completed image archive already occupies its space
-            local_space(docker, destroot, rows, s.site, (size*11)//10, STATE)
+            local_space(docker, destroot, rows, s.site, STATE)
+            verify_candidate(image(old), image(base), {"source_revision": expected[0]}, expected[1])
     capacity()
     print(f"{s.site}: {live_versions['otkrytie']} -> {ver}; {a['tag']} @ {a['source_revision']}\n"
           f"Base unchanged: {base}\nExisting services: {', '.join(sorted(rows))}; backup ({mode}): {destroot}", flush=True)
@@ -378,11 +457,18 @@ def transact(s, versions, state, a, src, dist, plan):
              before=digest(before), after=digest(after), mode=s.ov.stat().st_mode & 0o777, before_file=str(original_override),
              previous=prev, policies={n:restart_policy(rows[n]) for n in prev},
              other_inputs={str(p):sha(p) for p in inputs if p != s.ov})
-    save(dest / "recovery.json", dict(project=s.project, site=s.site, volume=volume, backup_mode=mode, original=original, original_id=base,
+    recovery = dict(project=s.project, site=s.site, volume=volume, backup_mode=mode, original=original, original_id=base,
          old_local_tag=oldref, retained=retained, retained_id=old, versions=live_versions, before_services=list(prev),
-         compose_inputs=[str(p) for p in inputs], db_image=rows["db"]["Image"], redis_image=rows["redis-queue"]["Image"]))
-    capacity()  # after the optional build, before archive and downtime
-    image_sha = archive_images(docker, dest, {original:base, retained:old})
+         compose_inputs=[str(p) for p in inputs], db_image=rows["db"]["Image"], redis_image=rows["redis-queue"]["Image"])
+    capacity()  # the build may have consumed free space
+    if mode == "local":
+        recovery.update(image_storage=PIN_MODE, old_revision=expected[0], old_wheel=expected[1],
+                        redis_cache_image=rows["redis-cache"]["Image"])
+        local_pins(recovery, create=True)
+        image_sha = None
+    else:
+        image_sha = archive_images(docker, dest, {original:base, retained:old})
+    save(dest / "recovery.json", recovery)
     def stop(names, drained_dispatcher=False):
         active = [name for name in names if name in prev]
         if active:
@@ -403,7 +489,9 @@ def transact(s, versions, state, a, src, dist, plan):
     require(again[1:] == state[1:] and {k:r["Id"] for k,r in again[0].items()} ==
             {k:r["Id"] for k,r in rows.items()} and s.ov.read_bytes() == before,
             "Installation changed during preflight/build")
-    capacity(False)  # actual image archive is on disk; check remaining space before fencing
+    capacity()
+    if mode == "local":
+        local_pins(recovery)
     phase(t, "prepared")
     try:
         phase(t, "fencing")
@@ -429,6 +517,9 @@ def transact(s, versions, state, a, src, dist, plan):
                            inputs[-1] if len(inputs) > len(s.files) else None)
         rehearse(docker, prev["backend"], old, rows["db"]["Image"], rows["redis-queue"]["Image"],
                  s.site, dest, files, live_versions)
+        if mode == "local":
+            t["backup_checksum"] = sha(dest / "checksums.json")
+            check_saved_pins(t)  # re-read durable metadata and pins before the migration boundary
         phase(t, "verified")
         stop(("backend",))
         require(sha(s.ov) == t["before"] and all(sha(Path(p)) == v for p,v in t["other_inputs"].items()),
@@ -508,8 +599,9 @@ else: raise RuntimeError("Unexpected frontend response")
 def main(argv=None):
     global STATE
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery"))
+    p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery","check-local-backup"))
     p.add_argument("--tag")
+    p.add_argument("--run", help="Recovery receipt ID for check-local-backup")
     p.add_argument("--ack-run", help="Manually recovered transaction ID")
     p.add_argument("--state-dir", type=Path, default=STATE)
     p.add_argument("--project", default="otkrytie")
@@ -520,6 +612,7 @@ def main(argv=None):
     p.add_argument("--backup-dir")
     p.add_argument("--backup-mode", choices=("independent","local"))
     args = p.parse_args(argv)
+    require((args.run is not None) == (args.action == "check-local-backup"), "Use --run only with check-local-backup")
     os.umask(0o077)
     if args.action not in ("init","set-backup"):
         require(args.backup_dir is None and args.backup_mode is None, "Backup options require init or set-backup")
@@ -551,6 +644,14 @@ def main(argv=None):
             return
         c=json.loads(cfg.read_text())
         s=Stack(c)
+        if args.action == "check-local-backup":
+            require(re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}", args.run), "Invalid recovery run ID")
+            path = STATE / ("receipt-" + args.run + ".json")
+            t = json.loads((path if path.is_file() else STATE/ACTIVE).read_text())
+            require(t["run"] == args.run, "Unknown recovery run ID")
+            context(); check_saved_pins(t, verify_files=True)
+            print("Verified local backup files and image pins:", args.run)
+            return
         if (STATE/ACTIVE).exists():
             t=json.loads((STATE/ACTIVE).read_text())
             print("Interrupted update:", t["run"], t["phase"], "backup:", t["dest"])

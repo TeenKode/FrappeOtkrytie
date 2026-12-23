@@ -60,13 +60,13 @@ def backup_destination(path, mode="independent"):
     return directory
 
 
-def space_budget(dest, engine, archive_bytes, data_bytes):
+def space_budget(dest, engine, data_bytes):
     # Site + entire database directory is a conservative estimate, not an
     # upper bound for a logical dump. Include native backup scratch, isolated
     # MariaDB, restore inputs and attachments; leave headroom on each device.
-    require(archive_bytes >= 0 and data_bytes > 0, "Missing source size for local backup")
+    require(data_bytes > 0, "Missing source size for local backup")
     needed = {}
-    for p, amount in ((dest, archive_bytes + 2*data_bytes), (engine, 4*data_bytes)):
+    for p, amount in ((dest, 2*data_bytes), (engine, 4*data_bytes)):
         dev = p.stat().st_dev
         needed[dev] = (p, needed.get(dev, (p, GIB))[1] + amount)
     for p,total in needed.values():
@@ -75,18 +75,25 @@ def space_budget(dest, engine, archive_bytes, data_bytes):
         print(f"Local backup space: {p}: need {total:,} bytes incl. reserve; available {free:,}", flush=True)
 
 
-def local_space(d, dest, rows, site, image_bytes, state):
+def local_space(d, dest, rows, site, state):
     engine = Path(d("info", "--format", "{{.DockerRootDir}}")).resolve(strict=True)
     protected = [engine, state, *(Path(m["Source"]) for row in rows.values() for m in row["Mounts"] if m.get("Source"))]
     require(all(not dest.is_relative_to(p) and not p.is_relative_to(dest) for p in protected),
             "Local backup must be outside Docker storage, mounts and updater state")
-    def size(name, path):
-        output = d("exec", "-u", "0", rows[name]["Id"], "du", "-sb", "--", path)
+    def size(name, path, *filters):
+        output = d("exec", "-u", "0", rows[name]["Id"], "du", "-sb", *filters, "--", path)
         n, sep, label = output.partition("\t")
         require(sep and n.isdecimal() and label == path and int(n)>0, "Cannot measure local source size")
         return int(n)
-    data = size("backend", "sites/"+site) + size("db", "/var/lib/mysql")
-    space_budget(dest, engine, image_bytes, data)
+    # Bench backs up the DB and attachments, not accumulated earlier SQL/TARs.
+    # Match exactly this directory; a user attachment named "backups" counts.
+    site_path = "sites/" + site
+    site_bytes = size("backend", site_path, "--exclude=" + site_path + "/private/backups")
+    db_bytes = size("db", "/var/lib/mysql")
+    print(f"Local estimate: site {site_bytes:,} B + MariaDB directory {db_bytes:,} B; "
+          "backup = 2 × data, Docker restore scratch = 4 × data, reserve = 1 GiB per device; "
+          "no duplicate Docker image TAR.", flush=True)
+    space_budget(dest, engine, site_bytes + db_bytes)
 
 
 def archive_images(d, dest, images):
@@ -136,8 +143,13 @@ def archive(d, be, site, dest, image_sha, config_files, env_input=None):
     payload.mkdir(mode=0o700)
     loc = d("exec", be, "mktemp", "-d", "/tmp/otkrytie-backup.XXXXXXXX")
     require(re.fullmatch(r"/tmp/otkrytie-backup\.[A-Za-z0-9]{8}", loc), "Unexpected temporary backup path")
-    d("exec", be, "bench", "--site", site, "backup", "--with-files", "--ignore-backup-conf", "--backup-path", loc)
-    d("cp", f"{be}:{loc}/.", payload)
+    try:
+        d("exec", be, "bench", "--site", site, "backup", "--with-files", "--ignore-backup-conf", "--backup-path", loc)
+        d("cp", f"{be}:{loc}/.", payload)
+    finally:
+        # Only the validated per-run mktemp directory, never the native backup
+        # history, host destination, or site files. Do not resume on cleanup error.
+        d("exec", be, "rm", "-rf", "--", loc)
     conf = dest / "config"
     conf.mkdir(mode=0o700)
     for path in (f"sites/{site}/site_config.json", "sites/common_site_config.json"):
@@ -153,7 +165,8 @@ def archive(d, be, site, dest, image_sha, config_files, env_input=None):
     for p in files + [dest / "checksums.json"]:
         with p.open("rb") as f:
             os.fsync(f.fileno())
-    print("Complete SQL, attachments, configuration and image archives stored",flush=True)
+    storage = "image TAR" if image_sha is not None else "local Docker image pins (not portable)"
+    print("Complete SQL, attachments and configuration stored; " + storage, flush=True)
     return payload, hashes
 
 
