@@ -109,6 +109,9 @@ assert_hop() {
     select(length == $n) | map(select(.phase == "complete" and .old == $old and .candidate == $new and .revision == $src and .wheel == $sha))
     | select(length == 1) | .[0].run' "$w/state"/receipt-*.json)
   test -s "$w/backup/$receipt/checksums.json"
+  test ! -e "$w/backup/$receipt/retained-images.tar"
+  jq -e '.["recovery.json"] and (.["retained-images.tar"] | not)' "$w/backup/$receipt/checksums.json"
+  "${cli[@]}" check-local-backup --run "$receipt"
   jq -e --arg base "$base_id" --arg old "$previous_image" '.original_id == $base and .retained_id == $old and .backup_mode == "local"' "$w/backup/$receipt/recovery.json"
   test "$(find "$w/backup" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq "$count"
   echo "Verified published $ver: $revision, wheel $wheel; isolated restore, fixture/infra preserved; repeat was a no-op."
@@ -134,6 +137,17 @@ else
   dev5_args=(apply --tag app-v0.1.0-dev.5)
 fi
 assert_hop 0.1.0.dev5 c7981179d56f1eb3f5b3730c12c0384cb96ab254 c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3 4 "${dev5_args[@]}"
+# Earlier recovery points must remain usable after all four hops. Deliberately
+# remove ONLY this disposable dev1 pin, not any image or application container.
+first=$(jq -sre 'sort_by(.run)[0].run' "$w/state"/receipt-*.json)
+"${cli[@]}" check-local-backup --run "$first"
+first_old=$(jq -er .retained_id "$w/backup/$first/recovery.json")
+pin=otkrytie-recovery-${first_old#sha256:}
+test "$(docker inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.local-recovery-image" }}' "$pin")" = "$first_old"
+docker container rm "$pin"
+if "${cli[@]}" check-local-backup --run "$first" > "$w/missing-pin" 2>&1; then exit 1; fi
+grep -F "Missing/ambiguous local recovery pin: $pin" "$w/missing-pin"
+assert_fixture
 # The caller owns this isolated project's teardown. Drop just the fixture-only
 # cron first, since it is not present in its original Compose definition.
 "${c[@]}" rm --stop --force -v cron
