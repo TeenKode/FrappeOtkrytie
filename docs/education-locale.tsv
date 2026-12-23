@@ -698,7 +698,7 @@ Program Enrollment	fees	label	Fees	erpnext	Сборы
 Program Enrollment	fees_tab	label	Fees	erpnext	Сборы
 Program Enrollment	image	label	Image	hidden	Image
 Program Enrollment	program	label	Program	otkrytie	Образовательная программа
-Program Enrollment	school_house	label	School House	missing	—
+Program Enrollment	school_house	label	School House	otkrytie	Школьный дом
 Program Enrollment	student	label	Student	otkrytie	Обучающийся
 Program Enrollment	student_batch_name	label	Student Batch	otkrytie	Учебный поток
 Program Enrollment	student_category	label	Student Category	otkrytie	Категория обучающегося
@@ -809,8 +809,8 @@ Room	room_dashboard.py	message	Course	hrms	Курс
 Room	room_name	label	Room Name	otkrytie	Название кабинета
 Room	room_number	label	Room Number	otkrytie	Номер кабинета
 Room	seating_capacity	label	Seating Capacity	otkrytie	Количество мест
-School House	DocType.name	title	School House	missing	—
-School House	house_name	label	House Name	missing	—
+School House	DocType.name	title	School House	otkrytie	Школьный дом
+School House	house_name	label	House Name	otkrytie	Название школьного дома
 Student	Assessment Result	connection_group	Assessment	otkrytie	Оценивание
 Student	Course Enrollment	connection_group	Admission	otkrytie	Приём и зачисление
 Student	DocType.name	title	Student	otkrytie	Обучающийся
@@ -863,7 +863,7 @@ Student	siblings	label	Siblings	otkrytie	Братья и сёстры
 Student	state	label	State	otkrytie	Регион
 Student	student_applicant	label	Student Applicant	otkrytie	Поступающий
 Student	student_dashboard.py	message	Fee	otkrytie	Оплата обучения
-Student	student_dashboard.py	message	This is based on the attendance of this Student	missing	—
+Student	student_dashboard.py	message	This is based on the attendance of this Student	otkrytie	Здесь показана посещаемость этого обучающегося
 Student	student_email_id	label	Student Email Address	otkrytie	Электронная почта обучающегося
 Student	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
 Student	student_name	label	Student Name	hidden	Student Name
@@ -996,11 +996,11 @@ Student Attendance	student_attendance.py	message	Attendance cannot be marked for
 Student Attendance	student_attendance.py	message	Attendance cannot be marked for {0} as it is a holiday.	otkrytie	Нельзя отметить посещаемость за {0}: это неучебный день.
 Student Attendance	student_attendance.py	message	Attendance cannot be marked outside of Academic Year {0}	inactive	Attendance cannot be marked outside of Academic Year {0}
 Student Attendance	student_attendance.py	message	Duplicate Entry	frappe	Дублировать запись
-Student Attendance	student_attendance.py	message	Mandatory Fields	missing	—
+Student Attendance	student_attendance.py	message	Mandatory Fields	otkrytie	Обязательные поля
 Student Attendance	student_attendance.py	message	Please set a default Holiday List for Company {0}	erpnext	Пожалуйста, установите список праздников по умолчанию для компании {0}
 Student Attendance	student_attendance.py	message	Student Attendance record {0} already exists against the Student {1}	otkrytie	Для обучающегося {1} уже есть запись посещаемости {0}.
 Student Attendance	student_attendance.py	message	Student {0}: {1} does not belong to Student Group {2}	otkrytie	Обучающийся {0}: {1} не входит в учебную группу {2}.
-Student Attendance	student_attendance.py	message	{0} or {1} is mandatory	missing	—
+Student Attendance	student_attendance.py	message	{0} or {1} is mandatory	otkrytie	Заполните хотя бы одно из полей: {0} или {1}
 Student Attendance	student_group	label	Student Group	otkrytie	Учебная группа
 Student Attendance	student_mobile_number	label	Student Mobile Number	otkrytie	Мобильный телефон обучающегося
 Student Attendance	student_name	label	Student Name	otkrytie	ФИО обучающегося
@@ -1065,8 +1065,8 @@ Student Group	student_group.py	message	Cannot enroll more than {0} students for 
 Student Group	student_group.py	message	Duplicate roll number for student {0}	otkrytie	У обучающегося {0} номер в списке совпадает с номером другого участника группы.
 Student Group	student_group.py	message	Max strength cannot be less than zero.	otkrytie	Максимальное число обучающихся не может быть отрицательным.
 Student Group	student_group.py	message	No students found	otkrytie	Обучающиеся не найдены
-Student Group	student_group.py	message	Please select Course	missing	—
-Student Group	student_group.py	message	Please select Program	missing	—
+Student Group	student_group.py	message	Please select Course	otkrytie	Выберите курс
+Student Group	student_group.py	message	Please select Program	otkrytie	Выберите образовательную программу
 Student Group	student_group.py	message	{0} - {1} is inactive student	otkrytie	Обучающийся {1} (номер в списке: {0}) неактивен.
 Student Group	student_group.py	message	{0} - {1} is not enrolled in the Batch {2}	otkrytie	Обучающийся {1} (номер в списке: {0}) не зачислен в поток {2}.
 Student Group	student_group.py	message	{0} - {1} is not enrolled in the Course {2}	otkrytie	Обучающийся {1} (номер в списке: {0}) не зачислен на курс {2}.
@@ -1162,7 +1162,7 @@ Student Report Generation Tool	show_marks	label	Show Marks	otkrytie	Показы
 Student Report Generation Tool	student	label	Student	otkrytie	Обучающийся
 Student Report Generation Tool	student_batch	label	Batch	otkrytie	Учебный поток
 Student Report Generation Tool	student_name	label	Student Name	otkrytie	ФИО обучающегося
-Student Report Generation Tool	student_report_generation_tool.js	message	Please fill in all the mandatory fields.	missing	—
+Student Report Generation Tool	student_report_generation_tool.js	message	Please fill in all the mandatory fields.	otkrytie	Заполните все обязательные поля.
 Student Report Generation Tool	student_report_generation_tool.js	message	Print Report Card	otkrytie	Печать ведомости
 Student Report Generation Tool	student_report_generation_tool.py	message	Please enter the Academic Year and set the Start and End date.	otkrytie	Укажите учебный год, дату начала и дату окончания.
 Student Report Generation Tool	terms	label	Terms	erpnext	Условия

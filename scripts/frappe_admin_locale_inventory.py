@@ -13,12 +13,16 @@ BUSINESS_SNAPSHOT = ROOT / "docs" / "localization" / "organization-hr-locale.tsv
 OPERATIONS_SNAPSHOT = ROOT / "docs" / "localization" / "school-operations-locale.tsv"
 COMMON_WORK_SNAPSHOT = ROOT / "docs" / "localization" / "common-native-work-locale.tsv"
 STAFF_NAV_SNAPSHOT = ROOT / "docs" / "localization" / "staff-navigation-locale.tsv"
+EDU_FILTERS_SNAPSHOT = ROOT / "docs" / "localization" / "education-desk-filters-locale.tsv"
 PROFILE_MARKERS = {
+    "education-desk-filters": "Otkrytie education messages and Desk filters",
     "school-operations": "Otkrytie school operations",
     "common-native-work": "Otkrytie common native work",
     "staff-navigation": "Otkrytie staff navigation and documents",
 }
 PROFILES = {
+    "education-desk-filters": (("frappe/", "erpnext/", "education/"),
+                               {"frappe", "erpnext", "education"}, EDU_FILTERS_SNAPSHOT),
     "frappe-admin": (("frappe/",), {"frappe"}, SNAPSHOT),
     "organization-hr": (("erpnext/", "hrms/"), {"erpnext", "hrms"}, BUSINESS_SNAPSHOT),
     "school-operations": (("frappe/", "erpnext/", "hrms/"),

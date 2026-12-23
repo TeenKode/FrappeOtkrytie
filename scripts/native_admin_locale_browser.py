@@ -257,3 +257,23 @@ def verify_native_admin(page, language):
     expect(receive).to_have_text(term("Receive", "Получение"))
     assert page.evaluate("() => cur_frm.doc.__islocal")
     print(f"{language}: native sidebar, HR document type, school house and payment types verified.", flush=True)
+
+    # Verify a dev7 change in a rendered native form as well as the installed
+    # catalogue. The draft remains unsaved, and its target is still a DocType.
+    open_current("Attachment Queue")
+    label("document_type", "Target Document Type", "Целевой тип документа")
+    assert page.evaluate("() => cur_frm.fields_dict.document_type.df.options") == "DocType"
+    assert page.evaluate("() => cur_frm.doc.__islocal")
+    # Read the installed ERPNext preset (no writes), then use the bundled
+    # Frappe label helper; a personal caption must remain as entered.
+    display = page.evaluate("""async () => {
+        await new Promise(resolve => frappe.require("list_filter.bundle.js", resolve));
+        const {message: doc} = await frappe.db.get_value("List Filter", "Asset-In Use",
+            ["name", "filter_name", "is_standard"]);
+        const label = frappe.views.ListFilter.prototype.get_layout_label;
+        return [doc.name, doc.filter_name, Number(doc.is_standard), label(doc),
+            label({...doc, is_standard: 0}), __("User {0} already exists", ["SMOKE"])];
+    }""")
+    assert display == ["Asset-In Use", "In Use", 1, term("In Use", "Используется"), "In Use",
+                       term("User SMOKE already exists", "Пользователь SMOKE уже существует")], display
+    print(f"{language}: native Attachment Queue, stock Asset list filter, personal caption and Education message verified.", flush=True)
