@@ -12,9 +12,11 @@ SNAPSHOT = ROOT / "docs" / "localization" / "frappe-admin-locale.tsv"
 BUSINESS_SNAPSHOT = ROOT / "docs" / "localization" / "organization-hr-locale.tsv"
 OPERATIONS_SNAPSHOT = ROOT / "docs" / "localization" / "school-operations-locale.tsv"
 COMMON_WORK_SNAPSHOT = ROOT / "docs" / "localization" / "common-native-work-locale.tsv"
+STAFF_NAV_SNAPSHOT = ROOT / "docs" / "localization" / "staff-navigation-locale.tsv"
 PROFILE_MARKERS = {
     "school-operations": "Otkrytie school operations",
     "common-native-work": "Otkrytie common native work",
+    "staff-navigation": "Otkrytie staff navigation and documents",
 }
 PROFILES = {
     "frappe-admin": (("frappe/",), {"frappe"}, SNAPSHOT),
@@ -23,6 +25,8 @@ PROFILES = {
                           {"frappe", "erpnext", "hrms"}, OPERATIONS_SNAPSHOT),
     "common-native-work": (("frappe/", "erpnext/", "hrms/"),
                            {"frappe", "erpnext", "hrms"}, COMMON_WORK_SNAPSHOT),
+    "staff-navigation": (("frappe/", "erpnext/", "education/", "hrms/"),
+                         {"frappe", "erpnext", "education", "hrms"}, STAFF_NAV_SNAPSHOT),
 }
 COLUMNS = ("path", "reference", "disposition", "source", "context", "catalog_context", "russian")
 DISPOSITIONS = {"visible_metadata", "code_candidate"}

@@ -16,7 +16,7 @@ from app_update_backup import backup_destination, copy_inputs, archive, rehearse
 
 class UpdateTests(unittest.TestCase):
     def test_upgrade_path(self):
-        previews = [f"0.1.0.dev{n}" for n in range(1, 6)]
+        previews = [f"0.1.0.dev{n}" for n in range(1, 7)]
         for i, current in enumerate(previews):
             self.assertEqual(relation(current, current), 0)
             for j, requested in enumerate(previews):
@@ -131,6 +131,8 @@ class UpdateTests(unittest.TestCase):
              "b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728"),
             ("0.1.0.dev4", "0.1.0.dev5", "0.1.0.dev6", "2109a99826ea5eb22dd787e3509dc8c4b2a733b5",
              "573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a"),
+            ("0.1.0.dev5", "0.1.0.dev6", "0.1.0.dev7", "c7981179d56f1eb3f5b3730c12c0384cb96ab254",
+             "c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3"),
         )
         upstream = {"frappe":"16"}
         with tempfile.TemporaryDirectory() as t, patch.object(cli, "STATE", Path(t)), \

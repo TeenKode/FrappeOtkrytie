@@ -38,7 +38,7 @@ git show 37a6868511683ec138ce390953653d381dff3772:otkrytie/locale/ru.po > "$work
 "$work/test-env/bin/python" scripts/native_locale_audit.py "$work" \
   --local-po "$work/original-ru.po" --check-summary docs/localization/native-locale-baseline.json
 "$work/test-env/bin/python" scripts/native_locale_audit.py "$work" \
-  --classify-technical --check-summary docs/localization/native-locale-common-native-work.json \
+  --classify-technical --check-summary docs/localization/native-locale-staff-navigation.json \
   --rows "$work/native-locale-occurrences.tsv"
 ```
 
@@ -282,3 +282,12 @@ upstream-коммитах. В наборе из 22 437 мест не измен�
 одного нового перевода. [Следующий пакет](COMMON_NATIVE_WORK_LOCALE.md)
 закрывает 196 из 1 411 кандидатов в уточнённом объёме; остаётся
 1 215 из 21 736 видимых мест, а динамические строки проверяются отдельно.
+
+
+## Штатная навигация, кадровые документы и школьные дома
+
+[Следующий пакет](STAFF_NAVIGATION_LOCALE.md) закрыл 123 места в том же
+классифицированном объёме: осталось 1 092 из 21 736. Справочник
+`School House` остаётся штатным, а значение `Nationality` ещё
+не подтверждено для локальной практики. Исторические снимки выше
+не изменялись.
