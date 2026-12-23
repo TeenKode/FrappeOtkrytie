@@ -338,6 +338,15 @@ def read_html(text, add, surface, reference=""):
 def structured(data, surface, add):
     if not isinstance(data, dict):
         return
+    if data.get("doctype") == "List Filter":
+        # Embedded presets live under doctype/<parent>/list_filter/, so path
+        # matching alone mislabels their stored names as names of DocTypes.
+        # Frappe list_filter_api.js:get_layout_label translates the plain
+        # filter_name for standard layouts; never turn a user's text into PO.
+        add("navigation", "name", data.get("name"), "", "internal_id")
+        add("navigation", "filter_name", data.get("filter_name"), "",
+            "visible_metadata" if data.get("is_standard") in (1, "1") else "source_data")
+        return
     doctype = data.get("name", "")
     keys = {
         "form": ("name", "description"), "navigation": ("title", "label", "label_text", "description",

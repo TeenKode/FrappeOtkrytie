@@ -1,0 +1,81 @@
+path	reference	disposition	source	context	catalog_context	russian
+education/education/__init__.py	line:15	code_candidate	Student {0} does not belong to group {1}			Обучающийся {0} не входит в группу {1}
+education/education/api.py	line:112	code_candidate	Attendance cannot be marked outside of Academic Year {0}			Отметить посещаемость можно только в пределах учебного года {0}
+education/education/api.py	line:129	code_candidate	Attendance has been marked successfully.			Посещаемость отмечена.
+education/education/api.py	line:448	code_candidate	Result already Submitted			Результат уже подтверждён
+education/education/api.py	line:631	code_candidate	No classes found in the leave period			На период отсутствия по заявлению занятий не найдено
+education/education/doctype/course_activity/course_activity.py	line:18	code_candidate	Course Enrollment {0} does not exists			Запись о зачислении на курс {0} не найдена
+education/education/doctype/course_enrollment/course_enrollment.py	line:46	code_candidate	Student is already enrolled via Course Enrollment {0}			Обучающийся уже зачислен на курс. Запись о зачислении: {0}
+education/education/doctype/guardian/guardian.py	line:49	code_candidate	User {0} already exists			Пользователь {0} уже существует
+education/education/doctype/guardian/guardian.py	line:62	code_candidate	User {0} created			Пользователь {0} создан
+education/education/doctype/program_enrollment/program_enrollment.py	line:127	code_candidate	Please select a Program first.			Сначала выберите образовательную программу.
+education/education/doctype/program_enrollment/program_enrollment.py	line:51	code_candidate	Student is already enrolled.			Обучающийся уже зачислен.
+education/education/doctype/program_enrollment/program_enrollment.py	line:86	code_candidate	Fee Records Created - {0}			Созданы записи о начислении платы: {0}
+education/education/doctype/student/student.py	line:101	code_candidate	Student {0} exist against student applicant {1}			Для поступающего {1} уже создана карточка обучающегося {0}
+education/education/doctype/student/student.py	line:53	code_candidate	Row {0}:Sibling Date of Birth cannot be greater than today.			Строка {0}: дата рождения брата или сестры не может быть позже сегодняшней.
+education/education/doctype/student/student.py	line:62	code_candidate	Date of Birth cannot be greater than Joining Date.			Дата рождения должна быть раньше даты зачисления.
+education/education/doctype/student/student.py	line:69	code_candidate	Joining Date can not be greater than Leaving Date			Дата зачисления не может быть позже даты выбытия
+education/education/doctype/student/student_dashboard.py	line:7	code_candidate	This is based on the attendance of this Student			Здесь показана посещаемость этого обучающегося
+education/education/doctype/student_attendance/student_attendance.py	line:34	code_candidate	{0} or {1} is mandatory			Заполните хотя бы одно из полей: {0} или {1}
+education/education/doctype/student_attendance/student_attendance.py	line:37	code_candidate	Mandatory Fields			Обязательные поля
+education/education/doctype/student_attendance/student_attendance.py	line:42	code_candidate	Attendance cannot be marked for future dates.			Нельзя отметить посещаемость на будущую дату.
+education/education/doctype/student_attendance/student_attendance.py	line:57	code_candidate	Attendance cannot be marked outside of Academic Year {0}			Отметить посещаемость можно только в пределах учебного года {0}
+education/education/doctype/student_group/student_group.py	line:23	code_candidate	Please select Course			Выберите курс
+education/education/doctype/student_group/student_group.py	line:25	code_candidate	Please select Program			Выберите образовательную программу
+education/education/doctype/student_group/student_group.py	line:27	code_candidate	Please select Program			Выберите образовательную программу
+education/education/doctype/student_report_generation_tool/student_report_generation_tool.js	line:33	code_candidate	Please fill in all the mandatory fields.			Заполните все обязательные поля.
+education/education/report/absent_student_report/absent_student_report.py	line:28	code_candidate	No attendance has been marked for {0} as it is a Holiday			Посещаемость за {0} не отмечена: это неучебный день
+education/education/report/absent_student_report/absent_student_report.py	line:70	code_candidate	Student Mobile No.			Мобильный телефон обучающегося
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.js	line:22	code_candidate	Batch Name			Название учебного потока
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:103	code_candidate	Guardian1 Name			ФИО первого законного представителя
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:109	code_candidate	Relation with Guardian1			Кем приходится ребёнку первый законный представитель
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:115	code_candidate	Guardian1 Mobile No			Мобильный телефон первого законного представителя
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:121	code_candidate	Guardian1 Email ID			Электронная почта первого законного представителя
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:127	code_candidate	Guardian2 Name			ФИО второго законного представителя
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:133	code_candidate	Relation with Guardian2			Кем приходится ребёнку второй законный представитель
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:139	code_candidate	Guardian2 Mobile No			Мобильный телефон второго законного представителя
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:145	code_candidate	Guardian2 Email ID			Электронная почта второго законного представителя
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:66	code_candidate	Group Roll No			Номер в списке группы
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:85	code_candidate	Student Mobile No.			Мобильный телефон обучающегося
+education/education/report/student_and_guardian_contact_details/student_and_guardian_contact_details.py	line:97	code_candidate	Student Address			Адрес обучающегося
+education/education/report/student_batch_wise_attendance/student_batch_wise_attendance.py	line:25	code_candidate	No attendance has been marked for {0} as it is a Holiday			Посещаемость за {0} не отмечена: это неучебный день
+education/education/report/student_batch_wise_attendance/student_batch_wise_attendance.py	line:75	code_candidate	Student Group Strength			Численность учебной группы
+education/education/report/student_monthly_attendance_sheet/student_monthly_attendance_sheet.py	line:105	code_candidate	Total Leave			Дней отсутствия по заявлению
+education/education/utils.py	line:140	code_candidate	You are not allowed to enroll for this course			Самостоятельная запись на эту образовательную программу недоступна
+education/education/utils.py	line:154	code_candidate	You are not allowed to enroll for this course			Самостоятельная запись на эту образовательную программу недоступна
+education/education/utils.py	line:189	code_candidate	Student with email {0} does not exist			Обучающийся с адресом электронной почты {0} не найден
+education/education/utils.py	line:391	code_candidate	You are not enrolled in program {0}			Вы не зачислены на образовательную программу {0}
+education/education/utils.py	line:65	code_candidate	Student {0} - {1} appears Multiple times in row {2} & {3}			Обучающийся {0} ({1}) указан дважды: в строках {2} и {3}
+erpnext/assets/doctype/asset/list_filter/asset_in_use.json	filter_name	visible_metadata	In Use			Используется
+frappe/core/doctype/attachment_queue/attachment_queue.json	fields/created_document/description	visible_metadata	The document this file was filed against.	Attachment Queue	Attachment Queue	Документ, к которому прикреплён файл.
+frappe/core/doctype/attachment_queue/attachment_queue.json	fields/created_document/label	visible_metadata	Created Document	Attachment Queue	Attachment Queue	Созданный документ
+frappe/core/doctype/attachment_queue/attachment_queue.json	fields/document_type/description	visible_metadata	The DocType this file is being written into.	Attachment Queue	Attachment Queue	Тип документа, который создаётся из этого файла.
+frappe/core/doctype/attachment_queue/attachment_queue.json	fields/document_type/label	visible_metadata	Target Document Type	Attachment Queue	Attachment Queue	Целевой тип документа
+frappe/core/doctype/attachment_queue/attachment_queue.json	fields/source_file/label	visible_metadata	Source File	Attachment Queue	Attachment Queue	Исходный файл
+frappe/core/doctype/doctype/doctype.json	fields/allow_bulk_edit/description	visible_metadata	Enable bulk update of this field across child table rows.	DocType	DocType	Разрешить массовое изменение этого поля в строках дочерней таблицы.
+frappe/core/doctype/doctype/doctype.json	fields/deprecated/description	visible_metadata	Marks this DocType as deprecated. It will continue to work, but users will be warned against using it.	DocType	DocType	Помечает тип документа как устаревший. Он продолжит работать, но пользователям будет показано предупреждение.
+frappe/core/doctype/doctype/doctype.json	fields/deprecated/label	visible_metadata	Deprecated	DocType	DocType	Устаревший
+frappe/core/doctype/doctype/doctype.json	fields/enable_upload_first_workflow/description	visible_metadata	Users can upload a file first and write a document of this DocType from it.	DocType	DocType	Пользователи могут загрузить файл и на его основе создать документ этого типа.
+frappe/core/doctype/doctype/doctype.json	fields/enable_upload_first_workflow/label	visible_metadata	Allow documents to be created from an uploaded file	DocType	DocType	Разрешить создание документов из загруженного файла
+frappe/core/doctype/doctype/doctype.json	fields/link_display_mode/description	visible_metadata	How Link fields to this DocType load their options. Search: fetch matches as the user types. Select: load the whole list once, without a search box (for short lists).	DocType	DocType	Как загружать варианты в полях ссылки на этот тип документа. Поиск: подбирать варианты по мере ввода. Выбор из списка: сразу загрузить весь список без строки поиска (для коротких списков).
+frappe/core/doctype/doctype/doctype.json	fields/link_display_mode/label	visible_metadata	Link Display Mode	DocType	DocType	Режим отображения полей ссылки
+frappe/core/doctype/doctype/doctype.json	fields/show_image_in_link/description	visible_metadata	Show the Image Field as an avatar in Link field dropdowns.	DocType	DocType	Показывать изображение из поля документа как аватар в раскрывающихся списках полей ссылки.
+frappe/core/doctype/doctype/doctype.json	fields/show_image_in_link/label	visible_metadata	Show Image in Link Fields	DocType	DocType	Показывать изображение в полях ссылки
+frappe/core/doctype/report/report.json	fields/description/description	visible_metadata	What the report shows and which questions it answers	Report	Report	Что показывает отчёт и на какие вопросы он отвечает
+frappe/core/doctype/report/report.json	fields/disable_prepared_report_automation/description	visible_metadata	If checked, <i>Prepared Report</i> will not be enabled automatically on slow runs.	Report	Report	Если флажок установлен, при долгом выполнении отчёта режим <i>подготовленного отчёта</i> не включится автоматически.
+frappe/core/doctype/report/report.json	fields/disable_prepared_report_automation/label	visible_metadata	Disable Prepared Report Automation	Report	Report	Отключить автоматический переход в режим подготовленного отчёта
+frappe/core/doctype/report/report.json	fields/doctype_to_sync/label	visible_metadata	Doctype To Sync	Report	Report	Тип документа для синхронизации
+frappe/core/doctype/system_settings/system_settings.json	fields/additional_mcp_roles/description	visible_metadata	These roles can connect to MCP in addition to Desk User.	System Settings	System Settings	Подключаться к MCP могут пользователи с этими ролями, а также с ролью Desk User.
+frappe/core/doctype/system_settings/system_settings.json	fields/additional_mcp_roles/label	visible_metadata	Additional Allowed MCP Roles	System Settings	System Settings	Дополнительные роли с доступом к MCP
+frappe/core/doctype/system_settings/system_settings.json	fields/agent_instructions/description	visible_metadata	Tell AI agents what this site is for and how your team uses it. Agents receive this text when they connect.	System Settings	System Settings	Опишите назначение сайта и то, как с ним работает ваша команда. ИИ-агенты получат этот текст при подключении.
+frappe/core/doctype/system_settings/system_settings.json	fields/agent_instructions/label	visible_metadata	Agent Instructions	System Settings	System Settings	Инструкции для ИИ-агентов
+frappe/core/doctype/system_settings/system_settings.json	fields/ai_agents_tab/label	visible_metadata	AI Agents	System Settings	System Settings	ИИ-агенты
+frappe/core/doctype/system_settings/system_settings.json	fields/enable_mcp/label	visible_metadata	Enable MCP	System Settings	System Settings	Включить MCP
+frappe/core/doctype/system_settings/system_settings.json	fields/mcp_section/label	visible_metadata	MCP Settings	System Settings	System Settings	Настройки MCP
+frappe/core/doctype/system_settings/system_settings.json	fields/server_name/description	visible_metadata	Name shown to AI clients. Defaults to the site's host name.	System Settings	System Settings	Имя, которое увидят ИИ-клиенты. По умолчанию используется имя хоста сайта.
+frappe/core/doctype/system_settings/system_settings.json	fields/server_name/label	visible_metadata	Server Name	System Settings	System Settings	Имя сервера
+frappe/desk/doctype/dashboard_chart/dashboard_chart.json	fields/empty_state_message/label	visible_metadata	Empty State Message	Dashboard Chart	Dashboard Chart	Сообщение при отсутствии данных
+frappe/desk/doctype/global_search_doctype/global_search_doctype.json	fields/configure/label	visible_metadata	Configure	Global Search DocType	Global Search DocType	Настроить
+frappe/desk/doctype/onboarding_step/onboarding_step.json	fields/action/option	visible_metadata	Complete Onboarding	Onboarding Step	Onboarding Step	Завершить ознакомление
+frappe/desk/doctype/onboarding_step_map/onboarding_step_map.json	fields/is_optional/label	visible_metadata	Is Optional	Onboarding Step Map	Onboarding Step Map	Необязательный шаг
+frappe/flow/lib/session.py	line:127	code_candidate	In Use			Используется

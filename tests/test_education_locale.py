@@ -73,14 +73,24 @@ class EducationLocaleTests(unittest.TestCase):
         operations = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="school-operations")}
         common = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="common-native-work")}
         staff = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="staff-navigation")}
-        self.assertFalse(staff & (represented | scoped | business | operations | common))
+        messages = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="education-desk-filters")}
+        # These nine native keys are also measured in the bounded Education
+        # inventory. All other keys are disjoint; no broad exemptions.
+        self.assertEqual(staff & represented, {("Program Enrollment","School House"),
+                         ("School House","House Name"), (None,"School House")})
+        self.assertEqual(messages & represented, {(None, s) for s in (
+            "This is based on the attendance of this Student", "Mandatory Fields",
+            "{0} or {1} is mandatory", "Please select Course", "Please select Program",
+            "Please fill in all the mandatory fields.")})
+        self.assertFalse(staff & (scoped | business | operations | common))
+        self.assertFalse(messages & (ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff))
         self.assertFalse((scoped | business | operations | common | staff) & ADMIN_CONTEXT_KEYS)
         self.assertFalse(common & (represented | scoped | business | operations))
         self.assertFalse(operations & (represented | scoped | business))
         self.assertFalse(scoped & represented)
         self.assertEqual(business & represented, {(None, "Company")})
         self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
-                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff)
+                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages)
         for ctx, source in ADMIN_CONTEXT_KEYS:
             self.assertIsNotNone(self.catalog.get(source, context=ctx))
             if source == "Company":
