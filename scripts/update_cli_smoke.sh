@@ -102,7 +102,18 @@ assert_hop() {
   local ver=$1 revision=$2 wheel=$3 count=$4; shift 4
   local previous_image candidate ids receipt
   previous_image=$(docker inspect -f '{{.Image}}' "$("${c[@]}" ps -q backend)")
-  "${cli[@]}" "$@"
+  if [[ $route == direct ]]; then
+    # Test-only launcher, never copied to the installed CLI. Inject failure
+    # after real validation, services and maintenance-off, before the live GET.
+    python3 -IB "$root/tests/validated_failure_driver.py" "$w/state" "$project" "$site" "$@"
+    run=$(jq -er 'select(.phase=="validated" and .operation=="check frontend live")|.run' "$w/state/transaction.json")
+    test -z "$("${c[@]}" ps -q --status running frontend websocket scheduler queue-long cron)"
+    "${cli[@]}" status | grep -F 'check frontend live'
+    "${cli[@]}" resume --ack-run "$run"
+    test ! -e "$w/state/transaction.json"
+  else
+    "${cli[@]}" "$@"
+  fi
   candidate=$(docker inspect -f '{{.Image}}' "$("${c[@]}" ps -q backend)")
   test "$candidate" != "$previous_image"
   test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$candidate")" = "$revision"
