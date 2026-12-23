@@ -14,6 +14,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  pull-requests: read
 
 concurrency:
   group: foundation-${{ github.event.pull_request.number || github.ref }}
@@ -28,32 +30,51 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Classify actual PR tree
+        id: route
+        run: |
+          scope=$(python3 scripts/activation_ci.py route "$GITHUB_EVENT_PATH" "$GITHUB_EVENT_NAME")
+          [[ "$scope" == "full" || "$scope" == "activation" ]]
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+      - name: Verify exact previously tested application release for manifest-only PR
+        if: ${{ steps.route.outputs.scope == 'activation' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTIVATION_BASE: ${{ github.event.pull_request.base.sha }}
+          ACTIVATION_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: bash scripts/activation_ci.sh
       - name: Resolve official recipe lock
+        if: ${{ steps.route.outputs.scope == 'full' }}
         id: lock
         run: echo "ref=$(jq -er .frappe_docker deploy/stack.lock.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        if: ${{ steps.route.outputs.scope == 'full' }}
         with:
           repository: frappe/frappe_docker
           ref: ${{ steps.lock.outputs.ref }}
           path: .upstream
           persist-credentials: false
       - name: Install test-only dependencies in a temporary environment
+        if: ${{ steps.route.outputs.scope == 'full' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/quality-venv"
           "$RUNNER_TEMP/quality-venv/bin/pip" install Babel==2.18.0 flit_core==3.12.0 playwright==1.56.0
           echo "$RUNNER_TEMP/quality-venv/bin" >> "$GITHUB_PATH"
       - name: Validate package, catalogue and build recipe
+        if: ${{ steps.route.outputs.scope == 'full' }}
         run: |
           python -m unittest discover -s tests -v
           python scripts/prepare_build.py .upstream "$RUNNER_TEMP/recipe-test"
           for script in scripts/*.sh; do bash -n "$script"; done
       - name: Build the source-recipe candidate for the two-image timing reference
-        if: ${{ inputs.source_reference == true }}
+        if: ${{ steps.route.outputs.scope == 'full' && (inputs.source_reference == true) }}
         run: bash scripts/build_image.sh .upstream otkrytie:smoke
       - name: Build the locked four-app base once on this runner
-        if: ${{ inputs.source_reference != true }}
+        if: ${{ steps.route.outputs.scope == 'full' && (inputs.source_reference != true) }}
         run: bash scripts/build_image.sh .upstream otkrytie:baseline --baseline
       - name: Verify and install pinned inventory scanner
+        if: ${{ steps.route.outputs.scope == 'full' }}
         run: |
           mkdir "$RUNNER_TEMP/syft"
           asset=syft_1.58.0_linux_amd64.tar.gz
@@ -62,7 +83,7 @@ jobs:
           echo "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8  $asset" | sha256sum -c -
           tar xf "$asset" syft
       - name: Verify clean site, candidate inventory and four-app baseline (timing reference)
-        if: ${{ inputs.source_reference == true }}
+        if: ${{ steps.route.outputs.scope == 'full' && (inputs.source_reference == true) }}
         id: reference_gates
         env:
           PRINT_COMPAT_SMOKE: 1
@@ -70,6 +91,7 @@ jobs:
           SYFT: ${{ runner.temp }}/syft/syft
         run: bash scripts/foundation_checks.sh .upstream
       - name: Extend existing four-app image with one verified local wheel
+        if: ${{ steps.route.outputs.scope == 'full' }}
         run: |
           dist="$RUNNER_TEMP/otkrytie-app-only"
           package=$(python scripts/build_app_package.py "$dist")
@@ -79,14 +101,14 @@ jobs:
           original=$(docker image inspect -f '{{.Id}}' otkrytie:baseline)
           bash scripts/build_app_overlay.sh "$original" "$wheel" "$digest" otkrytie:app-only
       - name: Verify clean site and inventory of the same wheel-backed candidate
-        if: ${{ inputs.source_reference != true }}
+        if: ${{ steps.route.outputs.scope == 'full' && (inputs.source_reference != true) }}
         id: gates
         env:
           PRINT_COMPAT_SMOKE: 1
           SERIAL_REFERENCE: ${{ inputs.serial_reference || false }}
           SYFT: ${{ runner.temp }}/syft/syft
         run: bash scripts/foundation_checks.sh .upstream otkrytie:app-only --reuse-baseline
-      - if: ${{ !cancelled() && (steps.gates.outputs.inventory_ok == 'true' || steps.reference_gates.outputs.inventory_ok == 'true') }}
+      - if: ${{ steps.route.outputs.scope == 'full' && (!cancelled() && (steps.gates.outputs.inventory_ok == 'true' || steps.reference_gates.outputs.inventory_ok == 'true')) }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: runtime-inventory
@@ -94,11 +116,13 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Verify adding only otkrytie, recreated RU/EN, and isolated old-image restore
+        if: ${{ steps.route.outputs.scope == 'full' }}
         run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
       - name: Verify already installed Otkrytie version upgrade and rollback
+        if: ${{ steps.route.outputs.scope == 'full' }}
         run: bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
       - name: Retain tested app-only packages (not a full image or release)
-        if: ${{ success() && inputs.source_reference != true }}
+        if: ${{ steps.route.outputs.scope == 'full' && (success() && inputs.source_reference != true) }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: tested-otkrytie-app-only

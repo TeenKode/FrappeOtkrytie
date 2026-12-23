@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 from education_locale_browser import verify_native_education
 from native_admin_locale_browser import verify_native_admin
+from form_smoke_readiness import exact_label, open_document, ready_list
 
 url, language = sys.argv[1:]
 if urlsplit(url).hostname != "127.0.0.1" or language not in {"en", "ru"}:
@@ -28,24 +29,15 @@ with sync_playwright() as driver:
         if not login.ok:
             raise RuntimeError(f"Login failed: HTTP {login.status}")
         page = context.new_page()
-        page.goto("/desk", wait_until="domcontentloaded")
-        page.wait_for_function("() => !!window.frappe?.boot?.sysdefaults?.setup_complete")
+        page.goto("/desk/student", wait_until="domcontentloaded")
+        ready_list(page, language)
         for doctype in dict.fromkeys(row[0] for row in records):
-            page.evaluate("""dt => new Promise((resolve, reject) => {
-                frappe.model.with_doctype(dt, () => {
-                    const doc = frappe.model.get_new_doc(dt);
-                    Promise.resolve(frappe.set_route("Form", dt, doc.name)).then(resolve, reject);
-                });
-            })""", doctype)
+            name = open_document(page, doctype)
             for dt, field, english, russian in records:
                 if dt != doctype:
                     continue
                 expected = russian if language == "ru" else english
-                page.wait_for_function("""([dt, field, text]) => {
-                    const form = window.cur_frm;
-                    const label = form?.fields_dict?.[field]?.label_span;
-                    return form?.doctype === dt && label?.isConnected && label.textContent.trim() === text;
-                }""", arg=[dt, field, expected])
+                exact_label(page, dt, name, field, english, russian, language)
                 print(f"{language}: {dt}.{field} = {expected}", flush=True)
         verify_native_education(page, language)
         verify_native_admin(page, language)
