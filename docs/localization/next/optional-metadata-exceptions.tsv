@@ -1,0 +1,11 @@
+app	path	reference	context	source	reason
+frappe	frappe/flow/doctype/flow_session_message/flow_session_message.json	fields/role/description	Flow Session Message	system | user | assistant | tool	Role tokens, not translated prose
+frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	Brave	Product / search provider name
+frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	DuckDuckGo	Product / search provider name
+frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	Exa	Product / search provider name
+frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	Tavily	Product / search provider name
+frappe	frappe/flow/sidebar/flow/flow.json	title		Flow	Product / search provider name
+frappe	frappe/flow/workspace/flow/flow.json	content/0/text		"<span class=""h4""><b>Flow</b></span>"	Product / search provider name
+frappe	frappe/flow/workspace/flow/flow.json	label		Flow	Product / search provider name
+frappe	frappe/flow/workspace/flow/flow.json	title		Flow	Product / search provider name
+frappe	frappe/studio/sidebar/studio/studio.json	title		Studio	Product / search provider name

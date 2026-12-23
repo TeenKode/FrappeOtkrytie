@@ -1,0 +1,1539 @@
+context	source	old_russian	final_russian	groups
+	'employee_fieldname' must be one of {0}.	Параметр 'employee_fieldname' должен иметь одно из следующих значений: {0}.	Параметр 'employee_fieldname' должен иметь одно из следующих значений: {0}.	ERP-HR-1245
+	(opens in new tab)	(откроется в новой вкладке)	(откроется в новой вкладке)	FE1011v2
+	(required)	(обязательно)	(обязательно)	FE1011v2
+	1 day early	На день раньше	На день раньше	FE1011v2
+	1 day late	На день позже	На день позже	FE1011v2
+	1 direct report	Один непосредственный подчинённый	Один непосредственный подчинённый	FE1011v2
+	1 edit	Правок: 1	Правок: 1	FE1011v2
+	1 file changed	Изменён 1 файл	Изменён 1 файл	FE1011v2
+	1 hit	Совпадений: 1	Совпадений: 1	FE1011v2
+	1 item	1 элемент	1 элемент	ERP-HR-1245,FE1011v2
+	1 model	Моделей: 1	Моделей: 1	FE1011v2
+	1 month at {0}	Месяц работы в {0}	Месяц работы в {0}	FE1011v2
+	1 open request	Одна открытая заявка	Одна открытая заявка	FE1011v2
+	1 person	Один человек	Один человек	FE1011v2
+	1 record	Записей: 1	Записей: 1	FE1011v2
+	1 result	Результатов: 1	Результатов: 1	FE1011v2
+	1 task finished late	Одна задача завершена с опозданием	Одна задача завершена с опозданием	FE1011v2
+	1 year at {0}	Год работы в {0}	Год работы в {0}	FE1011v2
+	1 year today	Сегодня год со дня приёма на работу	Сегодня год со дня приёма на работу	FE1011v2
+	2-Step Verification	Двухэтапная аутентификация	Двухэтапная аутентификация	FE1011v2
+	A Job Requisition already exists for {0} requested by {1} for the same department.<br> Do you want to continue?	Для этого подразделения уже существует заявка на подбор по должности {0} от {1}.<br> Продолжить?	Для этого подразделения уже существует заявка на подбор по должности {0} от {1}.<br> Продолжить?	ERP-HR-1245
+	A band of scores, and what happens to suppliers in it.	Диапазон оценок поставщика и меры, которые к нему применяются.	Диапазон оценок поставщика и меры, которые к нему применяются.	ERP-HR-1245
+	A bank account of yours or of a customer or supplier.	Реквизиты банковского счёта организации, клиента или поставщика.	Реквизиты банковского счёта организации, клиента или поставщика.	ERP-HR-1245
+	A bank you or your customers and suppliers hold accounts with.	Банк, в котором открыты счета организации, её клиентов или поставщиков.	Банк, в котором открыты счета организации, её клиентов или поставщиков.	ERP-HR-1245
+	A batch of payments to send to your bank.	Группа платежей для отправки в банк.	Группа платежей для отправки в банк.	ERP-HR-1245
+	A bill from a supplier for what you bought.	Входящий счёт поставщика за приобретённые товары или услуги.	Входящий счёт поставщика за приобретённые товары или услуги.	ERP-HR-1245
+	A bill to a customer for what you sold.	Счёт клиенту за проданные товары или оказанные услуги.	Счёт клиенту за проданные товары или оказанные услуги.	ERP-HR-1245
+	A bonus, arrear or deduction for one payroll period. See [Additional Salary](https://docs.frappe.io/hr/additional-salary).	Разовая надбавка, доплата за прошлый период или удержание за один расчётный период. См. [Дополнительное начисление или удержание](https://docs.frappe.io/hr/additional-salary).	Разовая надбавка, доплата за прошлый период или удержание за один расчётный период. См. [Дополнительное начисление или удержание](https://docs.frappe.io/hr/additional-salary).	ERP-HR-1245
+	A branch of your company.	Филиал организации.	Филиал организации.	ERP-HR-1245
+	A brand your items are sold under.	Торговая марка, под которой продаются товары.	Торговая марка, под которой продаются товары.	ERP-HR-1245
+	A cancelled cheque or a bank statement of this account	Аннулированный чек или банковская выписка по этому счёту	Аннулированный чек или банковская выписка по этому счёту	FE1011v2
+	A certificate that lets you withhold less tax from a supplier.	Свидетельство, позволяющее удерживать налог при расчётах с поставщиком по пониженной ставке.	Свидетельство, позволяющее удерживать налог при расчётах с поставщиком по пониженной ставке.	ERP-HR-1245
+	A channel customers reach you on, like a phone line.	Канал связи для обращений клиентов, например телефонная линия.	Канал связи для обращений клиентов, например телефонная линия.	ERP-HR-1245
+	A class of shares, like equity or preference.	Категория акций, например обыкновенные или привилегированные.	Категория акций, например обыкновенные или привилегированные.	ERP-HR-1245
+	A code customers enter to get a discount from a pricing rule.	Код, по которому клиент получает скидку согласно правилу ценообразования.	Код, по которому клиент получает скидку согласно правилу ценообразования.	ERP-HR-1245
+	A code from a code list and what it maps to.	Код из справочника и его соответствие в системе.	Код из справочника и его соответствие в системе.	ERP-HR-1245
+	A company or person you sell goods or services to.	Организация или человек, которым вы продаёте товары или услуги.	Организация или человек, которым вы продаёте товары или услуги.	ERP-HR-1245
+	A company you are trying to win as a customer, with its leads.	Организация, которую вы хотите привлечь как клиента, и связанные с ней потенциальные клиенты.	Организация, которую вы хотите привлечь как клиента, и связанные с ней потенциальные клиенты.	ERP-HR-1245
+	A course you run for employees, with its trainer and what it covers. See [Training Program](https://docs.frappe.io/hr/training-program).	Курс для сотрудников: кто его ведёт и что изучают участники. См. [Программа обучения](https://docs.frappe.io/hr/training-program).	Курс для сотрудников: кто его ведёт и что изучают участники. См. [Программа обучения](https://docs.frappe.io/hr/training-program).	ERP-HR-1245
+	A customer's claim to repair or replace an item under warranty.	Обращение клиента за гарантийным ремонтом или заменой.	Обращение клиента за гарантийным ремонтом или заменой.	ERP-HR-1245
+	A customer's confirmed order.	Подтверждённый заказ клиента.	Подтверждённый заказ клиента.	ERP-HR-1245
+	A date range you can close so no one posts into it.	Период, в котором можно запретить проведение документов выбранных типов.	Период, в котором можно запретить проведение документов выбранных типов.	ERP-HR-1245
+	A direct entry in your books, for anything without its own form.	Ручная бухгалтерская запись для операций, у которых нет отдельной формы.	Ручная бухгалтерская запись для операций, у которых нет отдельной формы.	ERP-HR-1245
+	A distributor, dealer or reseller who sells for you on commission.	Дистрибьютор, дилер или другой партнёр, продающий от вашего имени за комиссию.	Дистрибьютор, дилер или другой партнёр, продающий от вашего имени за комиссию.	ERP-HR-1245
+	A document can only be verified or rejected	Документ можно только подтвердить или отклонить.	Документ можно только подтвердить или отклонить.	ERP-HR-1245
+	A finer grouping of bank accounts, like savings or current.	Уточняет вид банковского счёта, например сберегательный или текущий.	Уточняет вид банковского счёта, например сберегательный или текущий.	ERP-HR-1245
+	A group of tax withholding categories that apply together.	Категории удерживаемых налогов, которые применяются совместно.	Категории удерживаемых налогов, которые применяются совместно.	ERP-HR-1245
+	A grouping of bank accounts, like checking or credit card.	Группа банковских счетов, например расчётные счета или кредитные карты.	Группа банковских счетов, например расчётные счета или кредитные карты.	ERP-HR-1245
+	A grouping of calls, like sales or support.	Категория звонков, например продажи или поддержка.	Категория звонков, например продажи или поддержка.	ERP-HR-1245
+	A grouping of issues, like billing or technical.	Категория обращений, например вопросы оплаты или технические неполадки.	Категория обращений, например вопросы оплаты или технические неполадки.	ERP-HR-1245
+	A grouping of projects, like internal or external.	Категория проектов, например внутренние или внешние.	Категория проектов, например внутренние или внешние.	ERP-HR-1245
+	A grouping of tasks, like bug or feature.	Категория задач, например исправление ошибки или новая функция.	Категория задач, например исправление ошибки или новая функция.	ERP-HR-1245
+	A guarantee a bank gives on your behalf, or on a customer's or supplier's.	Банковская гарантия за вашу организацию, клиента или поставщика.	Банковская гарантия за вашу организацию, клиента или поставщика.	ERP-HR-1245
+	A helper model handles approvals.	Запросы на подтверждение обрабатывает вспомогательная модель.	Запросы на подтверждение обрабатывает вспомогательная модель.	FE1011v2
+	A job title, like manager or accountant.	Должность сотрудника, например руководитель или бухгалтер.	Должность сотрудника, например руководитель или бухгалтер.	ERP-HR-1245
+	A key is saved. Paste a new one to replace it.	Ключ сохранён. Чтобы заменить его, введите новый.	Ключ сохранён. Чтобы заменить его, введите новый.	FE1011v2
+	A kind of work you track time against, like design or support.	Вид работ, по которому учитывают время, например проектирование или поддержка.	Вид работ, по которому учитывают время, например проектирование или поддержка.	ERP-HR-1245
+	A ledger in your chart of accounts that entries are posted to.	Счёт в плане счетов, на котором учитывают операции.	Счёт в плане счетов, на котором учитывают операции.	ERP-HR-1245
+	A marketing campaign, to see which leads and sales it brought in.	Маркетинговая кампания для учёта привлечённых клиентов и связанных продаж.	Маркетинговая кампания для учёта привлечённых клиентов и связанных продаж.	ERP-HR-1245
+	A measurable target for an employee, tracked against a KRA. See [Goal](https://docs.frappe.io/hr/goal).	Измеримая цель сотрудника, связанная с ключевым направлением его работы. См. [Цель](https://docs.frappe.io/hr/goal).	Измеримая цель сотрудника, связанная с ключевым направлением его работы. См. [Цель](https://docs.frappe.io/hr/goal).	ERP-HR-1245
+	A meeting booked with a lead or customer.	Встреча с потенциальным или действующим клиентом.	Встреча с потенциальным или действующим клиентом.	ERP-HR-1245
+	A meeting to review quality, with its agenda and minutes.	Совещание по качеству с повесткой и протоколом.	Совещание по качеству с повесткой и протоколом.	ERP-HR-1245
+	A message can carry at most {0} attachments.	В одно сообщение можно добавить не более {0} вложений.	В одно сообщение можно добавить не более {0} вложений.	FE1011v2
+	A moment's thought	Минимальное обдумывание	Минимальное обдумывание	FE1011v2
+	A one-time step. Send these to your admin, or do them yourself.	Это нужно сделать один раз. Передайте инструкцию администратору или выполните эти действия сами.	Это нужно сделать один раз. Передайте инструкцию администратору или выполните эти действия сами.	FE1011v2
+	A periodic check of how a quality goal is going.	Периодическая проверка того, как выполняется цель в области качества.	Периодическая проверка того, как выполняется цель в области качества.	ERP-HR-1245
+	A person or company that owns shares in your company.	Человек или организация, владеющие акциями вашей компании.	Человек или организация, владеющие акциями вашей компании.	ERP-HR-1245
+	A phone call made or received.	Запись о входящем или исходящем телефонном звонке.	Запись о входящем или исходящем телефонном звонке.	ERP-HR-1245
+	A piece of work to be done, often part of a project.	Работа, которую нужно выполнить отдельно или в рамках проекта.	Работа, которую нужно выполнить отдельно или в рамках проекта.	ERP-HR-1245
+	A place where your assets are kept.	Место, где находятся основные средства.	Место, где находятся основные средства.	ERP-HR-1245
+	A potential sale to a lead or customer.	Возможная продажа потенциальному или действующему клиенту.	Возможная продажа потенциальному или действующему клиенту.	ERP-HR-1245
+	A problem or question raised by a customer.	Проблема или вопрос, с которыми обратился клиент.	Проблема или вопрос, с которыми обратился клиент.	ERP-HR-1245
+	A profile can have at most {0} sections	Допустимое число разделов профиля: не более {0}.	Допустимое число разделов профиля: не более {0}.	ERP-HR-1245
+	A progress update collected from the project team.	Сведения о ходе работ, собранные у команды проекта.	Сведения о ходе работ, собранные у команды проекта.	ERP-HR-1245
+	A published list of codes, like units or tax categories, used in e-invoicing.	Опубликованный перечень кодов для электронных счетов, например единиц измерения или налоговых категорий.	Опубликованный перечень кодов для электронных счетов, например единиц измерения или налоговых категорий.	ERP-HR-1245
+	A record of shares issued, bought back or moved between shareholders.	Запись о выпуске акций, их обратном выкупе или передаче между акционерами.	Запись о выпуске акций, их обратном выкупе или передаче между акционерами.	ERP-HR-1245
+	A region you sell in, to group customers and set targets.	Регион продаж для группировки клиентов и постановки целей.	Регион продаж для группировки клиентов и постановки целей.	ERP-HR-1245
+	A regular email summing up how the business is doing.	Регулярное письмо с основными показателями работы организации.	Регулярное письмо с основными показателями работы организации.	ERP-HR-1245
+	A reminder to a customer about an overdue invoice.	Напоминание клиенту о просроченном счёте.	Напоминание клиенту о просроченном счёте.	ERP-HR-1245
+	A reviewer's ratings and comments on an employee for the cycle. See [Employee Performance Feedback](https://docs.frappe.io/hr/employee-performance-feedback).	Оценки и комментарии проверяющего о работе сотрудника за период. См. [Отзыв о работе сотрудника](https://docs.frappe.io/hr/employee-performance-feedback).	Оценки и комментарии проверяющего о работе сотрудника за период. См. [Отзыв о работе сотрудника](https://docs.frappe.io/hr/employee-performance-feedback).	ERP-HR-1245
+	A role you are hiring for, which you can publish on your job portal. See [Job Opening](https://docs.frappe.io/hr/job-opening).	Вакансия, которую можно опубликовать на портале для соискателей. См. [Вакансия](https://docs.frappe.io/hr/job-opening).	Вакансия, которую можно опубликовать на портале для соискателей. См. [Вакансия](https://docs.frappe.io/hr/job-opening).	ERP-HR-1245
+	A sale made at the point of sale.	Продажа, оформленная в торговой точке.	Продажа, оформленная в торговой точке.	ERP-HR-1245
+	A saved set of accounts to start journal entries from.	Набор счетов для заполнения новых бухгалтерских операций по образцу.	Набор счетов для заполнения новых бухгалтерских операций по образцу.	ERP-HR-1245
+	A separate set of books, for example to depreciate assets under another rule.	Отдельная учётная книга, например для расчёта амортизации по другим правилам.	Отдельная учётная книга, например для расчёта амортизации по другим правилам.	ERP-HR-1245
+	A series of emails sent to leads or contacts on a schedule.	Серия писем потенциальным клиентам или контактным лицам по расписанию.	Серия писем потенциальным клиентам или контактным лицам по расписанию.	ERP-HR-1245
+	A session of a training program and the employees attending it. See [Training Event](https://docs.frappe.io/hr/training-event).	Занятие по программе обучения и список участвующих сотрудников. См. [Учебное мероприятие](https://docs.frappe.io/hr/training-event).	Занятие по программе обучения и список участвующих сотрудников. См. [Учебное мероприятие](https://docs.frappe.io/hr/training-event).	ERP-HR-1245
+	A set of discounts and free items, like buy two get one free.	Набор скидок и подарков, например третья единица товара бесплатно при покупке двух.	Набор скидок и подарков, например третья единица товара бесплатно при покупке двух.	ERP-HR-1245
+	A set of payment terms to apply to invoices and orders.	Набор условий оплаты для счетов и заказов.	Набор условий оплаты для счетов и заказов.	ERP-HR-1245
+	A set of tasks to start new projects from.	Набор типовых задач для нового проекта.	Набор типовых задач для нового проекта.	ERP-HR-1245
+	A short name with underscores, like close_overdue_orders.	Краткое имя со знаками подчёркивания, например close_overdue_orders.	Краткое имя со знаками подчёркивания, например close_overdue_orders.	FE1011v2
+	A step in your sales process, like qualification or negotiation.	Этап процесса продажи, например оценка перспектив или переговоры.	Этап процесса продажи, например оценка перспектив или переговоры.	ERP-HR-1245
+	A sub-agent's thread opens here.	Здесь откроется диалог вспомогательного агента.	Здесь откроется диалог вспомогательного агента.	FE1011v2
+	A task shared by several people counts for each of them. Group tasks are left out, as their subtasks carry the work.	Если у задачи несколько исполнителей, она учитывается у каждого. Групповые задачи не учитываются: работа отражена в их подзадачах.	Если у задачи несколько исполнителей, она учитывается у каждого. Групповые задачи не учитываются: работа отражена в их подзадачах.	FE1011v2
+	A trigger runs only when these filters match.	Правило сработает только при выполнении условий фильтра.	Правило сработает только при выполнении условий фильтра.	FE1011v2
+	A unit you measure items in, like kg or box.	Единица измерения позиции, например килограмм или коробка.	Единица измерения позиции, например килограмм или коробка.	ERP-HR-1245
+	A value a scorecard criterion is calculated from.	Значение для расчёта критерия оценки поставщика.	Значение для расчёта критерия оценки поставщика.	ERP-HR-1245
+	A visit to service or repair what a customer bought.	Выезд для обслуживания или ремонта приобретённого клиентом оборудования.	Выезд для обслуживания или ремонта приобретённого клиентом оборудования.	ERP-HR-1245
+	A way you pay or get paid, like cash, bank transfer or card.	Способ оплаты или получения денег, например наличными, картой или банковским переводом.	Способ оплаты или получения денег, например наличными, картой или банковским переводом.	ERP-HR-1245
+	API key	Ключ API	Ключ API	FE1011v2
+	API key is required	Укажите ключ API	Укажите ключ API	FE1011v2
+	API key {0}(optional){1}	Ключ API {0}(необязательно){1}	Ключ API {0}(необязательно){1}	FE1011v2
+	API secret is required	Укажите секрет API	Укажите секрет API	FE1011v2
+	Abort	Прервать	Прервать	FE1011v2
+	About me	Обо мне	Обо мне	FE1011v2
+	Accepted Job Applicants	Одобренные отклики на вакансии	Одобренные отклики на вакансии	ERP-HR-1245
+	Account change	Изменение банковских реквизитов	Изменение банковских реквизитов	FE1011v2
+	Account name is required	Укажите имя учётной записи	Укажите имя учётной записи	FE1011v2
+	Account number	Номер счёта	Номер счёта	FE1011v2
+	Action on {0}	Действие: {0}	Действие: {0}	FE1011v2
+	Actions agents can take.	Действия, доступные агентам.	Действия, доступные агентам.	FE1011v2
+	Add Condition	Добавить условие	Добавить условие	FE1011v2
+	Add Condition Group	Добавить группу условий	Добавить группу условий	FE1011v2
+	Add a key result area	Добавить ключевое направление работы	Добавить ключевое направление работы	ERP-HR-1245
+	Add a salary component	Добавить составляющую зарплаты	Добавить составляющую зарплаты	ERP-HR-1245
+	Add a skill	Добавить навык	Добавить навык	FE1011v2
+	Add an applicant	Добавить соискателя	Добавить соискателя	ERP-HR-1245
+	Add custom endpoint	Добавить адрес подключения	Добавить адрес подключения	FE1011v2
+	Add income tax slabs	Добавить диапазоны налоговых ставок	Добавить диапазоны налоговых ставок	ERP-HR-1245
+	Add one in Models first, such as OpenAI's text-embedding-3-small.	Сначала добавьте модель в разделе «Модели», например text-embedding-3-small от OpenAI.	Сначала добавьте модель в разделе «Модели», например text-embedding-3-small от OpenAI.	FE1011v2
+	Add one to start sending and receiving email.	Добавьте учётную запись, чтобы отправлять и получать письма.	Добавьте учётную запись, чтобы отправлять и получать письма.	FE1011v2
+	Add to chat	Добавить в чат	Добавить в чат	FE1011v2
+	Add your employees	Добавить сотрудников	Добавить сотрудников	ERP-HR-1245
+	Advance Account Required	Необходим счёт для авансов	Необходим счёт для авансов	ERP-HR-1245
+	Advance Account is mandatory. Please set the {0} in the Company {1} and submit this document.	Для аванса нужен счёт. Укажите {0} в карточке организации {1} и проведите документ.	Для аванса нужен счёт. Укажите {0} в карточке организации {1} и проведите документ.	ERP-HR-1245
+	Advance Amount must be greater than zero.	Сумма аванса должна быть больше нуля.	Сумма аванса должна быть больше нуля.	ERP-HR-1245
+	Afternoon	День	День	FE1011v2
+	Agent: shared by everyone. User: one person only.	Агент: общая память для всех пользователей. Пользователь: личная память одного человека.	Агент: общая память для всех пользователей. Пользователь: личная память одного человека.	FE1011v2
+	Agents	Агенты	Агенты	FE1011v2
+	Agents this one can hand a task to.	Агенты, которым можно поручить часть задачи.	Агенты, которым можно поручить часть задачи.	FE1011v2
+	All billable time invoiced	По учтённому времени нет сумм к выставлению клиенту	По учтённому времени нет сумм к выставлению клиенту	FE1011v2
+	All departments	Все подразделения	Все подразделения	FE1011v2
+	All filters must match.	Должны выполняться все условия фильтра.	Должны выполняться все условия фильтра.	FE1011v2
+	All knowledge bases	Все базы знаний	Все базы знаний	FE1011v2
+	All milestones met	Все контрольные точки достигнуты	Все контрольные точки достигнуты	FE1011v2
+	All offices	Все офисы	Все офисы	FE1011v2
+	All tasks completed	Все задачи завершены	Все задачи завершены	FE1011v2
+	All without a budget	Бюджет не задан ни для одной позиции	Бюджет не задан ни для одной позиции	FE1011v2
+	Amending	Исправление документа	Исправление документа	FE1011v2
+	Amount Exceeds Available Balance	Сумма превышает доступный остаток	Сумма превышает доступный остаток	ERP-HR-1245
+	An admin needs to connect a provider first.	Сначала администратор должен подключить поставщика моделей.	Сначала администратор должен подключить поставщика моделей.	FE1011v2
+	An agreement with a customer, supplier or employee.	Соглашение с клиентом, поставщиком или сотрудником.	Соглашение с клиентом, поставщиком или сотрудником.	ERP-HR-1245
+	An area an employee is measured on, such as quality or delivery. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).	Направление работы, по которому оценивают сотрудника, например качество или соблюдение сроков. См. [Шаблон оценки](https://docs.frappe.io/hr/appraisal-template).	Направление работы, по которому оценивают сотрудника, например качество или соблюдение сроков. См. [Шаблон оценки](https://docs.frappe.io/hr/appraisal-template).	ERP-HR-1245
+	An earning or deduction on the salary slip, such as Basic or Provident Fund. See [Salary Component](https://docs.frappe.io/hr/salary-component).	Начисление или удержание в расчётном листке, например оклад или взнос в накопительный фонд. См. [Составляющая зарплаты](https://docs.frappe.io/hr/salary-component).	Начисление или удержание в расчётном листке, например оклад или взнос в накопительный фонд. См. [Составляющая зарплаты](https://docs.frappe.io/hr/salary-component).	ERP-HR-1245
+	An employee's claim for money they spent on work. The expense approver approves and submits it. See [Expense Claim](https://docs.frappe.io/hr/expense-claim).	Заявление сотрудника о возмещении рабочих расходов. Ответственный за согласование одобряет и проводит документ. См. [Возмещение расходов](https://docs.frappe.io/hr/expense-claim).	Заявление сотрудника о возмещении рабочих расходов. Ответственный за согласование одобряет и проводит документ. См. [Возмещение расходов](https://docs.frappe.io/hr/expense-claim).	ERP-HR-1245
+	An error occurred during marking attendance. Refer the full error log {0}	Не удалось отметить посещаемость. Подробности в журнале ошибок: {0}	Не удалось отметить посещаемость. Подробности в журнале ошибок: {0}	ERP-HR-1245
+	An extra way to tag entries, like branch or region, beyond cost centers.	Дополнительный признак проводки, например филиал или регион, помимо центра затрат.	Дополнительный признак проводки, например филиал или регион, помимо центра затрат.	ERP-HR-1245
+	An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview).	Этап собеседования с соискателем и сотрудниками, которые его проводят. См. [Собеседование](https://docs.frappe.io/hr/interview).	Этап собеседования с соискателем и сотрудниками, которые его проводят. См. [Собеседование](https://docs.frappe.io/hr/interview).	ERP-HR-1245
+	An unknown error occurred while fetching your geolocation	Неизвестная ошибка при определении местоположения	Неизвестная ошибка при определении местоположения	ERP-HR-1245
+	Annual CTC	Годовые затраты работодателя на сотрудника	Годовые затраты работодателя на сотрудника	ERP-HR-1245
+	Answer the approval before sending another message.	Ответьте на запрос подтверждения, прежде чем отправить ещё одно сообщение.	Ответьте на запрос подтверждения, прежде чем отправить ещё одно сообщение.	FE1011v2
+	Any server that speaks the OpenAI API, such as vLLM, LM Studio or a LiteLLM proxy.	Любой сервер, совместимый с OpenAI API, например vLLM, LM Studio или прокси LiteLLM.	Любой сервер, совместимый с OpenAI API, например vLLM, LM Studio или прокси LiteLLM.	FE1011v2
+	Anyone chatting with the agent can start it by typing /skill: and its name.	Любой собеседник агента может запустить навык, введя /skill: и его название.	Любой собеседник агента может запустить навык, введя /skill: и его название.	FE1011v2
+	App name	Название приложения	Название приложения	FE1011v2
+	App password	Пароль приложения	Пароль приложения	FE1011v2
+	App password is required	Укажите пароль приложения	Укажите пароль приложения	FE1011v2
+	App passwords	Пароли приложений	Пароли приложений	FE1011v2
+	Applicant-to-Hire Percentage	Доля одобренных откликов	Доля одобренных откликов	ERP-HR-1245
+	Applies a tax template automatically when its conditions match.	Автоматически применяет налоговый шаблон при выполнении заданных условий.	Автоматически применяет налоговый шаблон при выполнении заданных условий.	ERP-HR-1245
+	Apply 1 edit to {0}?	Применить одну правку к {0}?	Применить одну правку к {0}?	FE1011v2
+	Apply {0} edits to {1}?	Применить правки к {1}? Количество: {0}.	Применить правки к {1}? Количество: {0}.	FE1011v2
+	Appraise an employee	Оценить работу сотрудника	Оценить работу сотрудника	ERP-HR-1245
+	Approval and funding for a work trip before it happens. See [Travel Request](https://docs.frappe.io/hr/travel-request).	Согласование командировки и её финансирования до поездки. См. [Заявка на командировку](https://docs.frappe.io/hr/travel-request).	Согласование командировки и её финансирования до поездки. См. [Заявка на командировку](https://docs.frappe.io/hr/travel-request).	ERP-HR-1245
+	Approval may take a few minutes.	Подтверждение может занять несколько минут.	Подтверждение может занять несколько минут.	FE1011v2
+	Approve an expense claim	Одобрить возмещение расходов	Одобрить возмещение расходов	ERP-HR-1245
+	Approve or reject the request before submitting it	Перед проведением одобрите или отклоните заявку.	Перед проведением одобрите или отклоните заявку.	ERP-HR-1245
+	Approve this change?	Одобрить это изменение?	Одобрить это изменение?	FE1011v2
+	Approve {0}?	Подтвердить {0}?	Подтвердить {0}?	FE1011v2
+	Approved by {0}	Изменение одобрено: {0}	Изменение одобрено: {0}	FE1011v2
+	Approved claims that have not been paid back yet.	Одобренные заявления, по которым сотрудникам ещё не возместили расходы.	Одобренные заявления, по которым сотрудникам ещё не возместили расходы.	ERP-HR-1245
+	Are you sure you want to delete the trigger and all workflow steps?	Удалить правило запуска и все шаги процесса?	Удалить правило запуска и все шаги процесса?	FE1011v2
+	Are you sure you want to delete this step?	Удалить этот шаг?	Удалить этот шаг?	FE1011v2
+	Are you sure you want to expire this allocation?	Завершить действие этого начисления отпуска?	Завершить действие этого начисления отпуска?	ERP-HR-1245
+	Are you sure you want to go back? Unsaved changes will be lost.	Вернуться назад? Несохранённые изменения будут потеряны.	Вернуться назад? Несохранённые изменения будут потеряны.	FE1011v2
+	Are you sure you want to leave? Unsaved changes will be lost.	Покинуть страницу? Несохранённые изменения будут потеряны.	Покинуть страницу? Несохранённые изменения будут потеряны.	FE1011v2
+	Ask a customer to pay, by email with a payment link.	Письмо клиенту со ссылкой для оплаты.	Письмо клиенту со ссылкой для оплаты.	ERP-HR-1245
+	Ask an administrator to enable an agent.	Попросите администратора включить агента.	Попросите администратора включить агента.	FE1011v2
+	Ask flow…	Спросить Flow…	Спросить Flow…	FE1011v2
+	Ask for approval	Запросить подтверждение	Запросить подтверждение	FE1011v2
+	Ask for it again	Запросить повторно	Запросить повторно	FE1011v2
+	Ask me about	О чём меня можно спросить	О чём меня можно спросить	FE1011v2
+	Ask the user before it runs.	Перед запуском запросить подтверждение пользователя.	Перед запуском запросить подтверждение пользователя.	FE1011v2
+	Ask {0}…	Спросить: {0}…	Спросить: {0}…	FE1011v2
+	Asked on {0}	Дата запроса: {0}	Дата запроса: {0}	FE1011v2
+	Asked on {0}, needed by {1}	Дата запроса: {0}. Требуется к {1}	Дата запроса: {0}. Требуется к {1}	FE1011v2
+	Asks before changing anything.	Запрашивает подтверждение перед любыми изменениями.	Запрашивает подтверждение перед любыми изменениями.	FE1011v2
+	Asks before edits and commands.	Запрашивает подтверждение перед правками и командами.	Запрашивает подтверждение перед правками и командами.	FE1011v2
+	Asks for {0}	Запрошено имущество: {0}	Запрошено имущество: {0}	ERP-HR-1245
+	Asset Request	Заявка на выдачу или возврат имущества	Заявка на выдачу или возврат имущества	ERP-HR-1245
+	Asset request must be a set of fields	Заявку на имущество нужно передать в виде набора полей.	Заявку на имущество нужно передать в виде набора полей.	ERP-HR-1245
+	Asset {0} already has an open return request {1}	Для имущества {0} уже есть открытая заявка на возврат: {1}.	Для имущества {0} уже есть открытая заявка на возврат: {1}.	ERP-HR-1245
+	Assign it to an employee	Назначить схему сотруднику	Назначить схему сотруднику	ERP-HR-1245
+	Assignment Failed	Не удалось выполнить назначение	Не удалось выполнить назначение	ERP-HR-1245
+	Assignment must start between {0} and {1}	Дата начала назначения должна быть в пределах периода с {0} по {1}.	Дата начала назначения должна быть в пределах периода с {0} по {1}.	ERP-HR-1245
+	At most {0} pts behind, on {1}	Наибольшее отставание: {0} п. п. ({1})	Наибольшее отставание: {0} п. п. ({1})	FE1011v2
+	Attach files	Прикрепить файлы	Прикрепить файлы	FE1011v2
+	Attach images	Прикрепить изображения	Прикрепить изображения	FE1011v2
+	Attendance has been marked as per employee check-ins.	Посещаемость отмечена по данным регистрации прихода и ухода сотрудников.	Посещаемость отмечена по данным регистрации прихода и ухода сотрудников.	ERP-HR-1245
+	Attendance marked successfully.	Отметки посещаемости сохранены.	Отметки посещаемости сохранены.	ERP-HR-1245
+	Attendance marking has been queued. It may take a few minutes. You can monitor the job status {0}	Отметка посещаемости поставлена в очередь и может занять несколько минут. Статус задания: {0}	Отметка посещаемости поставлена в очередь и может занять несколько минут. Статус задания: {0}	ERP-HR-1245
+	Auto sync	Автосинхронизация	Автосинхронизация	FE1011v2
+	Auto-approve	Автоматическое подтверждение	Автоматическое подтверждение	FE1011v2
+	Automation saved	Автоматизация сохранена	Автоматизация сохранена	FE1011v2
+	Automations	Автоматизации	Автоматизации	FE1011v2
+	Available to all agents	Доступно всем агентам	Доступно всем агентам	FE1011v2
+	Available to later steps	Доступно на следующих шагах	Доступно на следующих шагах	FE1011v2
+	BOM Browser	Просмотр спецификаций	Просмотр спецификаций	FE1011v2
+	BOM {0} not found	Спецификация {0} не найдена	Спецификация {0} не найдена	FE1011v2
+	Back {0}	Дата возвращения: {0}	Дата возвращения: {0}	FE1011v2
+	Back:	Назад:	Назад:	FE1011v2
+	Balanced depth	Средняя глубина	Средняя глубина	FE1011v2
+	Bank account	Банковский счёт	Банковский счёт	FE1011v2
+	Bank details must be a set of fields	Банковские реквизиты нужно передать в виде набора полей.	Банковские реквизиты нужно передать в виде набора полей.	ERP-HR-1245
+	Bank/Cash Account Not Set	Не указан банковский или кассовый счёт	Не указан банковский или кассовый счёт	ERP-HR-1245
+	Bank/Cash Account Required	Необходим банковский или кассовый счёт	Необходим банковский или кассовый счёт	ERP-HR-1245
+	Bank/Cash Account {0} must be a {1} Bank or Cash account of company {2}	Счёт {0} должен быть банковским или кассовым счётом организации {2} в валюте {1}.	Счёт {0} должен быть банковским или кассовым счётом организации {2} в валюте {1}.	ERP-HR-1245
+	Bases	Базы	Базы	FE1011v2
+	Bcc	Скрытая копия	Скрытая копия	FE1011v2
+	Before the first step	Перед первым шагом	Перед первым шагом	FE1011v2
+	Benefit Application	Заявление на льготы	Заявление на льготы	ERP-HR-1245
+	Benefit Claim	Заявление на компенсацию по программе льгот	Заявление на компенсацию по программе льгот	ERP-HR-1245
+	Benefit Claims	Заявления на компенсацию по программе льгот	Заявления на компенсацию по программе льгот	ERP-HR-1245
+	Benefit Claims (This Month)	Заявления на компенсацию по программе льгот за этот месяц	Заявления на компенсацию по программе льгот за этот месяц	ERP-HR-1245
+	Benefit Ledger	Реестр льгот	Реестр льгот	ERP-HR-1245
+	Billable time not invoiced	За учтённое время ещё не выставлен счёт клиенту	За учтённое время ещё не выставлен счёт клиенту	FE1011v2
+	Billed is the amount on Sales Invoices for this project. Cost is the time logged at costing rates, plus purchases and consumed material. Gross margin is Billed less Cost.	Сумма по счетам берётся из счетов клиентам по этому проекту. Затраты включают учтённое время по ставкам затрат, закупки и израсходованные материалы. Валовая прибыль равна сумме по счетам за вычетом затрат.	Сумма по счетам берётся из счетов клиентам по этому проекту. Затраты включают учтённое время по ставкам затрат, закупки и израсходованные материалы. Валовая прибыль равна сумме по счетам за вычетом затрат.	FE1011v2
+	Billed − cost	Сумма по счетам минус затраты	Сумма по счетам минус затраты	FE1011v2
+	Billed − cost incurred	Сумма по счетам минус фактические затраты	Сумма по счетам минус фактические затраты	FE1011v2
+	Billed − cost · Planned: sales orders − estimated cost	Сумма по счетам минус затраты. План: заказы клиентов минус расчётные затраты	Сумма по счетам минус затраты. План: заказы клиентов минус расчётные затраты	FE1011v2
+	Bills a customer or supplier for the same things on a schedule.	По расписанию создаёт счета клиентам или счета от поставщиков за одни и те же позиции.	По расписанию создаёт счета клиентам или счета от поставщиков за одни и те же позиции.	ERP-HR-1245
+	Birthday	День рождения	День рождения	FE1011v2
+	Birthday today	Сегодня день рождения	Сегодня день рождения	FE1011v2
+	Blood group	Группа крови	Группа крови	FE1011v2
+	Books deferred revenue or expense for a period.	Отражает в учёте доходы или расходы будущих периодов за выбранный период.	Отражает в учёте доходы или расходы будущих периодов за выбранный период.	ERP-HR-1245
+	Bought once, on {0}	Один заказ поставщику: {0}	Один заказ поставщику: {0}	ERP-HR-1245
+	Bought {0} times, last on {1}	Заказов поставщику: {0}. Последний: {1}	Заказов поставщику: {0}. Последний: {1}	ERP-HR-1245
+	Branch from before your last message	Создать ветку с момента перед вашим последним сообщением	Создать ветку с момента перед вашим последним сообщением	FE1011v2
+	Bring in a bank statement to match its lines against your books.	Загрузка банковской выписки для сверки её строк с данными учёта.	Загрузка банковской выписки для сверки её строк с данными учёта.	ERP-HR-1245
+	Bring in your chart of accounts from a spreadsheet.	Загрузка плана счетов из электронной таблицы.	Загрузка плана счетов из электронной таблицы.	ERP-HR-1245
+	Browse…	Обзор…	Обзор…	FE1011v2
+	Budget left	Остаток бюджета	Остаток бюджета	FE1011v2
+	Budget records	Записи бюджета	Записи бюджета	FE1011v2
+	Budget vs spend by account	Бюджет и расходы по счетам учёта	Бюджет и расходы по счетам учёта	FE1011v2
+	Budget − spent − committed	Бюджет за вычетом расходов и обязательств	Бюджет за вычетом расходов и обязательств	FE1011v2
+	Build a salary structure	Создать схему оплаты труда	Создать схему оплаты труда	ERP-HR-1245
+	Build a salary structure, assign it and run payroll.	Создайте схему оплаты труда, назначьте её сотруднику и рассчитайте зарплату.	Создайте схему оплаты труда, назначьте её сотруднику и рассчитайте зарплату.	ERP-HR-1245
+	Build an appraisal template	Создать шаблон оценки	Создать шаблон оценки	ERP-HR-1245
+	Bulk Assignment	Массовое назначение	Массовое назначение	ERP-HR-1245
+	Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}	Для сотрудника {0} уже выполняется массовая отметка посещаемости. Статус задания: {1}	Для сотрудника {0} уже выполняется массовая отметка посещаемости. Статус задания: {1}	ERP-HR-1245
+	Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}	Массовая отметка посещаемости поставлена в очередь. Это может занять некоторое время. Статус задания: {0}	Массовая отметка посещаемости поставлена в очередь. Это может занять некоторое время. Статус задания: {0}	ERP-HR-1245
+	Bulleted list	Маркированный список	Маркированный список	FE1011v2
+	By month	По месяцам	По месяцам	FE1011v2
+	CTC Missing for Employee	Не указаны полные затраты работодателя на сотрудника	Не указаны полные затраты работодателя на сотрудника	ERP-HR-1245
+	Called APIs	Вызовы API	Вызовы API	FE1011v2
+	Calling API	Вызов API	Вызов API	FE1011v2
+	Cancel change	Отменить изменение	Отменить изменение	FE1011v2
+	Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry.	Отмените связанный платёжный документ, установите для счёта авансов тип «Дебиторская задолженность» и создайте новый платёжный документ.	Отмените связанный платёжный документ, установите для счёта авансов тип «Дебиторская задолженность» и создайте новый платёжный документ.	ERP-HR-1245
+	Cancel this change?	Отменить это изменение?	Отменить это изменение?	FE1011v2
+	Cancelled by user	Отменено пользователем	Отменено пользователем	FE1011v2
+	Cancelling	Отмена	Отмена	FE1011v2
+	Cancelling Vehicle Log {0} will delete draft Expense Claim {1} because it only contains Vehicle Expenses.<br><br>Do you want to continue?	Отмена путевого журнала {0} приведёт к удалению черновика заявления о возмещении расходов {1}: в нём только расходы на транспорт.<br><br>Продолжить?	Отмена путевого журнала {0} приведёт к удалению черновика заявления о возмещении расходов {1}: в нём только расходы на транспорт.<br><br>Продолжить?	ERP-HR-1245
+	Cancelling Vehicle Log {0} will update draft Expense Claim {1}.<br><br>Vehicle Expenses rows will be removed. Other expenses will remain.<br><br>Do you want to continue?	При отмене путевого журнала {0} изменится черновик заявления о возмещении расходов {1}.<br><br>Строки с расходами на транспорт будут удалены. Остальные расходы сохранятся.<br><br>Продолжить?	При отмене путевого журнала {0} изменится черновик заявления о возмещении расходов {1}.<br><br>Строки с расходами на транспорт будут удалены. Остальные расходы сохранятся.<br><br>Продолжить?	ERP-HR-1245
+	Cannot be 0. Using the default.	Значение не может быть нулевым. Используется значение по умолчанию.	Значение не может быть нулевым. Используется значение по умолчанию.	FE1011v2
+	Cannot calculate payroll correction for salary component {0} because salary slip {1} has zero {2}.	Нельзя рассчитать корректировку по составляющей зарплаты {0}: в расчётном листке {1} равно нулю количество {2}.	Нельзя рассчитать корректировку по составляющей зарплаты {0}: в расчётном листке {1} равно нулю количество {2}.	ERP-HR-1245
+	Cannot create Salary Slip: no active Salary Structure is assigned to employee {0}.	Невозможно создать расчётный листок: сотруднику {0} не назначена действующая схема оплаты труда.	Невозможно создать расчётный листок: сотруднику {0} не назначена действующая схема оплаты труда.	ERP-HR-1245
+	Cc	Копия	Копия	FE1011v2
+	Celebrating	Праздничные даты	Праздничные даты	FE1011v2
+	Change and re-embed	Сменить модель и повторить векторизацию	Сменить модель и повторить векторизацию	FE1011v2
+	Change key	Изменить ключ	Изменить ключ	FE1011v2
+	Change requested	Отправлена заявка на изменение	Отправлена заявка на изменение	FE1011v2
+	Change the embedding model?	Сменить модель векторизации?	Сменить модель векторизации?	FE1011v2
+	Change type and delete branches	Сменить тип и удалить шаги ветвей	Сменить тип и удалить шаги ветвей	FE1011v2
+	Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day	По заявке на учёт посещаемости с отметкой «Половина дня» статус второй половины дня изменён с {0} на {1}.	По заявке на учёт посещаемости с отметкой «Половина дня» статус второй половины дня изменён с {0} на {1}.	ERP-HR-1245
+	Changes a price or gives a discount when its conditions are met.	Изменяет цену или предоставляет скидку при выполнении заданных условий.	Изменяет цену или предоставляет скидку при выполнении заданных условий.	ERP-HR-1245
+	Changing this step type will delete all steps in both branches.	При смене типа шага будут удалены все шаги обеих ветвей.	При смене типа шага будут удалены все шаги обеих ветвей.	FE1011v2
+	Chat deleted	Чат удалён	Чат удалён	FE1011v2
+	Chat renamed	Чат переименован	Чат переименован	FE1011v2
+	Chats	Чаты	Чаты	FE1011v2
+	Check each employee's tax	Проверить налог по каждому сотруднику	Проверить налог по каждому сотруднику	ERP-HR-1245
+	Check the month's attendance	Проверить посещаемость за месяц	Проверить посещаемость за месяц	ERP-HR-1245
+	Checking {0}…	Проверка: {0}…	Проверка: {0}…	FE1011v2
+	Child table metadata unavailable	Не удалось получить сведения о полях дочерней таблицы	Не удалось получить сведения о полях дочерней таблицы	FE1011v2
+	Choose Model	Выбрать модель	Выбрать модель	FE1011v2
+	Choose a field to set	Выберите поле, которому нужно задать значение	Выберите поле, которому нужно задать значение	FE1011v2
+	Choose a project folder before sending a message.	Перед отправкой сообщения выберите папку проекта.	Перед отправкой сообщения выберите папку проекта.	FE1011v2
+	Choose a project folder to start	Сначала выберите папку проекта	Сначала выберите папку проекта	FE1011v2
+	Choose an agent	Выберите агента	Выберите агента	FE1011v2
+	Choose an event	Выберите событие	Выберите событие	FE1011v2
+	Choose flexible benefits	Выбрать льготы	Выбрать льготы	ERP-HR-1245
+	Choose the agent	Выбрать агента	Выбрать агента	FE1011v2
+	Choose the model	Выбрать модель	Выбрать модель	FE1011v2
+	Choose whether to request or return an asset	Укажите действие: получить или вернуть имущество.	Укажите действие: получить или вернуть имущество.	ERP-HR-1245
+	Choose your email provider	Выберите почтовый сервис	Выберите почтовый сервис	FE1011v2
+	Chunk overlap	Перекрытие фрагментов	Перекрытие фрагментов	FE1011v2
+	Chunk size	Размер фрагмента	Размер фрагмента	FE1011v2
+	Chunks	Фрагменты	Фрагменты	FE1011v2
+	Close Job Opening	Закрыть вакансию	Закрыть вакансию	ERP-HR-1245
+	Closes a POS shift and totals what was collected.	Закрывает кассовую смену и подводит итог принятых платежей.	Закрывает кассовую смену и подводит итог принятых платежей.	ERP-HR-1245
+	Closes a fiscal year by moving its profit or loss to equity.	При закрытии периода переносит прибыль или убыток на выбранный счёт капитала или обязательств.	При закрытии периода переносит прибыль или убыток на выбранный счёт капитала или обязательств.	ERP-HR-1245
+	Closing this Job Opening for {1} may not be according to the Staffing Plan {0}.<br><br>Do you want to close this Job Opening?	Закрытие вакансии на должность {1} может не соответствовать плану подбора персонала {0}.<br><br>Закрыть вакансию?	Закрытие вакансии на должность {1} может не соответствовать плану подбора персонала {0}.<br><br>Закрыть вакансию?	ERP-HR-1245
+	Cloud Settings	Настройки облачного сервиса	Настройки облачного сервиса	ERP-HR-1245
+	Combine two or more accounts into one.	Объединяет несколько счетов в один.	Объединяет несколько счетов в один.	ERP-HR-1245
+	Comes with an app, so greyed-out fields can't be changed.	Поставляется с приложением. Поля, выделенные серым, изменить нельзя.	Поставляется с приложением. Поля, выделенные серым, изменить нельзя.	FE1011v2
+	Compacting context	Сокращение контекста	Сокращение контекста	FE1011v2
+	Compare scores across a cycle	Сравнить оценки за период	Сравнить оценки за период	ERP-HR-1245
+	Completed by Assignee	Завершённые задачи по исполнителям	Завершённые задачи по исполнителям	FE1011v2
+	Completed by Completed On	Завершённые задачи по дате завершения	Завершённые задачи по дате завершения	FE1011v2
+	Completed over Time	Динамика завершения задач	Динамика завершения задач	FE1011v2
+	Completed {0}	Завершено: {0}	Завершено: {0}	FE1011v2
+	Component {0} is not a benefit in the Salary Structure Assignment {1}	В назначенной схеме оплаты {1} составляющая {0} не относится к льготам.	В назначенной схеме оплаты {1} составляющая {0} не относится к льготам.	ERP-HR-1245
+	Configure action	Настроить действие	Настроить действие	FE1011v2
+	Connect a provider	Подключить поставщика моделей	Подключить поставщика моделей	FE1011v2
+	Connect a provider to get started.	Чтобы начать работу, подключите поставщика моделей.	Чтобы начать работу, подключите поставщика моделей.	FE1011v2
+	Connect a provider, then add the models chats can use.	Подключите поставщика, затем добавьте модели для чатов.	Подключите поставщика, затем добавьте модели для чатов.	FE1011v2
+	Connect mailboxes to send and receive email.	Подключите почтовые ящики, чтобы отправлять и получать письма.	Подключите почтовые ящики, чтобы отправлять и получать письма.	FE1011v2
+	Connect model providers	Подключить поставщиков моделей	Подключить поставщиков моделей	FE1011v2
+	Connect {0}	Подключить {0}	Подключить {0}	FE1011v2
+	Connected	Подключено	Подключено	FE1011v2
+	Connected {0}	Подключено: {0}	Подключено: {0}	FE1011v2
+	Connecting…	Подключение…	Подключение…	FE1011v2
+	Connection OK	Соединение работает	Соединение работает	FE1011v2
+	Contact and emergency	Контактные данные и связь в экстренной ситуации	Контактные данные и связь в экстренной ситуации	FE1011v2
+	Content fields	Поля для извлечения содержимого	Поля для извлечения содержимого	FE1011v2
+	Context compacted ({0})	Контекст сокращён ({0})	Контекст сокращён ({0})	FE1011v2
+	Copied	Скопировано	Скопировано	FE1011v2
+	Copy	Копировать	Копировать	FE1011v2
+	Copy link	Скопировать ссылку	Скопировать ссылку	FE1011v2
+	Cost	Затраты	Затраты	ERP-HR-1245,FE1011v2
+	Cost for {0} {1}	Стоимость для {0} {1}	Стоимость для {0} {1}	FE1011v2
+	Cost incurred	Фактические затраты	Фактические затраты	FE1011v2
+	Cost to date	Затраты на текущую дату	Затраты на текущую дату	FE1011v2
+	Could not apply the template {0}	Не удалось применить шаблон «{0}»	Не удалось применить шаблон «{0}»	FE1011v2
+	Could not attach {0}	Не удалось прикрепить «{0}»	Не удалось прикрепить «{0}»	FE1011v2
+	Could not delete the comment	Не удалось удалить комментарий	Не удалось удалить комментарий	FE1011v2
+	Could not edit the scheduled email	Не удалось изменить запланированное письмо	Не удалось изменить запланированное письмо	FE1011v2
+	Could not load BOM {0}	Не удалось загрузить спецификацию {0}	Не удалось загрузить спецификацию {0}	FE1011v2
+	Could not load tasks	Не удалось загрузить задачи	Не удалось загрузить задачи	FE1011v2
+	Could not load the email templates	Не удалось загрузить шаблоны писем	Не удалось загрузить шаблоны писем	FE1011v2
+	Could not load the overview. Project details are still on the other tabs.	Не удалось загрузить обзор. Сведения о проекте доступны на остальных вкладках.	Не удалось загрузить обзор. Сведения о проекте доступны на остальных вкладках.	FE1011v2
+	Could not load the page.	Не удалось загрузить страницу.	Не удалось загрузить страницу.	FE1011v2
+	Could not open Cloud Settings.	Не удалось открыть настройки облачного сервиса.	Не удалось открыть настройки облачного сервиса.	ERP-HR-1245
+	Could not prepare {0}: {1}	Не удалось подготовить {0}: {1}	Не удалось подготовить {0}: {1}	FE1011v2
+	Could not save automation	Не удалось сохранить автоматизацию	Не удалось сохранить автоматизацию	FE1011v2
+	Could not save feedback.	Не удалось сохранить отзыв.	Не удалось сохранить отзыв.	FE1011v2
+	Could not save the comment	Не удалось сохранить комментарий	Не удалось сохранить комментарий	FE1011v2
+	Couldn't automatically pick a Bank/Cash Account for this return. Please set one in the Accounting Entries below, or set a Default Cash Account in the {0} to avoid this next time.	Не удалось автоматически выбрать банковский или кассовый счёт для возврата. Укажите его ниже в бухгалтерских проводках. Чтобы не выбирать счёт в следующий раз, задайте счёт кассы по умолчанию в {0}.	Не удалось автоматически выбрать банковский или кассовый счёт для возврата. Укажите его ниже в бухгалтерских проводках. Чтобы не выбирать счёт в следующий раз, задайте счёт кассы по умолчанию в {0}.	ERP-HR-1245
+	Couldn't change the default account	Не удалось сменить учётную запись по умолчанию	Не удалось сменить учётную запись по умолчанию	FE1011v2
+	Couldn't connect. Please try again.	Не удалось подключиться. Попробуйте ещё раз.	Не удалось подключиться. Попробуйте ещё раз.	FE1011v2
+	Couldn't copy. Select the text and copy it yourself.	Не удалось скопировать. Выделите текст и скопируйте его вручную.	Не удалось скопировать. Выделите текст и скопируйте его вручную.	FE1011v2
+	Couldn't create the email account	Не удалось создать учётную запись почты	Не удалось создать учётную запись почты	FE1011v2
+	Couldn't pull emails	Не удалось получить письма	Не удалось получить письма	FE1011v2
+	Couldn't save it. Please try again.	Не удалось сохранить. Повторите попытку.	Не удалось сохранить. Повторите попытку.	FE1011v2
+	Couldn't save the email account	Не удалось сохранить учётную запись почты	Не удалось сохранить учётную запись почты	FE1011v2
+	Couldn't update the email account	Не удалось обновить учётную запись почты	Не удалось обновить учётную запись почты	FE1011v2
+	"Create ""{0}"""	Создать «{0}»	Создать «{0}»	FE1011v2
+	Create Assignments	Создать назначения	Создать назначения	ERP-HR-1245
+	Create Job Offer	Создать предложение о работе	Создать предложение о работе	ERP-HR-1245
+	Create a key in the {0} and paste it here.	Откройте {0}, создайте ключ и вставьте его сюда.	Откройте {0}, создайте ключ и вставьте его сюда.	FE1011v2
+	Create a new key	Создать новый ключ	Создать новый ключ	FE1011v2
+	Create a preset	Создать набор настроек	Создать набор настроек	FE1011v2
+	Created just now	Только что создано	Только что создано	FE1011v2
+	Created records	Создание записей	Создание записей	FE1011v2
+	Creates salary slips for everyone in a period and books the salary. See [Payroll Entry](https://docs.frappe.io/hr/payroll-entry).	Создаёт расчётные листки сотрудников за выбранный период и отражает начисление зарплаты в учёте. См. [Расчёт зарплаты](https://docs.frappe.io/hr/payroll-entry).	Создаёт расчётные листки сотрудников за выбранный период и отражает начисление зарплаты в учёте. См. [Расчёт зарплаты](https://docs.frappe.io/hr/payroll-entry).	ERP-HR-1245
+	Creating records	Создание записей	Создание записей	FE1011v2
+	Cron expression	Выражение cron	Выражение cron	FE1011v2
+	Cumulative	Нарастающим итогом	Нарастающим итогом	FE1011v2
+	Cumulative % of task progress	Накопленный процент выполнения задач	Накопленный процент выполнения задач	FE1011v2
+	Cumulative % of task weight	Накопленный процент веса задач	Накопленный процент веса задач	FE1011v2
+	Cumulative % of tasks closed	Накопленная доля закрытых задач, %	Накопленная доля закрытых задач, %	FE1011v2
+	Current address	Адрес проживания	Адрес проживания	FE1011v2
+	Currently	Чем я сейчас занимаюсь	Чем я сейчас занимаюсь	FE1011v2
+	Custom date & time…	Выбрать дату и время…	Выбрать дату и время…	FE1011v2
+	Custom email	Почта с ручной настройкой	Почта с ручной настройкой	FE1011v2
+	Custom endpoint	Другой адрес подключения	Другой адрес подключения	FE1011v2
+	Custom event	Пользовательское событие	Пользовательское событие	FE1011v2
+	Custom instructions, defaults and theme	Ваши инструкции, настройки по умолчанию и тема	Ваши инструкции, настройки по умолчанию и тема	FE1011v2
+	Custom provider	Другой поставщик моделей	Другой поставщик моделей	FE1011v2
+	Date Range Too Long	Слишком длинный период	Слишком длинный период	ERP-HR-1245
+	Date of birth	Дата рождения	Дата рождения	FE1011v2
+	Day Book	Хронологический журнал операций	Хронологический журнал операций	ERP-HR-1245
+	Dear {0},	Здравствуйте, {0}!	Здравствуйте, {0}!	ERP-HR-1245
+	Declare tax exemptions	Заявить налоговые льготы	Заявить налоговые льготы	ERP-HR-1245
+	Declined: {0}	Отклонено: {0}	Отклонено: {0}	FE1011v2
+	Deduct the right tax	Настроить удержание налога	Настроить удержание налога	ERP-HR-1245
+	Default incoming	Для получения по умолчанию	Для получения по умолчанию	FE1011v2
+	Default incoming account cleared	Учётная запись для получения почты по умолчанию сброшена	Учётная запись для получения почты по умолчанию сброшена	FE1011v2
+	Default incoming account updated	Учётная запись для получения почты по умолчанию обновлена	Учётная запись для получения почты по умолчанию обновлена	FE1011v2
+	Default outgoing	Для отправки по умолчанию	Для отправки по умолчанию	FE1011v2
+	Default outgoing account cleared	Учётная запись для отправки почты по умолчанию сброшена	Учётная запись для отправки почты по умолчанию сброшена	FE1011v2
+	Default outgoing account updated	Учётная запись для отправки почты по умолчанию обновлена	Учётная запись для отправки почты по умолчанию обновлена	FE1011v2
+	Delayed By	Длительность просрочки	Длительность просрочки	FE1011v2
+	Delete chat?	Удалить чат?	Удалить чат?	FE1011v2
+	Delete scheduled email?	Удалить запланированное письмо?	Удалить запланированное письмо?	FE1011v2
+	Delete step	Удалить шаг	Удалить шаг	FE1011v2
+	Delete this provider?	Удалить этого поставщика?	Удалить этого поставщика?	FE1011v2
+	Delete trigger	Удалить правило запуска	Удалить правило запуска	FE1011v2
+	Delete workspace?	Удалить рабочее пространство?	Удалить рабочее пространство?	FE1011v2
+	Deleted records	Удаление записей	Удаление записей	FE1011v2
+	Deletes a company's transactions, keeping its masters.	Удаляет операции организации. Основные справочники сохраняются; для отдельных данных действуют дополнительные настройки удаления.	Удаляет операции организации. Основные справочники сохраняются; для отдельных данных действуют дополнительные настройки удаления.	ERP-HR-1245
+	Deleting records	Удаление записей	Удаление записей	FE1011v2
+	Denied by user	Отклонено пользователем	Отклонено пользователем	FE1011v2
+	Department Wise Salary(Last Month)	Зарплата к выплате по подразделениям за прошлый месяц	Зарплата к выплате по подразделениям за прошлый месяц	ERP-HR-1245
+	Department {0} is not in {1}	Подразделение {0} не относится к организации {1}.	Подразделение {0} не относится к организации {1}.	ERP-HR-1245
+	Description (for the model)	Описание для модели	Описание для модели	FE1011v2
+	Designation Wise Openings	Открытые вакансии по должностям	Открытые вакансии по должностям	ERP-HR-1245
+	Designation Wise Salary(Last Month)	Зарплата к выплате по должностям за прошлый месяц	Зарплата к выплате по должностям за прошлый месяц	ERP-HR-1245
+	Details must be a set of fields	Сведения нужно передать в виде набора полей.	Сведения нужно передать в виде набора полей.	ERP-HR-1245
+	Diffs	Различия	Различия	FE1011v2
+	Discard and exit	Выйти без сохранения	Выйти без сохранения	FE1011v2
+	Discard changes?	Отменить изменения?	Отменить изменения?	FE1011v2
+	Doc event	Событие документа	Событие документа	FE1011v2
+	DocType resolved at runtime	Тип документа определяется во время выполнения	Тип документа определяется во время выполнения	FE1011v2
+	Does quick side jobs, like chat titles. A cheaper model saves credits.	Выполняет короткие вспомогательные задачи, например подбирает названия чатов. Более дешёвая модель расходует меньше кредитов.	Выполняет короткие вспомогательные задачи, например подбирает названия чатов. Более дешёвая модель расходует меньше кредитов.	FE1011v2
+	Drop files to attach	Перетащите сюда файлы для вложения	Перетащите сюда файлы для вложения	FE1011v2
+	Due Soon	Скоро истекает срок	Скоро истекает срок	FE1011v2
+	Due {0}	Срок: {0}	Срок: {0}	FE1011v2
+	Duplicate Application	Повторный отклик	Повторный отклик	ERP-HR-1245
+	Each employee's attendance for every day of the month.	Посещаемость каждого сотрудника по дням месяца.	Посещаемость каждого сотрудника по дням месяца.	ERP-HR-1245
+	Each employee's goal, feedback and self appraisal scores in a cycle.	Результаты по целям, отзывы и самооценка каждого сотрудника за период.	Результаты по целям, отзывы и самооценка каждого сотрудника за период.	ERP-HR-1245
+	Edited files	Редактирование файлов	Редактирование файлов	FE1011v2
+	Editing file	Редактирование файла	Редактирование файла	FE1011v2
+	Editor	Редактор	Редактор	FE1011v2
+	Email Accounts	Учётные записи почты	Учётные записи почты	FE1011v2
+	Email account created	Учётная запись почты создана	Учётная запись почты создана	FE1011v2
+	Email account saved	Учётная запись почты сохранена	Учётная запись почты сохранена	FE1011v2
+	Email copied	Адрес почты скопирован	Адрес почты скопирован	FE1011v2
+	Email scheduled for {0}	Отправка письма запланирована на {0}	Отправка письма запланирована на {0}	FE1011v2
+	Email sent	Письмо отправлено	Письмо отправлено	FE1011v2
+	Emails customers their statements on a schedule.	Отправляет клиентам выписки по электронной почте по расписанию.	Отправляет клиентам выписки по электронной почте по расписанию.	ERP-HR-1245
+	Emails pulled	Письма получены	Письма получены	FE1011v2
+	Embedding dimension	Размерность векторов	Размерность векторов	FE1011v2
+	Embedding model	Модель векторизации	Модель векторизации	FE1011v2
+	Employee Advance return is scheduled via Additional Salary: {0} | <a href='{1}'> {2} </a>	Возврат аванса запланирован через дополнительное удержание из зарплаты: {0} | <a href='{1}'> {2} </a>	Возврат аванса запланирован через дополнительное удержание из зарплаты: {0} | <a href='{1}'> {2} </a>	ERP-HR-1245
+	Employee Advance {0} has {1} available for return. {2} has already been scheduled for deduction in {3}.	По авансу {0} можно вернуть {1}. Сумма {2} уже запланирована к удержанию в {3}.	По авансу {0} можно вернуть {1}. Сумма {2} уже запланирована к удержанию в {3}.	ERP-HR-1245
+	Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}.	Аванс {0} выдан в валюте {1}. Заявление о возмещении расходов должно быть в той же валюте. Валюта этого заявления: {2}.	Аванс {0} выдан в валюте {1}. Заявление о возмещении расходов должно быть в той же валюте. Валюта этого заявления: {2}.	ERP-HR-1245
+	Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it.	Аванс {0} связан со счётом {1}, у которого тип отличается от «Дебиторская задолженность». Исправьте тип счёта, прежде чем оформлять платёж.	Аванс {0} связан со счётом {1}, у которого тип отличается от «Дебиторская задолженность». Исправьте тип счёта, прежде чем оформлять платёж.	ERP-HR-1245
+	Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}	Аванс {0} связан со счётом {1}, у которого тип отличается от «Дебиторская задолженность». {2}	Аванс {0} связан со счётом {1}, у которого тип отличается от «Дебиторская задолженность». {2}	ERP-HR-1245
+	Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}	Платёж по авансу {0} не соответствует его счёту дебиторской задолженности. Такое возможно, если тип счёта изменили после платежа. {1}	Платёж по авансу {0} не соответствует его счёту дебиторской задолженности. Такое возможно, если тип счёта изменили после платежа. {1}	ERP-HR-1245
+	Employee CTC Break-up	Структура затрат работодателя на сотрудника	Структура затрат работодателя на сотрудника	ERP-HR-1245
+	Employee Exit	Увольнение сотрудника	Увольнение сотрудника	ERP-HR-1245
+	Employee must be a non-empty string.	Идентификатор сотрудника должен быть непустой строкой.	Идентификатор сотрудника должен быть непустой строкой.	ERP-HR-1245
+	Employee not found	Сотрудник не найден	Сотрудник не найден	ERP-HR-1245
+	Employee {0} does not belong to Company {1}	Сотрудник {0} не относится к организации {1}.	Сотрудник {0} не относится к организации {1}.	ERP-HR-1245
+	Employee {0} does not belong to company: {1}	Сотрудник {0} не относится к организации {1}.	Сотрудник {0} не относится к организации {1}.	ERP-HR-1245
+	Employees by branch, department, designation or grade.	Распределение сотрудников по филиалам, подразделениям, должностям или категориям персонала.	Распределение сотрудников по филиалам, подразделениям, должностям или категориям персонала.	ERP-HR-1245
+	Employer Contribution	Взнос работодателя	Взнос работодателя	ERP-HR-1245
+	Employer contribution accrual for salaries from {0} to {1}	Начисление взносов работодателя за период с {0} по {1}	Начисление взносов работодателя за период с {0} по {1}	ERP-HR-1245
+	Employment	Сведения о работе	Сведения о работе	FE1011v2
+	Enter a phone number of 7 to 15 digits	Введите номер телефона от 7 до 15 цифр	Введите номер телефона от 7 до 15 цифр	FE1011v2
+	Enter a valid email address	Введите действительный адрес электронной почты	Введите действительный адрес электронной почты	FE1011v2
+	Enter a whole number	Введите целое число	Введите целое число	FE1011v2
+	Enter callback URL	Введите адрес обратного вызова	Введите адрес обратного вызова	FE1011v2
+	Error in calculating project profitability	Не удалось рассчитать рентабельность проекта.	Не удалось рассчитать рентабельность проекта.	ERP-HR-1245
+	Estimate {0}	Оценка: {0}	Оценка: {0}	FE1011v2
+	Estimated Cost field on the Details tab	Поле «Расчётные затраты» на вкладке «Подробности»	Поле «Расчётные затраты» на вкладке «Подробности»	FE1011v2
+	Evening	Вечер	Вечер	FE1011v2
+	Event happened	Событие произошло	Событие произошло	FE1011v2
+	Every Flow user	Все пользователи Flow	Все пользователи Flow	FE1011v2
+	Every agent can use it, not only the ones it is added to.	Доступно всем агентам, а не только тем, которым назначен этот навык.	Доступно всем агентам, а не только тем, которым назначен этот навык.	FE1011v2
+	Every field is shown	Показаны все поля	Показаны все поля	FE1011v2
+	Every model is set, but no agent is enabled.	Модели настроены, но ни один агент не включён.	Модели настроены, но ни один агент не включён.	FE1011v2
+	Every salary slip in a period, component by component.	Расчётные листки за период с разбивкой по составляющим зарплаты.	Расчётные листки за период с разбивкой по составляющим зарплаты.	ERP-HR-1245
+	Every step and what it cost in tokens	Все шаги и затраты токенов на каждый	Все шаги и затраты токенов на каждый	FE1011v2
+	Every task finished on time	Все задачи завершены в срок	Все задачи завершены в срок	FE1011v2
+	Everyone at {0}	Все сотрудники: {0}	Все сотрудники: {0}	FE1011v2
+	Everyone at {0} sees this	Это видят все сотрудники организации «{0}»	Это видят все сотрудники организации «{0}»	FE1011v2
+	Everything from this point is removed from the conversation. Changes made by tools are not reverted.	Сообщения начиная с этой точки будут удалены из диалога. Изменения, сделанные инструментами, отменены не будут.	Сообщения начиная с этой точки будут удалены из диалога. Изменения, сделанные инструментами, отменены не будут.	FE1011v2
+	Everything the model has	Максимальные возможности модели	Максимальные возможности модели	FE1011v2
+	Exemption Declaration	Декларация налоговых льгот	Декларация налоговых льгот	ERP-HR-1245
+	Exemption Submission Proof	Подтверждение заявленных налоговых льгот	Подтверждение заявленных налоговых льгот	ERP-HR-1245
+	Expense Approver is mandatory	Укажите, кто согласует расходы.	Укажите, кто согласует расходы.	ERP-HR-1245
+	Expires on	Действует до	Действует до	FE1011v2
+	Expires {0}	Действует до {0}	Действует до {0}	FE1011v2
+	Exploded Materials	Материалы со всех уровней спецификации	Материалы со всех уровней спецификации	FE1011v2
+	Extension error: {0}	Ошибка расширения: {0}	Ошибка расширения: {0}	FE1011v2
+	Extensions reloaded: none loaded	Расширения перезагружены; ни одно не загружено	Расширения перезагружены; ни одно не загружено	FE1011v2
+	Extensions reloaded: {0}	Расширения перезагружены: {0}	Расширения перезагружены: {0}	FE1011v2
+	Extra LiteLLM params sent with every call to this model. Anyone who can use Flow can read them, so keep keys out.	Дополнительные параметры LiteLLM передаются при каждом вызове модели. Их видят все пользователи Flow: не указывайте здесь ключи доступа.	Дополнительные параметры LiteLLM передаются при каждом вызове модели. Их видят все пользователи Flow: не указывайте здесь ключи доступа.	FE1011v2
+	Extra params	Дополнительные параметры	Дополнительные параметры	FE1011v2
+	Extra thorough	Особо глубокое рассуждение	Особо глубокое рассуждение	FE1011v2
+	Failed to personalize your setup	Не удалось применить выбранные параметры настройки.	Не удалось применить выбранные параметры настройки.	ERP-HR-1245
+	Feedback on your quality from a customer or employee.	Отзыв клиента или сотрудника о качестве.	Отзыв клиента или сотрудника о качестве.	ERP-HR-1245
+	Field Values	Значения полей	Значения полей	FE1011v2
+	Field value changes	Значение поля изменяется	Значение поля изменяется	FE1011v2
+	Files must be uploaded from your profile	Загружайте файлы из своего профиля.	Загружайте файлы из своего профиля.	ERP-HR-1245
+	Filter by {0}	Фильтровать по полю «{0}»	Фильтровать по полю «{0}»	FE1011v2
+	Final cost	Итоговые затраты	Итоговые затраты	FE1011v2
+	Final cost − estimated cost	Итоговые затраты минус расчётные	Итоговые затраты минус расчётные	FE1011v2
+	Final gross margin	Итоговая валовая прибыль	Итоговая валовая прибыль	FE1011v2
+	Final variance	Итоговое отклонение от оценки	Итоговое отклонение от оценки	FE1011v2
+	Finding APIs	Поиск методов API	Поиск методов API	FE1011v2
+	Finding DocTypes	Поиск типов документов	Поиск типов документов	FE1011v2
+	Finished 1 day after plan	Завершено на день позже плана	Завершено на день позже плана	FE1011v2
+	Finished 1 day ahead of plan	Завершено на день раньше плана	Завершено на день раньше плана	FE1011v2
+	Finished on plan	Завершено по плану	Завершено по плану	FE1011v2
+	Finished {0}	Дата завершения: {0}	Дата завершения: {0}	FE1011v2
+	Finished {0} days after plan	Завершено позже плана на {0} дн.	Завершено позже плана на {0} дн.	FE1011v2
+	Finished {0} days ahead of plan	Завершено раньше плана на {0} дн.	Завершено раньше плана на {0} дн.	FE1011v2
+	Finishing sign-in…	Завершение входа…	Завершение входа…	FE1011v2
+	Fix what HR asked for and request the change again.	Внесите исправления, которые запросила кадровая служба, и отправьте заявку повторно.	Внесите исправления, которые запросила кадровая служба, и отправьте заявку повторно.	FE1011v2
+	Flow could not start	Не удалось запустить Flow	Не удалось запустить Flow	FE1011v2
+	Flow currently supports PNG, JPEG, GIF, WebP, and BMP images only.	Сейчас Flow принимает только изображения PNG, JPEG, GIF, WebP и BMP.	Сейчас Flow принимает только изображения PNG, JPEG, GIF, WebP и BMP.	FE1011v2
+	Flow is in beta and can make mistakes	Flow работает в бета-версии и может ошибаться	Flow работает в бета-версии и может ошибаться	FE1011v2
+	Flow settings	Настройки Flow	Настройки Flow	FE1011v2
+	Flow uses a third-party inference provider for its AI features. See the {0}.	Для функций ИИ Flow использует стороннего поставщика моделей. См. {0}.	Для функций ИИ Flow использует стороннего поставщика моделей. См. {0}.	FE1011v2
+	Focus hours, how you prefer feedback, the best way to reach you.	Расскажите, когда вам лучше не мешать, как вы предпочитаете получать обратную связь и как с вами связаться.	Расскажите, когда вам лучше не мешать, как вы предпочитаете получать обратную связь и как с вами связаться.	FE1011v2
+	For anything else, like Ollama, LM Studio or a gateway, pick OpenAI-compatible endpoint or LiteLLM proxy and set its Base URL.	Для других сервисов, например Ollama, LM Studio или шлюза, выберите адрес, совместимый с OpenAI, либо прокси LiteLLM и укажите базовый URL.	Для других сервисов, например Ollama, LM Studio или шлюза, выберите адрес, совместимый с OpenAI, либо прокси LiteLLM и укажите базовый URL.	FE1011v2
+	Forecast: cost to date ÷ % complete, drawn to the expected end date	Прогноз: фактические затраты делятся на долю выполнения проекта. Линия продлена до плановой даты завершения.	Прогноз: фактические затраты делятся на долю выполнения проекта. Линия продлена до плановой даты завершения.	FE1011v2
+	Formula/Amount	Формула или сумма	Формула или сумма	ERP-HR-1245
+	Found APIs	Поиск методов API	Поиск методов API	FE1011v2
+	Found DocTypes	Поиск типов документов	Поиск типов документов	FE1011v2
+	Frappe Mail site is required	Укажите сайт Frappe Mail	Укажите сайт Frappe Mail	FE1011v2
+	Frappe wasn't allowed to read and send your email. Sign in again and allow access to your mail.	У Frappe нет разрешения читать и отправлять письма. Войдите снова и разрешите доступ к почте.	У Frappe нет разрешения читать и отправлять письма. Войдите снова и разрешите доступ к почте.	FE1011v2
+	From and to dates are mandatory for recurring type additional salaries.	Для периодического дополнительного начисления или удержания укажите даты начала и окончания.	Для периодического дополнительного начисления или удержания укажите даты начала и окончания.	ERP-HR-1245
+	From the first payroll after HR approves	Начиная с первого расчёта зарплаты после одобрения кадровой службой	Начиная с первого расчёта зарплаты после одобрения кадровой службой	FE1011v2
+	From the first payroll after {0}	Начиная с первого расчёта зарплаты после {0}	Начиная с первого расчёта зарплаты после {0}	FE1011v2
+	From {0}	С {0}	С {0}	FE1011v2
+	Function name	Имя функции	Имя функции	FE1011v2
+	Gender Diversity Ratio	Распределение сотрудников по полу	Распределение сотрудников по полу	ERP-HR-1245
+	General access	Общий доступ	Общий доступ	FE1011v2
+	Generated app password	Созданный пароль приложения	Созданный пароль приложения	FE1011v2
+	Get a key	Получить ключ	Получить ключ	FE1011v2
+	Get to know Frappe HR	Знакомство с Frappe HR	Знакомство с Frappe HR	ERP-HR-1245
+	Give a rejection reason, so {0} knows what to do next	Укажите причину отказа. Это поможет сотруднику {0} понять, что делать дальше.	Укажите причину отказа. Это поможет сотруднику {0} понять, что делать дальше.	ERP-HR-1245
+	Give an employee an advance	Выдать аванс сотруднику	Выдать аванс сотруднику	ERP-HR-1245
+	Give feedback	Оставить отзыв	Оставить отзыв	ERP-HR-1245
+	Go to Desk	Перейти на рабочий стол	Перейти на рабочий стол	FE1011v2
+	Good afternoon	Добрый день	Добрый день	FE1011v2
+	Good afternoon, {0}	Добрый день, {0}	Добрый день, {0}	FE1011v2
+	Good evening	Добрый вечер	Добрый вечер	FE1011v2
+	Good evening, {0}	Добрый вечер, {0}	Добрый вечер, {0}	FE1011v2
+	Good morning	Доброе утро	Доброе утро	FE1011v2
+	Good morning, {0}	Доброе утро, {0}	Доброе утро, {0}	FE1011v2
+	Gross Margin {0}%	Валовая рентабельность: {0}%	Валовая рентабельность: {0}%	FE1011v2
+	Gross margin	Валовая прибыль	Валовая прибыль	FE1011v2
+	Group by {0}	Группировать по полю «{0}»	Группировать по полю «{0}»	FE1011v2
+	Groups accounts into the lines your financial statements show.	Группирует счета по строкам финансовой отчётности.	Группирует счета по строкам финансовой отчётности.	ERP-HR-1245
+	Groups customers, for pricing and reporting.	Группирует клиентов для ценообразования и отчётности.	Группирует клиентов для ценообразования и отчётности.	ERP-HR-1245
+	Groups items, for pricing, defaults and reporting.	Группирует позиции для ценообразования, настроек по умолчанию и отчётности.	Группирует позиции для ценообразования, настроек по умолчанию и отчётности.	ERP-HR-1245
+	Groups suppliers, for terms and reporting.	Группирует поставщиков для настройки условий и подготовки отчётов.	Группирует поставщиков для настройки условий и подготовки отчётов.	ERP-HR-1245
+	Guest messages per hour	Сообщений от гостей в час	Сообщений от гостей в час	FE1011v2
+	HR checks the proof before approving	До одобрения кадровая служба проверит подтверждающий документ	До одобрения кадровая служба проверит подтверждающий документ	FE1011v2
+	HR hands it over next	Следующий шаг: кадровая служба выдаст имущество	Следующий шаг: кадровая служба выдаст имущество	FE1011v2
+	HR has verified {0}. Ask HR to remove it.	Документ «{0}» подтверждён кадровой службой. Для удаления обратитесь в кадровую службу.	Документ «{0}» подтверждён кадровой службой. Для удаления обратитесь в кадровую службу.	ERP-HR-1245
+	HR rejected the change	Кадровая служба отклонила изменение	Кадровая служба отклонила изменение	FE1011v2
+	HR verified the new account	Кадровая служба подтвердила новый счёт	Кадровая служба подтвердила новый счёт	FE1011v2
+	HR verifies the new account	Кадровая служба проверяет новый счёт	Кадровая служба проверяет новый счёт	FE1011v2
+	Half day	Полдня	Полдня	FE1011v2
+	Hand it back to HR	Верните имущество в кадровую службу	Верните имущество в кадровую службу	FE1011v2
+	Handle an exit	Оформить увольнение	Оформить увольнение	ERP-HR-1245
+	Hello	Здравствуйте	Здравствуйте	ERP-HR-1245,FE1011v2
+	Hello, {0}	Здравствуйте, {0}	Здравствуйте, {0}	FE1011v2
+	Helper model	Вспомогательная модель	Вспомогательная модель	FE1011v2
+	Hidden by your permissions: {0}.	Скрыто в соответствии с вашими правами доступа: {0}.	Скрыто в соответствии с вашими правами доступа: {0}.	FE1011v2
+	Hide code	Скрыть код	Скрыть код	FE1011v2
+	Hide column	Скрыть столбец	Скрыть столбец	FE1011v2
+	Hide the team of {0}	Скрыть команду: {0}	Скрыть команду: {0}	FE1011v2
+	Hiring Pipeline	Этапы подбора персонала	Этапы подбора персонала	ERP-HR-1245
+	Holiday list	Список праздничных и выходных дней	Список праздничных и выходных дней	FE1011v2
+	Hours Logged	Учтённые часы	Учтённые часы	FE1011v2
+	Hours logged	Учтённые часы	Учтённые часы	FE1011v2
+	Hours on submitted timesheets	Часы по проведённым табелям	Часы по проведённым табелям	FE1011v2
+	How I like to work	Как мне удобно работать	Как мне удобно работать	FE1011v2
+	How an employee splits their flexible benefit amount across components. See [Employee Benefit Application](https://docs.frappe.io/hr/employee-benefit-application).	Распределение суммы льгот между составляющими по выбору сотрудника. См. [Заявление сотрудника на льготы](https://docs.frappe.io/hr/employee-benefit-application).	Распределение суммы льгот между составляющими по выбору сотрудника. См. [Заявление сотрудника на льготы](https://docs.frappe.io/hr/employee-benefit-application).	ERP-HR-1245
+	How fast issues must be answered and resolved.	Требования к срокам ответа на обращения и их решения.	Требования к срокам ответа на обращения и их решения.	ERP-HR-1245
+	How gratuity is calculated from years of service. See [Gratuity Rule](https://docs.frappe.io/hr/gratuity-rule).	Правило расчёта выплаты за выслугу лет по стажу сотрудника. См. [Правило расчёта выплаты за выслугу лет](https://docs.frappe.io/hr/gratuity-rule).	Правило расчёта выплаты за выслугу лет по стажу сотрудника. См. [Правило расчёта выплаты за выслугу лет](https://docs.frappe.io/hr/gratuity-rule).	ERP-HR-1245
+	How leads, opportunities and appointments work.	Настройки работы с потенциальными клиентами, сделками и встречами.	Настройки работы с потенциальными клиентами, сделками и встречами.	ERP-HR-1245
+	How many employees do you have?	Сколько сотрудников в вашей организации?	Сколько сотрудников в вашей организации?	ERP-HR-1245
+	How many of one unit make another, like 1000 g in a kg.	Соотношение единиц измерения, например 1000 г в одном килограмме.	Соотношение единиц измерения, например 1000 г в одном килограмме.	ERP-HR-1245
+	How many steps the agent may take before giving up.	Сколько шагов агент может выполнить, прежде чем остановится.	Сколько шагов агент может выполнить, прежде чем остановится.	FE1011v2
+	How much a cost center or project may spend over a fiscal year.	Сумма, которую центр затрат или проект может израсходовать за финансовый год.	Сумма, которую центр затрат или проект может израсходовать за финансовый год.	ERP-HR-1245
+	How to turn it on	Как включить	Как включить	FE1011v2
+	How to use it	Как использовать	Как использовать	FE1011v2
+	How urgent an issue is.	Срочность обращения.	Срочность обращения.	ERP-HR-1245
+	IMAP and SMTP	IMAP и SMTP	IMAP и SMTP	FE1011v2
+	"IMAP is turned off for this mailbox. In Yandex Mail settings, under Email clients, turn on IMAP and ""App passwords and OAuth tokens""."	Для этого ящика отключён IMAP. В настройках почтовых программ Яндекс Почты включите IMAP и разрешите использование паролей приложений и OAuth-токенов.	Для этого ящика отключён IMAP. В настройках почтовых программ Яндекс Почты включите IMAP и разрешите использование паролей приложений и OAuth-токенов.	FE1011v2
+	IMAP is turned off for this mailbox. Turn it on in Gmail settings under Forwarding and POP/IMAP, or ask your Google Workspace admin.	Для этого ящика отключён IMAP. Включите его в настройках Gmail в разделе пересылки и POP/IMAP или обратитесь к администратору Google Workspace.	Для этого ящика отключён IMAP. Включите его в настройках Gmail в разделе пересылки и POP/IMAP или обратитесь к администратору Google Workspace.	FE1011v2
+	IMAP is turned off for this mailbox. Turn it on in Outlook settings or ask your admin.	Для этого ящика отключён IMAP. Включите его в настройках Outlook или обратитесь к администратору.	Для этого ящика отключён IMAP. Включите его в настройках Outlook или обратитесь к администратору.	FE1011v2
+	IMAP is turned off for this mailbox. Turn it on in your mail settings or ask your admin.	Для этого ящика отключён IMAP. Включите его в настройках почты или обратитесь к администратору.	Для этого ящика отключён IMAP. Включите его в настройках почты или обратитесь к администратору.	FE1011v2
+	Ideas for your profile	Что можно добавить в профиль	Что можно добавить в профиль	FE1011v2
+	If / Else	Если / иначе	Если / иначе	FE1011v2
+	Images added before the first save can take {0} in all. Save, then add this one.	До первого сохранения общий размер изображений не может превышать {0}. Сохраните запись, затем добавьте это изображение.	До первого сохранения общий размер изображений не может превышать {0}. Сохраните запись, затем добавьте это изображение.	FE1011v2
+	Import path	Путь для импорта	Путь для импорта	FE1011v2
+	In BOM	В спецификации	В спецификации	FE1011v2
+	In one list	Единым списком	Единым списком	FE1011v2
+	In review	На рассмотрении	На рассмотрении	FE1011v2
+	Include Shift Attendance Without Checkins	Включать записи посещаемости по смене без отметок прихода и ухода	Включать записи посещаемости по смене без отметок прихода и ухода	ERP-HR-1245
+	Income Tax	Подоходный налог	Подоходный налог	ERP-HR-1245
+	Incoming Bills (Purchase Invoice)	Суммы счетов поставщиков без налогов по месяцам	Суммы счетов поставщиков без налогов по месяцам	ERP-HR-1245
+	Incoming server is required	Укажите сервер входящей почты	Укажите сервер входящей почты	FE1011v2
+	Insert column left	Вставить столбец слева	Вставить столбец слева	FE1011v2
+	Insert column right	Вставить столбец справа	Вставить столбец справа	FE1011v2
+	Instructions agents can use for specific tasks.	Инструкции, которыми агенты могут пользоваться для отдельных задач.	Инструкции, которыми агенты могут пользоваться для отдельных задач.	FE1011v2
+	Interrupt the running turn	Прервать текущий ответ	Прервать текущий ответ	FE1011v2
+	Interrupted by user	Прервано пользователем	Прервано пользователем	FE1011v2
+	Interview Type {0} is only applicable for Designation {1}	Собеседование вида {0} предусмотрено только для должности {1}.	Собеседование вида {0} предусмотрено только для должности {1}.	ERP-HR-1245
+	Interview Type {0} is only applicable for the Designation {1}	Собеседование вида {0} предусмотрено только для должности {1}.	Собеседование вида {0} предусмотрено только для должности {1}.	ERP-HR-1245
+	Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}	Собеседование вида {0} предусмотрено только для должности {1}. Соискатель откликнулся на должность {2}.	Собеседование вида {0} предусмотрено только для должности {1}. Соискатель откликнулся на должность {2}.	ERP-HR-1245
+	Interview scheduled successfully	Собеседование назначено	Собеседование назначено	ERP-HR-1245
+	Invalid GeoJSON	Некорректные данные GeoJSON	Некорректные данные GeoJSON	FE1011v2
+	Invalid Print Format	Некорректная печатная форма	Некорректная печатная форма	ERP-HR-1245
+	Invalid Shift	Некорректная смена	Некорректная смена	ERP-HR-1245
+	Invalid employee filter: {0}	Некорректный фильтр сотрудников: {0}	Некорректный фильтр сотрудников: {0}	ERP-HR-1245
+	Invalid shift filter: {0}	Некорректный фильтр смен: {0}	Некорректный фильтр смен: {0}	ERP-HR-1245
+	Invoices · {0}	Счета клиентам: {0}	Счета клиентам: {0}	FE1011v2
+	It is hidden once saved.	После сохранения значение будет скрыто.	После сохранения значение будет скрыто.	FE1011v2
+	It will be sent right away instead of on {0}.	Письмо будет отправлено сейчас, а не в назначенное время ({0}).	Письмо будет отправлено сейчас, а не в назначенное время ({0}).	FE1011v2
+	It won't be sent. This can't be undone.	Письмо не будет отправлено. Отменить это действие нельзя.	Письмо не будет отправлено. Отменить это действие нельзя.	FE1011v2
+	Item-wise Annual Sales	Первые 30 позиций по сумме заказов клиентов	Первые 30 позиций по сумме заказов клиентов	ERP-HR-1245
+	Job Applicants are not allowed to appear twice for the same Interview Type. Interview {0} already scheduled for Job Applicant {1}	Повторное собеседование одного вида для того же соискателя не допускается. Для соискателя {1} уже назначено собеседование {0}.	Повторное собеседование одного вида для того же соискателя не допускается. Для соискателя {1} уже назначено собеседование {0}.	ERP-HR-1245
+	Job Applicants by Country	Отклики на вакансии по странам	Отклики на вакансии по странам	ERP-HR-1245
+	Job Application Frequency	Число откликов на вакансии по месяцам	Число откликов на вакансии по месяцам	ERP-HR-1245
+	Job Application Status	Отклики на вакансии по статусам	Отклики на вакансии по статусам	ERP-HR-1245
+	Job Offer Acceptance Rate	Доля принятых предложений о работе	Доля принятых предложений о работе	ERP-HR-1245
+	Job Offer Status	Предложения о работе по статусам	Предложения о работе по статусам	ERP-HR-1245
+	Job Offer Status Not Updated	Статус предложения о работе не изменён	Статус предложения о работе не изменён	ERP-HR-1245
+	Job Portal	Портал вакансий	Портал вакансий	ERP-HR-1245
+	Job details	Сведения о должности	Сведения о должности	FE1011v2
+	Joined	Дата приёма	Дата приёма	FE1011v2
+	Joined {0} recently	Недавно в организации «{0}»	Недавно в организации «{0}»	FE1011v2
+	Keep editing	Продолжить редактирование	Продолжить редактирование	FE1011v2
+	Keep request	Оставить заявку	Оставить заявку	FE1011v2
+	Kept by HR. To change something here, talk to your manager or HR.	Эти сведения ведёт кадровая служба. Чтобы изменить их, обратитесь к руководителю или в кадровую службу.	Эти сведения ведёт кадровая служба. Чтобы изменить их, обратитесь к руководителю или в кадровую службу.	FE1011v2
+	Know-how the agent can use when a task calls for it.	Практические инструкции, которыми агент может воспользоваться при необходимости.	Практические инструкции, которыми агент может воспользоваться при необходимости.	FE1011v2
+	Knowledge	Знания	Знания	FE1011v2
+	Knowledge base	База знаний	База знаний	FE1011v2
+	Knowledge bases	Базы знаний	Базы знаний	FE1011v2
+	Knowledge settings	Настройки базы знаний	Настройки базы знаний	FE1011v2
+	Knowledge sources and memories will be embedded again with the new model. Knowledge search finds nothing until that finishes, and the model's provider charges for it. Files attached in earlier chats can no longer be searched.	Новая модель заново построит поисковый индекс по источникам и памяти. До завершения поиск по базе знаний не даст результатов. Поставщик модели взимает плату за эту операцию. Файлы из предыдущих чатов больше не будут доступны для поиска.	Новая модель заново построит поисковый индекс по источникам и памяти. До завершения поиск по базе знаний не даст результатов. Поставщик модели взимает плату за эту операцию. Файлы из предыдущих чатов больше не будут доступны для поиска.	FE1011v2
+	Labour	Затраты на труд	Затраты на труд	FE1011v2
+	Last fired	Последнее срабатывание	Последнее срабатывание	FE1011v2
+	Last synced	Последняя синхронизация	Последняя синхронизация	FE1011v2
+	Last updated	Последнее обновление	Последнее обновление	FE1011v2
+	Late	С опозданием	С опозданием	FE1011v2
+	Launch manually	Запускать вручную	Запускать вручную	FE1011v2
+	Leave & Attendance	Отпуска и посещаемость	Отпуска и посещаемость	ERP-HR-1245
+	Leave Approver is mandatory	Укажите, кто согласует отпуск.	Укажите, кто согласует отпуск.	ERP-HR-1245
+	Leave empty to keep {0}	Оставьте поле пустым, чтобы сохранить значение «{0}»	Оставьте поле пустым, чтобы сохранить значение «{0}»	FE1011v2
+	Leave empty to use the default.	Оставьте поле пустым, чтобы использовать значение по умолчанию.	Оставьте поле пустым, чтобы использовать значение по умолчанию.	FE1011v2
+	Leave policy could not be assigned to the following employees:	Не удалось назначить положение об отпусках следующим сотрудникам:	Не удалось назначить положение об отпусках следующим сотрудникам:	ERP-HR-1245
+	Leave(s) Allocated	Начислено дней отпуска	Начислено дней отпуска	ERP-HR-1245
+	Ledger expense this fiscal year; timesheets don't post here	Расход по бухгалтерским проводкам за финансовый год. Табели не создают здесь проводок.	Расход по бухгалтерским проводкам за финансовый год. Табели не создают здесь проводок.	FE1011v2
+	Ledger expense this fiscal year; timesheets don't post here · Budget share counts the budget's whole period	Расход по бухгалтерским проводкам за финансовый год. Табели не создают здесь проводок. Доля бюджета рассчитывается за весь период бюджета.	Расход по бухгалтерским проводкам за финансовый год. Табели не создают здесь проводок. Доля бюджета рассчитывается за весь период бюджета.	FE1011v2
+	Ledger income this fiscal year; mostly sales invoices	Доход по бухгалтерским проводкам за финансовый год, в основном по счетам клиентам	Доход по бухгалтерским проводкам за финансовый год, в основном по счетам клиентам	FE1011v2
+	Left to right	Слева направо	Слева направо	FE1011v2
+	Let the provider decide	На усмотрение поставщика	На усмотрение поставщика	FE1011v2
+	Levels	Уровни	Уровни	FE1011v2
+	Likely to go over	Вероятно превышение оценки	Вероятно превышение оценки	FE1011v2
+	Linked Job Offer {0} was {1}. Please update the Job Offer status if this hire was intended.	Статус связанного предложения о работе {0}: {1}. Если приём на работу запланирован, обновите статус предложения.	Статус связанного предложения о работе {0}: {1}. Если приём на работу запланирован, обновите статус предложения.	ERP-HR-1245
+	Links must start with http:// or https://	Адрес ссылки должен начинаться с http:// или https://	Адрес ссылки должен начинаться с http:// или https://	ERP-HR-1245
+	LiteLLM proxy	Прокси LiteLLM	Прокси LiteLLM	FE1011v2
+	Live updates are unavailable for this conversation. Reopen it to refresh.	Обновления в реальном времени недоступны. Чтобы обновить переписку, откройте её заново.	Обновления в реальном времени недоступны. Чтобы обновить переписку, откройте её заново.	FE1011v2
+	Loaded skills	Загрузка навыков	Загрузка навыков	FE1011v2
+	Loading more…	Загружаем ещё…	Загружаем ещё…	FE1011v2
+	Loading skill	Загрузка навыка	Загрузка навыка	FE1011v2
+	Loading…	Загрузка…	Загрузка…	FE1011v2
+	Location-wise Asset Value	Стоимость основных средств по местам нахождения	Стоимость основных средств по местам нахождения	ERP-HR-1245
+	Look at your workforce	Посмотреть состав персонала	Посмотреть состав персонала	ERP-HR-1245
+	Loose Ends	Незавершённые задачи	Незавершённые задачи	FE1011v2
+	Mailbox	Почтовый ящик	Почтовый ящик	FE1011v2
+	Mailbox connected	Почтовый ящик подключён	Почтовый ящик подключён	FE1011v2
+	Mailbox reconnected	Подключение к почтовому ящику восстановлено	Подключение к почтовому ящику восстановлено	FE1011v2
+	Make an offer	Сделать предложение о работе	Сделать предложение о работе	ERP-HR-1245
+	Manages	Руководит	Руководит	FE1011v2
+	Mandatory fields required in {0}	Заполните обязательные поля в документе «{0}».	Заполните обязательные поля в документе «{0}».	ERP-HR-1245
+	Marital status	Семейное положение	Семейное положение	FE1011v2
+	Masters	Справочники	Справочники	ERP-HR-1245
+	Matches payments to invoices in the background.	Сопоставляет платежи со счетами в фоновом режиме.	Сопоставляет платежи со счетами в фоновом режиме.	ERP-HR-1245
+	Max iterations	Максимальное число итераций	Максимальное число итераций	FE1011v2
+	Memories	Записи памяти	Записи памяти	FE1011v2
+	Messages one address may send to public agents in an hour. Leave empty to use the default of 30.	Сколько сообщений с одного адреса можно отправить общедоступным агентам за час. Оставьте поле пустым, чтобы использовать значение по умолчанию: 30.	Сколько сообщений с одного адреса можно отправить общедоступным агентам за час. Оставьте поле пустым, чтобы использовать значение по умолчанию: 30.	FE1011v2
+	Microsoft doesn't let this mailbox send email from other apps. Replies go out from your default outgoing account.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Ответы отправляются с учётной записи для исходящей почты по умолчанию.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Ответы отправляются с учётной записи для исходящей почты по умолчанию.	FE1011v2
+	Microsoft doesn't let this mailbox send email from other apps. Replies go out from {0}.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Для ответов используется {0}.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Для ответов используется {0}.	FE1011v2
+	Microsoft doesn't let this mailbox send email from other apps. To send, connect a work Microsoft 365 account.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Для отправки подключите рабочую учётную запись Microsoft 365.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Для отправки подключите рабочую учётную запись Microsoft 365.	FE1011v2
+	Missing value for filters	Не заполнен фильтр	Не заполнен фильтр	ERP-HR-1245
+	Model	Модель	Модель	FE1011v2
+	Model ID	Идентификатор модели	Идентификатор модели	FE1011v2
+	Model calls	Обращения к модели	Обращения к модели	FE1011v2
+	Models	Модели	Модели	FE1011v2
+	Money paid before the expense, settled later against the claim. See [Employee Advance](https://docs.frappe.io/hr/employee-advance).	Аванс выдают до расхода, затем засчитывают при возмещении затрат. См. [Аванс сотруднику](https://docs.frappe.io/hr/employee-advance).	Аванс выдают до расхода, затем засчитывают при возмещении затрат. См. [Аванс сотруднику](https://docs.frappe.io/hr/employee-advance).	ERP-HR-1245
+	More matches than shown — keep typing to narrow.	Показаны не все совпадения. Уточните запрос.	Показаны не все совпадения. Уточните запрос.	FE1011v2
+	More providers	Другие поставщики	Другие поставщики	FE1011v2
+	Morning	Утро	Утро	FE1011v2
+	Move Down	Переместить вниз	Переместить вниз	FE1011v2
+	Move Up	Переместить вверх	Переместить вверх	FE1011v2
+	Move left	Переместить влево	Переместить влево	FE1011v2
+	Move right	Переместить вправо	Переместить вправо	FE1011v2
+	Moved to the writer. Schedule it again when ready.	Письмо возвращено в редактор. Когда оно будет готово, запланируйте отправку снова.	Письмо возвращено в редактор. Когда оно будет готово, запланируйте отправку снова.	FE1011v2
+	My team	Моя команда	Моя команда	FE1011v2
+	Needed by	Требуется к	Требуется к	FE1011v2
+	Needs the API key and secret of your Frappe Mail account.	Понадобятся ключ и секрет API вашей учётной записи Frappe Mail.	Понадобятся ключ и секрет API вашей учётной записи Frappe Mail.	FE1011v2
+	Needs two-factor authentication and an app password.	Требуются двухфакторная аутентификация и пароль приложения.	Требуются двухфакторная аутентификация и пароль приложения.	FE1011v2
+	Net result	Финансовый результат	Финансовый результат	FE1011v2
+	Never behind plan	Отставания от плана не было	Отставания от плана не было	FE1011v2
+	New Opportunity (Last 1 Month)	Новые потенциальные сделки за прошлый месяц	Новые потенциальные сделки за прошлый месяц	ERP-HR-1245
+	New Row	Новая строка	Новая строка	FE1011v2
+	New bank	Новый банк	Новый банк	ERP-HR-1245,FE1011v2
+	New chat	Новый чат	Новый чат	FE1011v2
+	New custom email account	Новая учётная запись почты с ручной настройкой	Новая учётная запись почты с ручной настройкой	FE1011v2
+	New email account	Новая учётная запись почты	Новая учётная запись почты	FE1011v2
+	New joiners	Новые сотрудники	Новые сотрудники	FE1011v2
+	New key for {0}	Новый ключ для {0}	Новый ключ для {0}	FE1011v2
+	New {0} account	Новая учётная запись: {0}	Новая учётная запись: {0}	FE1011v2
+	Next Milestone	Ближайшая контрольная точка	Ближайшая контрольная точка	FE1011v2
+	Next, you'll paste your app password.	На следующем шаге вставьте пароль приложения.	На следующем шаге вставьте пароль приложения.	FE1011v2
+	No Due Date	Срок не указан	Срок не указан	FE1011v2
+	No Expected End Dates to compare	Нет плановых дат завершения для сравнения	Нет плановых дат завершения для сравнения	FE1011v2
+	No Expected Time to compare	Нет плановых трудозатрат для сравнения	Нет плановых трудозатрат для сравнения	FE1011v2
+	No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3}	Для сотрудника {0} и его организации {1} не найден календарь нерабочих дней на дату {2}. Назначьте календарь через {3}.	Для сотрудника {0} и его организации {1} не найден календарь нерабочих дней на дату {2}. Назначьте календарь через {3}.	ERP-HR-1245
+	No Templates Found	Шаблоны не найдены	Шаблоны не найдены	FE1011v2
+	No active employees in {0}	В организации «{0}» нет действующих сотрудников	В организации «{0}» нет действующих сотрудников	FE1011v2
+	No activity type	Вид деятельности не указан	Вид деятельности не указан	FE1011v2
+	No agents found	Агенты не найдены	Агенты не найдены	FE1011v2
+	No assets assigned	Имущество не закреплено	Имущество не закреплено	FE1011v2
+	No attendance records to create due to following reasons	Записи посещаемости не созданы по следующим причинам:	Записи посещаемости не созданы по следующим причинам:	ERP-HR-1245
+	No budget	Бюджет не задан	Бюджет не задан	FE1011v2
+	No chats match	Подходящих чатов нет	Подходящих чатов нет	FE1011v2
+	No chats yet	Чатов пока нет	Чатов пока нет	FE1011v2
+	No chats yet — start one.	Чатов пока нет. Начните новый чат.	Чатов пока нет. Начните новый чат.	FE1011v2
+	No column shown	Ни один столбец не отображается	Ни один столбец не отображается	FE1011v2
+	No company found	Организация не найдена	Организация не найдена	FE1011v2
+	No completed tasks	Нет завершённых задач	Нет завершённых задач	FE1011v2
+	No costs booked yet	Затраты пока не отражены	Затраты пока не отражены	FE1011v2
+	No costs yet	Затрат пока нет	Затрат пока нет	FE1011v2
+	No department	Подразделение не указано	Подразделение не указано	FE1011v2
+	No documents yet	Документов пока нет	Документов пока нет	FE1011v2
+	No email accounts yet	Учётных записей почты пока нет	Учётных записей почты пока нет	FE1011v2
+	No emergency contact yet	Контакт для экстренной связи пока не указан	Контакт для экстренной связи пока не указан	FE1011v2
+	No employee	Сотрудник не указан	Сотрудник не указан	FE1011v2
+	No estimated cost	Нет оценки затрат	Нет оценки затрат	FE1011v2
+	No extended thinking	Без углублённого рассуждения	Без углублённого рассуждения	FE1011v2
+	No files here	Здесь нет файлов	Здесь нет файлов	FE1011v2
+	No hidden field matches	Среди скрытых полей ничего не найдено	Среди скрытых полей ничего не найдено	FE1011v2
+	No ledger entries for this project in {0}	В {0} нет бухгалтерских проводок по этому проекту	В {0} нет бухгалтерских проводок по этому проекту	FE1011v2
+	No limit	Без ограничений	Без ограничений	FE1011v2
+	No matches	Совпадений нет	Совпадений нет	FE1011v2
+	No matching agents	Подходящих агентов нет	Подходящих агентов нет	FE1011v2
+	No matching chats	Подходящих чатов нет	Подходящих чатов нет	FE1011v2
+	No matching files	Подходящих файлов нет	Подходящих файлов нет	FE1011v2
+	No matching levels	Подходящих уровней нет	Подходящих уровней нет	FE1011v2
+	No matching models	Подходящих моделей нет	Подходящих моделей нет	FE1011v2
+	No matching presets	Подходящих наборов настроек нет	Подходящих наборов настроек нет	FE1011v2
+	No matching skills	Подходящих навыков нет	Подходящих навыков нет	FE1011v2
+	No models available	Нет доступных моделей	Нет доступных моделей	FE1011v2
+	No models yet	Моделей пока нет	Моделей пока нет	FE1011v2
+	No one found	Никого не найдено	Никого не найдено	FE1011v2
+	No open tasks	Нет открытых задач	Нет открытых задач	FE1011v2
+	No operations in this BOM	В этой спецификации нет операций	В этой спецификации нет операций	FE1011v2
+	No plan: {0} of {1} tasks have no Expected End Date	План не построен: у {0} из {1} задач не указана плановая дата завершения	План не построен: у {0} из {1} задач не указана плановая дата завершения	FE1011v2
+	No providers found	Поставщики не найдены	Поставщики не найдены	FE1011v2
+	No providers yet	Поставщиков пока нет	Поставщиков пока нет	FE1011v2
+	No records	Нет записей	Нет записей	FE1011v2
+	No result	Нет результата	Нет результата	FE1011v2
+	No shown column matches	Ни один из отображаемых столбцов не соответствует запросу	Ни один из отображаемых столбцов не соответствует запросу	FE1011v2
+	No skills	Нет навыков	Нет навыков	FE1011v2
+	No {0} yet.	Пока нет записей: {0}.	Пока нет записей: {0}.	FE1011v2
+	None assigned	Ничего не назначено	Ничего не назначено	FE1011v2
+	None due in the next {0} days	На ближайшие {0} дн. нет задач со сроком завершения	На ближайшие {0} дн. нет задач со сроком завершения	FE1011v2
+	Not auto-approved: {0}	Автоматическое разрешение не выдано: {0}	Автоматическое разрешение не выдано: {0}	FE1011v2
+	Not billed yet	Счёт ещё не выставлен	Счёт ещё не выставлен	FE1011v2
+	Not bought from this supplier yet	Эту позицию у поставщика ещё не заказывали.	Эту позицию у поставщика ещё не заказывали.	ERP-HR-1245
+	Not connected	Нет подключения	Нет подключения	FE1011v2
+	Not needed for local servers such as Ollama.	Для локальных серверов, например Ollama, не требуется.	Для локальных серверов, например Ollama, не требуется.	FE1011v2
+	Not ordered by this customer yet	Этот клиент ещё не заказывал эту позицию.	Этот клиент ещё не заказывал эту позицию.	ERP-HR-1245
+	Not permitted to see this bank account	Нет прав для просмотра этого банковского счёта.	Нет прав для просмотра этого банковского счёта.	ERP-HR-1245
+	Not set	Не задано	Не задано	FE1011v2
+	Not something filters can express. Edit it below.	Это условие нельзя задать фильтрами. Измените его ниже.	Это условие нельзя задать фильтрами. Измените его ниже.	FE1011v2
+	Not the Custodian	Имущество не закреплено за сотрудником	Имущество не закреплено за сотрудником	ERP-HR-1245
+	Not yet	Пока нет	Пока нет	FE1011v2
+	Nothing billed yet	Счета пока не выставлены	Счета пока не выставлены	FE1011v2
+	Nothing due	Нет ближайших сроков	Нет ближайших сроков	FE1011v2
+	Nothing here yet	Здесь пока ничего нет	Здесь пока ничего нет	FE1011v2
+	Nothing in the accounts yet	По счетам учёта пока нет проводок	По счетам учёта пока нет проводок	FE1011v2
+	Nothing in this BOM matches {0}	В этой спецификации ничего не найдено по запросу «{0}»	В этой спецификации ничего не найдено по запросу «{0}»	FE1011v2
+	Notice period	Срок предупреждения об увольнении	Срок предупреждения об увольнении	FE1011v2
+	Number of Employees on Leave (This Month)	Одобренные заявления на отпуск с началом в этом месяце	Одобренные заявления на отпуск с началом в этом месяце	ERP-HR-1245
+	Number of Employees on Leave (Today)	Одобренные заявления на отпуск, действующие сегодня	Одобренные заявления на отпуск, действующие сегодня	ERP-HR-1245
+	Numbered list	Нумерованный список	Нумерованный список	FE1011v2
+	Oldest Items	Позиции с наибольшим средним возрастом запасов	Позиции с наибольшим средним возрастом запасов	ERP-HR-1245
+	Ollama, LM Studio, or any OpenAI-compatible URL	Ollama, LM Studio или любой адрес, совместимый с API OpenAI	Ollama, LM Studio или любой адрес, совместимый с API OpenAI	FE1011v2
+	On Time	В срок	В срок	FE1011v2
+	On a date	По дате	По дате	FE1011v2
+	On a schedule	По расписанию	По расписанию	FE1011v2
+	On file	Документ принят	Документ принят	FE1011v2
+	On leave	В отпуске	В отпуске	FE1011v2
+	On plan	По плану	По плану	FE1011v2
+	On submission, attendance will be marked under this shift.	После проведения документа посещаемость будет отмечена по этой смене.	После проведения документа посещаемость будет отмечена по этой смене.	ERP-HR-1245
+	On time	В срок	В срок	ERP-HR-1245,FE1011v2
+	On track	По плану	По плану	FE1011v2
+	Onboard a new hire	Организовать выход нового сотрудника	Организовать выход нового сотрудника	ERP-HR-1245
+	One employee's ratings for a cycle. The cycle can create these for everyone in it. See [Appraisal](https://docs.frappe.io/hr/appraisal).	Оценки одного сотрудника за период. Оценочные листы можно создать сразу для всех участников цикла. См. [Оценка сотрудника](https://docs.frappe.io/hr/appraisal).	Оценки одного сотрудника за период. Оценочные листы можно создать сразу для всех участников цикла. См. [Оценка сотрудника](https://docs.frappe.io/hr/appraisal).	ERP-HR-1245
+	One line on what this covers and when to use it.	Одной строкой укажите, для чего это нужно и когда этим пользоваться.	Одной строкой укажите, для чего это нужно и когда этим пользоваться.	FE1011v2
+	One per line (or comma separated). Each id needs a prefix, e.g. {0}.	По одному в строке или через запятую. У каждого идентификатора должен быть префикс, например {0}.	По одному в строке или через запятую. У каждого идентификатора должен быть префикс, например {0}.	FE1011v2
+	One short fact.	Один краткий факт.	Один краткий факт.	FE1011v2
+	One {0} record	Одна запись типа «{0}»	Одна запись типа «{0}»	FE1011v2
+	Only HR can approve or reject a Bank Details Change Request	Одобрять и отклонять заявки на изменение банковских реквизитов может только кадровая служба.	Одобрять и отклонять заявки на изменение банковских реквизитов может только кадровая служба.	ERP-HR-1245
+	Only HR can approve or reject an Asset Request	Одобрять и отклонять заявки на имущество может только кадровая служба.	Одобрять и отклонять заявки на имущество может только кадровая служба.	ERP-HR-1245
+	Only bank details and asset requests can be approved or rejected here	Здесь можно одобрить или отклонить только заявку на изменение банковских реквизитов или заявку на имущество.	Здесь можно одобрить или отклонить только заявку на изменение банковских реквизитов или заявку на имущество.	ERP-HR-1245
+	Only bank details and asset requests can be withdrawn here	Здесь можно отозвать только заявку на изменение банковских реквизитов или заявку на имущество.	Здесь можно отозвать только заявку на изменение банковских реквизитов или заявку на имущество.	ERP-HR-1245
+	Only draft interviews can be rescheduled	Перенести можно только собеседование в статусе черновика.	Перенести можно только собеседование в статусе черновика.	ERP-HR-1245
+	Only for a proxy or a self-hosted server.	Только для прокси или собственного сервера.	Только для прокси или собственного сервера.	FE1011v2
+	Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again.	Подключить ящик могут только участники команды этого сайта в Frappe Cloud. Войдите в Frappe Cloud в этом браузере и попробуйте снова.	Подключить ящик могут только участники команды этого сайта в Frappe Cloud. Войдите в Frappe Cloud в этом браузере и попробуйте снова.	FE1011v2
+	Only people you add	Только те, кого вы добавите	Только те, кого вы добавите	FE1011v2
+	"Only run when this is true, for example doc.status == ""Open"". A multi-line condition must set result to True or False."	"Запускать, только если условие истинно, например doc.status == ""Open"". В многострочном условии переменной result нужно присвоить True или False."	"Запускать, только если условие истинно, например doc.status == ""Open"". В многострочном условии переменной result нужно присвоить True или False."	FE1011v2
+	Only the owner of this chat can send messages.	В этом чате отправлять сообщения может только его владелец.	В этом чате отправлять сообщения может только его владелец.	FE1011v2
+	Only you and HR	Только вы и кадровая служба	Только вы и кадровая служба	FE1011v2
+	Only you and HR see this	Это видно только вам и кадровой службе	Это видно только вам и кадровой службе	FE1011v2
+	Only your own open requests can be changed	Изменять можно только собственные открытые заявки.	Изменять можно только собственные открытые заявки.	ERP-HR-1245
+	Only {0} and HR	Только {0} и кадровая служба	Только {0} и кадровая служба	FE1011v2
+	Only {0} and HR see this	Это видно только сотруднику ({0}) и кадровой службе	Это видно только сотруднику ({0}) и кадровой службе	FE1011v2
+	Only {0} can send messages in this chat.	В этом чате отправлять сообщения может только {0}.	В этом чате отправлять сообщения может только {0}.	FE1011v2
+	Open BOM	Открыть спецификацию	Открыть спецификацию	FE1011v2
+	Open Employee record	Открыть карточку сотрудника	Открыть карточку сотрудника	FE1011v2
+	Open Request Exists	Уже есть открытая заявка	Уже есть открытая заявка	ERP-HR-1245
+	Open Tasks by Assignee	Открытые задачи по исполнителям	Открытые задачи по исполнителям	FE1011v2
+	Open a job	Открыть вакансию	Открыть вакансию	ERP-HR-1245
+	Open purchase orders + material requests	Открытые заказы поставщикам и заявки на материалы	Открытые заказы поставщикам и заявки на материалы	FE1011v2
+	Open the Desk	Открыть рабочий стол	Открыть рабочий стол	FE1011v2
+	Open the sign-in page	Открыть страницу входа	Открыть страницу входа	FE1011v2
+	OpenAI-compatible endpoint	Адрес API, совместимого с OpenAI	Адрес API, совместимого с OpenAI	FE1011v2
+	Openings, applicants and offers for each designation in a staffing plan.	Вакансии, отклики и предложения о работе по каждой должности из плана подбора персонала.	Вакансии, отклики и предложения о работе по каждой должности из плана подбора персонала.	ERP-HR-1245
+	Opens a POS shift with the cash in the drawer.	Открывает кассовую смену с указанием начальной суммы в кассе.	Открывает кассовую смену с указанием начальной суммы в кассе.	ERP-HR-1245
+	Opens the setup form with this address filled in.	Открывает форму настройки, в которой уже указан этот адрес.	Открывает форму настройки, в которой уже указан этот адрес.	FE1011v2
+	Opportunities via Campaigns	Потенциальные сделки по маркетинговым кампаниям	Потенциальные сделки по маркетинговым кампаниям	ERP-HR-1245
+	Opportunity Trends	Новые потенциальные сделки по неделям	Новые потенциальные сделки по неделям	ERP-HR-1245
+	Optional. Leave blank to use the Mode of Payment set on this Advance, or the Company's Default Cash Account.	Необязательно. Если оставить поле пустым, будет использован способ оплаты из аванса или счёт кассы организации по умолчанию.	Необязательно. Если оставить поле пустым, будет использован способ оплаты из аванса или счёт кассы организации по умолчанию.	ERP-HR-1245
+	Order by	Сортировать по	Сортировать по	FE1011v2
+	Ordered once, on {0}	Один заказ от клиента: {0}	Один заказ от клиента: {0}	ERP-HR-1245
+	Ordered {0} times, last on {1}	Заказов от клиента: {0}. Последний: {1}	Заказов от клиента: {0}. Последний: {1}	ERP-HR-1245
+	Org chart	Структура организации	Структура организации	FE1011v2
+	Outgoing server is required	Укажите сервер исходящей почты	Укажите сервер исходящей почты	FE1011v2
+	Output of {0}	Результат шага «{0}»	Результат шага «{0}»	ERP-HR-1245,FE1011v2
+	Over budget	Бюджет превышен	Бюджет превышен	FE1011v2
+	Over budget to date	На текущую дату бюджет превышен	На текущую дату бюджет превышен	FE1011v2
+	Over by	Превышение	Превышение	FE1011v2
+	Over estimate	Выше расчётных затрат	Выше расчётных затрат	FE1011v2
+	Overdue {0} · {1}% of unpaid bills	Просрочено: {0} ({1}% от общей суммы задолженности)	Просрочено: {0} ({1}% от общей суммы задолженности)	ERP-HR-1245
+	Overdue, blocked, unassigned, or due in the next {0} days	Просроченные, заблокированные, без исполнителя или со сроком в ближайшие {0} дн.	Просроченные, заблокированные, без исполнителя или со сроком в ближайшие {0} дн.	FE1011v2
+	Overwrite Salary Structure Amount is disabled as the Salary Component: {0} not part of the Salary Structure: {1}	Замена суммы из схемы оплаты отключена: составляющая {0} не входит в схему {1}.	Замена суммы из схемы оплаты отключена: составляющая {0} не входит в схему {1}.	ERP-HR-1245
+	Owner (you)	Владелец (вы)	Владелец (вы)	FE1011v2
+	PDF or image. A document you upload for them counts as on file at once.	PDF или изображение. Документ, загруженный вами за сотрудника, сразу считается принятым.	PDF или изображение. Документ, загруженный вами за сотрудника, сразу считается принятым.	FE1011v2
+	PDF or image. HR checks each upload before it counts as on file.	PDF или изображение. Документ считается принятым после проверки кадровой службой.	PDF или изображение. Документ считается принятым после проверки кадровой службой.	FE1011v2
+	Password is required	Укажите пароль	Укажите пароль	FE1011v2
+	Pause the run	Приостановить выполнение	Приостановить выполнение	FE1011v2
+	Pause the run for a fixed amount of time.	Приостановить выполнение на заданное время.	Приостановить выполнение на заданное время.	FE1011v2
+	Pause until an event is raised for this record.	Приостановить выполнение до наступления события для этой записи.	Приостановить выполнение до наступления события для этой записи.	FE1011v2
+	Pay a one-off amount	Назначить разовую доплату или удержание	Назначить разовую доплату или удержание	ERP-HR-1245
+	Pay the employee back	Возместить расходы сотруднику	Возместить расходы сотруднику	ERP-HR-1245
+	Payroll date is mandatory for non-recurring type additional salaries.	Для разового дополнительного начисления или удержания укажите дату расчёта зарплаты.	Для разового дополнительного начисления или удержания укажите дату расчёта зарплаты.	ERP-HR-1245
+	Percent of CTC (%)	Доля полных затрат работодателя, %	Доля полных затрат работодателя, %	ERP-HR-1245
+	Performance Management	Управление результатами работы	Управление результатами работы	ERP-HR-1245
+	Permanent address	Адрес постоянного проживания	Адрес постоянного проживания	FE1011v2
+	Personal Gmail connects with an app password	Для подключения личного аккаунта Gmail используется пароль приложения	Для подключения личного аккаунта Gmail используется пароль приложения	FE1011v2
+	Personal email	Личная электронная почта	Личная электронная почта	FE1011v2
+	Photos	Фотографии	Фотографии	FE1011v2
+	Pick a model	Выберите модель	Выберите модель	FE1011v2
+	Pick a {0} model	Выберите модель: {0}	Выберите модель: {0}	FE1011v2
+	Pick an action	Выберите действие	Выберите действие	FE1011v2
+	Pick an approved claim from the list this opens and use Create > Payment on it. The payment is then linked to the claim and marks it paid. See [Expense Claim](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).	В открывшемся списке выберите одобренное заявление и нажмите «Создать» → «Платёж». Платёж будет связан с заявлением, в котором появится отметка об оплате. См. [Возмещение расходов](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).	В открывшемся списке выберите одобренное заявление и нажмите «Создать» → «Платёж». Платёж будет связан с заявлением, в котором появится отметка об оплате. См. [Возмещение расходов](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).	ERP-HR-1245
+	Pick an email domain or enter the server settings	Выберите почтовый домен или введите параметры сервера	Выберите почтовый домен или введите параметры сервера	FE1011v2
+	Pick an event	Выберите событие	Выберите событие	FE1011v2
+	Pick initial trigger	Выберите условие запуска	Выберите условие запуска	FE1011v2
+	Pick one of the provider's models, or type any other id. Without a provider, add its prefix: anthropic/claude-sonnet-4-6.	Выберите модель поставщика или введите другой идентификатор. Если поставщик не указан, добавьте его префикс, например anthropic/claude-sonnet-4-6.	Выберите модель поставщика или введите другой идентификатор. Если поставщик не указан, добавьте его префикс, например anthropic/claude-sonnet-4-6.	FE1011v2
+	Pick the model chats start with.	Выберите модель для новых чатов.	Выберите модель для новых чатов.	FE1011v2
+	Pick {0}	Выберите: {0}	Выберите: {0}	FE1011v2
+	Picks the right tax template for a customer, supplier or address.	Помогает выбрать подходящий налоговый шаблон для клиента, поставщика или адреса.	Помогает выбрать подходящий налоговый шаблон для клиента, поставщика или адреса.	ERP-HR-1245
+	Plan a training program	Спланировать программу обучения	Спланировать программу обучения	ERP-HR-1245
+	Plan a work trip	Запланировать командировку	Запланировать командировку	ERP-HR-1245
+	Planned by Expected End Date	План по ожидаемой дате завершения	План по ожидаемой дате завершения	FE1011v2
+	Planned visits to service what a customer bought.	План выездов для обслуживания приобретённого клиентом оборудования.	План выездов для обслуживания приобретённого клиентом оборудования.	ERP-HR-1245
+	Planned vs Completed	План и фактическое выполнение	План и фактическое выполнение	FE1011v2
+	Planned {0}	По плану: {0}	По плану: {0}	FE1011v2
+	Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):	Разрешите Frappe доступ к Gmail для нашей команды. Это нужно сделать один раз и займёт около двух минут:	Разрешите Frappe доступ к Gmail для нашей команды. Это нужно сделать один раз и займёт около двух минут:	FE1011v2
+	Please select {0}.	Выберите {0}.	Выберите {0}.	ERP-HR-1245
+	Please set a Default Bank/Cash Account in the Company {0}	Укажите в карточке организации {0} банковский или кассовый счёт по умолчанию.	Укажите в карточке организации {0} банковский или кассовый счёт по умолчанию.	ERP-HR-1245
+	Please set a {0} on this document, or a Default Bank/Cash Account in the Company {1}	Укажите {0} в этом документе либо назначьте в карточке организации {1} банковский или кассовый счёт по умолчанию.	Укажите {0} в этом документе либо назначьте в карточке организации {1} банковский или кассовый счёт по умолчанию.	ERP-HR-1245
+	Please set cost to company(CTC) for employee {0} in the {1}	Укажите полные затраты работодателя (CTC) на сотрудника {0} в {1}.	Укажите полные затраты работодателя (CTC) на сотрудника {0} в {1}.	ERP-HR-1245
+	Please set employee's total cost to company to see CTC breakup.	Для просмотра структуры затрат укажите полные затраты работодателя на сотрудника.	Для просмотра структуры затрат укажите полные затраты работодателя на сотрудника.	ERP-HR-1245
+	Please set expense and liability accounts in Salary Component {0}	Укажите счёт расходов и счёт обязательств в карточке составляющей зарплаты {0}.	Укажите счёт расходов и счёт обязательств в карточке составляющей зарплаты {0}.	ERP-HR-1245
+	Please set the Advance Account {0} or in {1}	Укажите счёт для аванса: {0} или в карточке {1}.	Укажите счёт для аванса: {0} или в карточке {1}.	ERP-HR-1245
+	Please set {0} to get CTC report	Для отчёта о затратах работодателя на сотрудника укажите {0}.	Для отчёта о затратах работодателя на сотрудника укажите {0}.	ERP-HR-1245
+	Please try again.	Попробуйте ещё раз.	Попробуйте ещё раз.	FE1011v2
+	Points a customer earned or spent under a loyalty program.	Баллы, начисленные клиенту или использованные им по программе лояльности.	Баллы, начисленные клиенту или использованные им по программе лояльности.	ERP-HR-1245
+	Prices you offer a customer or lead.	Предложение с ценами для потенциального или действующего клиента.	Предложение с ценами для потенциального или действующего клиента.	ERP-HR-1245
+	Profile sections must be a list	Разделы профиля нужно передать списком.	Разделы профиля нужно передать списком.	ERP-HR-1245
+	Project cost	Затраты по проекту	Затраты по проекту	FE1011v2
+	Prompt template	Шаблон запроса к модели	Шаблон запроса к модели	FE1011v2
+	Proof added	Подтверждающий документ добавлен	Подтверждающий документ добавлен	FE1011v2
+	Proof of what was declared, so the exemption counts in the final tax. See [Employee Tax Exemption Proof Submission](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).	Документы, подтверждающие сведения из декларации для окончательного расчёта налога. См. [Представление подтверждений налоговых льгот](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).	Документы, подтверждающие сведения из декларации для окончательного расчёта налога. См. [Представление подтверждений налоговых льгот](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).	ERP-HR-1245
+	Providers	Поставщики	Поставщики	FE1011v2
+	Public profile	Общедоступный профиль	Общедоступный профиль	FE1011v2
+	Puts an employee on a salary structure with their base pay from a date. See [Salary Structure Assignment](https://docs.frappe.io/hr/salary-structure-assignment).	Назначает сотруднику схему оплаты и базовую ставку с указанной даты. См. [Назначение схемы оплаты труда](https://docs.frappe.io/hr/salary-structure-assignment).	Назначает сотруднику схему оплаты и базовую ставку с указанной даты. См. [Назначение схемы оплаты труда](https://docs.frappe.io/hr/salary-structure-assignment).	ERP-HR-1245
+	Python, evaluated against doc, target and context.	Выражение Python с переменными doc, target и context.	Выражение Python с переменными doc, target и context.	FE1011v2
+	Python, with the logic in a main() function.	Код на Python. Основную логику поместите в функцию main().	Код на Python. Основную логику поместите в функцию main().	FE1011v2
+	Qty in BOM	Количество в спецификации	Количество в спецификации	FE1011v2
+	Quantities are in the BOM row's UOM. The stock UOM equivalent is shown below when it differs.	Количество указано в единицах измерения строки спецификации. Если складская единица отличается, ниже приведён пересчёт.	Количество указано в единицах измерения строки спецификации. Если складская единица отличается, ниже приведён пересчёт.	FE1011v2
+	Quick reasoning	Быстрое рассуждение	Быстрое рассуждение	FE1011v2
+	Raise money against unpaid sales invoices.	Позволяет получить финансирование под неоплаченные счета клиентов.	Позволяет получить финансирование под неоплаченные счета клиентов.	ERP-HR-1245
+	Ran code	Выполнение кода	Выполнение кода	FE1011v2
+	Ran commands	Выполнение команд	Выполнение команд	FE1011v2
+	Ran document actions	Действия с документами	Действия с документами	FE1011v2
+	Ran reports	Формирование отчётов	Формирование отчётов	FE1011v2
+	Ran sub-agents	Запуск вспомогательных агентов	Запуск вспомогательных агентов	FE1011v2
+	Rates a supplier over time on criteria you choose.	Оценивает работу поставщика за разные периоды по выбранным критериям.	Оценивает работу поставщика за разные периоды по выбранным критериям.	ERP-HR-1245
+	Rates and thresholds for tax withheld on payments, like TDS.	Ставки и пороговые суммы для удержания налога при выплатах, например TDS.	Ставки и пороговые суммы для удержания налога при выплатах, например TDS.	ERP-HR-1245
+	Re-import server extensions	Повторить импорт серверных расширений	Повторить импорт серверных расширений	FE1011v2
+	Read APIs	Чтение описаний методов API	Чтение описаний методов API	FE1011v2
+	Read DocType meta	Чтение описаний типов документов	Чтение описаний типов документов	FE1011v2
+	Read files	Чтение файлов	Чтение файлов	FE1011v2
+	Read pages	Чтение страниц	Чтение страниц	FE1011v2
+	Read records	Чтение записей	Чтение записей	FE1011v2
+	Read the screen	Чтение содержимого экрана	Чтение содержимого экрана	FE1011v2
+	Reading DocType meta	Чтение описаний типов документов	Чтение описаний типов документов	FE1011v2
+	Reading an API	Чтение описания метода API	Чтение описания метода API	FE1011v2
+	Reading file	Чтение файла	Чтение файла	FE1011v2
+	Reading page	Чтение страницы	Чтение страницы	FE1011v2
+	Reading records	Чтение записей	Чтение записей	FE1011v2
+	Reading screen	Чтение содержимого экрана	Чтение содержимого экрана	FE1011v2
+	Ready to use	Готово к использованию	Готово к использованию	FE1011v2
+	Rebuild started	Перестроение началось	Перестроение началось	FE1011v2
+	Rebuilds the ledger entries of transactions that were posted wrongly.	Заново формирует бухгалтерские записи по некорректно проведённым операциям.	Заново формирует бухгалтерские записи по некорректно проведённым операциям.	ERP-HR-1245
+	Rebuilds the payment ledger so outstanding amounts are right again.	Заново формирует записи платёжного регистра для пересчёта непогашенных сумм.	Заново формирует записи платёжного регистра для пересчёта непогашенных сумм.	ERP-HR-1245
+	Reconcile started	Сверка запущена	Сверка запущена	FE1011v2
+	Reconnected {0}	Подключение восстановлено: {0}	Подключение восстановлено: {0}	FE1011v2
+	Record is cancelled	Документ отменён	Документ отменён	FE1011v2
+	Record is created	Запись создана	Запись создана	FE1011v2
+	Record is deleted	Запись удалена	Запись удалена	FE1011v2
+	Record is submitted	Документ проведён	Документ проведён	FE1011v2
+	Record is updated	Запись обновлена	Запись обновлена	FE1011v2
+	Recovered before cancelling	Сумма по счетам за вычетом возвратов	Сумма по счетам за вычетом возвратов	FE1011v2
+	Reject this change?	Отклонить это изменение?	Отклонить это изменение?	FE1011v2
+	Reject to connect your own provider instead.	Отклоните предложение, если хотите подключить своего поставщика.	Отклоните предложение, если хотите подключить своего поставщика.	FE1011v2
+	Rejected Job Applicants	Отклонённые отклики на вакансии	Отклонённые отклики на вакансии	ERP-HR-1245
+	Rejected by {0}: {1}	Отклонено: {0}. Причина: {1}	Отклонено: {0}. Причина: {1}	FE1011v2
+	Rejected on {0}	Дата отказа: {0}	Дата отказа: {0}	FE1011v2
+	Rejection Reason Missing	Не указана причина отказа	Не указана причина отказа	ERP-HR-1245
+	Reload extensions	Перезагрузить расширения	Перезагрузить расширения	FE1011v2
+	Remove branch steps?	Удалить шаги ветвей?	Удалить шаги ветвей?	FE1011v2
+	Remove sort	Убрать сортировку	Убрать сортировку	FE1011v2
+	Remove {0}'s access	Отозвать доступ у {0}	Отозвать доступ у {0}	FE1011v2
+	Removed from agent memory.	Удалено из памяти агента.	Удалено из памяти агента.	FE1011v2
+	Rename chat	Переименовать чат	Переименовать чат	FE1011v2
+	Rename workspace	Переименовать рабочее пространство	Переименовать рабочее пространство	FE1011v2
+	Renamed	Переименовано	Переименовано	FE1011v2
+	Renaming	Переименование	Переименование	FE1011v2
+	Reopen Job Opening	Снова открыть вакансию	Снова открыть вакансию	ERP-HR-1245
+	Repeated Salary Component	Составляющая зарплаты указана повторно	Составляющая зарплаты указана повторно	ERP-HR-1245
+	Replace for them	Заменить за сотрудника	Заменить за сотрудника	FE1011v2
+	Replaces {0}	Вместо {0}	Вместо {0}	FE1011v2
+	Reply all	Ответить всем	Ответить всем	FE1011v2
+	Reply to {0}	Ответить: {0}	Ответить: {0}	FE1011v2
+	Request Closed	Заявка закрыта	Заявка закрыта	ERP-HR-1245
+	Request failed	Не удалось выполнить запрос	Не удалось выполнить запрос	FE1011v2
+	Requires approval for transactions above a limit.	Требует согласования операций при превышении заданного лимита.	Требует согласования операций при превышении заданного лимита.	ERP-HR-1245
+	Requires confirmation	Требуется подтверждение	Требуется подтверждение	FE1011v2
+	Reset width	Сбросить ширину	Сбросить ширину	FE1011v2
+	Restates foreign currency balances at today's exchange rate.	Пересчитывает остатки по валютным счетам по курсу на дату переоценки.	Пересчитывает остатки по валютным счетам по курсу на дату переоценки.	ERP-HR-1245
+	Resync	Синхронизировать повторно	Синхронизировать повторно	FE1011v2
+	Resync started	Повторная синхронизация запущена	Повторная синхронизация запущена	FE1011v2
+	Retrying	Повторная попытка	Повторная попытка	FE1011v2
+	Return Advance	Вернуть аванс	Вернуть аванс	ERP-HR-1245
+	Return approved	Возврат одобрен	Возврат одобрен	FE1011v2
+	Return rejected	Возврат отклонён	Возврат отклонён	FE1011v2
+	Return requested	Запрошен возврат	Запрошен возврат	FE1011v2
+	Returns {0}	Возврат имущества: {0}	Возврат имущества: {0}	ERP-HR-1245
+	Review the salary register	Проверить ведомость начислений	Проверить ведомость начислений	ERP-HR-1245
+	Rewards customers with points they can spend on later purchases.	Начисляет клиентам баллы, которыми можно оплатить последующие покупки.	Начисляет клиентам баллы, которыми можно оплатить последующие покупки.	ERP-HR-1245
+	Rewind	Вернуться назад	Вернуться назад	FE1011v2
+	Rewind to this message?	Вернуться к этому сообщению?	Вернуться к этому сообщению?	FE1011v2
+	Right to left	Справа налево	Справа налево	FE1011v2
+	Row {0}: {1}, {2} and {3} are required against advance {4}.	Строка {0}: для аванса {4} нужно указать {1}, {2} и {3}.	Строка {0}: для аванса {4} нужно указать {1}, {2} и {3}.	ERP-HR-1245
+	Run an agent when a document changes or on a schedule.	Запускайте агента при изменении документа или по расписанию.	Запускайте агента при изменении документа или по расписанию.	FE1011v2
+	Run as	Запуск от имени	Запуск от имени	FE1011v2
+	Run before or after a date stored on the record.	Запускать до или после даты, указанной в записи.	Запускать до или после даты, указанной в записи.	FE1011v2
+	Run failed	Не удалось выполнить	Не удалось выполнить	FE1011v2
+	Run in background	Запустить в фоновом режиме	Запустить в фоновом режиме	FE1011v2
+	Run it in a background job, for slow tools.	Для долгих операций запускайте инструмент в фоновом задании.	Для долгих операций запускайте инструмент в фоновом задании.	FE1011v2
+	Run on a repeating schedule you define with cron.	Запускать по повторяющемуся расписанию cron.	Запускать по повторяющемуся расписанию cron.	FE1011v2
+	Run only when someone starts it from a record.	Запускать только вручную из записи.	Запускать только вручную из записи.	FE1011v2
+	Run payroll	Рассчитать зарплату	Рассчитать зарплату	ERP-HR-1245
+	Run this command?	Выполнить эту команду?	Выполнить эту команду?	FE1011v2
+	Run when the app raises a named event you pick.	Запускать при выбранном именованном событии приложения.	Запускать при выбранном именованном событии приложения.	FE1011v2
+	Run your first payroll	Рассчитать зарплату впервые	Рассчитать зарплату впервые	ERP-HR-1245
+	Running code	Выполнение кода	Выполнение кода	FE1011v2
+	Running command	Выполнение команды	Выполнение команды	FE1011v2
+	Running document actions	Выполнение действий с документами	Выполнение действий с документами	FE1011v2
+	Running report	Формирование отчёта	Формирование отчёта	FE1011v2
+	Running {0}	Выполняется: {0}	Выполняется: {0}	FE1011v2
+	Runs everything without asking.	Выполняет все действия без подтверждения.	Выполняет все действия без подтверждения.	FE1011v2
+	SMTP AUTH is turned off for this mailbox. Ask your Microsoft 365 admin to turn on Authenticated SMTP for it.	Для этого ящика отключена аутентификация SMTP. Попросите администратора Microsoft 365 включить параметр Authenticated SMTP.	Для этого ящика отключена аутентификация SMTP. Попросите администратора Microsoft 365 включить параметр Authenticated SMTP.	FE1011v2
+	SMTP is turned off for this mailbox. Ask your admin to turn it on.	Для этого ящика отключён SMTP. Попросите администратора включить его.	Для этого ящика отключён SMTP. Попросите администратора включить его.	FE1011v2
+	Salary account	Счёт для выплаты зарплаты	Счёт для выплаты зарплаты	FE1011v2
+	Salary goes to {0} from the next payroll.	Со следующего расчёта зарплата будет перечисляться на счёт {0}.	Со следующего расчёта зарплата будет перечисляться на счёт {0}.	FE1011v2
+	Salary is paid into this account.	Зарплата перечисляется на этот счёт.	Зарплата перечисляется на этот счёт.	FE1011v2
+	Salary keeps going to {0}.	Зарплата по-прежнему перечисляется на счёт {0}.	Зарплата по-прежнему перечисляется на счёт {0}.	FE1011v2
+	Salary moves to the new account	Зарплата будет перечисляться на новый счёт	Зарплата будет перечисляться на новый счёт	FE1011v2
+	Sales Orders Count	Число проведённых заказов клиентов за этот квартал	Число проведённых заказов клиентов за этот квартал	ERP-HR-1245
+	Sales invoice	Счёт клиенту	Счёт клиенту	FE1011v2
+	Sales invoices, net of returns	Счета клиентам за вычетом возвратов	Счета клиентам за вычетом возвратов	FE1011v2
+	Sales order	Заказ клиента	Заказ клиента	FE1011v2
+	Sales orders · {0}	Заказы клиентов: {0}	Заказы клиентов: {0}	FE1011v2
+	Same as current address	Совпадает с адресом проживания	Совпадает с адресом проживания	FE1011v2
+	Saturation {0}%, brightness {1}%	Насыщенность: {0}%, яркость: {1}%	Насыщенность: {0}%, яркость: {1}%	FE1011v2
+	Save the flow before testing it.	Перед проверкой сохраните процесс.	Перед проверкой сохраните процесс.	FE1011v2
+	Saved a password	Сохранение пароля	Сохранение пароля	FE1011v2
+	Saved memory	Сохранение в память	Сохранение в память	FE1011v2
+	Saved to agent memory for everyone.	Сохранено в памяти агента для всех пользователей.	Сохранено в памяти агента для всех пользователей.	FE1011v2
+	Saved to your memory: the assistant uses it in your chats.	Сохранено в вашей памяти. Ассистент использует эту информацию в ваших чатах.	Сохранено в вашей памяти. Ассистент использует эту информацию в ваших чатах.	FE1011v2
+	Saving a password	Сохранение пароля	Сохранение пароля	FE1011v2
+	Saving memory	Сохранение в память	Сохранение в память	FE1011v2
+	Say what is wrong, so they can fix it	Укажите, что именно сотруднику нужно исправить	Укажите, что именно сотруднику нужно исправить	FE1011v2
+	Say why the request is rejected, so {0} knows	Укажите причину отказа для сотрудника {0}.	Укажите причину отказа для сотрудника {0}.	ERP-HR-1245
+	Say why, so they know what to do next	Укажите причину, чтобы сотрудник знал, что делать дальше	Укажите причину, чтобы сотрудник знал, что делать дальше	FE1011v2
+	Schedule Interview	Назначить собеседование	Назначить собеседование	ERP-HR-1245
+	Schedule a training	Назначить учебное занятие	Назначить учебное занятие	ERP-HR-1245
+	Schedule an interview	Назначить собеседование	Назначить собеседование	ERP-HR-1245
+	Scheduled email deleted	Запланированное письмо удалено	Запланированное письмо удалено	FE1011v2
+	Search API key	Ключ API для поиска	Ключ API для поиска	FE1011v2
+	Search chats	Поиск по чатам	Поиск по чатам	FE1011v2
+	Searched attachments	Поиск во вложениях	Поиск во вложениях	FE1011v2
+	Searched code	Поиск по коду	Поиск по коду	FE1011v2
+	Searched knowledge	Поиск по базе знаний	Поиск по базе знаний	FE1011v2
+	Searched the docs	Поиск в документации	Поиск в документации	FE1011v2
+	Searched the web	Поиск в интернете	Поиск в интернете	FE1011v2
+	Searching attachments	Поиск во вложениях	Поиск во вложениях	FE1011v2
+	Searching code	Поиск по коду	Поиск по коду	FE1011v2
+	Searching knowledge	Поиск по базе знаний	Поиск по базе знаний	FE1011v2
+	Searching the docs	Поиск в документации	Поиск в документации	FE1011v2
+	Searching the web	Поиск в интернете	Поиск в интернете	FE1011v2
+	See CTC Break-up	Посмотреть структуру затрат на сотрудника	Посмотреть структуру затрат на сотрудника	ERP-HR-1245
+	See what is still owed	Проверить, что осталось возместить	Проверить, что осталось возместить	ERP-HR-1245
+	Select Interview Type First	Сначала выберите вид собеседования	Сначала выберите вид собеседования	ERP-HR-1245
+	Select a BOM to see every level of it	Выберите спецификацию, чтобы увидеть все её уровни	Выберите спецификацию, чтобы увидеть все её уровни	FE1011v2
+	Selected employee advance is not of employee {0}	Выбранный аванс не относится к сотруднику {0}.	Выбранный аванс не относится к сотруднику {0}.	ERP-HR-1245
+	Selected employee advance is not of employee {}	Выбранный аванс не относится к сотруднику {}.	Выбранный аванс не относится к сотруднику {}.	ERP-HR-1245
+	Sells several items together as one item.	Набор из нескольких позиций, который продаётся как одна позиция.	Набор из нескольких позиций, который продаётся как одна позиция.	ERP-HR-1245
+	Send an appointment letter	Отправить письмо о назначении	Отправить письмо о назначении	ERP-HR-1245
+	Send now	Отправить сейчас	Отправить сейчас	FE1011v2
+	Send now?	Отправить сейчас?	Отправить сейчас?	FE1011v2
+	Send or discard the email you are writing first	Сначала отправьте или удалите письмо, которое сейчас редактируете	Сначала отправьте или удалите письмо, которое сейчас редактируете	FE1011v2
+	Sending only	Только отправка	Только отправка	FE1011v2
+	Server scripts are off on this bench, so these can't run: {0}.	В этой установке Frappe отключены серверные скрипты. Не будут работать: {0}.	В этой установке Frappe отключены серверные скрипты. Не будут работать: {0}.	FE1011v2
+	Server scripts are off on this bench, so this tool can't run.	В этой установке Frappe отключены серверные скрипты. Этот инструмент не будет работать.	В этой установке Frappe отключены серверные скрипты. Этот инструмент не будет работать.	FE1011v2
+	Set a condition	Задать условие	Задать условие	FE1011v2
+	Set a goal	Поставить цель	Поставить цель	ERP-HR-1245
+	Set how long to wait	Укажите длительность ожидания	Укажите длительность ожидания	FE1011v2
+	Set location	Указать местоположение	Указать местоположение	FE1011v2
+	Set more fields at once as JSON. These are applied together with the Field and Value above, in the same save.	Дополнительные поля можно задать в формате JSON. Они будут сохранены одновременно с полем и значением, указанными выше.	Дополнительные поля можно задать в формате JSON. Они будут сохранены одновременно с полем и значением, указанными выше.	FE1011v2
+	Set the payroll period and tax slabs, and record what employees declare.	Задайте расчётный период и диапазоны налоговых ставок, затем внесите сведения из деклараций сотрудников.	Задайте расчётный период и диапазоны налоговых ставок, затем внесите сведения из деклараций сотрудников.	ERP-HR-1245
+	Set the reasoning effort	Настроить глубину рассуждения	Настроить глубину рассуждения	FE1011v2
+	Set the status to Open, or discard the request to cancel it	Верните заявку в статус «Открыта» либо откажитесь от неё, чтобы отменить.	Верните заявку в статус «Открыта» либо откажитесь от неё, чтобы отменить.	ERP-HR-1245
+	Set up a gratuity rule	Настроить выплату за выслугу лет	Настроить выплату за выслугу лет	ERP-HR-1245
+	Set your payroll period	Задать расчётный период зарплаты	Задать расчётный период зарплаты	ERP-HR-1245
+	Settings for a point of sale, like its warehouse, price list and payment methods.	Настройки торговой точки: склад, прайс-лист и доступные способы оплаты.	Настройки торговой точки: склад, прайс-лист и доступные способы оплаты.	ERP-HR-1245
+	Share chat	Поделиться чатом	Поделиться чатом	FE1011v2
+	"Sharing ""{0}"""	Общий доступ: «{0}»	Общий доступ: «{0}»	FE1011v2
+	Shift Not Assigned	Смена не назначена	Смена не назначена	ERP-HR-1245
+	Shift {0} is not assigned to Employee {1} for this period.	На этот период сотруднику {1} не назначена смена {0}.	На этот период сотруднику {1} не назначена смена {0}.	ERP-HR-1245
+	Short for This Run	Материалов не хватает для этого выпуска	Материалов не хватает для этого выпуска	FE1011v2
+	Shortage	Нехватка	Нехватка	FE1011v2
+	Shortlist	Включить в список отобранных кандидатов	Включить в список отобранных кандидатов	ERP-HR-1245
+	Show Employer Contributions	Показывать взносы работодателя	Показывать взносы работодателя	ERP-HR-1245
+	Show all {0} files	Показать все файлы ({0})	Показать все файлы ({0})	FE1011v2
+	Show code	Показать код	Показать код	FE1011v2
+	Show less	Показать меньше	Показать меньше	FE1011v2
+	Show more	Показать больше	Показать больше	FE1011v2
+	Show the team of {0}	Показать команду: {0}	Показать команду: {0}	FE1011v2
+	Show what your admin needs	Показать инструкцию для администратора	Показать инструкцию для администратора	FE1011v2
+	Show {0} more	Показать ещё: {0}	Показать ещё: {0}	FE1011v2
+	Show {0} more ({1} remaining)	Показать ещё: {0} (осталось: {1})	Показать ещё: {0} (осталось: {1})	FE1011v2
+	Shown	Отображаются	Отображаются	FE1011v2
+	Shows which POS invoices were merged into a sales invoice.	Показывает, какие кассовые счета объединены в один счёт клиенту.	Показывает, какие кассовые счета объединены в один счёт клиенту.	ERP-HR-1245
+	Sign in with one click	Войти в один клик	Войти в один клик	FE1011v2
+	Sign-in took too long. Please try again.	Время ожидания входа истекло. Попробуйте ещё раз.	Время ожидания входа истекло. Попробуйте ещё раз.	FE1011v2
+	Sign-in was cancelled.	Вход отменён.	Вход отменён.	FE1011v2
+	Since {0}	С {0}	С {0}	FE1011v2
+	Someone who applied for a job opening. Applications from the job portal arrive here. See [Job Applicant](https://docs.frappe.io/hr/job-applicant).	Отклик соискателя на конкретную вакансию. Сюда также поступают отклики с портала вакансий. См. [Соискатель](https://docs.frappe.io/hr/job-applicant).	Отклик соискателя на конкретную вакансию. Сюда также поступают отклики с портала вакансий. См. [Соискатель](https://docs.frappe.io/hr/job-applicant).	ERP-HR-1245
+	Someone who might buy from you.	Потенциальный клиент, который может приобрести ваши товары или услуги.	Потенциальный клиент, который может приобрести ваши товары или услуги.	ERP-HR-1245
+	Someone who sells for you, with targets and commission.	Сотрудник или представитель, который ведёт продажи с учётом планов и комиссии.	Сотрудник или представитель, который ведёт продажи с учётом планов и комиссии.	ERP-HR-1245
+	Something a supplier is scored on, like on-time delivery.	Критерий оценки поставщика, например соблюдение сроков поставки.	Критерий оценки поставщика, например соблюдение сроков поставки.	ERP-HR-1245
+	Something that did not meet your quality standard.	Отклонение от установленного стандарта качества.	Отклонение от установленного стандарта качества.	ERP-HR-1245
+	Something you measure and improve on a schedule, like on-time delivery.	Показатель качества, который регулярно проверяют и улучшают, например соблюдение сроков поставки.	Показатель качества, который регулярно проверяют и улучшают, например соблюдение сроков поставки.	ERP-HR-1245
+	Sort ascending	Сортировать по возрастанию	Сортировать по возрастанию	FE1011v2
+	Sort descending	Сортировать по убыванию	Сортировать по убыванию	FE1011v2
+	Source type	Тип источника	Тип источника	FE1011v2
+	Sources	Источники	Источники	FE1011v2
+	Sources agents can search.	Источники, по которым агенты могут выполнять поиск.	Источники, по которым агенты могут выполнять поиск.	FE1011v2
+	Spend by account	Расходы по счетам учёта	Расходы по счетам учёта	FE1011v2
+	Spending blocked	Расходы заблокированы	Расходы заблокированы	FE1011v2
+	Split the run into two arms on a condition.	Разделить процесс на две ветви в зависимости от условия.	Разделить процесс на две ветви в зависимости от условия.	FE1011v2
+	Splits one cost center's amounts across others by percentage.	Распределяет суммы одного центра затрат между другими в заданных долях.	Распределяет суммы одного центра затрат между другими в заданных долях.	ERP-HR-1245
+	Spreads a yearly budget or target across months for seasonal businesses.	Распределяет годовой бюджет или плановый показатель по месяцам с учётом сезонности.	Распределяет годовой бюджет или плановый показатель по месяцам с учётом сезонности.	ERP-HR-1245
+	Standard terms to add to quotes, orders and invoices.	Типовые условия для коммерческих предложений, заказов и счетов.	Типовые условия для коммерческих предложений, заказов и счетов.	ERP-HR-1245
+	Start a fresh conversation	Начать новый чат	Начать новый чат	FE1011v2
+	Start a run just after a record is deleted.	Запускать сразу после удаления записи.	Запускать сразу после удаления записи.	FE1011v2
+	Start a run when a submittable record is submitted.	Запускать при проведении документа, для которого предусмотрено проведение.	Запускать при проведении документа, для которого предусмотрено проведение.	FE1011v2
+	Start a run when a submitted record is cancelled.	Запускать при отмене проведённого документа.	Запускать при отмене проведённого документа.	FE1011v2
+	Start a run whenever a new record is created.	Запускать при создании записи.	Запускать при создании записи.	FE1011v2
+	Start a run whenever an existing record is saved.	Запускать при сохранении существующей записи.	Запускать при сохранении существующей записи.	FE1011v2
+	Start an appraisal cycle	Начать цикл оценки	Начать цикл оценки	ERP-HR-1245
+	Start from scratch	Создать с нуля	Создать с нуля	FE1011v2
+	Starting…	Запуск…	Запуск…	FE1011v2
+	Still Open	Ещё открыто	Ещё открыто	FE1011v2
+	Stopped — model hit its length limit	Ответ прерван: достигнута предельная длина ответа модели	Ответ прерван: достигнута предельная длина ответа модели	FE1011v2
+	Stopped — token budget reached	Ответ прерван: исчерпан лимит токенов	Ответ прерван: исчерпан лимит токенов	FE1011v2
+	Stopped — turn limit reached	Остановлено: достигнут лимит шагов	Остановлено: достигнут лимит шагов	FE1011v2
+	Structure	Структура	Структура	FE1011v2
+	Sub-agent	Вспомогательный агент	Вспомогательный агент	FE1011v2
+	Sub-agent: {0}	Вспомогательный агент: {0}	Вспомогательный агент: {0}	FE1011v2
+	Sub-agents	Вспомогательные агенты	Вспомогательные агенты	FE1011v2
+	Sub-assemblies	Сборочные единицы	Сборочные единицы	FE1011v2
+	Sub-assembly	Сборочная единица	Сборочная единица	FE1011v2
+	Subject: {0}	Тема: {0}	Тема: {0}	FE1011v2
+	Submit proof of exemptions	Представить подтверждения налоговых льгот	Представить подтверждения налоговых льгот	ERP-HR-1245
+	Submitting	Отправка	Отправка	FE1011v2
+	Summarize and shrink context	Составить краткую сводку и сократить контекст	Составить краткую сводку и сократить контекст	FE1011v2
+	Summary (for people)	Краткое описание для пользователей	Краткое описание для пользователей	FE1011v2
+	Taken	Использовано	Использовано	ERP-HR-1245
+	Target DocType	Целевой тип документа	Целевой тип документа	FE1011v2
+	Tasks Delivered	Завершённые задачи	Завершённые задачи	FE1011v2
+	Tasks by Status	Задачи по статусам	Задачи по статусам	FE1011v2
+	Tasks still open on this cancelled project	Открытые задачи отменённого проекта	Открытые задачи отменённого проекта	FE1011v2
+	Tasks still open on this completed project	Открытые задачи завершённого проекта	Открытые задачи завершённого проекта	FE1011v2
+	Tax & Exemption Setup	Настройки налогов и льгот	Настройки налогов и льгот	ERP-HR-1245
+	Tax Exemption Proofs (This Year)	Подтверждения налоговых льгот за этот год	Подтверждения налоговых льгот за этот год	ERP-HR-1245
+	Tax rates for items that are taxed differently from the rest.	Налоговые ставки для позиций, налогообложение которых отличается от остальных.	Налоговые ставки для позиций, налогообложение которых отличается от остальных.	ERP-HR-1245
+	Taxable income, exemptions and tax for each employee in a payroll period.	Налогооблагаемый доход, льготы и сумма налога по каждому сотруднику за расчётный период.	Налогооблагаемый доход, льготы и сумма налога по каждому сотруднику за расчётный период.	ERP-HR-1245
+	Territory Wise Opportunity Count	Количество потенциальных сделок по территориям	Количество потенциальных сделок по территориям	ERP-HR-1245
+	Test Run	Пробный запуск	Пробный запуск	FE1011v2
+	Test connection	Проверить подключение	Проверить подключение	FE1011v2
+	Thank you	Спасибо	Спасибо	ERP-HR-1245
+	The Assigned Salary Structure {0} for the employee {1} does not have a Salary Component configured for Salary Slip based on Timesheet.	В схеме оплаты {0}, назначенной сотруднику {1}, не настроена составляющая зарплаты для расчёта по табелю времени.	В схеме оплаты {0}, назначенной сотруднику {1}, не настроена составляющая зарплаты для расчёта по табелю времени.	ERP-HR-1245
+	The Assigned Salary Structure {0} for the employee {1} is not configured for Salary Slip based on Timesheet.	Назначенная сотруднику {1} схема оплаты {0} не предусматривает расчёт зарплаты по табелю времени.	Назначенная сотруднику {1} схема оплаты {0} не предусматривает расчёт зарплаты по табелю времени.	ERP-HR-1245
+	The KRAs and rating criteria for a role, with their weightage. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).	Ключевые направления работы и критерии оценки по должности с указанием их веса. См. [Шаблон оценки](https://docs.frappe.io/hr/appraisal-template).	Ключевые направления работы и критерии оценки по должности с указанием их веса. См. [Шаблон оценки](https://docs.frappe.io/hr/appraisal-template).	ERP-HR-1245
+	The VAT accounts to report in the South Africa VAT audit report.	Счета НДС для включения в отчёт по проверке НДС в ЮАР.	Счета НДС для включения в отчёт по проверке НДС в ЮАР.	ERP-HR-1245
+	The agent acts as this user. Empty means whoever created the trigger.	Агент действует от имени этого пользователя. Если поле пустое, агент действует от имени создателя правила запуска.	Агент действует от имени этого пользователя. Если поле пустое, агент действует от имени создателя правила запуска.	FE1011v2
+	The agent is fixed once the conversation starts.	После начала чата сменить агента нельзя.	После начала чата сменить агента нельзя.	FE1011v2
+	The agents you can chat with.	Агенты, с которыми вы можете начать чат.	Агенты, с которыми вы можете начать чат.	FE1011v2
+	The amount exceeds the available balance for Employee Advance {0}. Available amount for return: {1}.	Сумма превышает остаток по авансу {0}. Доступно для возврата: {1}.	Сумма превышает остаток по авансу {0}. Доступно для возврата: {1}.	ERP-HR-1245
+	The chart could not be exported. Try again, or with fewer teams open.	Не удалось экспортировать схему. Попробуйте ещё раз или сверните часть подразделений.	Не удалось экспортировать схему. Попробуйте ещё раз или сверните часть подразделений.	FE1011v2
+	The daemon is running older code than this UI — restart it and retry.	Версия фонового сервиса старее версии интерфейса. Перезапустите сервис и попробуйте снова.	Версия фонового сервиса старее версии интерфейса. Перезапустите сервис и попробуйте снова.	FE1011v2
+	The earnings and deductions that make up a salary, and how each is calculated. See [Salary Structure](https://docs.frappe.io/hr/salary-structure).	Состав начислений и удержаний, а также порядок их расчёта. См. [Схема оплаты труда](https://docs.frappe.io/hr/salary-structure).	Состав начислений и удержаний, а также порядок их расчёта. См. [Схема оплаты труда](https://docs.frappe.io/hr/salary-structure).	ERP-HR-1245
+	The email was not sent	Письмо не отправлено	Письмо не отправлено	FE1011v2
+	The employee can send their bank details again.	Сотрудник может повторно отправить банковские реквизиты.	Сотрудник может повторно отправить банковские реквизиты.	FE1011v2
+	The file could not be uploaded	Не удалось загрузить файл	Не удалось загрузить файл	FE1011v2
+	The financial year that tax is calculated over. See [Payroll Period](https://docs.frappe.io/hr/payroll-period).	Финансовый год, за который рассчитывают налог. См. [Расчётный период зарплаты](https://docs.frappe.io/hr/payroll-period).	Финансовый год, за который рассчитывают налог. См. [Расчётный период зарплаты](https://docs.frappe.io/hr/payroll-period).	ERP-HR-1245
+	The formal letter that confirms the role and its terms. See [Appointment Letter](https://docs.frappe.io/hr/appointment-letter).	Письмо, в котором подтверждают должность и условия найма. См. [Письмо о назначении](https://docs.frappe.io/hr/appointment-letter).	Письмо, в котором подтверждают должность и условия найма. См. [Письмо о назначении](https://docs.frappe.io/hr/appointment-letter).	ERP-HR-1245
+	The investments and expenses an employee plans to claim against tax. See [Employee Tax Exemption Declaration](https://docs.frappe.io/hr/employee-tax-exemption-declaration).	Инвестиции и расходы, по которым сотрудник планирует заявить налоговые льготы. См. [Декларация налоговых льгот сотрудника](https://docs.frappe.io/hr/employee-tax-exemption-declaration).	Инвестиции и расходы, по которым сотрудник планирует заявить налоговые льготы. См. [Декларация налоговых льгот сотрудника](https://docs.frappe.io/hr/employee-tax-exemption-declaration).	ERP-HR-1245
+	The key and endpoint come from the provider.	Ключ и адрес подключения предоставляет поставщик.	Ключ и адрес подключения предоставляет поставщик.	FE1011v2
+	The people you manage, with their joining date, department and reporting manager. See [Employee](https://docs.frappe.io/hr/employee).	Список сотрудников: дата приёма на работу, подразделение и непосредственный руководитель. См. [Сотрудник](https://docs.frappe.io/hr/employee).	Список сотрудников: дата приёма на работу, подразделение и непосредственный руководитель. См. [Сотрудник](https://docs.frappe.io/hr/employee).	ERP-HR-1245
+	The period from {0} to {1} cannot be longer than {2} days.	Период с {0} по {1} не может превышать указанное число дней: {2}.	Период с {0} по {1} не может превышать указанное число дней: {2}.	ERP-HR-1245
+	The questions to ask when collecting quality feedback.	Вопросы для сбора отзывов о качестве.	Вопросы для сбора отзывов о качестве.	ERP-HR-1245
+	The rate to convert one currency into another.	Курс пересчёта одной валюты в другую.	Курс пересчёта одной валюты в другую.	ERP-HR-1245
+	The result of creating or submitting many documents at once.	Результат массового создания или проведения документов.	Результат массового создания или проведения документов.	ERP-HR-1245
+	The review period, and the employees and templates in it. See [Appraisal Cycle](https://docs.frappe.io/hr/appraisal-cycle).	Период оценки, участвующие сотрудники и применяемые шаблоны. См. [Цикл оценки](https://docs.frappe.io/hr/appraisal-cycle).	Период оценки, участвующие сотрудники и применяемые шаблоны. См. [Цикл оценки](https://docs.frappe.io/hr/appraisal-cycle).	ERP-HR-1245
+	The rows and formulas of a custom financial statement.	Строки и формулы пользовательской финансовой отчётности.	Строки и формулы пользовательской финансовой отчётности.	ERP-HR-1245
+	The selected model cannot view images. Switch to a vision-capable model before sending.	Выбранная модель не распознаёт изображения. Перед отправкой переключитесь на модель с поддержкой изображений.	Выбранная модель не распознаёт изображения. Перед отправкой переключитесь на модель с поддержкой изображений.	FE1011v2
+	The service agents use to search the web.	Сервис, который агенты используют для поиска в интернете.	Сервис, который агенты используют для поиска в интернете.	FE1011v2
+	The steps of a process you follow to keep quality in check.	Последовательность действий для контроля качества процесса.	Последовательность действий для контроля качества процесса.	ERP-HR-1245
+	The steps to follow.	Какие шаги следует выполнить.	Какие шаги следует выполнить.	FE1011v2
+	The tasks to finish when someone joins, reused for every new hire. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).	Список задач при выходе сотрудника на работу. Его можно использовать для каждого нового сотрудника. См. [Адаптация сотрудника](https://docs.frappe.io/hr/employee-onboarding).	Список задач при выходе сотрудника на работу. Его можно использовать для каждого нового сотрудника. См. [Адаптация сотрудника](https://docs.frappe.io/hr/employee-onboarding).	ERP-HR-1245
+	The tax rate for each range of income. See [Income Tax Slab](https://docs.frappe.io/hr/income-tax-slab).	Ставка налога для каждого диапазона доходов. См. [Диапазон ставки подоходного налога](https://docs.frappe.io/hr/income-tax-slab).	Ставка налога для каждого диапазона доходов. См. [Диапазон ставки подоходного налога](https://docs.frappe.io/hr/income-tax-slab).	ERP-HR-1245
+	The taxes and charges, like shipping or insurance, to add to purchases.	Налоги и дополнительные расходы при закупках, например доставка или страхование.	Налоги и дополнительные расходы при закупках, например доставка или страхование.	ERP-HR-1245
+	The taxes and charges, like shipping or insurance, to add to sales.	Налоги и дополнительные сборы при продаже, например за доставку или страхование.	Налоги и дополнительные сборы при продаже, например за доставку или страхование.	ERP-HR-1245
+	The terms you offer the applicant. Submit it once they accept. See [Job Offer](https://docs.frappe.io/hr/job-offer).	Условия, которые вы предлагаете соискателю. Проведите документ после его согласия. См. [Предложение о работе](https://docs.frappe.io/hr/job-offer).	Условия, которые вы предлагаете соискателю. Проведите документ после его согласия. См. [Предложение о работе](https://docs.frappe.io/hr/job-offer).	ERP-HR-1245
+	The wording and fee for a kind of payment reminder.	Текст напоминания о просроченном платеже и связанный с ним сбор.	Текст напоминания о просроченном платеже и связанный с ним сбор.	ERP-HR-1245
+	The year your books are kept and closed for.	Год, за который ведут и закрывают бухгалтерский учёт.	Год, за который ведут и закрывают бухгалтерский учёт.	ERP-HR-1245
+	There are multiple shifts assigned to the employee for the same period. Please mention the shift	Сотруднику назначено несколько смен на один период. Укажите нужную смену.	Сотруднику назначено несколько смен на один период. Укажите нужную смену.	ERP-HR-1245
+	Things I wrote	Мои публикации	Мои публикации	FE1011v2
+	Thinking	Обдумывание	Обдумывание	FE1011v2
+	This alias is not available at this step	Этот псевдоним недоступен на данном шаге	Этот псевдоним недоступен на данном шаге	FE1011v2
+	This comment will be deleted for everyone. This can't be undone.	Комментарий будет удалён у всех пользователей. Отменить это действие нельзя.	Комментарий будет удалён у всех пользователей. Отменить это действие нельзя.	FE1011v2
+	This email is no longer scheduled	Отправка этого письма больше не запланирована	Отправка этого письма больше не запланирована	FE1011v2
+	This image is empty.	Файл изображения пуст.	Файл изображения пуст.	FE1011v2
+	This image is {0}; the limit is {1}.	Размер изображения: {0}. Допустимый размер: {1}.	Размер изображения: {0}. Допустимый размер: {1}.	FE1011v2
+	This job opening is not accepting applications	Приём откликов на эту вакансию закрыт.	Приём откликов на эту вакансию закрыт.	ERP-HR-1245
+	This mailbox can't send email from other apps. Please use a work mailbox.	Из этого ящика нельзя отправлять письма через другие приложения. Используйте рабочий почтовый ящик.	Из этого ящика нельзя отправлять письма через другие приложения. Используйте рабочий почтовый ящик.	FE1011v2
+	This mailbox is already connected.	Этот ящик уже подключён.	Этот ящик уже подключён.	FE1011v2
+	This person is not in this chart	Этого сотрудника нет на схеме	Этого сотрудника нет на схеме	FE1011v2
+	Thorough reasoning	Подробное рассуждение	Подробное рассуждение	FE1011v2
+	Time spent on tasks and activities, to bill or cost.	Время, затраченное на задачи и виды работ, для расчёта стоимости или выставления счёта.	Время, затраченное на задачи и виды работ, для расчёта стоимости или выставления счёта.	ERP-HR-1245
+	Timed out	Время ожидания истекло	Время ожидания истекло	FE1011v2
+	Timeline data is only available for Employee	История событий доступна только для карточки сотрудника.	История событий доступна только для карточки сотрудника.	ERP-HR-1245
+	Timesheets + purchases + materials	Табели, закупки и материалы	Табели, закупки и материалы	FE1011v2
+	Timesheets + purchases + materials + expense claims	Табели, закупки, материалы и возмещение расходов	Табели, закупки, материалы и возмещение расходов	FE1011v2
+	To Make	К изготовлению	К изготовлению	FE1011v2
+	To create a new app specific password, type a name for it below...	Чтобы создать пароль приложения, введите ниже его название…	Чтобы создать пароль приложения, введите ниже его название…	FE1011v2
+	Token budget	Лимит токенов	Лимит токенов	FE1011v2
+	Tokens	Токены	Токены	FE1011v2
+	Tokens a single run may spend, shared with its sub-agents. Cached reads are not counted.	Сколько токенов агент и его вспомогательные агенты могут израсходовать за один запуск. Чтение из кэша не учитывается.	Сколько токенов агент и его вспомогательные агенты могут израсходовать за один запуск. Чтение из кэша не учитывается.	FE1011v2
+	Too Many Employees	Слишком много сотрудников	Слишком много сотрудников	ERP-HR-1245
+	Too Many Salary Slips	Слишком много расчётных листков	Слишком много расчётных листков	ERP-HR-1245
+	Too Many Withholding Cycles	Слишком много периодов приостановки выплаты зарплаты	Слишком много периодов приостановки выплаты зарплаты	ERP-HR-1245
+	Too large to show here	Слишком большой объём для отображения	Слишком большой объём для отображения	FE1011v2
+	Tool	Инструмент	Инструмент	FE1011v2
+	Top to bottom	Сверху вниз	Сверху вниз	FE1011v2
+	Total Applicants (This Month)	Отклики на вакансии за этот месяц	Отклики на вакансии за этот месяц	ERP-HR-1245
+	Total Applicants (This month)	Отклики на вакансии за этот месяц	Отклики на вакансии за этот месяц	ERP-HR-1245
+	Total Cost to Company (CTC)	Полные затраты работодателя на сотрудника (CTC)	Полные затраты работодателя на сотрудника (CTC)	ERP-HR-1245
+	Total Cost to Company (CTC)* (Includes Statutory Contributions)	Полные затраты работодателя на сотрудника (CTC)*, включая обязательные взносы	Полные затраты работодателя на сотрудника (CTC)*, включая обязательные взносы	ERP-HR-1245
+	Total Declaration Submitted	Проведённые декларации, созданные в прошлом году	Проведённые декларации, созданные в прошлом году	ERP-HR-1245
+	Total Employer Contribution	Всего взносов работодателя	Всего взносов работодателя	ERP-HR-1245
+	Total Outgoing Salary(Last month)	Зарплата к выплате за прошлый месяц	Зарплата к выплате за прошлый месяц	ERP-HR-1245
+	Total Salary Structure	Количество проведённых схем оплаты труда	Количество проведённых схем оплаты труда	ERP-HR-1245
+	Total Working Days must be greater than zero. Please review Salary Slip {0}.	Количество рабочих дней должно быть больше нуля. Проверьте расчётный листок {0}.	Количество рабочих дней должно быть больше нуля. Проверьте расчётный листок {0}.	ERP-HR-1245
+	Total cost	Общие затраты	Общие затраты	FE1011v2
+	Total expense	Общие расходы	Общие расходы	FE1011v2
+	Total {0}	Итого: {0}	Итого: {0}	FE1011v2
+	Track hiring against your plan	Сверить подбор персонала с планом	Сверить подбор персонала с планом	ERP-HR-1245
+	Tracks the exit tasks when an employee leaves. Submit it once they are done. See [Employee Separation](https://docs.frappe.io/hr/employee-separation).	Задачи при увольнении сотрудника. Проведите документ после их выполнения. См. [Увольнение сотрудника](https://docs.frappe.io/hr/employee-separation).	Задачи при увольнении сотрудника. Проведите документ после их выполнения. См. [Увольнение сотрудника](https://docs.frappe.io/hr/employee-separation).	ERP-HR-1245
+	Tracks the joining tasks for one new employee. Submit it once they are done. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).	Задачи по оформлению нового сотрудника. Проведите документ, когда все задачи выполнены. См. [Адаптация сотрудника](https://docs.frappe.io/hr/employee-onboarding).	Задачи по оформлению нового сотрудника. Проведите документ, когда все задачи выполнены. См. [Адаптация сотрудника](https://docs.frappe.io/hr/employee-onboarding).	ERP-HR-1245
+	Training Result {0} already exists for Training Event {1}	Для учебного мероприятия {1} уже зарегистрирован результат обучения {0}.	Для учебного мероприятия {1} уже зарегистрирован результат обучения {0}.	ERP-HR-1245
+	Training Type	Вид обучения	Вид обучения	ERP-HR-1245
+	Transcript	Текст беседы	Текст беседы	FE1011v2
+	Trigger record	Запись, вызвавшая запуск	Запись, вызвавшая запуск	FE1011v2
+	Triggers	Правила запуска	Правила запуска	FE1011v2
+	Try again	Попробовать снова	Попробовать снова	ERP-HR-1245
+	Turn off	Выключить	Выключить	FE1011v2
+	Turn off the default account?	Отключить учётную запись по умолчанию?	Отключить учётную запись по умолчанию?	FE1011v2
+	Turn on	Включить	Включить	FE1011v2
+	Turn on {0}, create an {1} in your Google Account, then paste it on the next screen.	Включите {0}, затем создайте {1} в своём аккаунте Google и вставьте на следующем экране.	Включите {0}, затем создайте {1} в своём аккаунте Google и вставьте на следующем экране.	FE1011v2
+	Turns text into vectors for Knowledge's search. Not offered in chats.	Преобразует текст в векторы для поиска по базе знаний. В чатах не используется.	Преобразует текст в векторы для поиска по базе знаний. В чатах не используется.	FE1011v2
+	Unbilled	Не выставлено по счетам	Не выставлено по счетам	FE1011v2
+	Undo a payment's match against invoices.	Отменяет сопоставление платежа со счетами.	Отменяет сопоставление платежа со счетами.	ERP-HR-1245
+	Ungrouped	Без группы	Без группы	FE1011v2
+	Unknown profile section	Неизвестный раздел профиля	Неизвестный раздел профиля	ERP-HR-1245
+	Unmarked days must be a list of dates.	Дни без отметки нужно передать списком дат.	Дни без отметки нужно передать списком дат.	ERP-HR-1245
+	Unspent	Не израсходовано	Не израсходовано	FE1011v2
+	Until {0}	До {0}	До {0}	FE1011v2
+	Untitled automation	Автоматизация без названия	Автоматизация без названия	FE1011v2
+	Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}	В записи посещаемости {3} за {2} статус второй половины дня изменён с {0} на {1}.	В записи посещаемости {3} за {2} статус второй половины дня изменён с {0} на {1}.	ERP-HR-1245
+	Updated once a day.	Обновляется раз в день.	Обновляется раз в день.	FE1011v2
+	Updated records	Обновление записей	Обновление записей	FE1011v2
+	Updated the status of Job Offer {0} for {1} to {2}	Статус предложения о работе {0} для {1} изменён на {2}.	Статус предложения о работе {0} для {1} изменён на {2}.	ERP-HR-1245
+	Updating records	Обновление записей	Обновление записей	FE1011v2
+	Upload failed	Не удалось загрузить файл	Не удалось загрузить файл	FE1011v2
+	Upload for them	Загрузить за сотрудника	Загрузить за сотрудника	FE1011v2
+	"Use ""{0}"""	Использовать «{0}»	Использовать «{0}»	FE1011v2
+	Use the app password you created, not your Gmail one.	Используйте созданный пароль приложения, а не пароль от аккаунта Gmail.	Используйте созданный пароль приложения, а не пароль от аккаунта Gmail.	FE1011v2
+	Use the typed id	Использовать введённый идентификатор	Использовать введённый идентификатор	FE1011v2
+	Use “{0}”	Использовать «{0}»	Использовать «{0}»	FE1011v2
+	Used In	Где используется	Где используется	ERP-HR-1245,FE1011v2
+	User asked for changes	Пользователь запросил изменения	Пользователь запросил изменения	FE1011v2
+	User denied location prompt. Please allow access to your location in your browser settings and try again.	Браузер не получил разрешения на определение местоположения. Разрешите доступ в настройках браузера и повторите попытку.	Браузер не получил разрешения на определение местоположения. Разрешите доступ в настройках браузера и повторите попытку.	ERP-HR-1245
+	User invocable	Пользователь может запускать самостоятельно	Пользователь может запускать самостоятельно	FE1011v2
+	Value cannot be more than {0} for {1}	Для поля «{1}» значение не должно превышать {0}.	Для поля «{1}» значение не должно превышать {0}.	ERP-HR-1245
+	Value is too large	Значение слишком велико	Значение слишком велико	ERP-HR-1245
+	View Additional Salary entries	Посмотреть дополнительные начисления и удержания	Посмотреть дополнительные начисления и удержания	ERP-HR-1245
+	View Job Offer	Открыть предложение о работе	Открыть предложение о работе	ERP-HR-1245
+	View Leave Balance	Посмотреть остаток отпуска	Посмотреть остаток отпуска	ERP-HR-1245
+	View all {0} sales invoices	Показать все счета клиентам ({0})	Показать все счета клиентам ({0})	FE1011v2
+	View all {0} sales orders	Показать все заказы клиентов ({0})	Показать все заказы клиентов ({0})	FE1011v2
+	View only	Только просмотр	Только просмотр	FE1011v2
+	Wait	Ожидание	Ожидание	FE1011v2
+	Wait for	Длительность ожидания	Длительность ожидания	FE1011v2
+	Wait for event	Дождаться события	Дождаться события	FE1011v2
+	Wait {0} {1}	Подождать: {0} {1}	Подождать: {0} {1}	FE1011v2
+	Waiting for sign-in…	Ожидание входа…	Ожидание входа…	FE1011v2
+	Watch one field and run when it moves to a new value.	Отслеживать одно поле и запускать процесс, когда его значение изменится.	Отслеживать одно поле и запускать процесс, когда его значение изменится.	FE1011v2
+	Web search	Поиск в интернете	Поиск в интернете	FE1011v2
+	What a subscription bills for, and at what price.	Позиции подписки и цены, по которым формируются счета.	Позиции подписки и цены, по которым формируются счета.	ERP-HR-1245
+	What agents have remembered.	Что агенты сохранили в памяти.	Что агенты сохранили в памяти.	FE1011v2
+	What an employee costs and bills per hour for an activity.	Затраты на час работы сотрудника и ставка, выставляемая клиенту за этот вид работ.	Затраты на час работы сотрудника и ставка, выставляемая клиенту за этот вид работ.	ERP-HR-1245
+	What do you use for HR today?	Как вы сейчас ведёте кадровый учёт?	Как вы сейчас ведёте кадровый учёт?	ERP-HR-1245
+	What is in here, in one line.	Одной строкой опишите содержимое.	Одной строкой опишите содержимое.	FE1011v2
+	What the agent can search. Anyone who can use the agent can read them, whatever their own access.	По каким источникам агент может выполнять поиск. Все, кому доступен агент, смогут читать эти источники независимо от своих прав.	По каким источникам агент может выполнять поиск. Все, кому доступен агент, смогут читать эти источники независимо от своих прав.	FE1011v2
+	What the agent does, and the rules it follows. {{ user }}, {{ full_name }} and {{ today }} are filled in when a chat starts.	Что делает агент и какими правилами руководствуется. При запуске чата вместо {{ user }}, {{ full_name }} и {{ today }} подставляются соответствующие значения.	Что делает агент и какими правилами руководствуется. При запуске чата вместо {{ user }}, {{ full_name }} и {{ today }} подставляются соответствующие значения.	FE1011v2
+	What this agent is for, read by an agent that has it as a sub-agent.	Для чего нужен этот агент. Описание читает агент, который использует его в качестве вспомогательного.	Для чего нужен этот агент. Описание читает агент, который использует его в качестве вспомогательного.	FE1011v2
+	What to ask the agent. {{ doc.name }} inserts the record's name.	Что поручить агенту. Вместо {{ doc.name }} подставляется имя записи.	Что поручить агенту. Вместо {{ doc.name }} подставляется имя записи.	FE1011v2
+	What went wrong?	Что пошло не так?	Что пошло не так?	FE1011v2
+	What went wrong? How should it respond instead?	Что пошло не так? Как следовало ответить?	Что пошло не так? Как следовало ответить?	FE1011v2
+	What would you like to build?	Что вы хотите создать?	Что вы хотите создать?	FE1011v2
+	What would you like to do?	Что вы хотите сделать?	Что вы хотите сделать?	FE1011v2
+	What you are working on, reading or learning.	Над чем вы работаете, что читаете или изучаете.	Над чем вы работаете, что читаете или изучаете.	FE1011v2
+	What you did to fix or prevent a quality problem.	Меры по устранению проблемы с качеством или предотвращению её повторения.	Меры по устранению проблемы с качеством или предотвращению её повторения.	ERP-HR-1245
+	When part of an invoice is due, like 50% in 30 days.	Срок оплаты части счёта, например 50% в течение 30 дней.	Срок оплаты части счёта, например 50% в течение 30 дней.	ERP-HR-1245
+	Where each detail goes when you print on your bank's cheque.	Расположение реквизитов при печати на бланке банковского чека.	Расположение реквизитов при печати на бланке банковского чека.	ERP-HR-1245
+	Where you worked before, what you care about, life outside work.	Где вы работали раньше, что для вас важно и чем вы занимаетесь вне работы.	Где вы работали раньше, что для вас важно и чем вы занимаетесь вне работы.	FE1011v2
+	Who answers incoming calls, and when.	Правила приёма входящих звонков: кто отвечает и в какое время.	Правила приёма входящих звонков: кто отвечает и в какое время.	ERP-HR-1245
+	Who can use this agent directly; empty means every Flow user. As a sub-agent it works for anyone using an agent that has it. Disabling a role also drops it here, which can leave the agent open to every Flow user.	Кто может пользоваться агентом напрямую. Если список пуст, доступ есть у всех пользователей Flow. Вспомогательный агент доступен всем, кто пользуется вызывающим его агентом. При отключении роль удаляется из этого списка. Если список опустеет, агент станет доступен всем пользователям Flow.	Кто может пользоваться агентом напрямую. Если список пуст, доступ есть у всех пользователей Flow. Вспомогательный агент доступен всем, кто пользуется вызывающим его агентом. При отключении роль удаляется из этого списка. Если список опустеет, агент станет доступен всем пользователям Flow.	FE1011v2
+	Who can use this model; empty means every Flow user. A sub-agent on it still works for anyone using its agent.	Кому доступна эта модель. Если список пуст, модель доступна всем пользователям Flow. Вспомогательным агентом на этой модели по-прежнему могут пользоваться все, кому доступен вызывающий его агент.	Кому доступна эта модель. Если список пуст, модель доступна всем пользователям Flow. Вспомогательным агентом на этой модели по-прежнему могут пользоваться все, кому доступен вызывающий его агент.	FE1011v2
+	Within estimate	В пределах оценки	В пределах оценки	FE1011v2
+	Worked for {0}	Время работы: {0}	Время работы: {0}	FE1011v2
+	Working	В работе	В работе	ERP-HR-1245,FE1011v2
+	Works out the shipping charge on a sale or purchase.	Рассчитывает стоимость доставки при продаже или закупке.	Рассчитывает стоимость доставки при продаже или закупке.	ERP-HR-1245
+	Workspace deleted	Рабочее пространство удалено	Рабочее пространство удалено	FE1011v2
+	Workspace renamed	Рабочее пространство переименовано	Рабочее пространство переименовано	FE1011v2
+	Write an onboarding checklist	Подготовить список задач для нового сотрудника	Подготовить список задач для нового сотрудника	ERP-HR-1245
+	Write {0}?	Записать {0}?	Записать {0}?	FE1011v2
+	Writing file	Запись файла	Запись файла	FE1011v2
+	Wrote files	Запись файлов	Запись файлов	FE1011v2
+	Y-O-Y Promotions	Повышения сотрудников по годам	Повышения сотрудников по годам	ERP-HR-1245
+	Y-O-Y Transfers	Кадровые переводы по годам	Кадровые переводы по годам	ERP-HR-1245
+	You	Вы	Вы	FE1011v2
+	You are not allowed to create or modify an Expense Claim for Employee {0}	Нет прав на создание или изменение заявления о возмещении расходов для сотрудника {0}.	Нет прав на создание или изменение заявления о возмещении расходов для сотрудника {0}.	ERP-HR-1245
+	You are not permitted to access the CTC report of another employee.	Нет прав для просмотра отчёта о затратах работодателя на другого сотрудника.	Нет прав для просмотра отчёта о затратах работодателя на другого сотрудника.	ERP-HR-1245
+	You are not permitted to update another employee's goal.	Нельзя изменить цель другого сотрудника.	Нельзя изменить цель другого сотрудника.	ERP-HR-1245
+	You can add your bank details again later.	Вы можете снова указать банковские реквизиты позднее.	Вы можете снова указать банковские реквизиты позднее.	FE1011v2
+	You can email at most 2500 salary slips at a time.	За одну отправку можно разослать по электронной почте не более 2500 расчётных листков.	За одну отправку можно разослать по электронной почте не более 2500 расчётных листков.	ERP-HR-1245
+	You cannot approve or reject your own request	Нельзя одобрить или отклонить собственную заявку.	Нельзя одобрить или отклонить собственную заявку.	ERP-HR-1245
+	You cannot change this employee's details	Нельзя изменить сведения об этом сотруднике.	Нельзя изменить сведения об этом сотруднике.	ERP-HR-1245
+	You cannot change {0} here	Здесь нельзя изменить поле «{0}».	Здесь нельзя изменить поле «{0}».	ERP-HR-1245
+	You cannot change {0} in your own employee record	Нельзя изменить поле «{0}» в собственной карточке сотрудника.	Нельзя изменить поле «{0}» в собственной карточке сотрудника.	ERP-HR-1245
+	You cannot verify your own documents	Нельзя подтверждать собственные документы.	Нельзя подтверждать собственные документы.	ERP-HR-1245
+	You declined this action	Вы отклонили это действие	Вы отклонили это действие	FE1011v2
+	You do not have access to Employee {0}	Нет доступа к карточке сотрудника {0}.	Нет доступа к карточке сотрудника {0}.	ERP-HR-1245
+	You do not have access to employee profiles	Нет доступа к профилям сотрудников.	Нет доступа к профилям сотрудников.	ERP-HR-1245
+	You do not have access to the Organizational Chart	Нет доступа к организационной структуре.	Нет доступа к организационной структуре.	ERP-HR-1245
+	You do not have access to the Organizational Chart of {0}	Нет доступа к организационной структуре: {0}.	Нет доступа к организационной структуре: {0}.	ERP-HR-1245
+	You do not have access to this profile	Нет доступа к этому профилю	Нет доступа к этому профилю	ERP-HR-1245,FE1011v2
+	You do not have an employee record	С вашей учётной записью не связана карточка сотрудника.	С вашей учётной записью не связана карточка сотрудника.	ERP-HR-1245
+	You do not have permission to read BOM {0}	У вас нет прав на просмотр спецификации {0}	У вас нет прав на просмотр спецификации {0}	FE1011v2
+	You don't have access to the entries behind {0}	У вас нет доступа к исходным записям показателя «{0}»	У вас нет доступа к исходным записям показателя «{0}»	FE1011v2
+	You don't have any app passwords.	У вас нет паролей приложений.	У вас нет паролей приложений.	FE1011v2
+	You have already applied for this position.	Вы уже откликались на эту вакансию.	Вы уже откликались на эту вакансию.	ERP-HR-1245
+	You have unsaved changes. Do you wish to exit?	У вас есть несохранённые изменения. Выйти?	У вас есть несохранённые изменения. Выйти?	FE1011v2
+	You signed in to a different mailbox. Sign in to this account's mailbox.	Вы вошли в другой почтовый ящик. Войдите в ящик этой учётной записи.	Вы вошли в другой почтовый ящик. Войдите в ящик этой учётной записи.	FE1011v2
+	You stopped after {0}	Вы остановили выполнение через {0}	Вы остановили выполнение через {0}	FE1011v2
+	You stopped this response	Вы остановили этот ответ	Вы остановили этот ответ	FE1011v2
+	Your Google Workspace admin hasn't allowed Frappe yet.	Администратор Google Workspace ещё не разрешил доступ для Frappe.	Администратор Google Workspace ещё не разрешил доступ для Frappe.	FE1011v2
+	Your Google Workspace admin must allow Frappe first	Сначала администратор Google Workspace должен разрешить доступ для Frappe	Сначала администратор Google Workspace должен разрешить доступ для Frappe	FE1011v2
+	Your HR team has not shared the Organizational Chart with employees	Кадровая служба не открыла сотрудникам доступ к структуре организации	Кадровая служба не открыла сотрудникам доступ к структуре организации	FE1011v2
+	Your Microsoft 365 admin must approve Frappe first.	Сначала требуется разрешение администратора Microsoft 365 для Frappe.	Сначала требуется разрешение администратора Microsoft 365 для Frappe.	FE1011v2
+	Your admin must approve Frappe first.	Сначала требуется разрешение администратора для Frappe.	Сначала требуется разрешение администратора для Frappe.	FE1011v2
+	Your app password for your device	Пароль приложения для устройства	Пароль приложения для устройства	FE1011v2
+	Your app passwords	Ваши пароли приложений	Ваши пароли приложений	FE1011v2
+	Your calling preferences, like when you take calls.	Настройки телефонии, в том числе время приёма звонков.	Настройки телефонии, в том числе время приёма звонков.	ERP-HR-1245
+	Your free AI credits are used up. Grove is coming soon. Until then, connect another provider.	Бесплатный лимит ИИ исчерпан. Скоро появится Grove, а пока подключите другого поставщика.	Бесплатный лимит ИИ исчерпан. Скоро появится Grove, а пока подключите другого поставщика.	FE1011v2
+	Your free AI credits have expired. Grove is coming soon. Until then, connect another provider.	Срок действия бесплатного лимита ИИ истёк. Скоро появится Grove, а пока подключите другого поставщика.	Срок действия бесплатного лимита ИИ истёк. Скоро появится Grove, а пока подключите другого поставщика.	FE1011v2
+	Your salary is paid into this account. A change needs HR's approval.	Зарплата перечисляется на этот счёт. Для изменения реквизитов требуется одобрение кадровой службы.	Зарплата перечисляется на этот счёт. Для изменения реквизитов требуется одобрение кадровой службы.	FE1011v2
+	Your salary keeps going to {0}. You can request a change again later.	Зарплата продолжит поступать на счёт {0}. Вы можете снова запросить изменение позднее.	Зарплата продолжит поступать на счёт {0}. Вы можете снова запросить изменение позднее.	FE1011v2
+	a date field	поле даты	поле даты	FE1011v2
+	a field to watch	поле для отслеживания	поле для отслеживания	FE1011v2
+	a schedule	расписание	расписание	FE1011v2
+	aborted	прервано	прервано	FE1011v2
+	after {0} committed	с учётом обязательств на сумму {0}	с учётом обязательств на сумму {0}	FE1011v2
+	an event	событие	событие	FE1011v2
+	app password	пароль приложения	пароль приложения	FE1011v2
+	by week	по неделям	по неделям	FE1011v2
+	change requested	запрошено изменение	запрошено изменение	FE1011v2
+	cost by item	затраты по номенклатуре	затраты по номенклатуре	FE1011v2
+	cost by supplier	затраты по поставщикам	затраты по поставщикам	FE1011v2
+	denied	отклонено	отклонено	FE1011v2
+	e.g. payroll, Figma, chess	Например: расчёт зарплаты, Figma, шахматы	Например: расчёт зарплаты, Figma, шахматы	FE1011v2
+	every {0} weeks	интервал в неделях: {0}	интервал в неделях: {0}	FE1011v2
+	exit {0}	код выхода: {0}	код выхода: {0}	FE1011v2
+	expense claims	возмещение расходов	возмещение расходов	FE1011v2
+	file	файл	файл	FE1011v2
+	full output: {0}	полный вывод: {0}	полный вывод: {0}	FE1011v2
+	knowledge base	база знаний	база знаний	FE1011v2
+	labour cost by person and activity	затраты на труд по исполнителям и видам деятельности	затраты на труд по исполнителям и видам деятельности	FE1011v2
+	level {0}	уровень {0}	уровень {0}	FE1011v2
+	list of data processors	список обработчиков данных	список обработчиков данных	FE1011v2
+	makes {0} {1}	выпуск: {0} {1}	выпуск: {0} {1}	FE1011v2
+	on this server	на этом сервере	на этом сервере	FE1011v2
+	payment days	оплачиваемых дней	оплачиваемых дней	ERP-HR-1245
+	per {0} {1}	на {0} {1}	на {0} {1}	FE1011v2
+	planned {0}	по плану: {0}	по плану: {0}	FE1011v2
+	purchase invoices	счета поставщиков	счета поставщиков	FE1011v2
+	renamed	Переименовано	Переименовано	FE1011v2
+	sales invoices	счета клиентам	счета клиентам	FE1011v2
+	sales orders	заказы клиентов	заказы клиентов	FE1011v2
+	stock consumption	расход запасов	расход запасов	FE1011v2
+	then by	затем по	затем по	FE1011v2
+	top level	верхний уровень	верхний уровень	FE1011v2
+	truncated	сокращено	сокращено	FE1011v2
+	working days	рабочих дней	рабочих дней	ERP-HR-1245
+	{0} Rows {1}: Salary Component {2} is added more than once. Set a condition on each row, or combine them into one row.	{0}, строки {1}: составляющая зарплаты {2} указана несколько раз. Задайте условие в каждой строке или объедините их в одну.	{0}, строки {1}: составляющая зарплаты {2} указана несколько раз. Задайте условие в каждой строке или объедините их в одну.	ERP-HR-1245
+	{0} already has an open request {1}	У сотрудника {0} уже есть открытая заявка {1}.	У сотрудника {0} уже есть открытая заявка {1}.	ERP-HR-1245
+	{0} applicable after {1} calendar days	Вид отпуска «{0}» доступен по истечении указанного числа календарных дней: {1}.	Вид отпуска «{0}» доступен по истечении указанного числа календарных дней: {1}.	ERP-HR-1245
+	{0} asked to change their salary account	Заявка на смену зарплатного счёта от сотрудника: {0}	Заявка на смену зарплатного счёта от сотрудника: {0}	ERP-HR-1245
+	{0} assigned	назначено: {0}	назначено: {0}	FE1011v2
+	{0} attachment(s)	Вложений: {0}	Вложений: {0}	FE1011v2
+	{0} billed	выставлено по счетам: {0}	выставлено по счетам: {0}	FE1011v2
+	{0} billed of {1} · {2}	выставлено по счетам: {0} из {1} · {2}	выставлено по счетам: {0} из {1} · {2}	FE1011v2
+	{0} cached	из кэша: {0}	из кэша: {0}	FE1011v2
+	{0} cancelled	отменено: {0}	отменено: {0}	FE1011v2
+	{0} cannot be more than 366.	Значение поля «{0}» не должно превышать 366.	Значение поля «{0}» не должно превышать 366.	ERP-HR-1245
+	{0} chars	символов: {0}	символов: {0}	FE1011v2
+	{0} completed	завершено: {0}	завершено: {0}	FE1011v2
+	{0} components	компонентов: {0}	компонентов: {0}	FE1011v2
+	{0} console	консоль: {0}	консоль: {0}	FE1011v2
+	{0} days	{0} дн.	{0} дн.	ERP-HR-1245,FE1011v2
+	{0} days early	раньше срока на {0} дн.	раньше срока на {0} дн.	FE1011v2
+	{0} days late	позже срока на {0} дн.	позже срока на {0} дн.	FE1011v2
+	{0} deleted	удалено: {0}	удалено: {0}	FE1011v2
+	{0} didn't accept this password.	Сервис «{0}» не принял этот пароль.	Сервис «{0}» не принял этот пароль.	FE1011v2
+	{0} direct reports	непосредственных подчинённых: {0}	непосредственных подчинённых: {0}	FE1011v2
+	{0} does not hold asset {1}	Имущество {1} не закреплено за сотрудником {0}.	Имущество {1} не закреплено за сотрудником {0}.	ERP-HR-1245
+	{0} done	завершено: {0}	завершено: {0}	FE1011v2
+	{0} done of {1} planned	завершено: {0}, по плану: {1}	завершено: {0}, по плану: {1}	FE1011v2
+	{0} due in the next {1} days	Со сроком в ближайшие {1} дн.: {0}	Со сроком в ближайшие {1} дн.: {0}	FE1011v2
+	{0} edits	изменений: {0}	изменений: {0}	FE1011v2
+	{0} failed	ошибок: {0}	ошибок: {0}	FE1011v2
+	{0} files changed	изменено файлов: {0}	изменено файлов: {0}	FE1011v2
+	{0} h have no costing rate	Для {0} ч не задана ставка затрат	Для {0} ч не задана ставка затрат	FE1011v2
+	{0} has more than {1} active employees, too many to open at once. Find a person, or open teams one at a time.	В организации {0} больше {1} действующих сотрудников. Схему целиком открыть нельзя. Найдите сотрудника через поиск или открывайте подразделения по одному.	В организации {0} больше {1} действующих сотрудников. Схему целиком открыть нельзя. Найдите сотрудника через поиск или открывайте подразделения по одному.	ERP-HR-1245
+	{0} has not uploaded {1}	Сотрудник {0} не загрузил документ «{1}».	Сотрудник {0} не загрузил документ «{1}».	ERP-HR-1245
+	{0} has not written anything here yet.	Здесь пока нет записей от {0}.	Здесь пока нет записей от {0}.	FE1011v2
+	{0} hits	найдено: {0}	найдено: {0}	FE1011v2
+	{0} in	на входе: {0}	на входе: {0}	FE1011v2
+	{0} in context	в контексте: {0}	в контексте: {0}	FE1011v2
+	{0} is connected	Подключение установлено: {0}	Подключение установлено: {0}	FE1011v2
+	{0} is connected for everyone	Подключение для всех пользователей установлено: {0}	Подключение для всех пользователей установлено: {0}	FE1011v2
+	{0} is empty	В поле «{0}» нет значения	В поле «{0}» нет значения	FE1011v2
+	{0} is no longer open	Заявка {0} больше не открыта.	Заявка {0} больше не открыта.	ERP-HR-1245
+	{0} is none of {1}	Значение поля «{0}» не входит в список: {1}	Значение поля «{0}» не входит в список: {1}	FE1011v2
+	{0} is not a request of {1}	Заявка {0} не принадлежит сотруднику {1}.	Заявка {0} не принадлежит сотруднику {1}.	ERP-HR-1245
+	{0} is not a valid {1}	Значение {0} недопустимо для поля «{1}».	Значение {0} недопустимо для поля «{1}».	ERP-HR-1245
+	{0} is not on the record	В карточке нет документа «{0}».	В карточке нет документа «{0}».	ERP-HR-1245
+	{0} is not {1}	Значение поля «{0}» не равно {1}	Значение поля «{0}» не равно {1}	FE1011v2
+	{0} is required for a half day request	Для заявки на половину дня нужно заполнить поле «{0}».	Для заявки на половину дня нужно заполнить поле «{0}».	ERP-HR-1245
+	{0} is the default incoming account. Turn this off and you won't be able to receive email.	«{0}» используется по умолчанию для входящих писем. Если отключить эту настройку, вы не сможете получать почту.	«{0}» используется по умолчанию для входящих писем. Если отключить эту настройку, вы не сможете получать почту.	FE1011v2
+	{0} is the default incoming and outgoing account. Turn these off and you won't be able to receive or send email.	«{0}» используется по умолчанию для входящих и исходящих писем. Если отключить обе настройки, вы не сможете ни получать, ни отправлять почту.	«{0}» используется по умолчанию для входящих и исходящих писем. Если отключить обе настройки, вы не сможете ни получать, ни отправлять почту.	FE1011v2
+	{0} is the default outgoing account. Turn this off and you won't be able to send email.	«{0}» используется по умолчанию для исходящих писем. Если отключить эту настройку, вы не сможете отправлять почту.	«{0}» используется по умолчанию для исходящих писем. Если отключить эту настройку, вы не сможете отправлять почту.	FE1011v2
+	{0} isn't available to you. Pick a different model.	Вам недоступна модель {0}. Выберите другую.	Вам недоступна модель {0}. Выберите другую.	FE1011v2
+	{0} items	элементов: {0}	Элементов: {0}	ERP-HR-1245,FE1011v2
+	{0} key saved	Ключ сохранён: {0}	Ключ сохранён: {0}	FE1011v2
+	{0} late	с опозданием: {0}	с опозданием: {0}	FE1011v2
+	{0} lines	строк: {0}	строк: {0}	FE1011v2
+	{0} matches	совпадений: {0}	совпадений: {0}	FE1011v2
+	{0} materials	материалов: {0}	материалов: {0}	FE1011v2
+	{0} min	{0} мин	{0} мин	FE1011v2
+	{0} models	моделей: {0}	моделей: {0}	FE1011v2
+	{0} months at {1}	Стаж в организации «{1}»: {0} мес.	Стаж в организации «{1}»: {0} мес.	FE1011v2
+	{0} must be a whole number	В поле «{0}» нужно ввести целое число.	В поле «{0}» нужно ввести целое число.	ERP-HR-1245
+	{0} must be your own Employee record	Укажите собственную карточку сотрудника в поле «{0}».	Укажите собственную карточку сотрудника в поле «{0}».	ERP-HR-1245
+	{0} must have 7 to 15 digits	Поле «{0}» должно содержать от 7 до 15 цифр.	Поле «{0}» должно содержать от 7 до 15 цифр.	ERP-HR-1245
+	{0} of 1 record	{0} из 1 записи	{0} из 1 записи	FE1011v2
+	{0} of 1 row	{0} из 1 строки	{0} из 1 строки	FE1011v2
+	{0} of billable time not invoiced	Ещё не включено в счета клиенту: {0}	Ещё не включено в счета клиенту: {0}	FE1011v2
+	{0} of billed	{0} от суммы по счетам	{0} от суммы по счетам	FE1011v2
+	{0} of budget	{0} бюджета	{0} бюджета	FE1011v2
+	{0} of estimate	{0} от расчётных затрат	{0} от расчётных затрат	FE1011v2
+	{0} of sales orders	{0} от суммы заказов клиентов	{0} от суммы заказов клиентов	FE1011v2
+	{0} of {1} records	записей: {0} из {1}	записей: {0} из {1}	FE1011v2
+	{0} of {1} rows	строк: {0} из {1}	строк: {0} из {1}	FE1011v2
+	{0} of {1} steps ran	Выполнено шагов: {0} из {1}	Выполнено шагов: {0} из {1}	FE1011v2
+	{0} of {1} tasks need a due date	Срок требуется указать для {0} из {1} задач	Срок требуется указать для {0} из {1} задач	FE1011v2
+	{0} open	открыто: {0}	открыто: {0}	FE1011v2
+	{0} operations	операций: {0}	операций: {0}	ERP-HR-1245,FE1011v2
+	{0} out	на выходе: {0}	на выходе: {0}	FE1011v2
+	{0} over the estimate	выше оценки на {0}	выше оценки на {0}	FE1011v2
+	{0} over {1} expected	Сверх плана: {0} (план: {1})	Сверх плана: {0} (план: {1})	FE1011v2
+	{0} people	человек: {0}	человек: {0}	FE1011v2
+	{0} pts ahead	опережение на {0} п. п.	опережение на {0} п. п.	FE1011v2
+	{0} pts behind	отставание на {0} п. п.	отставание на {0} п. п.	FE1011v2
+	{0} raised an asset request	Новая заявка на имущество от сотрудника: {0}	Новая заявка на имущество от сотрудника: {0}	ERP-HR-1245
+	{0} records	записей: {0}	записей: {0}	FE1011v2
+	{0} replaces {1}	{0} вместо {1}	{0} вместо {1}	FE1011v2
+	{0} results	результатов: {0}	результатов: {0}	FE1011v2
+	{0} still open	ещё открыто: {0}	ещё открыто: {0}	FE1011v2
+	{0} successful	Выполнено: {0}	Выполнено: {0}	ERP-HR-1245
+	{0} tasks finished late	задач завершено с опозданием: {0}	задач завершено с опозданием: {0}	FE1011v2
+	{0} to go	Остаток: {0}	Остаток: {0}	FE1011v2
+	{0} under the estimate	ниже оценки на {0}	ниже оценки на {0}	FE1011v2
+	{0} unsubscribed from emails for this record, so these addresses won't receive this email.	Для этой записи адреса {0} отписаны от рассылки. Письмо не будет на них отправлено.	Для этой записи адреса {0} отписаны от рассылки. Письмо не будет на них отправлено.	FE1011v2
+	{0} unsubscribed from emails for this record, so this address won't receive this email.	Для этой записи адрес {0} отписан от рассылки. Письмо не будет на него отправлено.	Для этой записи адрес {0} отписан от рассылки. Письмо не будет на него отправлено.	FE1011v2
+	{0} used	использовано: {0}	использовано: {0}	FE1011v2
+	{0} was assigned {1}	{0}: выполнено назначение {1}	{0}: выполнено назначение {1}	ERP-HR-1245
+	{0} without Completed On use their last change	У {0} задач нет даты завершения. Для них взята дата последнего изменения.	У {0} задач нет даты завершения. Для них взята дата последнего изменения.	FE1011v2
+	{0} without a budget	без бюджета: {0}	без бюджета: {0}	FE1011v2
+	{0} wrote:	Сообщение от {0}:	Сообщение от {0}:	FE1011v2
+	{0} years at {1}	Стаж в организации «{1}»: {0} г.	Стаж в организации «{1}»: {0} г.	FE1011v2
+	{0} years today	Сегодня годовщина работы. Стаж в годах: {0}	Сегодня годовщина работы. Стаж в годах: {0}	FE1011v2
+	{0} · about {1} of labour not counted	{0} · не учтены затраты на труд примерно на {1}	{0} · не учтены затраты на труд примерно на {1}	FE1011v2
+	{0}% cached	из кэша: {0}%	из кэша: {0}%	FE1011v2
+	{0}% complete	выполнено на {0}%	выполнено на {0}%	FE1011v2
+	{0}% of {1} expected	{0}% от ожидаемого значения {1}	{0}% от ожидаемого значения {1}	FE1011v2
+	{0}/h average	в среднем {0}/ч	в среднем {0}/ч	FE1011v2
+	“{0}” and its 1 model will be permanently removed.	«{0}» и одна связанная модель будут удалены без возможности восстановления.	«{0}» и одна связанная модель будут удалены без возможности восстановления.	FE1011v2
+	“{0}” and its full history will be permanently removed.	«{0}» и вся история будут удалены без возможности восстановления.	«{0}» и вся история будут удалены без возможности восстановления.	FE1011v2
+	“{0}” and its {1} models will be permanently removed.	«{0}» и связанные модели ({1}) будут удалены без возможности восстановления.	«{0}» и связанные модели ({1}) будут удалены без возможности восстановления.	FE1011v2
+	“{0}” has unsaved changes.	В «{0}» есть несохранённые изменения.	В «{0}» есть несохранённые изменения.	FE1011v2
+	“{0}” leaves the sidebar. Its folder and chats are kept, and the chats move to Ungrouped.	«{0}» исчезнет с боковой панели. Папка и чаты сохранятся, а чаты перейдут в раздел «Без группы».	«{0}» исчезнет с боковой панели. Папка и чаты сохранятся, а чаты перейдут в раздел «Без группы».	FE1011v2
+	“{0}” will be permanently removed.	«{0}» будет удалено без возможности восстановления.	«{0}» будет удалено без возможности восстановления.	FE1011v2
+	⏎ send · esc cancel	Enter — отправить, Esc — отменить	Enter — отправить, Esc — отменить	FE1011v2
+Appointment Booking Settings	Agents	Сотрудники, ведущие приём	Сотрудники, ведущие приём	ERP-HR-1245
+Asset Request	Rejection Reason	Причина отказа	Причина отказа	ERP-HR-1245
+Attendance Request	Select if any of the days selected for request are holidays	Отметьте, если среди выбранных дат есть нерабочие дни.	Отметьте, если среди выбранных дат есть нерабочие дни.	ERP-HR-1245
+BOM Secondary Item	Cost	Стоимость	Стоимость	ERP-HR-1245
+Email Digest	Financial digests are sent only to enabled System Users with read access to the company and all records behind the enabled financial sections.	Финансовые сводки отправляются только активным пользователям типа «Системный пользователь», у которых есть право чтения данных организации и всех записей, использованных во включённых финансовых разделах.	Финансовые сводки отправляются только активным пользователям типа «Системный пользователь», у которых есть право чтения данных организации и всех записей, использованных во включённых финансовых разделах.	ERP-HR-1245
+Flow Run	Down	Не понравилось	Не понравилось	ERP-HR-1245
+Flow Run	Up	Понравилось	Понравилось	ERP-HR-1245
+Full and Final Asset	Cost	Стоимость	Стоимость	ERP-HR-1245
+Interview Type	Interview Type Name	Название вида собеседования	Название вида собеседования	ERP-HR-1245
+Job Applicant	Shortlisted	В списке отобранных кандидатов	В списке отобранных кандидатов	ERP-HR-1245
+Job Offer Component	Fixed Components	Постоянные составляющие оплаты	Постоянные составляющие оплаты	ERP-HR-1245
+Job Offer Component	Per Cycle	За расчётный период	За расчётный период	ERP-HR-1245
+Job Opening	Application Web Form Route	Путь к веб-форме отклика	Путь к веб-форме отклика	ERP-HR-1245
+Job Opening	If enabled, candidates who have already applied with the same email address will not be allowed to apply again	Если включено, повторный отклик на эту вакансию с того же адреса электронной почты не допускается.	Если включено, повторный отклик на эту вакансию с того же адреса электронной почты не допускается.	ERP-HR-1245
+Job Opening	Pay Details	Условия оплаты труда	Условия оплаты труда	ERP-HR-1245
+Job Opening	Prevent Duplicate Applications	Не допускать повторные отклики	Не допускать повторные отклики	ERP-HR-1245
+Job Opening Template	Pay Details	Условия оплаты труда	Условия оплаты труда	ERP-HR-1245
+Leave Encashment	Pay via Payment Entry	Выплатить отдельным платёжным документом	Выплатить отдельным платёжным документом	ERP-HR-1245
+Leave Policy	Leave Policy Name	Название положения об отпусках	Название положения об отпусках	ERP-HR-1245
+Leave Type	Fraction of one day's salary that is paid for each day of this leave. For example, 0.60 pays 60% of the daily salary for a leave day, and the remaining 40% is deducted as Leave Without Pay. Enter 1 for fully paid and 0 for fully unpaid.	Доля дневного заработка, выплачиваемая за каждый день такого отпуска. Например, при значении 0,60 выплачивают 60% дневного заработка, а оставшиеся 40% учитывают как отпуск без сохранения оплаты. Укажите 1 для полной оплаты или 0 для неоплачиваемого отпуска.	Доля дневного заработка, выплачиваемая за каждый день такого отпуска. Например, при значении 0,60 выплачивают 60% дневного заработка, а оставшиеся 40% учитывают как отпуск без сохранения оплаты. Укажите 1 для полной оплаты или 0 для неоплачиваемого отпуска.	ERP-HR-1245
+Opening Invoice Creation Tool Item	Currency of the outstanding amount. Defaults to the Company currency.	Валюта непогашенного остатка. По умолчанию используется валюта организации.	Валюта непогашенного остатка. По умолчанию используется валюта организации.	ERP-HR-1245
+Opening Invoice Creation Tool Item	Must be positive. If the unit rate would change the opening amount through rounding, the invoice uses quantity 1 and records this quantity in the description.	Количество должно быть положительным. Если округление цены за единицу изменит сумму начального остатка, в счёте будет указано количество 1, а исходное количество будет сохранено в описании.	Количество должно быть положительным. Если округление цены за единицу изменит сумму начального остатка, в счёте будет указано количество 1, а исходное количество будет сохранено в описании.	ERP-HR-1245
+Overtime Type	"Choose how the hourly overtime amount is calculated:
+<ol style=""padding-left:15px""><li>Fixed Hourly Rate: A fixed, manually entered hourly rate.</li>
+<li>Salary Component-Based:
+
+(Sum of selected component amounts) ÷ (Payment Days) ÷ (Standard Daily Hours)</li></ol>"	"Выберите способ расчёта оплаты сверхурочного часа:
+<ol style=""padding-left:15px""><li>Фиксированная часовая ставка: ставку указывают вручную.</li>
+<li>По составляющим зарплаты:
+
+(сумма выбранных составляющих) ÷ (оплачиваемые дни) ÷ (нормативная продолжительность рабочего дня в часах)</li></ol>"	"Выберите способ расчёта оплаты сверхурочного часа:
+<ol style=""padding-left:15px""><li>Фиксированная часовая ставка: ставку указывают вручную.</li>
+<li>По составляющим зарплаты:
+
+(сумма выбранных составляющих) ÷ (оплачиваемые дни) ÷ (нормативная продолжительность рабочего дня в часах)</li></ol>"	ERP-HR-1245
+Period Closing Voucher	Accepted Stock Value Difference	Принятая разница в стоимости запасов	Принятая разница в стоимости запасов	ERP-HR-1245
+Period Closing Voucher	Difference between the Stock Asset accounts balance and the Stock Balance value accepted while submitting	При проведении документа подтверждается разница между остатком на счетах учёта запасов и стоимостью запасов по складскому отчёту.	При проведении документа подтверждается разница между остатком на счетах учёта запасов и стоимостью запасов по складскому отчёту.	ERP-HR-1245
+Process Payment Reconciliation	Paused	Приостановлено	Приостановлено	ERP-HR-1245
+Process Payment Reconciliation Log	Paused	Приостановлено	Приостановлено	ERP-HR-1245
+Process Period Closing Voucher	Paused	Приостановлено	Приостановлено	ERP-HR-1245
+Process Period Closing Voucher Detail	Paused	Приостановлено	Приостановлено	ERP-HR-1245
+Quality Meeting	Minutes	Протокол	Протокол	ERP-HR-1245
+Salary Component	Employer Contribution	Взнос работодателя	Взнос работодателя	ERP-HR-1245
+Salary Component Account	Liability Account	Счёт обязательств	Счёт обязательств	ERP-HR-1245
+Salary Component Account	Liability account credited for employer contributions. Applicable only for Employer Contribution components, where Account is debited as the expense.	Счёт обязательств, по кредиту которого отражают взносы работодателя. Используется только для составляющих типа «Взнос работодателя»: по дебету основного счёта отражают расход.	Счёт обязательств, по кредиту которого отражают взносы работодателя. Используется только для составляющих типа «Взнос работодателя»: по дебету основного счёта отражают расход.	ERP-HR-1245
+Salary Slip	Employer Contributions	Взносы работодателя	Взносы работодателя	ERP-HR-1245
+Salary Structure	Employer Contributions	Взносы работодателя	Взносы работодателя	ERP-HR-1245
+Salary Structure Assignment	Annual Gross Earning	Годовой заработок до удержаний	Годовой заработок до удержаний	ERP-HR-1245
+Salary Structure Assignment	Base, Variable & Leave Encashment	Постоянная и переменная части оплаты, компенсация за отпуск	Постоянная и переменная части оплаты, компенсация за отпуск	ERP-HR-1245
+Salary Structure Assignment	Total Cost To Company (CTC)	Полные затраты работодателя на сотрудника (CTC)	Полные затраты работодателя на сотрудника (CTC)	ERP-HR-1245
+Subscription Plan	Cost	Стоимость	Стоимость	ERP-HR-1245
+Subscription Settings	Number of days after the invoice due date before canceling the subscription or marking it as unpaid	Количество дней после срока оплаты счёта, по истечении которых подписка отменяется или отмечается как неоплаченная.	Количество дней после срока оплаты счёта, по истечении которых подписка отменяется или отмечается как неоплаченная.	ERP-HR-1245
+Supplier Scorecard Period	Variables	Переменные	Переменные	ERP-HR-1245
+Supplier Scorecard Scoring Variable	Variable Name	Название переменной	Название переменной	ERP-HR-1245
+Supplier Scorecard Variable	Variable Name	Название переменной	Название переменной	ERP-HR-1245
+Support Search Source	Source Type	Тип источника	Тип источника	ERP-HR-1245
+Task	Working	В работе	В работе	ERP-HR-1245
+Transaction Deletion Record	Delete Leads, Addresses and Contacts	Удаление потенциальных клиентов и связанных с ними адресов и контактов	Удаление потенциальных клиентов и связанных с ними адресов и контактов	ERP-HR-1245
+Transaction Deletion Record	Rebuild Bins	Пересчёт складских остатков по позициям и складам	Пересчёт складских остатков по позициям и складам	ERP-HR-1245
+Travel Request	Costing Details	Расчёт расходов на поездку	Расчёт расходов на поездку	ERP-HR-1245
+Vehicle	Model	Модель автомобиля	Модель автомобиля	ERP-HR-1245
+Vehicle Log	Model	Модель автомобиля	Модель автомобиля	ERP-HR-1245

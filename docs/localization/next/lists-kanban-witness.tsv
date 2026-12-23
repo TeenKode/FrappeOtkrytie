@@ -1,0 +1,236 @@
+app	path	reference	source
+frappe	frappe/public/js/frappe/form/doctype_settings/doctype_settings.js	line:36	Some settings tabs may not load. Please refresh the page.
+frappe	frappe/public/js/frappe/form/doctype_settings/doctype_settings.js	line:93	Document Settings
+frappe	frappe/public/js/frappe/form/doctype_settings/doctype_settings.js	line:99	Document Settings
+frappe	frappe/public/js/frappe/form/doctype_settings/list_panel.js	line:240	Could not update
+frappe	frappe/public/js/frappe/form/doctype_settings/list_panel.js	line:275	No access
+frappe	frappe/public/js/frappe/form/doctype_settings/list_panel.js	line:276	You don't have permission to view this.
+frappe	frappe/public/js/frappe/form/doctype_settings/list_panel.js	line:282	Could not load this tab.
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:127	No access
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:128	You don't have permission to view this.
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:134	Could not load this tab.
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:161	Default updated
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:174	Default removed
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:198	Print Formats
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:243	Global Search
+frappe	frappe/public/js/frappe/form/doctype_settings/registry.js	line:53	More actions
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/email_template.js	line:16	Reuse email templates when emailing {0}.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/email_template.js	line:52	Remove Default
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/email_template.js	line:72	No Email Templates found
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/email_template.js	line:73	Create a template to reuse when emailing {0}.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/email_template.js	line:74	New Template
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:127	Added to global search
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:128	Removed from global search
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:142	Updating global search
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:144	Global search updated
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:43	Manage priority
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:59	Global Search
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:62	Configure fields to show when searching for {0} globally. Open global search via {1}.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:74	Include {0} in global search
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:75	{0} documents become searchable for everyone in this site
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/global_search.js	line:87	Configure fields
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:104	Delete series {0}?
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:128	e.g. {0}
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:129	Next: {0}
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:157	Current value
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:159	The next generated name continues after this number.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:172	Add Series
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:172	Edit Series
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:187	Series already exists
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:208	Series added
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:208	Series updated
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:229	Series removed
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:263	Naming Rules
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:264	Configure conditional naming rules for {0}. Rules are applied in priority order.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:275	No rules found.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:314	Delete naming rule {0}?
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:58	Configure naming series options for {0}. You can choose a series when creating a document.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:62	Add Series
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/naming.js	line:66	This doctype isn't named by a series.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/notification.js	line:27	Send automatic notifications for events on any {0}.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/notification.js	line:94	No notifications configured
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/notification.js	line:95	Create a notification to alert users about {0} events.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:105	No Print Formats found
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:106	Create a print format to customize how {0} prints.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:188	No document to preview
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:189	Create a {0} document first to preview this print format.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:197	Preview: {0}
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/print_format.js	line:40	Configure print formats for {0}. You can choose a format when printing or emailing a document.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:11	Add role
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:131	Permission row not found after add. Please refresh.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:195	Granted
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:202	Reset {0} permissions to their default? This removes all customizations.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:207	Permissions reset
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:214	Permissions for this document have been customized.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:228	Open Role Permissions Manager
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:63	No roles have access yet.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:78	Only own
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/roles.js	line:8	Control who can access {0}, by role.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/settings_map.js	line:15	Settings from across the system that apply to {0}.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/settings_map.js	line:44	No related settings
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/settings_map.js	line:45	No settings from other areas are linked to {0}.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/workflow.js	line:17	Setup a multi-step workflow for {0}.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/workflow.js	line:64	No Workflows found
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/workflow.js	line:65	Create a workflow to control the states {0} moves through.
+frappe	frappe/public/js/frappe/form/doctype_settings/tabs/workflow.js	line:68	New Workflow
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:115	Remove this file from review?
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:140	No files are waiting for review.
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:159	Uploaded By
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:164	Uploaded
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:179	Could not load this list. Please refresh the page.
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:19	Documents for Review
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:22	Process
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:37	Open file in new tab
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:38	Open file in new tab
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:54	Select a file to preview it
+frappe	frappe/public/js/frappe/list/attachment_queue_review.js	line:76	This file cannot be previewed
+frappe	frappe/public/js/frappe/list/base_list.js	line:208	Deprecated
+frappe	frappe/public/js/frappe/list/base_list.js	line:210	This DocType is deprecated and may be removed in a future release
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:266	Layout name is required
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:27	Layout name
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:271	Module is required for a standard layout
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:276	A layout with this name already exists
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:282	Select at least one field
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:308	Layout <b>{0}</b> updated
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:309	Layout <b>{0}</b> created
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:38	Available to all users
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:50	Exported to the module and shipped with its app
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:68	Filters & Sorting
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:87	Descending
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:88	Ascending
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:98	Create layout
+frappe	frappe/public/js/frappe/list/list_filter/layout_dialog.js	line:98	Edit layout
+frappe	frappe/public/js/frappe/list/list_filter/layout_field_selector.js	line:183	Width (px)
+frappe	frappe/public/js/frappe/list/list_filter/layout_field_selector.js	line:259	Search by label or field name
+frappe	frappe/public/js/frappe/list/list_filter/list_filter.js	line:10	Default Layout
+frappe	frappe/public/js/frappe/list/list_filter/list_filter_menu.js	line:46	Global Layouts
+frappe	frappe/public/js/frappe/list/list_filter/list_filter_menu.js	line:49	Your Layouts
+frappe	frappe/public/js/frappe/list/list_filter/list_filter_menu.js	line:56	Create Layout
+frappe	frappe/public/js/frappe/list/list_filter/list_filter_menu.js	line:61	Manage Layouts
+frappe	frappe/public/js/frappe/list/list_filter/manage_layouts_dialog.js	line:11	Manage Layouts
+frappe	frappe/public/js/frappe/list/list_filter/manage_layouts_dialog.js	line:111	Delete layout <strong>{0}</strong>?
+frappe	frappe/public/js/frappe/list/list_filter/manage_layouts_dialog.js	line:117	Layout <b>{0}</b> deleted
+frappe	frappe/public/js/frappe/list/list_filter/manage_layouts_dialog.js	line:38	No saved layouts yet
+frappe	frappe/public/js/frappe/list/list_filter/manage_layouts_dialog.js	line:39	Layouts you create will show up here.
+frappe	frappe/public/js/frappe/list/list_settings.js	line:211	Width (px)
+frappe	frappe/public/js/frappe/list/list_settings.js	line:214	You can also drag column borders directly in the list view to resize
+frappe	frappe/public/js/frappe/list/list_view.js	line:106	1 uploaded file is waiting for review.
+frappe	frappe/public/js/frappe/list/list_view.js	line:107	{0} uploaded files are waiting for review.
+frappe	frappe/public/js/frappe/list/list_view.js	line:1084	Column width cannot be saved because Disable Scrolling is enabled in List Settings
+frappe	frappe/public/js/frappe/list/list_view.js	line:1231	List virtualization failed to load. Rendering full list.
+frappe	frappe/public/js/frappe/list/list_view.js	line:2894	Settings - {0}
+frappe	frappe/public/js/frappe/list/list_view.js	line:513	Create a new document
+frappe	frappe/public/js/frappe/list/list_view.js	line:561	Create from PDFs or images
+frappe	frappe/public/js/frappe/list/list_view.js	line:579	Add many from a spreadsheet
+frappe	frappe/public/js/frappe/list/list_view.js	line:911	No {0} created
+frappe	frappe/public/js/frappe/list/list_view.js	line:914	Clear the filters to see all records.
+frappe	frappe/public/js/frappe/list/list_view.js	line:918	Create your first {0} to get started.
+frappe	frappe/public/js/frappe/list/list_view.js	line:919	Nothing has been added yet.
+frappe	frappe/public/js/frappe/list/list_view_select.js	line:271	Default Layout
+frappe	frappe/public/js/frappe/list/list_view_select.js	line:276	Global Layouts
+frappe	frappe/public/js/frappe/list/list_view_select.js	line:279	Your Layouts
+frappe	frappe/public/js/frappe/list/list_view_select.js	line:289	Standard Report
+frappe	frappe/public/js/frappe/list/list_view_select.js	line:307	Saved Reports
+frappe	frappe/public/js/frappe/list/list_view_select.js	line:310	Related Reports
+frappe	frappe/public/js/frappe/list/list_view_select.js	line:368	Create Board
+frappe	frappe/public/js/frappe/ui/filters/field_select.js	line:17	Select field
+frappe	frappe/public/js/frappe/ui/filters/field_select.js	line:18	Search fields...
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:206	Remove filter
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:541	Values, comma separated
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:544	Text to match, % as wildcard
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:547	Select period
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:548	Select date range
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:549	Select date
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:550	Select time
+frappe	frappe/public/js/frappe/ui/filters/filter.js	line:637	Set {0} to search
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:111	Add filter
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:242	Choose field
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:280	Minutes
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:280	Seconds
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:306	Choose date
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:307	Choose dates
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:308	Choose date and time
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:308	Choose time
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:332	No filters applied
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:366	No value
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:373	Remove filter
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:437	Edit filter
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:437	New filter
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:681	1 filter applied
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:681	{0} filters applied
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:803	And
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:803	Where
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:884	Add filter
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:889	Clear all
+frappe	frappe/public/js/frappe/ui/filters/filter_list.js	line:97	Clear all
+frappe	frappe/public/js/frappe/views/dashboard/dashboard_view.js	line:198	No charts or cards yet
+frappe	frappe/public/js/frappe/views/dashboard/dashboard_view.js	line:199	Click Customize to add your first widget.
+frappe	frappe/public/js/frappe/views/gantt/gantt_view.js	line:278	Gantt View Mode
+frappe	frappe/public/js/frappe/views/inbox/inbox_view.js	line:21	No email account associated with the User. Please add an account under User > Settings > User Emails.
+frappe	frappe/public/js/frappe/views/kanban/kanban_view.js	line:228	Failed to load Kanban board
+frappe	frappe/public/js/frappe/views/kanban_v2/core/kanban_core.js	line:1040	The card was saved in another column
+frappe	frappe/public/js/frappe/views/kanban_v2/core/kanban_core.js	line:1146	{0} of {1} cards could not be moved
+frappe	frappe/public/js/frappe/views/kanban_v2/core/kanban_core.js	line:1167	Some cards were saved in another column
+frappe	frappe/public/js/frappe/views/kanban_v2/core/kanban_core.js	line:309	Card title…
+frappe	frappe/public/js/frappe/views/kanban_v2/core/kanban_core.js	line:555	Add card
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1038	{0} (Copy)
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1052	Duplicate Kanban Board
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1114	Could not move {0} cards
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1115	Could not move {0}
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1165	Loading groups…
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1181	Could not load groups.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1197	No cards to group.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1356	Created {0}
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1357	Updated {0}
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:1434	Set {0}…
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:167	Clear selection
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:309	{0} selected
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:365	No Kanban Board specified.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:380	Kanban Board {0} not found.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:642	Save Filters
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_page.js	line:871	Copy this board to change its setup
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:134	How cards look in the new Kanban experience.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:140	Board Name
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:148	Footer Date
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:151	Which timestamp to show in the card footer.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:160	ID or a text field.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:169	Attach Image field for card thumbnail.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:175	Show Assigned To
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:182	Show Tags on Cards
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:195	The field cards are grouped into columns by, and the column list.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:205	Select field whose options become the board columns.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:252	Fields shown on cards and in the hover preview.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:257	Card Fields
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:268	Preview Fields
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:290	Swimlanes
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:292	Swimlanes
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:293	Fields the board can group cards into swimlanes by.
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:299	Swimlanes (Group By)
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:420	Board settings saved
+frappe	frappe/public/js/frappe/views/kanban_v2/kanban_settings.bundle.js	line:51	Board Settings
+frappe	frappe/public/js/frappe/views/pageview.js	line:242	This page has not been built
+frappe	frappe/public/js/frappe/views/pageview.js	line:245	Its assets are missing. Build the app that ships this page.
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:1855	Print Format {0} not available; using default
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:256	Related Reports
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:2580	This is a background report
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:2581	Set the filters and generate a new one.
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:2598	Report generation failed {0}
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:2599	Report generation failed
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:2603	Something went wrong. Contact your System Manager.
+frappe	frappe/public/js/frappe/views/reports/query_report.js	line:896	This is a snapshot report generated {0}.
+frappe	frappe/public/js/frappe/views/treeview.js	line:134	Reload Tree
+frappe	frappe/public/js/frappe/views/treeview.js	line:185	Expand/Collapse
+frappe	frappe/public/js/frappe/views/treeview.js	line:283	Show all (including disabled)
+frappe	frappe/public/js/frappe/views/treeview.js	line:350	No {0} records yet
+frappe	frappe/public/js/frappe/views/treeview.js	line:351	Records you add will appear here.
+frappe	frappe/public/js/frappe/views/treeview.js	line:463	No matching records
+frappe	frappe/public/js/frappe/views/treeview.js	line:464	Try a different search.
+frappe	frappe/public/js/frappe/views/treeview.js	line:474	Loading full tree...
+frappe	frappe/public/js/frappe/views/treeview.js	line:546	Move to...
+frappe	frappe/public/js/frappe/views/treeview.js	line:564	Root records can't be renamed
+frappe	frappe/public/js/frappe/views/treeview.js	line:583	Root records can't be deleted
+frappe	frappe/public/js/frappe/views/treeview.js	line:650	Move {0}
+frappe	frappe/public/js/frappe/views/treeview.js	line:655	New Parent
+frappe	frappe/public/js/frappe/views/treeview.js	line:673	Moving {0}
+frappe	frappe/public/js/frappe/views/treeview.js	line:691	{0} moved under {1}
+frappe	frappe/public/js/frappe/views/treeview.js	line:854	Create a new document

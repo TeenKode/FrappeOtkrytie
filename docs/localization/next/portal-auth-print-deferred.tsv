@@ -1,0 +1,16 @@
+source	reason
+-	KEEP
+.csv, .xlsx	KEEP
+"<p><strong>{{ __(""Condition Examples"") }}:</strong></p>
+<pre><code class=""language-python"">doc.status==""Open""<br>doc.due_date==nowdate()<br>doc.total &gt; 40000
+</code></pre>
+"	NESTED
+"<p><strong>{{ __(""Condition Examples"") }}:</strong></p>
+<pre>doc.status==""Open""<br>doc.due_date==nowdate()<br>doc.total &gt; 40000
+</pre>"	NESTED
+CSS grid	KEEP
+Print Designer	KEEP
+Select Trusted and click Continue, then click Finish on the review screen	EXTERNAL
+Select Trusted and click Continue, then click Finish on the review screen.	EXTERNAL
+Set access to Trusted	EXTERNAL
+Shortcut	KEEP

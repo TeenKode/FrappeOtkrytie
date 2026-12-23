@@ -1,0 +1,17 @@
+{
+  "archive": "Otkrytie-ERP-HR-research-stock-production-reviewed.zip",
+  "archive_sha256": "c16c5e1c968579cc800a6fd249c44bf9bcfb07588fc04b52dcdc98a3e45a3ce3",
+  "pair_stream_sha256": "0a88ac031d0b9b308d31e2cfe15c2df272b33c5247d9579e055542506fe87f54",
+  "stock_contributions": 824,
+  "printing_contributions": 213,
+  "stock_source_locations": 863,
+  "printing_source_locations": 231,
+  "unique_combined": 1036,
+  "already_existing": 2,
+  "new_pairs": 1034,
+  "intentional_exceptions": [
+    "Applied (different Print, Applicant, and payment meanings)",
+    "Print Designer (product name)",
+    "Chromium (product name)"
+  ]
+}

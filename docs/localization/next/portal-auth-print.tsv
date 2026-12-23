@@ -1,0 +1,210 @@
+context	source	russian
+	... and {0} more	… и ещё {0}
+	A 16-character password you create in your Google Account, not your Gmail password. Needs 2-Step Verification.	Это отдельный пароль приложения из 16 символов, созданный в аккаунте Google, а не обычный пароль Gmail. Для него нужна двухэтапная аутентификация.
+	A MariaDB-compatible backup can only be taken of a SQLite or MariaDB site.	Резервную копию, совместимую с MariaDB, можно создать только для сайта на SQLite или MariaDB.
+	API discovery cache is being generated. Please try again in 10 seconds.	Формируется кеш сведений об API. Попробуйте снова через 10 секунд.
+	Add Email Account	Добавить почтовую учётную запись
+	Add Frappe as an app	Добавьте Frappe как приложение
+	Address autocomplete failed	Не удалось автоматически дополнить адрес
+	All users, or the group that has the support mailbox.	Все пользователи или группа, в которой находится почтовый ящик службы поддержки.
+	App {} is not installed	Приложение «{}» не установлено
+	Authorization POST requests must use application/x-www-form-urlencoded	В POST-запросах авторизации нужен тип содержимого application/x-www-form-urlencoded
+	Back to sign in	Вернуться ко входу
+	Barcode value must be text under 2000 characters	Для штрихкода нужен текст длиной не более 2000 символов.
+	Can only unlink an Address or a Contact	Отвязать можно только адрес или контакт
+	Cannot change field type in {0}: some existing values cannot be converted to the new type	Нельзя изменить тип поля в «{0}»: некоторые существующие значения невозможно преобразовать к новому типу
+	Cannot generate PDF for more than {0} documents at a time	Нельзя сформировать PDF более чем для {0} документов за один раз
+	Cannot register an empty XLSX style	Нельзя зарегистрировать пустой стиль XLSX
+	Child table fields need 'name' in `fields` when using distinct or aggregate queries.	В запросах distinct или с агрегированием по дочерней таблице в списке fields должно быть поле name.
+	Choose who can connect mailboxes	Выберите, кто сможет подключать почтовые ящики
+	Choose who can connect mailboxes (all users, or the group with the support mailbox)	Выберите, кто сможет подключать почтовые ящики: все пользователи или группа с почтовым ящиком службы поддержки
+	Chromium renderer unavailable	Модуль вывода Chromium недоступен
+	Click Configure new app and search for Frappe	Нажмите «Configure new app» и найдите Frappe
+	Click Configure new app and search for this client ID.	Нажмите «Configure new app» и найдите приложение по этому идентификатору клиента.
+	Click Configure new app and search for this client ID: {0}	Нажмите «Configure new app» и найдите приложение по идентификатору клиента: {0}
+	Click below to login.	Чтобы войти, нажмите кнопку ниже.
+	Click below to reset your password.	Чтобы задать новый пароль, нажмите кнопку ниже.
+	Client ID copied	Идентификатор клиента скопирован
+	Commit or roll back the open transaction before starting a read-only one.	Прежде чем начинать транзакцию только для чтения, зафиксируйте или откатите открытую транзакцию.
+	Company Required	Не указана организация
+	Complete registration	Завершить регистрацию
+	Connect Gmail	Подключить Gmail
+	Connect mailbox	Подключить почтовый ящик
+	Connected for receiving only	Подключено только для приёма почты
+	Connected {0} for receiving only	«{0}» подключён только для приёма почты
+	Context Error	Ошибка контекста
+	Copy client ID	Скопировать идентификатор клиента
+	Copy steps for your admin	Скопировать инструкции для администратора
+	Could not reach Frappe Cloud. Please try again in a few minutes.	Не удалось связаться с Frappe Cloud. Попробуйте снова через несколько минут.
+	Create Account	Создать учётную запись
+	Custom Module Renamed	Пользовательский модуль переименован
+	Deleted {0} records from {1} doctype	Из типа документа «{1}» удалено записей: {0}
+	Didn't receive the link?	Ссылка не пришла?
+	Doc Values	Значения документа
+	DocType {0} is not available for discovery	Тип документа «{0}» не доступен для обнаружения в API
+	DocType {0} not found	Тип документа «{0}» не найден
+	Don't panic. Run this command and reload the page:	Выполните указанную команду и перезагрузите страницу:
+	Either key, IP flag, or User flag is required.	Укажите ключ или включите учёт по IP-адресу либо пользователю.
+	Email is required.	Введите адрес электронной почты.
+	Enter this code to complete your login.	Введите этот код, чтобы завершить вход.
+	Error: {0} ({1}) has been modified after you have opened it. Please refresh to get the latest document.	Ошибка: запись «{0}» ({1}) изменилась после открытия. Обновите страницу, чтобы загрузить актуальную версию.
+	Expected an unsaved Print Format document	Ожидалась ещё не сохранённая печатная форма
+	Expires On must be in the future	Срок действия должен заканчиваться в будущем
+	Expressions cannot use {0} of a document	В выражении нельзя обращаться к атрибуту документа «{0}».
+	Failed to print {0} documents	Не удалось напечатать документы. Количество: {0}
+	Failed to render template: {0}	Не удалось отобразить шаблон: {0}
+	Forgot password?	Забыли пароль?
+	Frappe Cloud could not accept your request. Please try again later.	Frappe Cloud не удалось принять запрос. Попробуйте позже.
+	Full name is required.	Укажите полное имя.
+	Good	Хорошая
+	Google Contacts - Could not import a contact	Не удалось импортировать контакт из Google Контактов
+	Great	Высокая
+	Guests are not allowed to upload files for {0} Doctype	Гости не могут загружать файлы для типа документа «{0}»
+	Hi {0}, an account has been created for you at {1}. Before you can log in, you'll need to set your password.	Здравствуйте, {0}! Для вас создана учётная запись на сайте {1}. Перед первым входом задайте пароль.
+	How to create one	Как создать пароль приложения
+	IP address:	IP-адрес:
+	If this was you:	Если это были вы:
+	If this wasn't you:	Если это были не вы:
+	If you didn't request this code, you can safely ignore this email.	Если вы не запрашивали этот код, просто проигнорируйте письмо.
+	If you didn't request this, you can safely ignore this email. Your account is safe.	Если вы не запрашивали ссылку для входа, просто проигнорируйте письмо. Сам по себе запрос не означает, что кто-то вошёл в вашу учётную запись.
+	If you didn't request this, you can safely ignore this email. Your password won't be changed.	Если вы не запрашивали сброс пароля, просто проигнорируйте письмо. Сам запрос не меняет ваш пароль.
+	If you weren't expecting this account, you can safely ignore this email.	Если вы не ожидали создания этой учётной записи, просто проигнорируйте письмо.
+	If you weren't expecting this, you can safely ignore this email.	Если вы не ожидали приглашения, просто проигнорируйте письмо.
+	Incompatible Values	Несовместимые значения
+	Invalid Expiry	Недопустимый срок действия
+	Invalid Field	Недопустимое поле
+	Invalid Typst block	Недопустимый блок Typst
+	Invalid Website Theme Name	Недопустимое название темы сайта
+	Invalid aggregate function: {0}	Недопустимая агрегатная функция: {0}
+	Invalid arguments	Недопустимые аргументы
+	Invalid backup path	Недопустимый путь резервной копии
+	Invalid credentials, try again.	Не удалось войти. Проверьте данные и попробуйте снова.
+	Invalid format. Supported formats are {0}	Недопустимый формат. Поддерживаются: {0}
+	It expires in 1 minute.	Код действует одну минуту.
+	It expires in {0} minutes.	Срок действия кода в минутах: {0}.
+	JSON value must be an object	Значение JSON должно быть объектом
+	Jinja Template Error	Ошибка шаблона Jinja
+	Jul	июл.
+	Jun	июн.
+	Let's setup your account.	Настроим вашу учётную запись.
+	Letterhead image loaded from a web address	Изображение бланка загружено по веб-адресу
+	Login was cancelled or could not be completed. Please try again.	Вход отменён или не завершён. Попробуйте снова.
+	Login with password	Войти с паролем
+	Login with {0} is not enabled	Вход через «{0}» не включён
+	Margins leave no room for content on a {0}px wide page. Reduce them or use a larger page size.	При ширине страницы {0} пикс. после вычета полей не остаётся места для содержимого. Уменьшите поля или выберите страницу большего размера.
+	MariaDB-compatible backup failed	Не удалось создать резервную копию, совместимую с MariaDB
+	Method {0} is not available for discovery	Метод «{0}» не доступен для обнаружения в API
+	Method {0} is not available for discovery on DocType {1}	Метод «{0}» не доступен для обнаружения в API типа документа «{1}»
+	Minimum 8 characters, including at least one number or special character.	Не менее 8 символов, включая хотя бы одну цифру или специальный символ.
+	Module {0} is now shipped by {1}; this site's module of that name is now {2}.	Теперь модуль «{0}» входит в приложение «{1}». Одноимённый модуль этого сайта переименован в «{2}».
+	New login to the Administrator account	Новый вход в учётную запись Administrator
+	No active user found with email address {0}	Активный пользователь с адресом «{0}» не найден
+	No document available to preview	Нет документа для предпросмотра
+	Only CSV and Excel formats are supported for export	Для экспорта поддерживаются только CSV и Excel
+	Only a Frappe Cloud trial can send feedback to Frappe.	Отправка отзыва в Frappe доступна только для пробных сайтов Frappe Cloud.
+	Open API controls in the Admin console	Откройте раздел управления API в консоли администратора
+	Open Gmail settings	Открыть настройки Gmail
+	Open Google Admin console	Открыть консоль администратора Google
+	Open Transaction	Открытая транзакция
+	Open Yandex Mail settings	Открыть настройки Яндекс Почты
+	Open {0} (Security > API controls > Manage Third-Party App Access)	Откройте {0} (Security → API controls → Manage Third-Party App Access)
+	Or copy and paste:	Или скопируйте и вставьте ссылку:
+	Personal Info	Личные сведения
+	Phone Required	Не указан телефон
+	Please check your email.	Проверьте электронную почту.
+	Please enter a valid email.	Введите корректный адрес электронной почты.
+	Please enter your company name.	Введите название организации.
+	Please enter your email, we'll send you password reset link	Введите почту. Если для этой учётной записи доступен сброс пароля, вы получите ссылку.
+	Please enter your phone number.	Введите номер телефона.
+	PlutoPrint is not installed on this server	PlutoPrint не установлен на этом сервере
+	Poor	Низкая
+	Print Format {0} does not belong to report {1}	Печатная форма «{0}» не относится к отчёту «{1}»
+	Print Format {0} has no HTML body	У печатной формы «{0}» нет HTML-содержимого
+	Print Format {0} is not a Jinja format	Печатная форма «{0}» не использует Jinja
+	Reading passwords is not allowed	Чтение паролей не разрешено
+	Reconnect	Подключить снова
+	Reset link emailed	Проверьте почту: если для этой учётной записи доступен сброс, вы получите ссылку.
+	Reset password	Сбросить пароль
+	SBOM generation failed	Не удалось сформировать перечень компонентов ПО (SBOM)
+	SBOM generation is already in progress. You will get a notification when it is ready.	Перечень компонентов ПО (SBOM) уже формируется. Когда он будет готов, придёт уведомление.
+	SBOM generation started. You will get a notification when it is ready.	Начато формирование перечня компонентов ПО (SBOM). Когда он будет готов, придёт уведомление.
+	SBOM is ready	Перечень компонентов ПО (SBOM) готов
+	Send Link	Отправить ссылку
+	Server is busy. Please try again in a few seconds.	Сервер занят. Повторите попытку через несколько секунд.
+	Set up manually	Настроить вручную
+	Set up your authenticator app	Настройте приложение для аутентификации
+	Sign In	Войти
+	Sign Up	Зарегистрироваться
+	Sign in as a Google Workspace admin.	Войдите как администратор Google Workspace.
+	Single DocTypes cannot be renamed	Типы документов с единственной записью переименовывать нельзя
+	Steps copied	Инструкции скопированы
+	Strength:	Надёжность:
+	The Administrator account may be compromised. Change the Administrator password immediately.	Возможно, кто-то получил доступ к учётной записи Administrator. Немедленно смените пароль этой учётной записи.
+	The Gmail or Google Workspace email ID you're connecting.	Адрес почты Gmail или Google Workspace, которую вы подключаете.
+	The MCP scope must be used by itself.	Область доступа MCP должна указываться отдельно от других областей доступа.
+	The Typst block could not render its template: {0}	Не удалось отобразить шаблон блока Typst: {0}
+	The Typst renderer cannot embed this background image: {0}	Модуль вывода Typst не может встроить фоновое изображение: {0}
+	The Typst renderer cannot embed this image: {0}	Модуль вывода Typst не может встроить изображение: {0}
+	The database cannot be restored on MariaDB as it is. Fix these values and take the backup again:	Базу данных в текущем виде нельзя восстановить в MariaDB. Исправьте указанные значения, затем создайте резервную копию заново:
+	The link expires in 1 minute.	Ссылка действует одну минуту.
+	The link expires in {0} minutes.	Срок действия ссылки в минутах: {0}.
+	Theme name cannot contain '/' or path separators	Название темы не может содержать символ «/» или другие разделители пути
+	There is nothing else you need to do.	Больше ничего делать не нужно.
+	There was an error while rendering this template.	Не удалось отобразить шаблон.
+	This Web Form Request has already been used	Этот запрос веб-формы уже использован
+	This Web Form Request has expired	Срок действия запроса веб-формы истёк
+	This condition could not be evaluated	Не удалось вычислить условие
+	This format can no longer render through Typst: {0}	Эту форму больше нельзя отобразить с помощью Typst: {0}
+	This format uses a Typst block, which only the Typst renderer can print. Set the PDF Renderer to Typst or remove the block.	В форме есть блок Typst, который печатается только средствами Typst. Выберите Typst для вывода PDF или удалите этот блок.
+	This invitation expires in 1 day.	Приглашение действует один день.
+	This invitation expires in {0} days.	Срок действия приглашения в днях: {0}.
+	This invitation has expired	Срок действия приглашения истёк
+	This is a one-time step. Send these steps to your admin, or follow them if you are the admin.	Этот шаг выполняется один раз. Передайте инструкции администратору или выполните их, если вы сами администратор.
+	This mailbox was signed out. Reconnect it to sign in again.	Сеанс почтового ящика завершён. Чтобы снова войти, подключите его ещё раз.
+	This runs in a read-only transaction, so it can not write.	Транзакция выполняется в режиме только для чтения. Запись невозможна.
+	This site needs a migration	Требуется миграция сайта
+	Typst block — content appears in the PDF	Блок Typst: содержимое выводится в PDF
+	Unsupported file format: {0}	Неподдерживаемый формат файла: {0}
+	Use strong passwords.	Используйте надёжные пароли.
+	Wait for it to finish. Deleting the lock file {} will not release the lock.	Дождитесь завершения операции. Удаление файла {} не снимет блокировку.
+	Web Form Not Allowed	Веб-форма недоступна для этого запроса
+	Web Form Request key is required	Для запроса веб-формы нужен ключ
+	Web Form Values	Значения веб-формы
+	Web Form {0} must be published, require a key and allow editing	Веб-форма «{0}» должна быть опубликована, требовать ключ и разрешать редактирование
+	Welcome to the Portal	Добро пожаловать на портал
+	Welcome! Please sign in to continue.	Чтобы продолжить, войдите в систему.
+	You already have the maximum number of bulk PDF exports in progress. Please wait for one to finish.	Уже выполняется максимально допустимое число групповых выгрузок PDF. Дождитесь завершения одной из них.
+	You are not allowed to select {0} {1}	У вас нет прав на выбор записи {0} «{1}»
+	You are not allowed to update this onboarding step	У вас нет прав на изменение этого шага начальной настройки
+	You are not permitted to print one of the selected documents	У вас нет прав на печать одного из выбранных документов
+	You can only edit your own replies.	Вы можете редактировать только собственные ответы.
+	You do not have access to this workspace.	У вас нет доступа к этой рабочей области.
+	You don't have permission to create Report records.	У вас нет прав на создание записей типа «Отчёт».
+	You don't have permission to create report for {0}	У вас нет прав на создание отчёта для «{0}»
+	You signed in with another Google account. Sign in with {0}, or set up manually.	Вы вошли в другой аккаунт Google. Войдите в «{0}» или настройте подключение вручную.
+	You signed in with another account. That isn't {0}, so it wasn't added. Sign in with {0}, or set up manually.	Вы вошли в другую учётную запись. Это не «{0}», поэтому она не добавлена. Войдите в «{0}» или настройте подключение вручную.
+	You're invited to join {0}	Вас приглашают присоединиться к «{0}»
+	Your LDAP account has no email address. Please contact your LDAP administrator.	В вашей учётной записи LDAP не указан адрес электронной почты. Обратитесь к администратору LDAP.
+	Your invitation has been cancelled	Приглашение отменено
+	Your invitation to join {0} is no longer valid. Ask your team to send a new invitation if you'd still like to join.	Ваше приглашение в «{0}» больше не действует. Если вы хотите присоединиться, попросите команду прислать новое приглашение.
+	Your invitation to join {0} was cancelled by the site administrator. If this was a mistake, reach out to your team to request a new invitation.	Администратор сайта отменил ваше приглашение в «{0}». Если это ошибка, попросите команду прислать новое приглашение.
+	Your password has expired. Please set a new password.	Срок действия пароля истёк. Задайте новый пароль.
+	Your verification code	Ваш код подтверждения
+	`doctype` and `fieldname` are required for deleting property setters.	Для удаления переопределений свойств нужны параметры doctype и fieldname.
+	{0} Google Contacts could not be imported, see the Error Log.	Не удалось импортировать контакты из Google (количество: {0}). Подробности в журнале ошибок.
+	{0} contains invalid field(s): {1}	В «{0}» указаны недопустимые поля: {1}
+	{0} has invited you to join {1}.	Вас приглашают присоединиться к «{1}». Приглашение от: {0}.
+	{0} is a table field. Use one of its fields instead, for example {1}.	«{0}» — табличное поле. Используйте одно из его полей, например «{1}».
+	{0} is not installed on this site.	«{0}» не установлено на этом сайте.
+	{0} sign-in is only available on Frappe Cloud	Вход через «{0}» доступен только в Frappe Cloud
+	{0} sign-in isn't available right now	Вход через «{0}» сейчас недоступен
+	{0} sign-in isn't available right now. You can still set it up manually.	Вход через «{0}» сейчас недоступен. Можно настроить подключение вручную.
+	{0} wasn't connected with one-click sign-in	Не удалось подключить «{0}» с помощью быстрого входа
+	{0}.{1}: empty value in a NOT NULL date/time column (row {2})	{0}.{1}: пустое значение в обязательном столбце даты или времени (строка {2})
+	{0}.{1}: value of {2} bytes exceeds {3} (row {4})	{0}.{1}: размер значения {2} байт превышает предел {3} (строка {4})
+	{0}.{1}: value of {2} characters exceeds {3} (row {4})	{0}.{1}: длина значения {2} символов превышает предел {3} (строка {4})
+	{0}.{1}: {2!r} is not a number (row {3})	{0}.{1}: значение {2!r} не является числом (строка {3})
+	{0}.{1}: {2!r} is not valid JSON (row {3})	{0}.{1}: значение {2!r} не является допустимым JSON (строка {3})
+	{0}.{1}: {2} cannot be stored in MariaDB	{0}.{1}: значение {2} нельзя сохранить в MariaDB
+	{0}.{1}: {2} is outside the range of {3} (row {4})	{0}.{1}: значение {2} выходит за допустимый диапазон типа {3} (строка {4})
+	{0}: {1} values {2} and {3} are equal under MariaDB's case- and accent-insensitive collation	В «{0}» для «{1}» значения «{2}» и «{3}» совпадают при сравнении MariaDB без учёта регистра и диакритики

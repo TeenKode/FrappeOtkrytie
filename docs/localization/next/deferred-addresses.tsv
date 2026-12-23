@@ -1,0 +1,236 @@
+scope	app	path	reference	context	source	reason
+visible_metadata	education	education/education/doctype/student/student.json	fields/nationality/label	Student	Nationality	ambiguous-citizenship-versus-nationality
+visible_metadata	education	education/education/doctype/student_applicant/student_applicant.json	fields/nationality/label	Student Applicant	Nationality	ambiguous-citizenship-versus-nationality
+code_candidate	education	education/education/doctype/student_applicant/student_applicant_list.js	line:8		Applied	shared-status-means-different-things
+code_candidate	education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:297		Term	upstream-column-renders-assessment-group
+visible_metadata	education	education/education/web_form/student_applicant/student_applicant.json	web_form_fields/nationality/label		Nationality	ambiguous-citizenship-versus-nationality
+code_candidate	erpnext	erpnext/accounts/print_format/statement_of_account/statement_of_account.json	html/line:58		By	posting-side-globally-ambiguous
+code_candidate	erpnext	erpnext/accounts/print_format/statement_of_account/statement_of_account.json	html/line:95		By	posting-side-globally-ambiguous
+code_candidate	erpnext	erpnext/regional/print_format/purchase_einvoice/purchase_einvoice.json	name		Purchase eInvoice	exclude-default-disabled-no-proven-enable
+visible_metadata	erpnext	erpnext/selling/number_card/average_sales_order_value/average_sales_order_value.json	label		Average Sales Order Value	upstream-metric-source-disagrees-with-title
+code_candidate	erpnext	erpnext/stock/page/valuation_rate_breakdown/valuation_rate_breakdown.js	line:1219		{0} ÷ {1} = {2}	arithmetic-language-neutral
+code_candidate	erpnext	erpnext/stock/page/valuation_rate_breakdown/valuation_rate_breakdown.js	line:1520		{0} ÷ {1} = {2}	arithmetic-language-neutral
+code_candidate	erpnext	erpnext/stock/report/stock_valuation_comparison/stock_valuation_comparison.py	line:307		C - D	arithmetic-language-neutral
+code_candidate	erpnext	erpnext/stock/report/stock_valuation_comparison/stock_valuation_comparison.py	line:325		E - F	arithmetic-language-neutral
+code_candidate	erpnext	erpnext/stock/report/stock_valuation_comparison/stock_valuation_comparison.py	line:343		G - H	arithmetic-language-neutral
+code_candidate	erpnext	erpnext/public/js/supplier_overview.js	line:194		deliveries	mixed-counter-needs-singular-and-plural
+code_candidate	erpnext	erpnext/templates/print_formats/report_print_macros.html	line:151		Contra	voucher-type-globally-ambiguous
+code_candidate	erpnext	erpnext/templates/print_formats/report_print_macros.html	line:157		Contra	voucher-type-globally-ambiguous
+code_candidate	erpnext	erpnext/templates/print_formats/report_print_macros.html	line:157		Journal	voucher-type-globally-ambiguous
+code_candidate	frappe	frappe/core/doctype/data_import/data_import.js	line:44		-	literal-example-product-or-technical-term
+code_candidate	frappe	frappe/core/doctype/data_import/data_import.js	line:959		.csv, .xlsx	literal-example-product-or-technical-term
+visible_metadata	frappe	frappe/core/doctype/page/page.json	fields/type/option	Page	Frappe UI	product-or-brand
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1014		Quick entry form (close button, full height, sticky Save)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1079		Searchable multi-select (search in the header, a count in the footer)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1160		Peek with snap points (drag the handle between half and full)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1195		Steps inside one sheet (push shows Back; Escape goes back first)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1212		Your own header and footer (a title with a button, a tab bar)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1247		Not dismissible (only its action closes it)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1275		Basic (add a section, Remove puts its button back)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1293		A section added from the start	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1305		Fields in a section, cleared on Remove	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1349		Horizontal (arrows move between tabs, Home/End jump)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1374		Horizontal, with icons	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1403		Vertical, with icons	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1429		Types (same options, four looks)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1466		Sizes, with icons (sm is the default)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1489		Icon-only pills (label becomes the accessible name)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1509		Disabled options (a page-size picker)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1525		Vertical (subtle, underline, and right-attached browser-tab)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1557		Prefix and suffix (rich content per option)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1588		Basic (active + completed states)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1602		Locked steps	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1616		Click to navigate	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1628		Revisiting a finished flow (factual completion)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1642		Label position	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1658		Compact (narrow layouts)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1673		Live (next / previous on the first stepper above)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1705		Basic (label + hint)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1709		Sizes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1724		Intervals	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1737		Custom hint text	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1747		Live (updates via set_value)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1773		Value + caption	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1780		Trend delta	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1800		No reading vs zero	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:181		Custom rows (footer) and empty state	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1811		Series dot + clickable	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1828		Basic (icon + title + description)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1838		With a create action	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1856		Multiple actions (create button + docs link)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1887		Types	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1924		With description	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1939		With action	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1957		Same id updates in place	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1979		Custom icon	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1994		Legacy html content (frappe.show_alert)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:200		Applied filters — every operator, many at once, long values	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2023		Follows a promise	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2070		Themes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2081		With description	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2111		Updating...	defer-simulated-operation
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2140		Dismissible	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2151		Custom icon + footer	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2161		Opening settings...	defer-simulated-operation
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2184		Icons	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2193		Sizes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2215		Main action with more ways to do it	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2268		Sizes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2283		With image	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2303		Fallback themes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2320		Auto theme (picked from the name, same name same color)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2330		Sizes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2343		Shapes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2352		With indicator	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2379		Overflow (hover +4 to see everyone)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2389		With add button	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:239		No search row (short lists)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2402		Empty (only the add button)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2412		Clickable avatars (click +4: the list rows click too)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2423		Hover card (rest the pointer on an avatar)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2433		Sizes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2443		Colors (auto by default; a group or avatar theme overrides it)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2461		Square	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2481		Sizes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2490		Shapes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:250		Load more on scroll (page_size)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2517		Plain	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2521		With action	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2528		Vertical (in a flex row)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2551		With click handlers	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2557		Going to Projects	defer-simulated-operation
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2565		Prefix, suffix and icon-only crumbs	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2577		Long current page (truncates)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2597		Themes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2619		Sizes	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2628		With icon	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:275		Async options (server search)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2798		1 variant	unreached-singular
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2829		1 component	unreached-singular
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:346		One line: extra values show as +N	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:366		Basic actions	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:393		Groups, shortcuts and disabled rows	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:441		Submenus	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:491		Async items (loading state)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:561		Selected row, descriptions and links	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:586		Placement and empty state	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:657		Groups and submenus	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:721		@jane	preserve-synthetic-identity
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:728		A user preview on a link (rest the pointer on it)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:745		Product engineer. Writes the release notes nobody reads.	preserve-synthetic-profile
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:755		Timing (quick preview: shorter delays)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:779		Basic (hover, or focus with Tab)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:788		Sides	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:813		Delay	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:828		Long text (wraps)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:842		Interactive content (a filters panel)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:866		Filters applied	defer-simulated-operation
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:875		Plain text (strings render as text, never HTML)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:885		Placement	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:902		Action menu (a divider between groups, red for destructive)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:954		Picker (the current choice is checked; a tap applies and closes)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:96		Rich rows: avatar, description, badge, disabled	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/core/page/component_explorer/component_explorer.js	line:986		Confirmation (your own buttons in the footer, side by side)	defer-group-label-is-dom-testid
+code_candidate	frappe	frappe/desk/doctype/workspace/workspace.py	line:227		Shortcut	needs-callsite-context-or-whole-sentence
+code_candidate	frappe	frappe/email/doctype/email_account/email_account_list.js	line:327		Set access to Trusted	external-provider-named-access-setting-not-relabelled
+code_candidate	frappe	frappe/email/doctype/email_account/email_account_list.js	line:328		Select Trusted and click Continue, then click Finish on the review screen.	external-provider-named-access-setting-not-relabelled
+code_candidate	frappe	frappe/email/doctype/email_account/email_account_list.js	line:377		Select Trusted and click Continue, then click Finish on the review screen	external-provider-named-access-setting-not-relabelled
+code_candidate	frappe	frappe/email/doctype/notification/notification.json	fields/html_7/html_options		"<p><strong>{{ __(""Condition Examples"") }}:</strong></p>
+<pre><code class=""language-python"">doc.status==""Open""<br>doc.due_date==nowdate()<br>doc.total &gt; 40000
+</code></pre>
+"	wrapper-already-renders-localized-inner-label
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:115		The session's agent is disabled.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:119		Unknown tool {0}.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:157		The tool did not run: it waited too long for a background worker.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:53		Unknown session {0}.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:59		{0} is not a sub-agent of {1}.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:61		The session's owner is disabled.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:37		Unknown callback type {0}.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:50		Unknown callback mode {0}.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:83		Terminal sequence is required.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:87		Unknown session {0}.	defer-server-callback
+code_candidate	frappe	frappe/flow/daemon/callback.py	line:94		The flow server did not expose terminal sequence {0}.	defer-server-callback
+code_candidate	frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:488		Relevant excerpts from the attached files:	preserve-model-context
+code_candidate	frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:398		{0} is not attached to this chat.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:405		{0} is an image; it has no text to read.	defer-tool-consumer
+visible_metadata	frappe	frappe/flow/doctype/flow_session_message/flow_session_message.json	fields/role/description	Flow Session Message	system | user | assistant | tool	literal-protocol-roles
+visible_metadata	frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	Brave	product-or-brand
+visible_metadata	frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	DuckDuckGo	product-or-brand
+visible_metadata	frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	Exa	product-or-brand
+visible_metadata	frappe	frappe/flow/doctype/flow_settings/flow_settings.json	fields/search_provider/option	Flow Settings	Tavily	product-or-brand
+code_candidate	frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:237		Skill {0} has no files.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:237		Unknown File	defer-tool-consumer
+code_candidate	frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:242		Skill {0} has no file {1}.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:242		Unknown File	defer-tool-consumer
+code_candidate	frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:247		{0} is larger than {1} KB.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:253		Not a Text File	defer-tool-consumer
+code_candidate	frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:253		{0} is not a text file.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/knowledge/retriever.py	line:59		Knowledge search requires at least one knowledge base.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/knowledge/retriever.py	line:60		No Knowledge Base	defer-tool-consumer
+code_candidate	frappe	frappe/flow/memory/memory.py	line:101		Memory limit reached — revise or consolidate existing memories (pass memory_id) instead of adding.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/memory/memory.py	line:104		Memory Limit	defer-tool-consumer
+code_candidate	frappe	frappe/flow/memory/memory.py	line:133		No editable memory {0} — check the id in <memory>.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/memory/memory.py	line:134		Unknown Memory	defer-tool-consumer
+code_candidate	frappe	frappe/flow/memory/memory.py	line:33		Invalid Scope	defer-tool-consumer
+code_candidate	frappe	frappe/flow/memory/memory.py	line:33		scope must be 'agent' or 'user'.	defer-tool-consumer
+visible_metadata	frappe	frappe/flow/sidebar/flow/flow.json	title		Flow	product-or-brand
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:1003		No permission to delete {0} {1}.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:1133		{0} tried to write, so it is not a read. Nothing was saved.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:786		It tried to write.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:794		This code changes something, so it can't run as read_only. Call execute again without read_only; the user approves it before it runs.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:969		No permission to update {0} {1}.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:1141		Invalid API	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:1141		Pass a whitelisted API's path from find_apis.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:1193		read_screen can only answer a call that waits for a result.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:1281		This chat approves calls by itself, so it cannot show the password box. Ask the user to switch the chat to Ask for approval, then call this again.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:1290		The user entered nothing, so nothing was saved.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:530		docs.frappe.io answered HTTP {0}	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:685		Memory Unavailable	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:685		Memory is not configured for this agent.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:712		Skill Unavailable	defer-tool-consumer
+code_candidate	frappe	frappe/flow/tools/builtins.py	line:712		Skills are not configured for this agent.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:119		No permission to read {0} {1}	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:125		No permission to read {0} {1}	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:158		No permission to email {0} {1}	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:161		No permission to read Communication {0}	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:173		No permission to read file {0}	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:182		No permission to read {0} {1}	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:281		{0} can't run in read-only code.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:136		frappe.enqueue takes only the function and its arguments here, not {0}.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:151		frappe.sendmail takes no sender here: mail goes out from the site's own account.	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:152		Invalid Sender	defer-tool-consumer
+code_candidate	frappe	frappe/flow/utils/safe_exec.py	line:66		Server Scripts are disabled on this bench, so code cannot run here.	defer-tool-consumer
+visible_metadata	frappe	frappe/flow/workspace/flow/flow.json	content/0/text		"<span class=""h4""><b>Flow</b></span>"	product-or-brand
+visible_metadata	frappe	frappe/flow/workspace/flow/flow.json	label		Flow	product-or-brand
+visible_metadata	frappe	frappe/flow/workspace/flow/flow.json	title		Flow	product-or-brand
+code_candidate	frappe	frappe/integrations/doctype/webhook/webhook.json	fields/html_condition/html_options		"<p><strong>{{ __(""Condition Examples"") }}:</strong></p>
+<pre>doc.status==""Open""<br>doc.due_date==nowdate()<br>doc.total &gt; 40000
+</pre>"	wrapper-already-renders-localized-inner-label
+code_candidate	frappe	frappe/printing/page/print_designer_migration/print_designer_migration.js	line:144		Print Designer	literal-example-product-or-technical-term
+visible_metadata	frappe	frappe/studio/sidebar/studio/studio.json	title		Studio	product-or-brand
+code_candidate	frappe	frappe/public/js/frappe/ui/filters/filter.js	line:541		100, 200, 300	literal-example-product-or-technical-term
+code_candidate	frappe	frappe/public/js/frappe/ui/sidebar/dock.js	line:143		Flow	literal-example-product-or-technical-term
+code_candidate	frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:604		Flow	literal-example-product-or-technical-term
+code_candidate	frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:1164		found	needs-callsite-context-or-whole-sentence
+code_candidate	frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:531		Compact	needs-callsite-context-or-whole-sentence
+code_candidate	frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:914		MCP	literal-example-product-or-technical-term
+code_candidate	frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:922		frappectl	literal-example-product-or-technical-term
+code_candidate	frappe	frappe/public/js/print_format_builder/components/PrintSettingsPanel.vue	line:110		Chromium	literal-example-product-or-technical-term
+code_candidate	frappe	frappe/public/js/print_format_builder/stores/useDraftSave.js	line:106		Applied	shared-status-means-different-things
+code_candidate	frappe	frappe/utils/pdf_generator/pluto.py	line:83		CSS grid	literal-example-product-or-technical-term
+code_candidate	hrms	hrms/hr/doctype/appointment_letter/appointment_letter.py	line:149		one (1) day	stored-letter-template-language-dependent
+code_candidate	hrms	hrms/hr/doctype/appointment_letter/appointment_letter.py	line:149		{0} ({1}) days	stored-letter-template-language-dependent
+code_candidate	hrms	hrms/hr/doctype/appointment_letter/appointment_letter.py	line:156		one (1) month	stored-letter-template-language-dependent
+code_candidate	hrms	hrms/hr/doctype/appointment_letter/appointment_letter.py	line:156		{0} ({1}) months	stored-letter-template-language-dependent
+code_candidate	hrms	hrms/hr/doctype/appointment_letter/appointment_letter.py	line:98		{0} days of {1}	stored-letter-template-language-dependent
+code_candidate	hrms	hrms/hr/doctype/appointment_letter_template/appointment_letter_template.py	line:37		Standard Appointment Letter	exclude-persisted-template-name
+code_candidate	hrms	hrms/hr/doctype/goal/goal_list.js	line:70		goal	mixed-goal-command
+code_candidate	hrms	hrms/hr/doctype/goal/goal_list.js	line:70		goals	mixed-goal-command
+code_candidate	hrms	hrms/hr/doctype/goal/goal_list.js	line:81		goal	mixed-goal-command
+code_candidate	hrms	hrms/hr/doctype/goal/goal_list.js	line:81		goals	mixed-goal-command
+code_candidate	hrms	hrms/hr/print_format/standard_appointment_letter/standard_appointment_letter.json	name		Standard Appointment Letter	exclude-persisted-template-name
+visible_metadata	hrms	hrms/payroll/number_card/total_incentive_given(last_month)/total_incentive_given(last_month).json	label		Total Incentive Given(Last month)	upstream-metric-source-disagrees-with-title
+visible_metadata	hrms	hrms/payroll/workspace/payroll/payroll.json	number_cards/2/label		Total Incentive Given(Last month)	upstream-metric-source-disagrees-with-title
+code_candidate	hrms	hrms/setup.py	line:314		Profile Sections	hidden-installation-field
+code_candidate	hrms	frontend/src/components/RequestActionSheet.vue	line:327		Document {0} successfully!	mixed-composed-HR-notification
+code_candidate	hrms	frontend/src/components/RequestActionSheet.vue	line:337		submission	mixed-composed-HR-notification

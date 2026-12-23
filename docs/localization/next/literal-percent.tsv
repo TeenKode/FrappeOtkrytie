@@ -1,0 +1,13 @@
+context	source	russian	app	path	reference
+	Cumulative % of task progress	Накопленный процент выполнения задач	erpnext	islands/src/project_overview/components/ProgressChart.vue	line:56
+	Cumulative % of task weight	Накопленный процент веса задач	erpnext	islands/src/project_overview/components/ProgressChart.vue	line:57
+	Cumulative % of tasks closed	Накопленная доля закрытых задач, %	erpnext	islands/src/project_overview/components/ProgressChart.vue	line:55
+	Forecast: cost to date ÷ % complete, drawn to the expected end date	Прогноз: фактические затраты делятся на долю выполнения проекта. Линия продлена до плановой даты завершения.	erpnext	islands/src/project_costing/components/CostTrend.vue	line:73
+	Overdue {0} · {1}% of unpaid bills	Просрочено: {0} ({1}% от общей суммы задолженности)	erpnext	erpnext/public/js/supplier_overview.js	line:153
+	When part of an invoice is due, like 50% in 30 days.	Срок оплаты части счёта, например 50% в течение 30 дней.	erpnext	erpnext/accounts/doctype/payment_term/payment_term.json	description
+	{0}% cached	из кэша: {0}%	frappe	flow/harness/ui/core/src/components/TranscriptDialog.vue	line:211
+	{0}% complete	выполнено на {0}%	erpnext	islands/src/project_overview/components/OverviewHeader.vue	line:55
+	{0}% of {1} expected	{0}% от ожидаемого значения {1}	erpnext	islands/src/project_overview/components/StatCards.vue	line:86
+Leave Type	Fraction of one day's salary that is paid for each day of this leave. For example, 0.60 pays 60% of the daily salary for a leave day, and the remaining 40% is deducted as Leave Without Pay. Enter 1 for fully paid and 0 for fully unpaid.	Доля дневного заработка, выплачиваемая за каждый день такого отпуска. Например, при значении 0,60 выплачивают 60% дневного заработка, а оставшиеся 40% учитывают как отпуск без сохранения оплаты. Укажите 1 для полной оплаты или 0 для неоплачиваемого отпуска.	hrms	hrms/hr/doctype/leave_type/leave_type.json	fields/fraction_of_daily_salary_per_leave/description
+	% of Lost Quotations	Доля от числа проигранных предложений, %	erpnext	erpnext/selling/report/lost_quotations/lost_quotations.py	line:40
+	Progress % for a task must be between 0 and 100.	Процент выполнения задачи должен быть в пределах от 0 до 100.	erpnext	erpnext/projects/doctype/task/task.py	line:244

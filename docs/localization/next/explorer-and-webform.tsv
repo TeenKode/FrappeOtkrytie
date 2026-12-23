@@ -1,0 +1,58 @@
+context	source	russian	kind
+	"<label class=""control-label"">Dynamic Filters</label>"	"<label class=""control-label"">Динамические фильтры</label>"	webform
+	"<label class=""control-label"">Filters</label><p>Filter the records this web form shows (e.g., <b>year = 2023</b> for a yearly feedback form).</p>"	"<label class=""control-label"">Фильтры</label><p>Ограничьте список записей, которые показывает эта веб-форма. Например, для формы ежегодной обратной связи: <b>year = 2023</b>.</p>"	webform
+	Add clicked	Нажата кнопка добавления	explorer
+	Alert dismissed	Уведомление закрыто	explorer
+	Animate progress	Запустить анимацию	explorer
+	Browse all	Посмотреть всё	explorer
+	Browse all Customers	Посмотреть всех клиентов	explorer
+	Clear search	Очистить поиск	explorer
+	Clicked {0}	Нажат аватар: {0}	explorer
+	Components	Компоненты	explorer
+	Copy code	Скопировать код	explorer
+	Create a new Customer	Создать клиента	explorer
+	Every operator	Все операторы	explorer
+	Fast card	Быстрый показ карточки	explorer
+	Hover me	Наведите указатель	explorer
+	Later	Позже	explorer
+	Long	Длинная подсказка	explorer
+	Long values	Длинные значения	explorer
+	Narrow down the list.	Уточните список с помощью фильтров.	explorer
+	Next step	Следующий шаг	explorer
+	"No components match ""{0}"""	По запросу «{0}» компоненты не найдены	explorer
+	No delay	Без задержки	explorer
+	One filter	Один фильтр	explorer
+	Page size: {0}	Размер страницы: {0}	explorer
+	Picked {0}	Выбрано: {0}	explorer
+	Plain text form	Фильтр в виде строки	explorer
+	Previous step	Предыдущий шаг	explorer
+	Promise that fails	Пример отклонения Promise	explorer
+	Promise that succeeds	Пример успешного завершения Promise	explorer
+	Right-click here	Щёлкните здесь правой кнопкой мыши	explorer
+	Right-click this task card	Щёлкните правой кнопкой мыши по карточке задачи	explorer
+	Search 143 items...	Поиск среди 143 позиций…	explorer
+	Search 412 accounts...	Поиск по счетам…	explorer
+	Search customers...	Поиск клиентов…	explorer
+	Search users	Поиск пользователей	explorer
+	Search users...	Поиск пользователей…	explorer
+	Select account	Выберите счёт	explorer
+	Select company	Выберите компанию	explorer
+	Select customer	Выберите клиента	explorer
+	Select item	Выберите позицию	explorer
+	Select priority	Выберите приоритет	explorer
+	Select roles	Выберите роли	explorer
+	Select status	Выберите статус	explorer
+	Select user	Выберите пользователя	explorer
+	Show custom icon	Показать свой значок	explorer
+	Show message	Показать сообщение	explorer
+	Show message with link	Показать сообщение со ссылкой	explorer
+	Show progress	Показать ход выполнения	explorer
+	Show toast	Показать всплывающее уведомление	explorer
+	Show unsafe HTML	Показать пример небезопасного HTML	explorer
+	Show with Undo	Показать с действием «Отменить»	explorer
+	Show with description	Показать с описанием	explorer
+	Slow	С задержкой	explorer
+	Switched to {0}	Переход на вкладку «{0}»	explorer
+	{0} of 120 files	Файлов: {0} из 120	explorer
+	{0} of {1} components	Компонентов найдено: {0} из {1}	explorer
+	{0} variants	Вариантов: {0}	explorer

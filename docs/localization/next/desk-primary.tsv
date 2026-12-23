@@ -1,0 +1,67 @@
+source	russian	treatment
+<b>{0}</b> is shipped by its app. Saving this layout keeps your arrangement, and the app's later changes to this page's layout will stop showing up here. Its roles, icon and visibility keep following the app either way, and <b>Reset to Standard</b> undoes this.	Рабочую область <b>{0}</b> поставляет приложение. Если сохранить свой макет, последующие изменения макета из приложения здесь не появятся. Роли, значок и видимость по-прежнему будут определяться приложением. Чтобы вернуть его макет, выберите <b>Восстановить стандартный макет</b>.	new
+A private workspace is yours alone. Only you can see it.	Личная рабочая область видна только вам.	new
+A standard workspace is shipped by the app; changes are saved as customizations.	Стандартную рабочую область поставляет приложение. Ваши изменения сохраняются как настройки сайта.	new
+A standard workspace stays in the module that ships it.	Стандартная рабочая область остаётся в модуле, который её поставляет.	new
+Add {0} to a module	Добавить {0} в модуль	new
+Added {0} to {1}	«{0}» теперь в «{1}»	new
+All Results	Все результаты	new
+Click on the {0} menu to edit	Для редактирования откройте меню {0}	new
+Configure search settings	Настроить поиск	new
+Control who can see this workspace and how it appears.	Здесь можно выбрать, кто видит рабочую область и как она отображается.	new
+Delete the <b>{0}</b> workspace? This cannot be undone.	Удалить рабочую область <b>{0}</b>? Отменить удаление нельзя.	new
+Edit {0} rows	Редактировать строки ({0})	new
+Employee Advance	Аванс сотруднику на расходы	stock-correction
+Failed to {0} {1} for employees:	Ошибка для следующих сотрудников (операция: {0}; документ: {1}):	stock-correction
+Manage Workspaces	Управление рабочими областями	new
+Mark every notification as read?	Отметить все уведомления как прочитанные?	new
+New notifications will show up here.	Здесь появятся новые уведомления.	new
+No editable fields available for bulk edit.	Нет полей, доступных для массового изменения.	new
+No module	Без модуля	new
+No other document types.	Других типов документов нет.	new
+No pinned document types.	Нет закреплённых типов документов.	new
+No private workspaces yet	Личных рабочих областей пока нет	new
+No read notifications	Нет прочитанных уведомлений	new
+No workspaces in this module.	В этом модуле нет рабочих областей.	new
+Not in any app	Не входит ни в одно приложение	new
+Nothing matches {0}	По запросу «{0}» ничего не найдено	new
+Nothing recent yet	Недавних записей пока нет	new
+Notifications are turned off for you	Уведомления для вас отключены	new
+Notifications you have read collect here.	Здесь будут уведомления, которые вы прочитали.	new
+Only to you	Только вам	new
+Overbilling of {} ignored because you have {} role.	Превышение суммы счёта на {} разрешено вашей ролью «{}».	stock-correction
+Pin	Закрепить	new
+Please {0}, click on the three dots (⋯) and select Manage to configure it.	Чтобы изменить настройки, {0}, нажмите на три точки (⋯) и выберите «Управление».	new
+Recent	Недавние	new
+Reset <b>{0}</b> to the standard, app-shipped version? This removes all site customizations.	Восстановить версию <b>{0}</b>, поставляемую приложением? Все настройки этой рабочей области, внесённые на сайте, будут удалены.	new
+Reset to Standard	Восстановить стандартный макет	new
+Results	Результаты	new
+Save Layout	Сохранить макет	new
+Search is turned off for you	Поиск для вас отключён	new
+Start with # to search by tag	Для поиска по метке начните запрос со знака #.	new
+The title of a standard workspace is managed by the app.	Название стандартной рабочей области задаётся в приложении.	new
+The workspace list may not load. Please refresh the page.	Список рабочих областей может не загрузиться. Обновите страницу.	new
+This workspace is hidden from other users. You can see it because you're a Workspace Manager.	Эта рабочая область скрыта от других пользователей. Вы видите её как управляющий рабочими областями.	new
+This workspace isn't in any app's sidebar, so it can only be found through search. Ask a Workspace Manager to add it to an app.	Рабочая область не указана ни в одной боковой панели приложений. Сейчас её можно найти только через поиск. Попросите управляющего рабочими областями добавить её в приложение.	new
+This workspace isn't in any module's sidebar yet, so there's no way to navigate to it. Pick the module it belongs to.	Этой рабочей области пока нет в боковой панели ни одного модуля. Чтобы к ней можно было перейти из меню, выберите её модуль.	new
+To a group of users	Группе пользователей	new
+To everyone	Всем	new
+Unpin	Открепить	new
+Update {0} rows	Изменить строки ({0})	new
+Updated {0} selected {1}. Save the form to keep changes.	Данные в таблице изменены ({1}: {0}). Сохраните форму.	new
+Use ampersand to match multiple terms	Для поиска по нескольким словам соедините их знаком &.	new
+Users with any of these roles can see this workspace	Рабочую область видят пользователи хотя бы с одной из этих ролей	new
+Which module's sidebar this workspace appears in	В боковой панели какого модуля показывать рабочую область	new
+Who can see this workspace	Кто видит эту рабочую область	new
+Workspace reset to standard	Стандартный макет рабочей области восстановлен	new
+Workspace updated	Рабочая область обновлена	new
+Workspace {0} deleted	Рабочая область «{0}» удалена	new
+You're caught up	Нет непрочитанных уведомлений	new
+and {0} more	и ещё {0}	new
+to open Awesome Bar	для открытия строки быстрого поиска	new
+visit the workspace	откройте рабочую область	new
+{0} records are retained for {1} days.	Срок хранения записей «{0}»: {1} дн.	stock-correction
+{0} workspace(s) have no module, so nothing can navigate to them. Give each one a module below.	У рабочих областей (всего: {0}) не указан модуль. Перейти к ним из меню нельзя. Выберите ниже модуль для каждой области.	new
+{0} workspace(s) in this module, which this site owns.	Рабочих областей в модуле: {0}. Модуль принадлежит сайту.	new
+{0} workspace(s) in this module, which {1} ships.	Рабочих областей в модуле: {0}. Модуль поставляется приложением «{1}».	new
+{0} workspace(s) name the module {1}, which doesn't exist on this site — nothing can navigate to them. Give each one a module below.	У рабочих областей (всего: {0}) указан модуль «{1}», которого нет на сайте. Перейти к ним из меню нельзя. Выберите ниже модуль для каждой области.	new

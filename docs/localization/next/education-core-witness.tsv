@@ -1,0 +1,45 @@
+app	path	reference	raw	key	translation
+education	education/education/doctype/article/article.js	line:46	...Adding Article to Topics	...Adding Article to Topics	Добавляем статью в выбранные темы…
+education	education/education/doctype/topic/topic.js	line:45	...Adding Topic to Courses	...Adding Topic to Courses	Добавляем тему в выбранные курсы…
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:258	Academic Term: 	Academic Term:	Учебный период:
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:248	Academic Year: 	Academic Year:	Учебный год:
+education	education/education/doctype/article/article.js	line:49	Add Article to Topics	Add Article to Topics	Добавить статью в темы
+education	education/education/doctype/topic/topic.js	line:48	Add Topic to Courses	Add Topic to Courses	Добавить тему в курсы
+education	education/education/doctype/topic/topic.js	line:8	Add to Courses	Add to Courses	Добавить в курсы
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:268	Assessment Group: 	Assessment Group:	Группа оценивания:
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:236	Batch: 	Batch:	Учебный поток:
+education	education/education/doctype/quiz/quiz.py	line:68	Compare List function takes on list arguments	Compare List function takes on list arguments	Для поэлементного сравнения передайте списки.
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:288	Course: 	Course:	Курс:
+education	education/education/doctype/topic/topic.js	line:24	Courses	Courses	Курсы
+education	education/education/doctype/topic/topic.py	line:50	Courses updated	Courses updated	Курсы обновлены
+education	education/education/doctype/student/student.py	line:140	Customer {0} created and linked to Student	Customer {0} created and linked to Student	Карточка клиента {0} создана и связана с карточкой обучающегося
+education	education/education/doctype/student/student.py	line:124	Customer {0} updated	Customer {0} updated	Карточка клиента {0} обновлена
+education	education/education/doctype/student_admission/templates/student_admission.html	line:30	End on	End on	Дата окончания приёма
+education	education/education/billing.py	line:126	Error during payment: {0}	Error during payment: {0}	Ошибка при оплате: {0}
+education	education/education/billing.py	line:41	Error during payment: {0} Please contact the Administrator. Amount {1} Currency {2} Formatted {3}	Error during payment: {0} Please contact the Administrator. Amount {1} Currency {2} Formatted {3}	Ошибка при оплате: {0}. Обратитесь к администратору. Сумма: {1}; валюта: {2}; сумма после преобразования в целое число: {3}.
+education	education/education/billing.py	line:50	Invalid document provided.	Invalid document provided.	Указан недействительный документ.
+education	education/education/doctype/student_group/student_group.js	line:86	Newsletter	Newsletter	Рассылка
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:341	Parents Teacher Meeting Attendance	Parents Teacher Meeting Attendance	Посещение родительских собраний
+education	education/education/billing.py	line:58	Payment for {0} course	Payment for {0} course	Оплата курса на сумму {0}
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:226	Program: 	Program:	Образовательная программа:
+education	education/education/doctype/course/course.js	line:25	Programs	Programs	Образовательные программы
+education	education/education/utils.py	line:230	Quiz {0} does not exist	Quiz {0} does not exist	Тест {0} не найден
+education	education/education/doctype/student_admission/templates/student_admission.html	line:29	Start on	Start on	Дата начала приёма
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:208	Student ID: 	Student ID:	Идентификатор обучающегося:
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:217	Student Name: 	Student Name:	ФИО обучающегося:
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:198	Student Report Card	Student Report Card	Табель успеваемости
+education	education/education/billing.py	line:24	There is a problem with the payment gateway. Please contact the Administrator to proceed.	There is a problem with the payment gateway. Please contact the Administrator to proceed.	Платёжный шлюз не настроен. Чтобы продолжить, обратитесь к администратору.
+education	education/education/doctype/article/article.js	line:54	This article is already added to the existing topics	This article is already added to the existing topics	Нет тем, в которые можно добавить эту статью.
+education	education/education/doctype/topic/topic.js	line:53	This topic is already added to the existing courses	This topic is already added to the existing courses	Нет курсов, в которые можно добавить эту тему.
+education	education/education/utils.py	line:20	This {0} conflicts with {1} for {2} {3}	This {0} conflicts with {1} for {2} {3}	Конфликт расписания: {0} и {1}. Поле «{2}»: {3}.
+education	education/education/doctype/topic/topic.py	line:47	Topic {0} has been added to all the selected courses successfully.	Topic {0} has been added to all the selected courses successfully.	Тема {0} добавлена во все выбранные курсы.
+education	education/education/doctype/article/article.js	line:24	Topics	Topics	Темы
+education	education/education/doctype/quiz/quiz.js	line:39	Topics	Topics	Темы
+education	education/education/doctype/topic/topic.py	line:74	Topics updated	Topics updated	Темы обновлены
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:336	 days	days	дн.
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:344	 meetings	meetings	встр.
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:336	 out of 	out of	из
+education	education/education/doctype/student_report_generation_tool/student_report_generation_tool.html	line:344	 out of 	out of	из
+education	education/education/doctype/topic/topic.py	line:71	{0} {1} has been added to all the selected topics successfully.	{0} {1} has been added to all the selected topics successfully.	Материал «{0} {1}» добавлен во все выбранные темы.
+frappe	frappe/email/doctype/notification/notification.json	fields/html_7/html_options	nested JS	Condition Examples	Примеры условий
+frappe	frappe/integrations/doctype/webhook/webhook.json	fields/html_condition/html_options	nested JS	Condition Examples	Примеры условий

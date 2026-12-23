@@ -1,0 +1,35 @@
+{
+  "code": {
+    "arithmetic-language-neutral": 5,
+    "defer-group-label-is-dom-testid": 103,
+    "defer-server-callback": 11,
+    "defer-simulated-operation": 4,
+    "defer-tool-consumer": 43,
+    "exclude-default-disabled-no-proven-enable": 1,
+    "exclude-persisted-template-name": 2,
+    "external-provider-named-access-setting-not-relabelled": 3,
+    "hidden-installation-field": 1,
+    "literal-example-product-or-technical-term": 10,
+    "mixed-composed-HR-notification": 2,
+    "mixed-counter-needs-singular-and-plural": 1,
+    "mixed-goal-command": 4,
+    "needs-callsite-context-or-whole-sentence": 3,
+    "posting-side-globally-ambiguous": 2,
+    "preserve-model-context": 1,
+    "preserve-synthetic-identity": 1,
+    "preserve-synthetic-profile": 1,
+    "shared-status-means-different-things": 2,
+    "stored-letter-template-language-dependent": 5,
+    "unreached-singular": 2,
+    "upstream-column-renders-assessment-group": 1,
+    "voucher-type-globally-ambiguous": 3,
+    "wrapper-already-renders-localized-inner-label": 2
+  },
+  "scope": "missing entries in the pinned comparable 79,327-record inventory only; does not measure untranslated runtime and unwrapped UI outside these two dimensions",
+  "static": {
+    "ambiguous-citizenship-versus-nationality": 3,
+    "literal-protocol-roles": 1,
+    "product-or-brand": 10,
+    "upstream-metric-source-disagrees-with-title": 3
+  }
+}

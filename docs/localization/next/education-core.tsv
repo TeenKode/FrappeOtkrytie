@@ -1,0 +1,42 @@
+source	russian
+...Adding Article to Topics	Добавляем статью в выбранные темы…
+...Adding Topic to Courses	Добавляем тему в выбранные курсы…
+Academic Term:	Учебный период:
+Academic Year:	Учебный год:
+Add Article to Topics	Добавить статью в темы
+Add Topic to Courses	Добавить тему в курсы
+Add to Courses	Добавить в курсы
+Assessment Group:	Группа оценивания:
+Batch:	Учебный поток:
+Compare List function takes on list arguments	Для поэлементного сравнения передайте списки.
+Course:	Курс:
+Courses	Курсы
+Courses updated	Курсы обновлены
+Customer {0} created and linked to Student	Карточка клиента {0} создана и связана с карточкой обучающегося
+Customer {0} updated	Карточка клиента {0} обновлена
+End on	Дата окончания приёма
+Error during payment: {0}	Ошибка при оплате: {0}
+Error during payment: {0} Please contact the Administrator. Amount {1} Currency {2} Formatted {3}	Ошибка при оплате: {0}. Обратитесь к администратору. Сумма: {1}; валюта: {2}; сумма после преобразования в целое число: {3}.
+Invalid document provided.	Указан недействительный документ.
+Newsletter	Рассылка
+Parents Teacher Meeting Attendance	Посещение родительских собраний
+Payment for {0} course	Оплата курса на сумму {0}
+Program:	Образовательная программа:
+Programs	Образовательные программы
+Quiz {0} does not exist	Тест {0} не найден
+Start on	Дата начала приёма
+Student ID:	Идентификатор обучающегося:
+Student Name:	ФИО обучающегося:
+Student Report Card	Табель успеваемости
+There is a problem with the payment gateway. Please contact the Administrator to proceed.	Платёжный шлюз не настроен. Чтобы продолжить, обратитесь к администратору.
+This article is already added to the existing topics	Нет тем, в которые можно добавить эту статью.
+This topic is already added to the existing courses	Нет курсов, в которые можно добавить эту тему.
+This {0} conflicts with {1} for {2} {3}	Конфликт расписания: {0} и {1}. Поле «{2}»: {3}.
+Topic {0} has been added to all the selected courses successfully.	Тема {0} добавлена во все выбранные курсы.
+Topics	Темы
+Topics updated	Темы обновлены
+days	дн.
+meetings	встр.
+out of	из
+{0} {1} has been added to all the selected topics successfully.	Материал «{0} {1}» добавлен во все выбранные темы.
+Condition Examples	Примеры условий

@@ -1,0 +1,11 @@
+context	source	russian	batches	already_in_previous
+	Agents	Агенты	FE	True
+	Cost	Затраты	A,FE	False
+	Editor	Редактор	FE	True
+	Hello	Здравствуйте	C2,FE	False
+	Knowledge	Знания	FE	True
+	New bank	Новый банк	C2,FE	False
+	Working	В работе	D,FE	False
+	You do not have access to this profile	Нет доступа к этому профилю	C2,FE	False
+	{0} days	{0} дн.	C2,FE	False
+Appointment Booking Settings	Agents	Сотрудники, ведущие приём	A	True

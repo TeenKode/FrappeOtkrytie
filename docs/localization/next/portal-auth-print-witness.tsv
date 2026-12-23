@@ -1,0 +1,234 @@
+app	path	reference	context	source
+frappe	frappe/contacts/address_and_contact.py	line:23		Can only unlink an Address or a Contact
+frappe	frappe/apps.py	line:119		App {} is not installed
+frappe	frappe/concurrency_limiter.py	line:131		Server is busy. Please try again in a few seconds.
+frappe	frappe/handler.py	line:144		Guests are not allowed to upload files for {0} Doctype
+frappe	frappe/installer.py	line:942		Module {0} is now shipped by {1}; this site's module of that name is now {2}.
+frappe	frappe/installer.py	line:946		Custom Module Renamed
+frappe	frappe/rate_limiter.py	line:171		Either key, IP flag, or User flag is required.
+frappe	frappe/custom/doctype/property_setter/property_setter.py	line:171		`doctype` and `fieldname` are required for deleting property setters.
+frappe	frappe/desk/desktop.py	line:381		You do not have access to this workspace.
+frappe	frappe/desk/desktop.py	line:739		You are not allowed to update this onboarding step
+frappe	frappe/desk/doctype_settings/settings_map.py	line:42		DocType {0} not found
+frappe	frappe/desk/page/profile/profile.vue	line:28		Personal Info
+frappe	frappe/desk/query_report.py	line:594		Unsupported file format: {0}
+frappe	frappe/desk/query_report.py	line:595		Only CSV and Excel formats are supported for export
+frappe	frappe/desk/reportview.py	line:261		Invalid aggregate function: {0}
+frappe	frappe/desk/reportview.py	line:264		Invalid aggregate function: {0}
+frappe	frappe/desk/reportview.py	line:411		You don't have permission to create Report records.
+frappe	frappe/desk/reportview.py	line:414		You don't have permission to create report for {0}
+frappe	frappe/desk/reportview.py	line:855		Deleted {0} records from {1} doctype
+frappe	frappe/email/doctype/email_account/email_account.js	line:148		A 16-character password you create in your Google Account, not your Gmail password. Needs 2-Step Verification.
+frappe	frappe/email/doctype/email_account/email_account.js	line:151		How to create one
+frappe	frappe/email/doctype/email_account/email_account.js	line:317		Reconnect
+frappe	frappe/email/doctype/email_account/email_account.js	line:320		This mailbox was signed out. Reconnect it to sign in again.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:118		Set up manually
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:147		Connect Gmail
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:156		You signed in with another Google account. Sign in with {0}, or set up manually.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:169		Add Email Account
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:217		Set up manually
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:227		Add Email Account
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:234		The Gmail or Google Workspace email ID you're connecting.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:254		Client ID copied
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:254		Steps copied
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:297		Open API controls in the Admin console
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:298		Sign in as a Google Workspace admin.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:300		Open Google Admin console
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:308		Add Frappe as an app
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:309		Click Configure new app and search for this client ID.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:316		Copy client ID
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:322		Choose who can connect mailboxes
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:323		All users, or the group that has the support mailbox.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:339		This is a one-time step. Send these steps to your admin, or follow them if you are the admin.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:347		Copy steps for your admin
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:366		Open {0} (Security > API controls > Manage Third-Party App Access)
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:371		Click Configure new app and search for this client ID: {0}
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:372		Click Configure new app and search for Frappe
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:374		Choose who can connect mailboxes (all users, or the group with the support mailbox)
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:407		Connected {0} for receiving only
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:409		Connected for receiving only
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:446		Open Gmail settings
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:455		Open Yandex Mail settings
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:488		Connect mailbox
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:492		You signed in with another account. That isn't {0}, so it wasn't added. Sign in with {0}, or set up manually.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:91		{0} sign-in isn't available right now. You can still set it up manually.
+frappe	frappe/email/doctype/email_account/email_account_list.js	line:97		Set up manually
+frappe	frappe/integrations/doctype/geolocation_settings/geolocation_settings.py	line:62		Address autocomplete failed
+frappe	frappe/integrations/doctype/google_contacts/google_contacts.py	line:193		Google Contacts - Could not import a contact
+frappe	frappe/integrations/doctype/google_contacts/google_contacts.py	line:206		{0} Google Contacts could not be imported, see the Error Log.
+frappe	frappe/integrations/doctype/ldap_settings/ldap_settings.py	line:372		Your LDAP account has no email address. Please contact your LDAP administrator.
+frappe	frappe/integrations/doctype/oauth_client/oauth_client.py	line:54		The MCP scope must be used by itself.
+frappe	frappe/integrations/frappe_providers/email_oauth.py	line:130		{0} wasn't connected with one-click sign-in
+frappe	frappe/integrations/frappe_providers/email_oauth.py	line:133		{0} sign-in is only available on Frappe Cloud
+frappe	frappe/integrations/frappe_providers/email_oauth.py	line:163		{0} sign-in isn't available right now
+frappe	frappe/integrations/frappe_providers/frappecloud_billing.py	line:154		Company Required
+frappe	frappe/integrations/frappe_providers/frappecloud_billing.py	line:154		Please enter your company name.
+frappe	frappe/integrations/frappe_providers/frappecloud_billing.py	line:157		Phone Required
+frappe	frappe/integrations/frappe_providers/frappecloud_billing.py	line:157		Please enter your phone number.
+frappe	frappe/integrations/frappe_providers/frappecloud_billing.py	line:174		Could not reach Frappe Cloud. Please try again in a few minutes.
+frappe	frappe/integrations/frappe_providers/frappecloud_billing.py	line:177		Frappe Cloud could not accept your request. Please try again later.
+frappe	frappe/integrations/frappe_providers/trial_feedback.py	line:41		Only a Frappe Cloud trial can send feedback to Frappe.
+frappe	frappe/integrations/frappe_providers/trial_feedback.py	line:43		{0} is not installed on this site.
+frappe	frappe/integrations/oauth2.py	line:101		Authorization POST requests must use application/x-www-form-urlencoded
+frappe	frappe/website/doctype/discussion_topic/discussion_topic.py	line:37		You can only edit your own replies.
+frappe	frappe/website/doctype/web_form/web_form.py	line:746		You are not allowed to select {0} {1}
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:191		Web Form Values
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:197		Doc Values
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:203		{0} contains invalid field(s): {1}
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:123		Web Form {0} must be published, require a key and allow editing
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:124		Web Form Not Allowed
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:180		JSON value must be an object
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:222		Web Form Request key is required
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:53		Expires On must be in the future
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:53		Invalid Expiry
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:63		This Web Form Request has already been used
+frappe	frappe/website/doctype/web_form_request/web_form_request.py	line:66		This Web Form Request has expired
+frappe	frappe/website/doctype/website_theme/website_theme.py	line:110		Theme name cannot contain '/' or path separators
+frappe	frappe/website/doctype/website_theme/website_theme.py	line:111		Invalid Website Theme Name
+frappe	frappe/website/doctype/website_theme/website_theme.py	line:120		Theme name cannot contain '/' or path separators
+frappe	frappe/website/doctype/website_theme/website_theme.py	line:121		Invalid Website Theme Name
+frappe	frappe/api/discovery.py	line:108		Method {0} is not available for discovery on DocType {1}
+frappe	frappe/api/discovery.py	line:227		API discovery cache is being generated. Please try again in 10 seconds.
+frappe	frappe/api/discovery.py	line:402		DocType {0} is not available for discovery
+frappe	frappe/api/discovery.py	line:87		Method {0} is not available for discovery
+frappe	frappe/database/database.py	line:1207		Commit or roll back the open transaction before starting a read-only one.
+frappe	frappe/database/database.py	line:1208		Open Transaction
+frappe	frappe/database/database.py	line:304		This runs in a read-only transaction, so it can not write.
+frappe	frappe/database/mariadb/schema.py	line:231		Cannot change field type in {0}: some existing values cannot be converted to the new type
+frappe	frappe/database/mariadb/schema.py	line:234		Incompatible Values
+frappe	frappe/database/query.py	line:1110		{0} is a table field. Use one of its fields instead, for example {1}.
+frappe	frappe/database/query.py	line:1114		Invalid Field
+frappe	frappe/database/query.py	line:394		Child table fields need 'name' in `fields` when using distinct or aggregate queries.
+frappe	frappe/database/sqlite/mariadb_dump.py	line:746		{0}: {1} values {2} and {3} are equal under MariaDB's case- and accent-insensitive collation
+frappe	frappe/database/sqlite/mariadb_dump.py	line:760		{0}.{1}: {2} cannot be stored in MariaDB
+frappe	frappe/database/sqlite/mariadb_dump.py	line:764		{0}.{1}: {2} is outside the range of {3} (row {4})
+frappe	frappe/database/sqlite/mariadb_dump.py	line:781		{0}.{1}: empty value in a NOT NULL date/time column (row {2})
+frappe	frappe/database/sqlite/mariadb_dump.py	line:792		{0}.{1}: value of {2} characters exceeds {3} (row {4})
+frappe	frappe/database/sqlite/mariadb_dump.py	line:799		{0}.{1}: value of {2} bytes exceeds {3} (row {4})
+frappe	frappe/database/sqlite/mariadb_dump.py	line:805		{0}.{1}: {2!r} is not valid JSON (row {3})
+frappe	frappe/database/sqlite/mariadb_dump.py	line:819		{0}.{1}: {2!r} is not a number (row {3})
+frappe	frappe/database/sqlite/mariadb_dump.py	line:850		... and {0} more
+frappe	frappe/database/sqlite/mariadb_dump.py	line:852		The database cannot be restored on MariaDB as it is. Fix these values and take the backup again:
+frappe	frappe/database/sqlite/mariadb_dump.py	line:858		MariaDB-compatible backup failed
+frappe	frappe/database/sqlite/schema.py	line:357		Cannot change field type in {0}: some existing values cannot be converted to the new type
+frappe	frappe/model/document.py	line:1393		Error: {0} ({1}) has been modified after you have opened it. Please refresh to get the latest document.
+frappe	frappe/model/rename_doc.py	line:348		Single DocTypes cannot be renamed
+frappe	frappe/templates/emails/administrator_logged_in.html	line:1		New login to the Administrator account
+frappe	frappe/templates/emails/administrator_logged_in.html	line:4		IP address:
+frappe	frappe/templates/emails/administrator_logged_in.html	line:5		If this was you:
+frappe	frappe/templates/emails/administrator_logged_in.html	line:5		There is nothing else you need to do.
+frappe	frappe/templates/emails/administrator_logged_in.html	line:6		If this wasn't you:
+frappe	frappe/templates/emails/administrator_logged_in.html	line:6		The Administrator account may be compromised. Change the Administrator password immediately.
+frappe	frappe/templates/emails/login_with_email_link.html	line:11		If you didn't request this, you can safely ignore this email. Your account is safe.
+frappe	frappe/templates/emails/login_with_email_link.html	line:3		Click below to login.
+frappe	frappe/templates/emails/login_with_email_link.html	line:3		The link expires in 1 minute.
+frappe	frappe/templates/emails/login_with_email_link.html	line:3		The link expires in {0} minutes.
+frappe	frappe/templates/emails/login_with_email_link.html	line:8		Or copy and paste:
+frappe	frappe/templates/emails/new_user.html	line:10		Or copy and paste:
+frappe	frappe/templates/emails/new_user.html	line:13		If you weren't expecting this account, you can safely ignore this email.
+frappe	frappe/templates/emails/new_user.html	line:4		Hi {0}, an account has been created for you at {1}. Before you can log in, you'll need to set your password.
+frappe	frappe/templates/emails/new_user.html	line:7		Complete registration
+frappe	frappe/templates/emails/password_reset.html	line:11		If you didn't request this, you can safely ignore this email. Your password won't be changed.
+frappe	frappe/templates/emails/password_reset.html	line:3		Click below to reset your password.
+frappe	frappe/templates/emails/password_reset.html	line:3		The link expires in 1 minute.
+frappe	frappe/templates/emails/password_reset.html	line:3		The link expires in {0} minutes.
+frappe	frappe/templates/emails/password_reset.html	line:5		Reset password
+frappe	frappe/templates/emails/password_reset.html	line:8		Or copy and paste:
+frappe	frappe/templates/emails/two_factor_setup.html	line:2		Set up your authenticator app
+frappe	frappe/templates/emails/user_invitation.html	line:1		You're invited to join {0}
+frappe	frappe/templates/emails/user_invitation.html	line:3		{0} has invited you to join {1}.
+frappe	frappe/templates/emails/user_invitation.html	line:4		If you weren't expecting this, you can safely ignore this email.
+frappe	frappe/templates/emails/user_invitation.html	line:4		This invitation expires in 1 day.
+frappe	frappe/templates/emails/user_invitation.html	line:4		This invitation expires in {0} days.
+frappe	frappe/templates/emails/user_invitation.html	line:9		Or copy and paste:
+frappe	frappe/templates/emails/user_invitation_cancelled.html	line:1		Your invitation has been cancelled
+frappe	frappe/templates/emails/user_invitation_cancelled.html	line:3		Your invitation to join {0} was cancelled by the site administrator. If this was a mistake, reach out to your team to request a new invitation.
+frappe	frappe/templates/emails/user_invitation_expired.html	line:1		This invitation has expired
+frappe	frappe/templates/emails/user_invitation_expired.html	line:3		Your invitation to join {0} is no longer valid. Ask your team to send a new invitation if you'd still like to join.
+frappe	frappe/templates/emails/verification_code.html	line:1		Your verification code
+frappe	frappe/templates/emails/verification_code.html	line:3		Enter this code to complete your login.
+frappe	frappe/templates/emails/verification_code.html	line:3		It expires in 1 minute.
+frappe	frappe/templates/emails/verification_code.html	line:3		It expires in {0} minutes.
+frappe	frappe/templates/emails/verification_code.html	line:5		If you didn't request this code, you can safely ignore this email.
+frappe	frappe/templates/includes/login/login.js	line:108		Create Account
+frappe	frappe/templates/includes/login/login.js	line:160		Send Link
+frappe	frappe/templates/includes/login/login.js	line:161		Create Account
+frappe	frappe/templates/includes/login/login.js	line:24		Email is required.
+frappe	frappe/templates/includes/login/login.js	line:330		Reset link emailed
+frappe	frappe/templates/includes/login/login.js	line:381		Invalid credentials, try again.
+frappe	frappe/templates/includes/login/login.js	line:49		Please enter a valid email.
+frappe	frappe/templates/includes/login/login.js	line:53		Full name is required.
+frappe	frappe/templates/includes/login/login.js	line:74		Send Link
+frappe	frappe/templates/print_format/macros/Typst.html	line:2		Typst block — content appears in the PDF
+frappe	frappe/templates/signup.html	line:21		Create Account
+frappe	frappe/utils/backups.py	line:456		A MariaDB-compatible backup can only be taken of a SQLite or MariaDB site.
+frappe	frappe/utils/dateutils.py	line:139		Jun
+frappe	frappe/utils/dateutils.py	line:140		Jul
+frappe	frappe/utils/jinja.py	line:141		Jinja Template Error
+frappe	frappe/utils/jinja.py	line:153		Context Error
+frappe	frappe/utils/jinja.py	line:174		There was an error while rendering this template.
+frappe	frappe/utils/oauth.py	line:185		Login was cancelled or could not be completed. Please try again.
+frappe	frappe/utils/oauth.py	line:197		Login with {0} is not enabled
+frappe	frappe/utils/pdf_generator/browser.py	line:414		Margins leave no room for content on a {0}px wide page. Reduce them or use a larger page size.
+frappe	frappe/utils/pdf_generator/pluto.py	line:77		PlutoPrint is not installed on this server
+frappe	frappe/utils/preview.py	line:85		Invalid format. Supported formats are {0}
+frappe	frappe/utils/print_format.py	line:177		You are not permitted to print one of the selected documents
+frappe	frappe/utils/print_format.py	line:113		Cannot generate PDF for more than {0} documents at a time
+frappe	frappe/utils/print_format.py	line:138		You already have the maximum number of bulk PDF exports in progress. Please wait for one to finish.
+frappe	frappe/utils/print_format.py	line:394		Failed to print {0} documents
+frappe	frappe/utils/print_format.py	line:516		Print Format {0} is not a Jinja format
+frappe	frappe/utils/print_format.py	line:518		Print Format {0} has no HTML body
+frappe	frappe/utils/print_format.py	line:579		Print Format {0} does not belong to report {1}
+frappe	frappe/utils/print_format.py	line:91		Cannot generate PDF for more than {0} documents at a time
+frappe	frappe/utils/print_format_generator.py	line:440		This condition could not be evaluated
+frappe	frappe/utils/print_format_generator.py	line:180		Barcode value must be text under 2000 characters
+frappe	frappe/utils/print_format_generator.py	line:272		Expected an unsaved Print Format document
+frappe	frappe/utils/print_format_generator.py	line:323		No document available to preview
+frappe	frappe/utils/print_format_generator.py	line:35		Failed to render template: {0}
+frappe	frappe/utils/print_format_generator.py	line:430		Invalid arguments
+frappe	frappe/utils/print_format_generator.py	line:645		This format uses a Typst block, which only the Typst renderer can print. Set the PDF Renderer to Typst or remove the block.
+frappe	frappe/utils/print_format_generator.py	line:648		Chromium renderer unavailable
+frappe	frappe/utils/print_format_generator.py	line:736		This format can no longer render through Typst: {0}
+frappe	frappe/utils/response.py	line:289		Invalid backup path
+frappe	frappe/utils/safe_exec.py	line:893		Reading passwords is not allowed
+frappe	frappe/utils/safe_exec.py	line:999		Expressions cannot use {0} of a document
+frappe	frappe/utils/sbom/__init__.py	line:45		SBOM generation failed
+frappe	frappe/utils/sbom/__init__.py	line:49		SBOM is ready
+frappe	frappe/utils/sbom/__init__.py	line:22		SBOM generation is already in progress. You will get a notification when it is ready.
+frappe	frappe/utils/sbom/__init__.py	line:25		SBOM generation started. You will get a notification when it is ready.
+frappe	frappe/utils/synchronization.py	line:48		Wait for it to finish. Deleting the lock file {} will not release the lock.
+frappe	frappe/utils/typst_emitter.py	line:235		Letterhead image loaded from a web address
+frappe	frappe/utils/typst_emitter.py	line:1178		The Typst renderer cannot embed this image: {0}
+frappe	frappe/utils/typst_emitter.py	line:678		The Typst renderer cannot embed this background image: {0}
+frappe	frappe/utils/typst_emitter.py	line:976		The Typst block could not render its template: {0}
+frappe	frappe/utils/typst_emitter.py	line:977		Invalid Typst block
+frappe	frappe/utils/xlsxutils.py	line:152		Cannot register an empty XLSX style
+frappe	frappe/www/desk.py	line:28		This site needs a migration
+frappe	frappe/www/desk.py	line:29		Don't panic. Run this command and reload the page:
+frappe	frappe/www/login.html	line:109		Sign In
+frappe	frappe/www/login.html	line:109		Welcome! Please sign in to continue.
+frappe	frappe/www/login.html	line:125		Sign In
+frappe	frappe/www/login.html	line:125		Welcome! Please sign in to continue.
+frappe	frappe/www/login.html	line:140		Let's setup your account.
+frappe	frappe/www/login.html	line:140		Sign Up
+frappe	frappe/www/login.html	line:155		Please enter your email, we'll send you password reset link
+frappe	frappe/www/login.html	line:171		Send Link
+frappe	frappe/www/login.html	line:175		Back to sign in
+frappe	frappe/www/login.html	line:182		Sign In
+frappe	frappe/www/login.html	line:182		Welcome! Please sign in to continue.
+frappe	frappe/www/login.html	line:185		Please check your email.
+frappe	frappe/www/login.html	line:198		Didn't receive the link?
+frappe	frappe/www/login.html	line:203		Login with password
+frappe	frappe/www/login.html	line:37		Forgot password?
+frappe	frappe/www/login.html	line:87		Sign In
+frappe	frappe/www/login.py	line:199		No active user found with email address {0}
+frappe	frappe/www/portal.html	line:15		Welcome to the Portal
+frappe	frappe/www/update-password.html	line:119		Your password has expired. Please set a new password.
+frappe	frappe/www/update-password.html	line:21		Use strong passwords.
+frappe	frappe/www/update-password.html	line:229		Poor
+frappe	frappe/www/update-password.html	line:230		Poor
+frappe	frappe/www/update-password.html	line:232		Good
+frappe	frappe/www/update-password.html	line:233		Great
+frappe	frappe/www/update-password.html	line:42		Strength:
+frappe	frappe/www/update-password.html	line:53		Minimum 8 characters, including at least one number or special character.
+frappe	frappe/www/update-password.html	line:76		Back to sign in

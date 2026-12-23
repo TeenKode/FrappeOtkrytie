@@ -1,0 +1,492 @@
+app	path	reference	source	group
+frappe	frappe/flow/api/api.py	line:587	{0} shared the chat {1} with you	flow
+frappe	frappe/flow/api/api.py	line:589	Untitled chat	flow
+frappe	frappe/flow/api/api.py	line:175	Session or agent is required.	flow
+frappe	frappe/flow/api/api.py	line:191	Invalid Message	flow
+frappe	frappe/flow/api/api.py	line:191	Message is required.	flow
+frappe	frappe/flow/api/api.py	line:221	Invalid Token	flow
+frappe	frappe/flow/api/api.py	line:221	Token is required.	flow
+frappe	frappe/flow/api/api.py	line:228	A screen or an error is required.	flow
+frappe	frappe/flow/api/api.py	line:228	Invalid Screen	flow
+frappe	frappe/flow/api/api.py	line:242	Enter a value.	flow
+frappe	frappe/flow/api/api.py	line:246	This password box is no longer waiting.	flow
+frappe	frappe/flow/api/api.py	line:281	Invalid Target	flow
+frappe	frappe/flow/api/api.py	line:281	Rewind target must be a whole number.	flow
+frappe	frappe/flow/api/api.py	line:295	Invalid Path	flow
+frappe	frappe/flow/api/api.py	line:295	Path must be active or all.	flow
+frappe	frappe/flow/api/api.py	line:312	Invalid Model	flow
+frappe	frappe/flow/api/api.py	line:312	Model is required.	flow
+frappe	frappe/flow/api/api.py	line:321	Invalid Title	flow
+frappe	frappe/flow/api/api.py	line:321	Title is required.	flow
+frappe	frappe/flow/api/api.py	line:342	Invalid Preference	flow
+frappe	frappe/flow/api/api.py	line:342	Invalid preference: {0}	flow
+frappe	frappe/flow/api/api.py	line:371	A chat can be shared only with someone who uses Flow.	flow
+frappe	frappe/flow/api/api.py	line:371	Invalid User	flow
+frappe	frappe/flow/api/api.py	line:395	"General access must be ""Restricted"" (only the people added) or ""Everyone"" (every Flow user)."	flow
+frappe	frappe/flow/api/api.py	line:396	Invalid Access	flow
+frappe	frappe/flow/api/api.py	line:430	Invalid Run	flow
+frappe	frappe/flow/api/api.py	line:430	Run is required.	flow
+frappe	frappe/flow/api/api.py	line:432	Invalid Rating	flow
+frappe	frappe/flow/api/api.py	line:432	Rating must be Up, Down, or None.	flow
+frappe	frappe/flow/api/api.py	line:436	Keep feedback under {0} characters.	flow
+frappe	frappe/flow/api/api.py	line:437	Feedback Too Long	flow
+frappe	frappe/flow/api/api.py	line:446	Feedback applies to finished runs only (this run is {0}).	flow
+frappe	frappe/flow/api/api.py	line:447	Run Not Finished	flow
+frappe	frappe/flow/api/api.py	line:481	File is required.	flow
+frappe	frappe/flow/api/api.py	line:481	Invalid Attachment	flow
+frappe	frappe/flow/api/api.py	line:512	Invalid Session	flow
+frappe	frappe/flow/api/api.py	line:512	Session is required.	flow
+frappe	frappe/flow/api/api.py	line:599	Invalid User	flow
+frappe	frappe/flow/api/api.py	line:599	User is required.	flow
+frappe	frappe/flow/api/api.py	line:617	Attachments must be a list of File names.	flow
+frappe	frappe/flow/api/api.py	line:617	Invalid Attachments	flow
+frappe	frappe/flow/api/api.py	line:628	Answers must be a JSON object.	flow
+frappe	frappe/flow/api/api.py	line:628	Invalid Answers	flow
+frappe	frappe/flow/api/guest.py	line:80	This chat is not available.	flow
+frappe	frappe/flow/api/setup.py	line:107	Couldn't reach {0} from this server.	flow
+frappe	frappe/flow/api/setup.py	line:300	{0} didn't accept this key.	flow
+frappe	frappe/flow/api/setup.py	line:302	Couldn't reach {0} from this server.	flow
+frappe	frappe/flow/api/setup.py	line:305	{0} doesn't offer this model to your key.	flow
+frappe	frappe/flow/api/setup.py	line:330	Couldn't reach {0} from this server.	flow
+frappe	frappe/flow/api/setup.py	line:334	{0} didn't accept this key.	flow
+frappe	frappe/flow/api/setup.py	line:336	Couldn't reach {0} from this server.	flow
+frappe	frappe/flow/api/setup.py	line:338	{0} doesn't offer this model to your key.	flow
+frappe	frappe/flow/api/setup.py	line:347	This {0} account is out of credit.	flow
+frappe	frappe/flow/api/setup.py	line:351	{0} has no model called {1}.	flow
+frappe	frappe/flow/api/setup.py	line:57	Ollama isn't answering on this server any more.	flow
+frappe	frappe/flow/api/setup.py	line:69	{0} didn't accept this key.	flow
+frappe	frappe/flow/api/setup.py	line:74	Couldn't reach {0} from this server.	flow
+frappe	frappe/flow/api/setup.py	line:90	{0} didn't accept this key.	flow
+frappe	frappe/flow/api/setup.py	line:93	Couldn't reach {0} from this server.	flow
+frappe	frappe/flow/api/setup.py	line:61	Enter the server's address, starting with http:// or https://.	flow
+frappe	frappe/flow/api/setup.py	line:80	Flow can't connect {0} here. Add it in Settings.	flow
+frappe	frappe/flow/api/setup.py	line:82	Paste the key first.	flow
+frappe	frappe/flow/daemon/callback.py	line:225	records	flow
+frappe	frappe/flow/daemon/callback.py	line:226	"Run ""{0}"" on {1}"	flow
+frappe	frappe/flow/daemon/callback.py	line:229	Enter {0} for {1} {2}	flow
+frappe	frappe/flow/daemon/callback.py	line:232	Run Python code	flow
+frappe	frappe/flow/daemon/callback.py	line:95	Flow Server	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:140	Invalid Max Iterations	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:140	Max Iterations must be at least 1.	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:144	Invalid Token Budget	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:144	Token Budget cannot be negative.	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:149	Session Retention Days can be at most {0}.	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:150	Invalid Session Retention Days	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:156	An agent can bind at most {0} skills.	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:157	Too Many Skills	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:162	An agent cannot be its own sub-agent.	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:162	Invalid Sub-agent	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:276	Sub-agent {0} runs on Flow Model {1}, which is disabled.	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:279	Disabled Model	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:322	Could not fill in the instructions: {0}. To keep Jinja as plain text, wrap it in {1}.	flow
+frappe	frappe/flow/doctype/flow_agent/flow_agent.py	line:325	Invalid Instructions	flow
+frappe	frappe/flow/doctype/flow_agent_memory/flow_agent_memory.py	line:34	Empty Memory	flow
+frappe	frappe/flow/doctype/flow_agent_memory/flow_agent_memory.py	line:34	Memory content is required.	flow
+frappe	frappe/flow/doctype/flow_agent_memory/flow_agent_memory.py	line:37	Keep each memory under {0} characters — split or shorten it.	flow
+frappe	frappe/flow/doctype/flow_agent_memory/flow_agent_memory.py	line:38	Memory Too Long	flow
+frappe	frappe/flow/doctype/flow_agent_memory/flow_agent_memory.py	line:41	Missing User	flow
+frappe	frappe/flow/doctype/flow_agent_memory/flow_agent_memory.py	line:41	User-scoped memories must have a user.	flow
+frappe	frappe/flow/doctype/flow_knowledge_base/flow_knowledge_base.py	line:42	{0} has sources still processing. Rename it once they finish.	flow
+frappe	frappe/flow/doctype/flow_knowledge_base/flow_knowledge_base.py	line:43	Sources Processing	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:33	Chunk Size must be at least 1.	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:33	Invalid Chunking	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:35	Chunk Overlap must be smaller than Chunk Size.	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:35	Invalid Chunking	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:58	{0} knowledge chunks were embedded with the current model. Delete all knowledge sources before removing the embedding model.	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:61	Embedding Model In Use	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:89	Set an embedding model in Flow Knowledge Settings before adding knowledge bases or sources.	flow
+frappe	frappe/flow/doctype/flow_knowledge_settings/flow_knowledge_settings.py	line:90	Flow Knowledge Settings Required	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.js	line:48	Chunk settings changed. The {0} existing chunks for this source will be deleted and rebuilt with the new settings. Re-process now?	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.js	line:54	Re-ingestion started	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.js	line:75	{0} cannot be 0. Using the default.	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.py	line:59	{0} is required for a {1} source.	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.py	line:66	Content Fields is required for a DocType source.	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.py	line:75	{0} is still processing. Move it once it finishes.	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.py	line:76	Source Processing	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.py	line:82	Chunk Overlap must be smaller than Chunk Size.	flow
+frappe	frappe/flow/doctype/flow_knowledge_source/flow_knowledge_source.py	line:82	Invalid Chunking	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.js	line:10	Test Connection	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.js	line:13	Unsaved Changes	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.js	line:14	Save the document before testing the connection.	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.js	line:20	Testing connection…	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:103	Base URL must be an absolute http(s) URL.	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:104	Invalid Base URL	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:112	Extra Params must be valid JSON.	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:112	Invalid Extra Params	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:114	Extra Params must be a JSON object.	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:114	Invalid Extra Params	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:137	Invalid Model ID	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:152	Connection Failed	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:159	LiteLLM is not installed. Run <code>bench setup requirements</code>.	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:91	Model ID must be in <code>provider/model</code> form (e.g. <code>anthropic/claude-sonnet-4-6</code>). Only lowercase provider names and alphanumerics, dashes, dots, colons or slashes in the model part are allowed. The model part may start with ~.	flow
+frappe	frappe/flow/doctype/flow_model/flow_model.py	line:94	Invalid Model ID	flow
+frappe	frappe/flow/doctype/flow_provider/flow_provider.py	line:63	Unknown provider {0}. It must be a LiteLLM provider name (e.g. openai, anthropic, openrouter, gemini).	flow
+frappe	frappe/flow/doctype/flow_provider/flow_provider.py	line:66	Invalid Provider	flow
+frappe	frappe/flow/doctype/flow_provider/flow_provider.py	line:74	Base URL must be an absolute http(s) URL.	flow
+frappe	frappe/flow/doctype/flow_provider/flow_provider.py	line:74	Invalid Base URL	flow
+frappe	frappe/flow/doctype/flow_run/flow_run.py	line:51	A run belongs to its chat. Delete the chat to remove it.	flow
+frappe	frappe/flow/doctype/flow_run/flow_run.py	line:51	Cannot Delete	flow
+frappe	frappe/flow/doctype/flow_run/flow_run.py	line:64	{0} must be valid JSON.	flow
+frappe	frappe/flow/doctype/flow_run/flow_run.py	line:65	Invalid JSON	flow
+frappe	frappe/flow/doctype/flow_run/flow_run.py	line:70	Paused runs must have at least one pending question.	flow
+frappe	frappe/flow/doctype/flow_run/flow_run.py	line:72	Failed runs must include an error message.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.js	line:7	View in Flow	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:108	Flow Model {0} is disabled.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:109	Disabled Model	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:119	Cannot change the agent on an existing session.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:120	Agent Locked	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:149	Disabled Agent	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:149	Flow Agent {0} is disabled.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:220	Invalid Message	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:220	Message is required.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:244	Flow Server	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:332	Disabled Agent	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:332	Flow Agent {0} is disabled.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:334	Model Deleted	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:334	This chat's model was deleted. Pick another model.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:363	Approval mode must be Ask, Auto or Auto-approve.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:363	Invalid Approval Mode	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:366	Trigger sessions always auto-approve tool calls.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:427	Flow Server	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:427	The flow server is running a turn this site has no record of.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:441	Nothing to Resume	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:441	This session has no paused run.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:95	A chat can only be shared to view.	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:95	View Only	flow
+frappe	frappe/flow/doctype/flow_session/flow_session.py	line:99	To share a chat with everyone, use General access in its Share dialog.	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:102	Attach at most {0} files per message.	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:102	Too Many Files	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:130	Empty File	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:130	No readable text found in {0}.	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:197	You can only attach files you uploaded.	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:209	Not permitted to use this file.	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:216	Unsupported File	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:216	Unsupported file type: .{0}	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:220	Empty File	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:220	No readable text found in this file.	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:298	Attachment Indexing Failed	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:298	Could not index the attached file. Please retry.	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:484	Attachment Search Failed	flow
+frappe	frappe/flow/doctype/flow_session_attachment/flow_session_attachment.py	line:484	Could not search the attached files. Please retry.	flow
+frappe	frappe/flow/doctype/flow_settings/flow_settings.py	line:27	Missing API Key	flow
+frappe	frappe/flow/doctype/flow_settings/flow_settings.py	line:27	{0} needs a Search API Key.	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:179	Skills folder {0} has more than {1} entries.	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:193	Invalid skill {0}: {1}	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:101	{0} already answers to /skill:{1}. Choose a different name.	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:102	Duplicate Skill Command	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:113	At most {0} skills can be available to all agents.	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:114	Too Many Global Skills	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:141	No skill named {0}. Available: {1}	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:142	Unknown Skill	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:248	File Too Large	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:83	Description must be at most {0} characters.	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:84	Description Too Long	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:94	A user-invocable skill needs a letter or digit in its title.	flow
+frappe	frappe/flow/doctype/flow_skill/flow_skill.py	line:94	Invalid Title	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:110	Function Name {0} is reserved for Flow's own tools and app tools.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:111	Reserved Function Name	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:117	Import Path is required for Imported tools.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:117	Missing Import Path	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:120	Import Path must be a dotted Python path (e.g. <code>frappe.flow.tools.builtins.search</code>).	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:123	Invalid Import Path	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:126	Imported tools must not define inline code.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:126	Unexpected Code	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:129	Code is required for Script tools.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:129	Missing Code	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:132	Script tools must not specify an Import Path.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:133	Unexpected Import Path	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:138	Server tools come from the flow server's extensions; add an extension instead.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:139	Server Tool	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:143	Server tools have no code here; the flow server provides them.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:144	Unexpected Code	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:147	Invalid Type	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:147	Type must be Imported, Script or Server.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:154	Server Scripts are disabled, so this tool won't run until they are enabled.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:155	Server Scripts Disabled	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:164	Code has invalid Python syntax: {0}	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:165	Invalid Code	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:176	Code must define a top-level <code>main</code> function.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:177	Missing main()	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:183	<code>main</code> must not accept <code>*args</code> or <code>**kwargs</code>.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:184	Invalid Signature	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:194	Code must not call <code>main()</code> directly (line {0}).	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:195	Invalid Code	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:94	Function Name must be snake_case: start with a lowercase letter, then lowercase letters, digits or underscores.	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool.py	line:97	Invalid Function Name	flow
+frappe	frappe/flow/doctype/flow_tool/flow_tool_list.js	line:18	Unavailable	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:100	Invalid Run As	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:106	{0} cannot read {1}.	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:107	Invalid Run As	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:113	Target DocType is required for DocType Event triggers.	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:115	Doc Event is required for DocType Event triggers.	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:117	Invalid Doc Event: {0}	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:119	Cron Expression is required for Scheduled triggers.	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:129	Invalid Cron	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:129	Invalid cron expression: {0}	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:143	Invalid Jinja template: {0}	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:143	Invalid Template	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:84	Invalid Run As	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:84	You can only run a trigger as yourself.	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:93	Run As must be an enabled user.	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:94	Invalid Run As	flow
+frappe	frappe/flow/doctype/flow_trigger/flow_trigger.py	line:99	{0} cannot use agent {1}.	flow
+frappe	frappe/flow/knowledge/embedder.py	line:44	Set an embedding model in Flow Knowledge Settings first.	flow
+frappe	frappe/flow/knowledge/embedder.py	line:45	Knowledge Not Configured	flow
+frappe	frappe/flow/knowledge/embedder.py	line:55	Flow Model {0} is disabled.	flow
+frappe	frappe/flow/knowledge/embedder.py	line:55	Model Disabled	flow
+frappe	frappe/flow/knowledge/embedder.py	line:77	Embedding Failed	flow
+frappe	frappe/flow/knowledge/embedder.py	line:83	Embedding provider returned {0} vectors for {1} inputs.	flow
+frappe	frappe/flow/knowledge/embedder.py	line:84	Embedding Failed	flow
+frappe	frappe/flow/knowledge/extract.py	line:108	Invalid Source	flow
+frappe	frappe/flow/knowledge/extract.py	line:108	No content fields configured.	flow
+frappe	frappe/flow/knowledge/extract.py	line:114	Unknown fields for {0}: {1}	flow
+frappe	frappe/flow/knowledge/extract.py	line:115	Invalid Content Fields	flow
+frappe	frappe/flow/knowledge/extract.py	line:121	Child table fields are not supported as content fields: {0}	flow
+frappe	frappe/flow/knowledge/extract.py	line:122	Invalid Content Fields	flow
+frappe	frappe/flow/knowledge/extract.py	line:159	Unsupported Format	flow
+frappe	frappe/flow/knowledge/extract.py	line:159	Unsupported file format: .{0}	flow
+frappe	frappe/flow/knowledge/extract.py	line:175	Cannot Read PDF	flow
+frappe	frappe/flow/knowledge/extract.py	line:175	PDF is password protected and cannot be read.	flow
+frappe	frappe/flow/knowledge/extract.py	line:324	Filters must be valid JSON.	flow
+frappe	frappe/flow/knowledge/extract.py	line:324	Invalid Filters	flow
+frappe	frappe/flow/knowledge/extract.py	line:326	Filters must be a JSON object.	flow
+frappe	frappe/flow/knowledge/extract.py	line:326	Invalid Filters	flow
+frappe	frappe/flow/knowledge/extract.py	line:368	URL must use http or https.	flow
+frappe	frappe/flow/knowledge/extract.py	line:370	URL has no host.	flow
+frappe	frappe/flow/knowledge/extract.py	line:375	Could not resolve URL host.	flow
+frappe	frappe/flow/knowledge/extract.py	line:387	Blocked URL	flow
+frappe	frappe/flow/knowledge/extract.py	line:387	URL resolves to a non-public address.	flow
+frappe	frappe/flow/knowledge/extract.py	line:396	File Too Large	flow
+frappe	frappe/flow/knowledge/extract.py	line:396	Remote file exceeds the size limit.	flow
+frappe	frappe/flow/knowledge/extract.py	line:52	Unsupported source type: {0}	flow
+frappe	frappe/flow/knowledge/extract.py	line:91	The URL redirects; enter the address it leads to.	flow
+frappe	frappe/flow/knowledge/knowledge.py	line:79	Invalid Knowledge Base	flow
+frappe	frappe/flow/knowledge/knowledge.py	line:79	Knowledge base title is required.	flow
+frappe	frappe/flow/knowledge/store.py	line:114	Knowledge store has dimension {0} but {1} was requested. Rebuild the knowledge store.	flow
+frappe	frappe/flow/knowledge/store.py	line:117	Embedding Dimension Mismatch	flow
+frappe	frappe/flow/knowledge/store.py	line:134	Knowledge store is not initialized. Configure Flow Knowledge Settings and ingest a source.	flow
+frappe	frappe/flow/knowledge/store.py	line:137	Knowledge Store Not Ready	flow
+frappe	frappe/flow/lib/agent.py	line:45	Flow Agent {0} is declared more than once.	flow
+frappe	frappe/flow/lib/agent.py	line:128	Flow Agent {0} already exists and is not owned by code.	flow
+frappe	frappe/flow/lib/agent.py	line:129	Agent Conflict	flow
+frappe	frappe/flow/lib/agent.py	line:188	Tools {0} and {1} are both named {2}. Name one differently with @tool(name=...).	flow
+frappe	frappe/flow/lib/agent.py	line:191	Tool Conflict	flow
+frappe	frappe/flow/lib/agent.py	line:236	Tool {0} must be exported as a module-level attribute by an installed app.	flow
+frappe	frappe/flow/lib/agent.py	line:237	Invalid Tool	flow
+frappe	frappe/flow/lib/model.py	line:128	This site no longer has a Grove key. Connect another provider in Settings → Models.	flow
+frappe	frappe/flow/lib/model.py	line:129	No Grove Key	flow
+frappe	frappe/flow/lib/model.py	line:62	You don't have permission to use {0}. Use a different model instead.	flow
+frappe	frappe/flow/lib/model.py	line:64	Model Not Permitted	flow
+frappe	frappe/flow/lib/model.py	line:68	Disabled Model	flow
+frappe	frappe/flow/lib/model.py	line:68	Flow Model {0} is disabled.	flow
+frappe	frappe/flow/lib/model.py	line:86	Grove is turned off. Turn it on, or pick another model, in Settings → Models.	flow
+frappe	frappe/flow/lib/model.py	line:87	Grove Turned Off	flow
+frappe	frappe/flow/lib/resolver.py	line:162	Code must define a top-level <code>main</code> function.	flow
+frappe	frappe/flow/lib/resolver.py	line:162	Missing main()	flow
+frappe	frappe/flow/lib/resolver.py	line:51	Could not import tool from {0}: {1}	flow
+frappe	frappe/flow/lib/resolver.py	line:52	Tool Import Failed	flow
+frappe	frappe/flow/lib/resolver.py	line:69	Import path {0} is not a Tool or callable.	flow
+frappe	frappe/flow/lib/resolver.py	line:70	Invalid Tool	flow
+frappe	frappe/flow/lib/session.py	line:103	This session is bound to agent {0} and cannot be switched.	flow
+frappe	frappe/flow/lib/session.py	line:104	Agent Mismatch	flow
+frappe	frappe/flow/lib/session.py	line:116	Existing sessions keep the tools they started with. This applies to new sessions.	flow
+frappe	frappe/flow/lib/session.py	line:126	Existing chats call {0} by this name, so renaming it would break them.	flow
+frappe	frappe/flow/lib/session.py	line:143	Flow Server	flow
+frappe	frappe/flow/lib/session.py	line:342	The {0} agent is missing. Create a Flow Model first to auto-provision it.	flow
+frappe	frappe/flow/lib/session.py	line:345	Missing Default Agent	flow
+frappe	frappe/flow/lib/trigger.py	line:39	Flow Trigger {0} is declared more than once.	flow
+frappe	frappe/flow/lib/trigger.py	line:92	Flow Trigger {0} needs a doctype or a cron, not both.	flow
+frappe	frappe/flow/lib/trigger.py	line:93	Invalid Trigger	flow
+frappe	frappe/flow/tools/builtins.py	line:1042	Run '{0}' on {1} {2}: {3}	flow
+frappe	frappe/flow/tools/builtins.py	line:1296	doctype, name and fieldname are required.	flow
+frappe	frappe/flow/tools/builtins.py	line:1298	There is no DocType {0}.	flow
+frappe	frappe/flow/tools/builtins.py	line:1300	{0} is a child table; ask for a Password field on its parent record.	flow
+frappe	frappe/flow/tools/builtins.py	line:1303	{0} has no Password field {1}.	flow
+frappe	frappe/flow/tools/builtins.py	line:1305	{0} {1} does not exist; create it first.	flow
+frappe	frappe/flow/tools/builtins.py	line:1310	You don't have permission to change {0} on {1} {2}.	flow
+frappe	frappe/flow/tools/builtins.py	line:734	Run Python code	flow
+frappe	frappe/flow/tools/builtins.py	line:920	"Create {0} {1} record(s):
+
+{2}"	flow
+frappe	frappe/flow/tools/builtins.py	line:951	"Update {0} {1} ({2}):
+
+{3}"	flow
+frappe	frappe/flow/tools/builtins.py	line:986	Delete {0} {1}: {2}	flow
+frappe	frappe/flow/tools/builtins.py	line:716	No skill named {0}. Available: {1}	flow
+frappe	frappe/flow/tools/builtins.py	line:717	Unknown Skill	flow
+frappe	frappe/flow/utils/conditions.py	line:23	Condition must be a single Python expression: {0}	flow
+frappe	frappe/flow/utils/safe_exec.py	line:68	Server Scripts Disabled	flow
+frappe	frappe/flow/utils/system_generated.py	line:35	Cannot remove the system-generated flag from {0} {1}.	flow
+frappe	frappe/flow/utils/system_generated.py	line:36	Protected	flow
+frappe	frappe/flow/utils/system_generated.py	line:45	Cannot change {0} of system-generated {1} {2}.	flow
+frappe	frappe/flow/utils/system_generated.py	line:48	Protected	flow
+frappe	frappe/flow/utils/system_generated.py	line:67	Cannot delete system-generated {0} {1}.	flow
+frappe	frappe/flow/utils/system_generated.py	line:68	Protected	flow
+frappe	frappe/flow/utils/system_generated.py	line:76	Cannot rename system-generated {0} {1}.	flow
+frappe	frappe/flow/utils/system_generated.py	line:77	Protected	flow
+frappe	frappe/flow/utils/system_generated.py	line:86	Only an app can create a system-generated {0}.	flow
+frappe	frappe/flow/utils/system_generated.py	line:87	Protected	flow
+frappe	frappe/flow/utils/system_generated.py	line:95	Invalid Name	flow
+frappe	frappe/flow/utils/system_generated.py	line:95	{0} names cannot contain /.	flow
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:255	Ship this off by default	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:265	Reset for everyone	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:266	Drops every person's own arrangement of this rail as well as the site's, so everybody is back on what the app ships.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:28	Just for me	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:281	{0} of this app's modules are on no tier at all	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:29	Dock updated	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:291	app ships this off	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:320	This drops the dock arrangement of every person on this site for {0}, and the site's own, back to what the app ships. It cannot be undone.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:326	Everyone is back on the dock this app ships	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:34	For everyone	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:36	Dock updated for everyone	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:373	Add to the dock	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:378	What it opens	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:382	Web address	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:411	Web address	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:423	How it reads on the rail.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:443	Opens the module's home and shows its sidebar.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:444	Its sidebar is derived from the module that owns it.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:445	Leaves the desk. It has no sidebar.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:45	Ship with the app	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:462	Pick something for it to open.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:47	Exported to the app	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:73	Manage Dock	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:73	Manage {0} Dock	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:79	Export to app	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:87	Entries	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:89	Drag to reorder. The eye takes an entry off the dock.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:90	Bring every entry back onto the dock.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:91	This app has nothing to arrange	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:93	The dock as this arrangement leaves it.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:94	Nothing on the dock	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock_manager.js	line:95	Could not load the dock. Please try again.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:392	My Space	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:399	My Settings	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:405	Manage Dock	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:420	Could not open the dock manager. Please refresh the page.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:63	Could not open My Settings. Please refresh the page.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:720	Collapse sidebar	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar.js	line:720	Expand sidebar	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:108	the app	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:130	Manage {0} Sidebar	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:174	This sidebar is customized on this site, and that arrangement is applied on top of what you save here.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:188	Clear Customizations	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:189	Drop the site's arrangement of this sidebar and every person's own, so what you save here is what shows.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:203	Put <b>{0}</b> back to the sidebar its app ships? This removes the site's arrangement and every person's own, so nobody keeps a customization of this module.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:216	{0} is back to standard	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:229	the site's	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:230	what the apps ship	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:231	the sidebar generated from this module's contents	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:234	Put this sidebar back to the site's arrangement? Everything you have arranged here is dropped.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:237	Put this sidebar back to what the apps ship? Everything the site has arranged here is dropped, for everyone.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:242	Stop shipping this sidebar with {0}? Its document and its exported file are both removed, and the module goes back to the sidebar generated from its contents.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:246	Sidebar reset to the site's	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:247	Sidebar reset for everyone	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:248	Sidebar is no longer shipped with {0}	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:252	Entries	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:256	Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames one and says how a section draws.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:259	Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames it.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:262	Drop this arrangement and go back to {0}.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:265	This module has nothing to arrange	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:267	The sidebar as this arrangement leaves it.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:268	Nothing on the sidebar	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:269	Could not load the sidebar. Please try again.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:34	Just for me	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:35	Sidebar updated	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:361	Add to the Sidebar	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:370	Kind	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:385	Links To	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:42	For everyone	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:44	Sidebar updated for everyone	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:472	{0} is already on the sidebar	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:475	{0} was hidden, and is back on the sidebar	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:60	Sidebar saved to its app	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:654	Appearance	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:660	Draw it as a row with its entries nested under it, rather than as a heading over them.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:680	Start Closed	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:717	Leave it empty to keep the one it inherits.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:730	Rename Entry	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:747	There is already a section called {0}.	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:842	Nothing left to navigate to	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_manager.js	line:843	A sidebar needs at least one entry that leads somewhere. Put one back, or use Reset to drop this arrangement.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:120	Refresh to see changes	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:146	Failed to save	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:168	Send notifications for email threads	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:169	Get notified when there's a new reply in an email thread you're part of.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:175	Send me a copy of outgoing emails	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:176	Receive a copy of every email you send in your inbox.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:180	Request read receipts for outgoing emails	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:181	Get notified when a recipient opens an email you send.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:188	Show desktop and in-app notifications for activity on your account.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:195	Display the search bar in the navigation area for quick access.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:199	Show My Space	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:20	Failed to load settings	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:200	Add a link to your own private workspaces in the user menu.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:204	Mute sounds	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:205	Disable all notification and alert sounds across the application.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:214	Enable checkboxes to select multiple records and perform bulk operations.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:221	Allow switching between list, kanban, report, and other views from the toolbar	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:230	Display a sidebar in forms with attachments, preview image, tags, and other details.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:237	Show the activity timeline with comments, emails, and version history.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:244	Show a summary dashboard with charts and statistics, where available, at the top of forms.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:251	Display exact timestamps instead of relative time in the activity timeline.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:258	Show navigation buttons to view the previous and next record in the form toolbar.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:266	Split view	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:267	Open a linked document in a side panel instead of navigating away from the report. Not available on mobile.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:308	Manage your profile information and display picture.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:31	My Settings	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:311	View Full Profile	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:334	Upload Photo	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:35	My Settings	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:461	Configure your email settings.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:491	Appearance	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:493	Appearance	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:494	Theme and layout preferences.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:497	Switch between light, dark, or system theme.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:510	Choose whether forms should be displayed in compact or full width.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:518	Keep the app dock beside the sidebar, or let it slide in from the left edge.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:574	Floating	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:660	Language, timezone and notification preferences.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:665	Locale	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:670	Change Language	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:686	Change Time Zone	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:732	Change Language	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:743	Change Time Zone	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:788	Configure list view behaviour.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:801	Forms	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:803	Forms	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:804	Configure form view behaviour.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:820	Configure report view behaviour.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:837	Configure	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:867	An error occurred while updating your session defaults.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:884	Set default values for the current session. Values set here will be autofilled in forms and reports.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:893	No session defaults configured.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:907	Connect AI	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:909	Connect AI	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:910	Let AI agents such as Claude or ChatGPT work on this site for you.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:916	Connect AI clients that support MCP. For more information, see the {0}.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:933	Add this URL as a remote MCP server in your AI client:	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:943	The client opens the login page of this site and asks you to allow access.	desk
+frappe	frappe/public/js/frappe/ui/user_settings_dialog.js	line:958	Get around the system quickly with keyboard shortcuts.	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:1380	Print format	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:1565	Select attachments	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:159	More options	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:165	Send read receipt	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:238	More send options	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:243	Schedule email	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:258	Schedule Send	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:293	You will receive a copy of this email and a read receipt	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:295	You will receive a copy of this email	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:297	You will receive a read receipt	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:359	Change print settings	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:384	Formatting options	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:399	Attach document print	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:430	Select attachments	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:436	Add new attachments	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:475	More options	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:494	Use template	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:499	No templates	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:597	Use HTML editor	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:729	Default template: {0}	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:93	Exit full screen	desk
+frappe	frappe/public/js/frappe/views/communication.js	line:93	Full screen	desk

@@ -41,6 +41,12 @@ HISTORICAL = {
         "wheel": "eab2f139f4144cb987cfcb2bac980ed3d223fba0166cc3d552479fc494c3e3c6",
         "sums": "88b4751f971a54f05df65158870024cea18631da4bed1aa8bfd002fd1f30a243",
     },
+    "0.1.0.dev7": {
+        "tag": "app-v0.1.0-dev.7", "activation": "0cbce52a5b084acb0b57f36895ccc63bfb3925fc",
+        "source": "9d009bce31208b969a937208d8e5215c71687940",
+        "wheel": "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd",
+        "sums": "d317e0e69acfa7810e3c37d3d1f966cd2d71364473dc00b92c055d79285ee3a2",
+    },
 }
 DEV1 = ("465ec7a97960112ea3d84f97c14aa71040831543",
         "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5")

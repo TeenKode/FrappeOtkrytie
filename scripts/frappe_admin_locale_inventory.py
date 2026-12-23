@@ -15,6 +15,11 @@ COMMON_WORK_SNAPSHOT = ROOT / "docs" / "localization" / "common-native-work-loca
 STAFF_NAV_SNAPSHOT = ROOT / "docs" / "localization" / "staff-navigation-locale.tsv"
 EDU_FILTERS_SNAPSHOT = ROOT / "docs" / "localization" / "education-desk-filters-locale.tsv"
 PROFILE_MARKERS = {
+    "dev8-primary-desk": "Otkrytie dev8 primary Desk and known stock defects",
+    "dev8-stock-optional": "Otkrytie dev8 reconstructed optional metadata",
+    "dev8-hr-unit": "Otkrytie dev8 reconstructed attendance unit",
+    "dev8-basic-frappe": "Otkrytie dev8 reconstructed core metadata",
+    "dev8-education-core": "Otkrytie dev8 reconstructed Education and native forms",
     "education-desk-filters": "Otkrytie education messages and Desk filters",
     "school-operations": "Otkrytie school operations",
     "common-native-work": "Otkrytie common native work",

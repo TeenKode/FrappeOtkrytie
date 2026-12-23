@@ -1,0 +1,67 @@
+source	app	path	reference
+Components	frappe	frappe/core/page/component_explorer/component_explorer.js	line:4
+Create a new Customer	frappe	frappe/core/page/component_explorer/component_explorer.js	line:62
+Select status	frappe	frappe/core/page/component_explorer/component_explorer.js	line:77
+Picked {0}	frappe	frappe/core/page/component_explorer/component_explorer.js	line:80
+Select status	frappe	frappe/core/page/component_explorer/component_explorer.js	line:83
+Select customer	frappe	frappe/core/page/component_explorer/component_explorer.js	line:99
+Search customers...	frappe	frappe/core/page/component_explorer/component_explorer.js	line:100
+Select priority	frappe	frappe/core/page/component_explorer/component_explorer.js	line:134
+Select account	frappe	frappe/core/page/component_explorer/component_explorer.js	line:148
+Search 412 accounts...	frappe	frappe/core/page/component_explorer/component_explorer.js	line:149
+Select customer	frappe	frappe/core/page/component_explorer/component_explorer.js	line:184
+Browse all Customers	frappe	frappe/core/page/component_explorer/component_explorer.js	line:190
+Browse all	frappe	frappe/core/page/component_explorer/component_explorer.js	line:193
+One filter	frappe	frappe/core/page/component_explorer/component_explorer.js	line:203
+Every operator	frappe	frappe/core/page/component_explorer/component_explorer.js	line:208
+Long values	frappe	frappe/core/page/component_explorer/component_explorer.js	line:223
+Plain text form	frappe	frappe/core/page/component_explorer/component_explorer.js	line:231
+Select company	frappe	frappe/core/page/component_explorer/component_explorer.js	line:242
+Select item	frappe	frappe/core/page/component_explorer/component_explorer.js	line:253
+Search 143 items...	frappe	frappe/core/page/component_explorer/component_explorer.js	line:254
+Select user	frappe	frappe/core/page/component_explorer/component_explorer.js	line:278
+Search users...	frappe	frappe/core/page/component_explorer/component_explorer.js	line:279
+Select roles	frappe	frappe/core/page/component_explorer/component_explorer.js	line:316
+Select roles	frappe	frappe/core/page/component_explorer/component_explorer.js	line:328
+Right-click here	frappe	frappe/core/page/component_explorer/component_explorer.js	line:619
+Right-click this task card	frappe	frappe/core/page/component_explorer/component_explorer.js	line:660
+Fast card	frappe	frappe/core/page/component_explorer/component_explorer.js	line:759
+Hover me	frappe	frappe/core/page/component_explorer/component_explorer.js	line:773
+Hover me	frappe	frappe/core/page/component_explorer/component_explorer.js	line:782
+No delay	frappe	frappe/core/page/component_explorer/component_explorer.js	line:816
+Slow	frappe	frappe/core/page/component_explorer/component_explorer.js	line:821
+Long	frappe	frappe/core/page/component_explorer/component_explorer.js	line:831
+Narrow down the list.	frappe	frappe/core/page/component_explorer/component_explorer.js	line:852
+Search users	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1091
+Switched to {0}	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1369
+Page size: {0}	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1520
+Next step	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1676
+Previous step	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1686
+{0} of 120 files	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1742
+Animate progress	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1750
+Show toast	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1883
+Show message	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1891
+Show with description	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1927
+Show with Undo	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1942
+Show progress	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1960
+Show custom icon	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1982
+Show message with link	frappe	frappe/core/page/component_explorer/component_explorer.js	line:1997
+Show unsafe HTML	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2011
+Promise that succeeds	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2026
+Promise that fails	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2039
+Later	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2115
+Alert dismissed	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2146
+Add clicked	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2396
+Clicked {0}	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2418
+{0} variants	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2798
+{0} of {1} components	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2832
+"No components match ""{0}"""	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2840
+Clear search	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2843
+Components	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2893
+Components	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2894
+Copy code	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2928
+Components	frappe	frappe/core/page/component_explorer/component_explorer.js	line:2995
+Components	frappe	frappe/core/page/component_explorer/component_explorer.js	line:3010
+Components	frappe	frappe/core/page/component_explorer/component_explorer.js	line:3020
+"<label class=""control-label"">Filters</label><p>Filter the records this web form shows (e.g., <b>year = 2023</b> for a yearly feedback form).</p>"	frappe	frappe/website/doctype/web_form/web_form.json	fields/condition_description/html_options
+"<label class=""control-label"">Dynamic Filters</label>"	frappe	frappe/website/doctype/web_form/web_form.json	fields/dynamic_filters_label/html_options

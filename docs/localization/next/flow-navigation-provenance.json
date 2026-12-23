@@ -1,0 +1,20 @@
+{
+  "flow_archive_sha256": "89bce19f4aa8bf6832d427d53302dcb987bf4acec372150a46d80fdd2bf2e387",
+  "flow_pairs_sha256": "1e9824411736cf0fc28e560e4e9094cc657afaeb1725677895e76981ee74a80f",
+  "flow_keys": 275,
+  "flow_original_addresses": 407,
+  "flow_previously_untranslated_addresses_with_effect": 325,
+  "desk_keys": 147,
+  "desk_excluded": [
+    "Compact",
+    "Flow",
+    "MCP",
+    "frappectl"
+  ],
+  "intersection_with_r08": [
+    "Unsupported File"
+  ],
+  "new": 421,
+  "desk_witnesses": 162,
+  "different_from_dev7": "three existing values explicitly corrected in preceding R05; these two new corrections apply only to R08 additions"
+}
