@@ -29,7 +29,19 @@ HISTORICAL = {
         "wheel": "573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a",
         "sums": "73d64b83b6e512eaead9d40d6686b4c341ef1f95189e4ea7d07212a214af2adf",
     },
+    "0.1.0.dev5": {
+        "tag": "app-v0.1.0-dev.5", "activation": "075b9b9a3d6c7b5a54dba64d416ca55413359105",
+        "source": "c7981179d56f1eb3f5b3730c12c0384cb96ab254",
+        "wheel": "c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3",
+        "sums": "4dc726c051f9f4dd4d47615a7dbdcfe65a430a0d8aabb18919d5e4cc2ac99618",
+    },
 }
+DEV1 = ("465ec7a97960112ea3d84f97c14aa71040831543",
+        "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5")
+# Each non-adjacent pair is a separate, tested on-disk transition, NOT a
+# version range. Both immutable wheel identities must match even with a receipt.
+DIRECT = {("0.1.0.dev1", "0.1.0.dev5"):
+          (DEV1, (HISTORICAL["0.1.0.dev5"]["source"], HISTORICAL["0.1.0.dev5"]["wheel"]))}
 MANIFEST = "deploy/app-only/release-approved.json"
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_FILES = ("scripts/build_app_overlay.sh", "scripts/build_app_package.py",
@@ -93,7 +105,7 @@ def select(work, pin=None):
     return a, versions, src, dist
 
 
-def relation(old, new):
+def relation(old, new, *, installed=None, target=None):
     def parse(v):
         m = re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)\.dev([1-9]\d*)", v)
         require(m, "Unsupported installed app version: " + v)
@@ -101,8 +113,10 @@ def relation(old, new):
     lo, hi = parse(old), parse(new)
     if lo == hi:
         return 0
-    # The current CI proves an adjacent update only; do not silently jump
-    # across releases or assume a new release line is compatible.
+    if (old, new) in DIRECT:
+        require((installed, target) == DIRECT[(old, new)], "Direct upgrade requires the exact published source and target wheels/revisions")
+        return 1
+    # No inference from a tested pair to another skip or release line.
     require(hi[:3] == lo[:3] and hi[3] == lo[3] + 1,
             "Downgrade, skipped preview or untested release line; rehearse the transition separately")
     return 1

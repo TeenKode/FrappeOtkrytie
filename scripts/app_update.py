@@ -15,7 +15,7 @@ import time
 
 from app_release_guard import require
 from app_update_backup import archive, archive_images, backup_destination, local_space, rehearse, sha
-from app_update_release import HISTORICAL, relation, select
+from app_update_release import DEV1, HISTORICAL, relation, select
 
 STATE = Path("/var/lib/otkrytie-update")
 APPS = ("backend", "frontend", "websocket", "queue-short", "queue-long", "scheduler")
@@ -407,13 +407,14 @@ def transact(s, versions, state, a, src, dist, plan):
     require({k:v for k,v in live_versions.items() if k != "otkrytie"} == versions, "Upstream stack differs from tested release")
     wheel = f"otkrytie-{ver}-py3-none-any.whl"
     h = a["files"][wheel]
-    if relation(live_versions["otkrytie"], ver) == 0:
+    installed_bits = (labels.get("org.opencontainers.image.revision"), labels.get(PREFIX+"wheel-sha256"))
+    if relation(live_versions["otkrytie"], ver, installed=installed_bits, target=(a["source_revision"], h)) == 0:
         require(labels.get(PREFIX + "wheel-sha256") == h and labels.get("org.opencontainers.image.revision") == a["source_revision"], "Same version but different installed wheel or source")
         print(f"Already current: {ver}. No services, images or data changed.")
         return
     prior_version = live_versions["otkrytie"]
     known = {
-        "0.1.0.dev1": ("465ec7a97960112ea3d84f97c14aa71040831543","b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5"),
+        "0.1.0.dev1": DEV1,
         **{v:(r["source"],r["wheel"]) for v,r in HISTORICAL.items()},
     }
     expected = known.get(prior_version)
