@@ -2,7 +2,8 @@
 # Only the disposable restored dev1 fixture from upgrade_smoke.sh. No live addresses.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
-upstream=$1 pins=$2 project=$3 site=$4 base=$5 old=$6
+upstream=$1 pins=$2 project=$3 site=$4 base=$5 old=$6 route=${7:-adjacent}
+[[ $route == adjacent || $route == direct ]]
 [[ $project =~ ^otkrytie-upgrade-[a-f0-9]{16}-rollback$ && $site == rollback-smoke.localhost ]]
 # Exercise the same root-only local mode as the Docker host. Preserve only
 # the disposable Compose inputs, never runner credentials or HOME.
@@ -77,7 +78,14 @@ grep -F "independent mounted" "$w/rejected"
 test ! -e "$w/state/config.json"
 "${cli[@]}" "${init[@]}" --backup-mode local
 jq -e '.backup_mode == "local"' "$w/state/config.json"
-"${cli[@]}" plan --tag app-v0.1.0-dev.2
+if [[ $route == direct ]]; then
+  "${cli[@]}" plan --tag app-v0.1.0-dev.5 | tee "$w/plan.log"
+  grep -F "0.1.0.dev1 -> 0.1.0.dev5" "$w/plan.log"
+  test ! -e "$w/state/transaction.json"
+  test -z "$(ls -A "$w/backup")"
+else
+  "${cli[@]}" plan --tag app-v0.1.0-dev.2
+fi
 # One configured site, one persistent updater state and one originally stopped
 # worker throughout. Never re-initialize or recreate the fixture between hops.
 assert_fixture() {
@@ -100,10 +108,16 @@ assert_hop() {
   test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$candidate")" = "$revision"
   test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.wheel-sha256" }}' "$candidate")" = "$wheel"
   test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$candidate")" = "$base_id"
-  ids=$("${c[@]}" ps -q)
-  "${cli[@]}" "$@" | tee "$w/noop.log"
-  grep -Fx "Already current: $ver. No services, images or data changed." "$w/noop.log"
-  test "$ids" = "$("${c[@]}" ps -q)"
+  if [[ $route == adjacent ]]; then
+    ids=$("${c[@]}" ps -q)
+    "${cli[@]}" "$@" | tee "$w/noop.log"
+    grep -Fx "Already current: $ver. No services, images or data changed." "$w/noop.log"
+    test "$ids" = "$("${c[@]}" ps -q)"
+    echo "Verified same-version CLI for $ver was a no-op."
+  fi
+  # The adjacent dev5 case above already tests the exact target's no-op.
+  # Repeating it on the direct fixture only downloads the same release again.
+  # Prioritize the independent post-upgrade restore here instead.
   assert_fixture
   receipt=$(jq -sre --arg old "$previous_image" --arg new "$candidate" --arg src "$revision" --arg sha "$wheel" --argjson n "$count" '
     select(length == $n) | map(select(.phase == "complete" and .old == $old and .candidate == $new and .revision == $src and .wheel == $sha))
@@ -114,8 +128,74 @@ assert_hop() {
   "${cli[@]}" check-local-backup --run "$receipt"
   jq -e --arg base "$base_id" --arg old "$previous_image" '.original_id == $base and .retained_id == $old and .backup_mode == "local"' "$w/backup/$receipt/recovery.json"
   test "$(find "$w/backup" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq "$count"
-  echo "Verified published $ver: $revision, wheel $wheel; isolated restore, fixture/infra preserved; repeat was a no-op."
+  echo "Verified published $ver: $revision, wheel $wheel; isolated restore, fixture/infra preserved."
 }
+# Isolated fork of a *real* dev1 backup. Restore the already seeded database
+# instead of rebuilding an image or installing the upstream apps again.
+restore_dev1_fixture() (
+  set -euo pipefail
+  checkpoint=$1 purpose=$2
+  [[ $purpose == direct || $purpose == rollback ]]
+  cpmeta="$checkpoint/recovery.json"; src="$checkpoint/backup"
+  jq -e --arg old "$(docker image inspect -f '{{.Id}}' "$old")" \
+    '.retained_id == $old and .versions.otkrytie == "0.1.0.dev1"' "$cpmeta" >/dev/null
+  clone=otkrytie-upgrade-$(python3 -c 'import secrets;print(secrets.token_hex(8))')-rollback
+  [[ $clone != "$project" ]]
+  test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$clone")"
+  test -z "$(docker volume ls -q --filter "label=com.docker.compose.project=$clone")"
+  r=(docker compose --env-file "$w/empty.env" -p "$clone")
+  for input in "${files[@]}"; do r+=(-f "$input"); done
+  # The old wheel, fresh DB/Redis/site volume, no published frontend, workers,
+  # or external recipients. Never reuse/source live endpoint configuration.
+  export CUSTOM_IMAGE=${old%:*} CUSTOM_TAG=${old##*:}
+  trap '"${r[@]}" down -v --remove-orphans' EXIT
+  "${r[@]}" up -d db redis-cache redis-queue
+  # Honor the upstream DB healthcheck dependency before bench new-site.
+  "${r[@]}" run --rm configurator
+  "${r[@]}" run --rm --no-deps backend bench new-site "$site" --db-root-password "$DB_PASSWORD" \
+    --admin-password "$(python3 -c 'import secrets;print(secrets.token_hex(24))')" --mariadb-user-host-login-scope=%
+  "${r[@]}" up -d --no-deps backend
+  be=$("${r[@]}" ps -q backend)
+  test "$(docker inspect -f '{{.Image}}' "$be")" = "$(jq -r .retained_id "$cpmeta")"
+  test "$("${r[@]}" ps -q db)" != "$("${c[@]}" ps -q db)"
+  volfmt='{{range .Mounts}}{{if eq .Destination "/home/frappe/frappe-bench/sites"}}{{.Name}}{{end}}{{end}}'
+  v=$(docker inspect -f "$volfmt" "$be"); test -n "$v"
+  test "$v" != "$(docker inspect -f "$volfmt" "$("${c[@]}" ps -q backend)")"
+  shopt -s nullglob
+  sq=("$src"/*-database.sql.gz); pv=("$src"/*-private-files.tar*); pub=("$src"/*-"${site//./_}"-files.tar*)
+  [[ ${#sq[@]} == 1 && ${#pv[@]} == 1 && ${#pub[@]} == 1 ]]
+  loc=/tmp/otkrytie-fixture-restore
+  docker exec "$be" mkdir -m 700 "$loc"
+  uid=$(docker exec "$be" id -u); gid=$(docker exec "$be" id -g)
+  [[ $uid =~ ^[1-9][0-9]*$ && $gid =~ ^[0-9]+$ ]]
+  for source in "${sq[0]}" "${pub[0]}" "${pv[0]}"; do docker cp "$source" "$be:$loc/"; done
+  docker exec -u 0 "$be" chown -R "$uid:$gid" "$loc"
+  # Transfer the permitted backup/site encryption keys, not the source's DB
+  # credentials or Redis endpoints. This synthetic fixture uses unencrypted backups.
+  keys=$(jq -sc '.[0]*.[1]|with_entries(select(.key=="encryption_key" or .key=="backup_encryption_key"))' \
+    "$checkpoint/config/common_site_config.json" "$checkpoint/config/site_config.json")
+  docker exec -i "$be" env/bin/python -c 'import json,pathlib,sys
+p=pathlib.Path("sites",sys.argv[1],"site_config.json");p.write_text(json.dumps(json.loads(p.read_text())|json.load(sys.stdin)))' "$site" <<< "$keys"
+  docker exec "$be" bench --site "$site" restore "$loc/${sq[0]##*/}" --non-interactive --db-root-password "$DB_PASSWORD" \
+    --with-public-files "$loc/${pub[0]##*/}" --with-private-files "$loc/${pv[0]##*/}"
+  recovered=$("${r[@]}" exec -T backend env/bin/python - "$site" updated < "$root/scripts/upgrade_fixture.py" | sed -n 's/^OTKRYTIE_FIXTURE //p')
+  test "$recovered" = "$before"
+  "${r[@]}" exec -T backend bench --site "$site" execute otkrytie.checks.verify_site | jq -e '.versions.otkrytie == "0.1.0.dev1"'
+  if [[ $purpose == direct ]]; then
+    bash "$0" "$upstream" "$pins" "$clone" "$site" "$base" "$old" direct
+  else
+    echo "Verified actual dev1 rollback from direct dev1→dev5 recovery copy: same role grants, data and files on separate DB/volume."
+  fi
+)
+if [[ $route == direct ]]; then
+  assert_hop 0.1.0.dev5 c7981179d56f1eb3f5b3730c12c0384cb96ab254 c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3 1 apply --tag app-v0.1.0-dev.5
+  direct_run=$(jq -ser 'select(length == 1) | .[0].run' "$w/state"/receipt-*.json)
+  restore_dev1_fixture "$w/backup/$direct_run" rollback
+  assert_fixture
+  "${c[@]}" rm --stop --force -v cron
+  echo "Direct published dev1→dev5: one transaction, one prior-version backup, one target image."
+  exit 0
+fi
 assert_hop 0.1.0.dev2 84c93dd4b2f06a7da1904b062c5138862ce4f0b9 5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b 1 apply --tag app-v0.1.0-dev.2
 
 # Keep both historical transitions after main has advanced. Each uses the
@@ -141,6 +221,7 @@ assert_hop 0.1.0.dev5 c7981179d56f1eb3f5b3730c12c0384cb96ab254 c6a9d5f7921cb2cfb
 # remove ONLY this disposable dev1 pin, not any image or application container.
 first=$(jq -sre 'sort_by(.run)[0].run' "$w/state"/receipt-*.json)
 "${cli[@]}" check-local-backup --run "$first"
+restore_dev1_fixture "$w/backup/$first" direct
 first_old=$(jq -er .retained_id "$w/backup/$first/recovery.json")
 pin=otkrytie-recovery-${first_old#sha256:}
 test "$(docker inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.local-recovery-image" }}' "$pin")" = "$first_old"

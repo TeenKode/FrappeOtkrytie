@@ -30,6 +30,33 @@ class UpdateTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 relation("0.1.0.dev2",bad)
 
+    def test_direct_pair_binds_both_real_wheels_not_receipts_or_version_range(self):
+        older, newer = "0.1.0.dev1", "0.1.0.dev5"
+        src = releases.DEV1
+        dst = (releases.HISTORICAL[newer]["source"], releases.HISTORICAL[newer]["wheel"])
+        self.assertEqual(relation(older,newer,installed=src,target=dst),1)
+        for field in ("installed","target"):
+            for pos in range(2):
+                kwargs=dict(installed=src,target=dst)
+                bad=list(kwargs[field]); bad[pos]="0"*len(bad[pos]); kwargs[field]=tuple(bad)
+                with self.subTest(field=field,pos=pos), self.assertRaisesRegex(ValueError,"exact published"):
+                    relation(older,newer,**kwargs)
+        for old,new in (("0.1.0.dev2",newer), (older,"0.1.0.dev6"), (newer,older), (older,"0.2.0.dev5")):
+            with self.subTest(old=old,new=new), self.assertRaisesRegex(ValueError,"skipped"):
+                relation(old,new,installed=src,target=dst)
+        # A past local receipt must not override the stricter direct-source check.
+        live={"frappe":"16","otkrytie":older}; a=dict(version=newer,source_revision=dst[0],
+            files={f"otkrytie-{newer}-py3-none-any.whl":dst[1]})
+        labels={"org.opencontainers.image.revision":"b"*40,cli.PREFIX+"wheel-sha256":src[1]}
+        stack=MagicMock(); state=({},"old:tag","id",labels,"base","orig",live,"sites")
+        with tempfile.TemporaryDirectory() as d, patch.object(cli,"STATE",Path(d)):
+            (Path(d)/"receipt-local.json").write_text(json.dumps(dict(phase="complete",candidate="id",revision="b"*40,wheel=src[1])))
+            with self.assertRaisesRegex(ValueError,"exact published"):
+                cli.transact(stack,{"frappe":"16"},state,a,None,None,True)
+            with self.assertRaisesRegex(ValueError,"Upstream stack differs"):
+                cli.transact(stack,{"frappe":"other-stack"},state,a,None,None,True)
+        stack.retag_override.assert_not_called()
+
     def test_historical_tag_survives_channel_advance(self):
         # Stop at the public tag lookup: use an immutable historical manifest
         # for --tag, and simulate a newer approved release on mutable main.
@@ -42,6 +69,9 @@ class UpdateTests(unittest.TestCase):
              "2109a99826ea5eb22dd787e3509dc8c4b2a733b5",
              "573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a",
              "73d64b83b6e512eaead9d40d6686b4c341ef1f95189e4ea7d07212a214af2adf"),
+            ("0.1.0.dev5", "0.1.0.dev6", "075b9b9a3d6c7b5a54dba64d416ca55413359105",
+             "c7981179d56f1eb3f5b3730c12c0384cb96ab254", "c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3",
+             "4dc726c051f9f4dd4d47615a7dbdcfe65a430a0d8aabb18919d5e4cc2ac99618"),
         )
 
         class TagFetch(Exception):

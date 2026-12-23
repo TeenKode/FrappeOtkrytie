@@ -24,7 +24,12 @@ def exactly_one(doctype, filters):
 def state():
     student = exactly_one("Student", {"first_name": "Synthetic", "last_name": "Upgrade Student"})
     guardian = exactly_one("Guardian", {"guardian_name": "Synthetic Upgrade Guardian"})
+    user = frappe.get_doc("User", "upgrade-operator@example.test")
+    roles = sorted(frappe.get_roles(user.name))
+    if "Academics User" not in roles or {"System Manager", "Education Manager", "Administrator"} & set(roles):
+        raise AssertionError("Synthetic operator permissions changed")
     result = {
+        "operator": [user.name, user.enabled, user.language, sorted(r.role for r in user.roles), roles],
         "student_id": student.name,
         "guardian_id": guardian.name,
         "relations": [(r.guardian, r.relation) for r in student.guardians],
@@ -58,6 +63,11 @@ try:
     if action == "seed":
         # Do not create a portal account or send a welcome email from this synthetic site.
         frappe.db.set_single_value("Education Settings", "user_creation_skip", 1)
+        frappe.get_doc({
+            "doctype":"User", "email":"upgrade-operator@example.test", "first_name":"Synthetic Operator",
+            "language":"ru","enabled":1,"send_welcome_email":0,"user_type":"System User",
+            "roles":[{"role":"Academics User"}],
+        }).insert()
         guardian = frappe.get_doc({
             "doctype": "Guardian", "guardian_name": "Synthetic Upgrade Guardian"
         }).insert()
