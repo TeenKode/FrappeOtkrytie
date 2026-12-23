@@ -233,3 +233,27 @@ def verify_native_admin(page, language):
     label("notice_number_of_days", "Notice Period (Days)", "Срок предупреждения, дней")
     print(f"{language}: native Web Form settings, ERPNext Project dates and HRMS offer terms verified.",
           flush=True)
+
+
+    # Draft documents only: the smoke does not customize a live sidebar,
+    # create an employee policy, set a school's structure, or post a payment.
+    open_current("Sidebar")
+    label("allowed_item_types", "Allowed Item Types", "Разрешённые типы пунктов")
+    label("editor_roles", "Roles That Customize For Everyone", "Роли с правом общей настройки")
+    assert page.evaluate("() => cur_frm.fields_dict.allowed_item_types.df.options") == "Sidebar Allowed Item Type"
+    assert page.evaluate("() => cur_frm.fields_dict.editor_roles.df.options") == "Has Role"
+
+    open_current("Employee Document Type")
+    label("has_number", "Has a Number", "Есть номер")
+    label("has_expiry", "Has an Expiry Date", "Есть срок действия")
+    assert page.evaluate("() => cur_frm.doc.__islocal")
+
+    open_current("School House")
+    label("house_name", "House Name", "Название школьного дома")
+    assert page.evaluate("() => cur_frm.doc.doctype") == "School House"
+
+    open_current("Payment Entry")
+    receive = control("payment_type").locator('option[value="Receive"]')
+    expect(receive).to_have_text(term("Receive", "Получение"))
+    assert page.evaluate("() => cur_frm.doc.__islocal")
+    print(f"{language}: native sidebar, HR document type, school house and payment types verified.", flush=True)

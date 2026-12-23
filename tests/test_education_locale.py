@@ -72,13 +72,15 @@ class EducationLocaleTests(unittest.TestCase):
         business = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="organization-hr")}
         operations = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="school-operations")}
         common = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="common-native-work")}
-        self.assertFalse((scoped | business | operations | common) & ADMIN_CONTEXT_KEYS)
+        staff = {(ctx or None, text) for ctx, text in frappe_admin_keys(profile="staff-navigation")}
+        self.assertFalse(staff & (represented | scoped | business | operations | common))
+        self.assertFalse((scoped | business | operations | common | staff) & ADMIN_CONTEXT_KEYS)
         self.assertFalse(common & (represented | scoped | business | operations))
         self.assertFalse(operations & (represented | scoped | business))
         self.assertFalse(scoped & represented)
         self.assertEqual(business & represented, {(None, "Company")})
         self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
-                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common)
+                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff)
         for ctx, source in ADMIN_CONTEXT_KEYS:
             self.assertIsNotNone(self.catalog.get(source, context=ctx))
             if source == "Company":
@@ -230,7 +232,7 @@ class EducationLocaleTests(unittest.TestCase):
         ):
             self.assertIn(("Student Applicant Web Form", field, "label", raw, "otkrytie", translated),
                           self.rows)
-        for key in ("Nationality", "School House", "EDU-APP-.YYYY.-", "Razorpay"):
+        for key in ("Nationality", "EDU-APP-.YYYY.-", "Razorpay"):
             self.assertIsNone(self.catalog.get(key))
         self.assertIn(("Student Applicant Web Form", "nationality", "label", "Nationality", "missing", "—"),
                       self.rows)

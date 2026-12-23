@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev5\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev6\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -5962,3 +5962,695 @@ msgstr "Дополнительная скидка на складскую еди
 msgctxt "Purchase Receipt Item"
 msgid "Tax-exclusive additional discount carried from a source document, per stock unit."
 msgstr "Дополнительная скидка без налогов на одну складскую единицу, перенесённая из исходного документа."
+
+#. Otkrytie staff navigation and documents
+#: education/education/doctype/program_enrollment/program_enrollment.json
+msgctxt "Program Enrollment"
+msgid "School House"
+msgstr "Школьный дом"
+
+#. Otkrytie staff navigation and documents
+#: education/education/doctype/school_house/school_house.json
+msgctxt "School House"
+msgid "House Name"
+msgstr "Название школьного дома"
+
+#. Otkrytie staff navigation and documents
+#: education/education/doctype/school_house/school_house.json
+msgid "School House"
+msgstr "Школьный дом"
+
+#. Otkrytie staff navigation and documents
+#: erpnext/accounts/doctype/bank_transaction/bank_transaction.json
+msgid "A line from your bank statement, ready to be matched with a payment."
+msgstr "Строка банковской выписки, которую можно сопоставить с платежом."
+
+#. Otkrytie staff navigation and documents
+#: erpnext/accounts/doctype/bank_transaction_payments/bank_transaction_payments.json
+msgctxt "Bank Transaction Payments"
+msgid "Matched"
+msgstr "Сопоставлено"
+
+#. Otkrytie staff navigation and documents
+#: erpnext/accounts/doctype/payment_entry/payment_entry.json
+msgid "Money you received or paid, matched against invoices."
+msgstr "Полученные или перечисленные деньги, сопоставленные со счетами."
+
+#. Otkrytie staff navigation and documents
+#: erpnext/accounts/doctype/payment_entry/payment_entry.json
+msgctxt "Payment Entry"
+msgid "Accounts and Transaction Details"
+msgstr "Счета и сведения об операции"
+
+#. Otkrytie staff navigation and documents
+#: erpnext/accounts/doctype/payment_entry/payment_entry.json
+msgctxt "Payment Entry"
+msgid "Receive"
+msgstr "Получение"
+
+#. Otkrytie staff navigation and documents
+#: erpnext/accounts/doctype/payment_entry_reference/payment_entry_reference.json
+msgctxt "Payment Entry Reference"
+msgid "Discount applied in the reference document currency."
+msgstr "Скидка в валюте связанного документа."
+
+#. Otkrytie staff navigation and documents
+#: erpnext/accounts/doctype/payment_entry_reference/payment_entry_reference.json
+msgctxt "Payment Entry Reference"
+msgid "Payment Term Discount"
+msgstr "Скидка по условиям оплаты"
+
+#. Otkrytie staff navigation and documents
+#: erpnext/stock/doctype/material_request/material_request.json
+msgid "A request to buy, transfer or make items."
+msgstr "Заявка на закупку, перемещение или изготовление товаров."
+
+#. Otkrytie staff navigation and documents
+#: erpnext/stock/doctype/stock_entry/stock_entry.json
+msgid "Moves, receives, issues or manufactures stock."
+msgstr "Поступление, выдача, перемещение или изготовление запасов."
+
+#. Otkrytie staff navigation and documents
+#: erpnext/stock/doctype/warehouse/warehouse.json
+msgid "A place where you keep stock."
+msgstr "Место хранения запасов."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/custom_sidebar/custom_sidebar.json
+msgctxt "Custom Sidebar"
+msgid "Overrides the dock label for this module."
+msgstr "Заменяет подпись модуля на панели навигации."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/custom_sidebar/custom_sidebar.json
+msgctxt "Custom Sidebar"
+msgid "Which module's sidebar this layer arranges, for a layer stored before layers were keyed by sidebar. Set from the sidebar on a layer that has one."
+msgstr "Модуль настраиваемой боковой панели. Для старых настроек вместо боковой панели сохранялся модуль; в новых он определяется по панели."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/custom_sidebar/custom_sidebar.json
+msgctxt "Custom Sidebar"
+msgid "The sidebar this layer changes. Blank on layers stored before layers were keyed by sidebar: those apply to every sidebar of their module that has no layer of its own."
+msgstr "Боковая панель, к которой применяются изменения. В старых записях поле может быть пустым: такие изменения действуют на все панели модуля без собственных настроек."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/custom_sidebar/custom_sidebar.json
+msgctxt "Custom Sidebar"
+msgid "Rows that name an item and say what this layer changes about it, and items this layer added (`added` set). A layer saved by the editor stores only its changes: each row lists the fields it sets in `overrides` and where it moves in `anchors`, and everything else follows the layer below, so an item an app ships later lands where the app put it. A layer stored before that holds the whole arrangement: base items it does not name follow the ones it does."
+msgstr "Строки с изменениями существующих пунктов и новые пункты (`added`). Редактор хранит только изменённые поля (`overrides`) и места вставки (`anchors`); остальное наследуется, в том числе новые пункты из приложения. Старые записи хранят полный порядок и оставляют неуказанные исходные пункты на своих местах."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/custom_sidebar/custom_sidebar.json
+msgctxt "Custom Sidebar"
+msgid "Blank means the site layer, which applies to everyone and is overridden by each user's own arrangement."
+msgstr "Если поле пустое, это общие настройки сайта. Личные настройки пользователя имеют приоритет."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/custom_sidebar/custom_sidebar.json
+msgid "Custom Sidebar"
+msgstr "Настройка боковой панели"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock/dock.json
+msgctxt "Dock"
+msgid "The app whose dock this layer arranges. Required: a dock belongs to an app, and a layer that named none would be one arrangement spanning every rail. An `Autocomplete` over installed apps rather than a Link, because there is no `App` doctype -- the house spelling, shared with `Sidebar.app` and `Desktop Icon.app`."
+msgstr "Обязательное приложение, чью панель навигации меняют эти настройки. Подставляется из списка установленных приложений (`Autocomplete`), а не из типа документа `App`: его нет. Такой же идентификатор используют `Sidebar.app` и `Desktop Icon.app`."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock/dock.json
+msgctxt "Dock"
+msgid "The ordered entries this layer has an opinion about. Row order is the arrangement; an entry this layer never names keeps its incoming order and follows the ones it does, which is how a newly installed app's modules still reach someone who has already arranged their dock."
+msgstr "Пункты в заданном порядке. Пункты, которых здесь нет, сохраняют взаимный порядок и идут дальше. Так модули новых приложений остаются доступны после настройки панели."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock/dock.json
+msgctxt "Dock"
+msgid "Dock Items"
+msgstr "Пункты панели навигации"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock/dock.json
+msgctxt "Dock"
+msgid "The app this one mounts on, for a companion app -- one with no rail of its own, whose entries live on a host's. Blank on every ordinary dock. An **app name** rather than a Link to a `Dock`: every consumer wants a string, and a pin aimed at a record would be a pin aimed at one of that app's three layers, which means nothing. App-layer only: `depends_on` hides it elsewhere and `validate` blanks it, because hiding a field does not stop an API write."
+msgstr "Приложение, на панели которого размещаются пункты дополнительного приложения без собственной панели. Для обычной панели оставьте пустым. Это имя приложения, а не ссылка на `Dock`. Действует только для настроек приложения: `depends_on` скрывает поле в других случаях, а `validate` очищает его даже при записи через API."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock/dock.json
+msgctxt "Dock"
+msgid "Mount On"
+msgstr "Разместить на панели приложения"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock/dock.json
+msgctxt "Dock"
+msgid "Owned by the app: exported to `<app>/dock/<app>/<app>.json` and re-imported by migrate. This is the app layer, and the layer the other two are laid over. Ordinarily set via the Export to App action rather than by hand, which is why it is writable only in developer mode -- a standard dock with no exported file is an orphan and gets deleted on the next migrate."
+msgstr "Настройки приложения экспортируются в `<app>/dock/<app>/<app>.json` и загружаются при миграции. Обычно признак устанавливает команда экспорта в приложение. Вручную изменить его можно только в режиме разработчика. Стандартная панель без экспортированного файла удаляется при следующей миграции."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock/dock.json
+msgctxt "Dock"
+msgid "The person whose own arrangement this is. Blank means the app's own dock or the site's arrangement of it, told apart by `standard`."
+msgstr "Пользователь, чьи личные настройки сохранены здесь. Если поле пустое, признак `standard` отличает стандартную панель приложения от общей панели сайта."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock_item/dock_item.json
+msgctxt "Dock Item"
+msgid "This row *is* the entry, rather than an opinion about one a lower layer holds. Stored rather than inferred from the row carrying a body: under partial opinions a reference may carry an icon and no title, so body-presence stops telling the two apart -- and a reference to a row the app has since deleted would resurrect as a label-less button."
+msgstr "Это новый пункт, а не ссылка на пункт нижнего уровня. Признак хранится явно: у ссылки может быть свой значок без заголовка, и после удаления исходного пункта она не должна превращаться в кнопку без подписи."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock_item/dock_item.json
+msgctxt "Dock Item"
+msgid "Kept in the row so an explicitly hidden entry stays hidden when its app later adds entries, instead of reappearing because it is simply absent."
+msgstr "Явно скрывает пункт. Он не появится снова после добавления пунктов в приложении."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock_item/dock_item.json
+msgctxt "Dock Item"
+msgid "What the rail draws this entry with. Required when the row *adds* an entry, because nothing below it holds one; optional when it references an entry a lower layer already has, where blank means inherit and filled is an override."
+msgstr "Значок пункта. Для нового пункта обязателен. У ссылки на существующий пункт пустое поле оставляет исходный значок, а заполненное заменяет его."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock_item/dock_item.json
+msgctxt "Dock Item"
+msgid "The record this entry opens, in the doctype `link_type` names. A `Sidebar` target need not exist as a document: most modules have a computed base and no `Sidebar` row at all, so a row of that kind names a shell rather than referencing one, which is why link validation on a `Dock` is a deliberate no-op."
+msgstr "Запись, которую открывает пункт. Её тип указан в `link_type`. У `Sidebar` отдельная запись может отсутствовать: для многих модулей панель строится автоматически. Поэтому `Dock` не проверяет существование такой записи."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock_item/dock_item.json
+msgctxt "Dock Item"
+msgid "What kind of thing this entry opens. Spelled the way `Sidebar Item` spells it, so `frappe.ui.sidebar_item.get_route(row)` takes the two page kinds unchanged. `Sidebar` is a value here because a module entry is an entry like any other: it opens the shell, which is the one destination that is not a page."
+msgstr "Что открывает пункт. Значения совпадают с типами `Sidebar Item`, чтобы `frappe.ui.sidebar_item.get_route(row)` передавала два вида страниц без изменений. `Sidebar` обозначает саму боковую панель, а не страницу."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock_item/dock_item.json
+msgctxt "Dock Item"
+msgid "How this entry reads on the rail. Required when the row adds and optional when it references, exactly as `icon` is -- and outside the row's identity, so re-labelling can never detach a row from itself."
+msgstr "Подпись на панели. Для нового пункта обязательна, для ссылки на существующий пункт необязательна, как и `icon`. Изменение подписи не меняет идентификатор пункта."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/dock_item/dock_item.json
+msgctxt "Dock Item"
+msgid "Where a web address entry goes. A URL row has no shell and is gated by nothing."
+msgstr "Адрес назначения. Пункт URL открывает веб-адрес без боковой панели и не имеет собственного правила доступа."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/kanban_board_field/kanban_board_field.json
+msgctxt "Kanban Board Field"
+msgid "Field of the board's reference doctype to show on the card."
+msgstr "Поле связанного типа документа, которое видно на карточке."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/kanban_board_field/kanban_board_field.json
+msgctxt "Kanban Board Field"
+msgid "Optional. When set, the card shows this icon and the label on hover; when empty, the label is shown directly."
+msgstr "Необязательно. Если указан значок, подпись видна при наведении. Иначе на карточке сразу показана подпись."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/kanban_board_field/kanban_board_field.json
+msgctxt "Kanban Board Field"
+msgid "Shown as the field label, or as the icon tooltip when an icon is set. Auto-filled from the field; edit to override."
+msgstr "Подпись поля или подсказка к значку. Заполняется из поля документа, но её можно изменить."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/kanban_board_group_field/kanban_board_group_field.json
+msgctxt "Kanban Board Group Field"
+msgid "Select or Link field of the board's reference doctype to group cards by (swimlanes)."
+msgstr "Поле выбора или связи в типе документа доски, по которому карточки объединяются в дорожки."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/kanban_board_group_field/kanban_board_group_field.json
+msgctxt "Kanban Board Group Field"
+msgid "Shown as the group option's name. Auto-filled from the field; edit to override."
+msgstr "Название варианта группировки. Заполняется из поля документа, но его можно изменить."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/list_filter/list_filter.json
+msgctxt "List Filter"
+msgid "Set this to decide which position a layout appears in the dropdown"
+msgstr "Задаёт место представления в списке выбора."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/list_filter/list_filter.json
+msgctxt "List Filter"
+msgid "Layout Order"
+msgstr "Порядок представлений"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/list_filter/list_filter.json
+msgctxt "List Filter"
+msgid "Route Signature"
+msgstr "Идентификатор маршрута"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "The kinds of item a site or a user may add to this sidebar. Blank means every addable kind Frappe or this sidebar's app ships."
+msgstr "Типы пунктов, которые можно добавить в панель. Если список пуст, доступны все добавляемые типы из Frappe и приложения, которому принадлежит панель."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Allowed Item Types"
+msgstr "Разрешённые типы пунктов"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "The app this sidebar is placed in. Derived from the module when there is one -- a module sits in exactly one app. Author-set when there is not: an app-rooted sidebar has no module to derive it from, and this is then the only thing that says which app ships the file."
+msgstr "Приложение, которому принадлежит боковая панель. Обычно определяется по модулю. Для панели самого приложения без модуля его указывает разработчик."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Who may customize this sidebar for everyone. Blank means Workspace Manager. An app sets it for a sidebar it draws itself."
+msgstr "Кто может настроить эту панель для всех пользователей. Если поле пустое, доступна роль Workspace Manager. Если приложение рисует панель само, оно задаёт роли."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Roles That Customize For Everyone"
+msgstr "Роли с правом общей настройки"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Workspaces whose sidebars were merged to build this one. Read by the module-split tool."
+msgstr "Из каких рабочих пространств собрана боковая панель. Используется инструментом разделения модулей."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Merged From"
+msgstr "Объединено из"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "The module this sidebar belongs to. Neither required nor unique: one module may own several sidebars, and which of them answers for the module itself is decided by the name -- the one called after the module -- rather than by a column here. May also be blank, which means the sidebar belongs to its app rather than to any one of the app's modules; such a sidebar is exported to the app's own folder and says which app in `app`."
+msgstr "Модуль, которому принадлежит панель. У модуля может быть несколько панелей; основной считается панель с его именем. Если модуль не задан, панель экспортируется в папку приложения, указанного в `app`."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Drawn by its own app outside desk, such as CRM's. Desk gives it no /desk/<title> page and leaves it out of the sidebars it draws; its layers are still customized through Frappe."
+msgstr "Приложение рисует эту панель вне рабочего стола, например в CRM. Frappe не создаёт для неё страницу /desk/<title> и не рисует её сам, но её настройки всё равно можно менять в Frappe."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Not a Desk Shell"
+msgstr "Вне рабочего стола"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "Owned by an app: exported to its module's folder -- or to the app's own folder when it has no module -- and re-imported by migrate. Set via the Mark as Standard action, not by hand -- a standard sidebar with no exported file is an orphan and gets deleted on the next migrate. Everything else belongs to this site, however it got here."
+msgstr "Панель приложения экспортируется в папку модуля, а если модуля нет, в папку приложения. Она загружается при миграции. Используйте команду «Сделать стандартной», а не правьте поле вручную. Стандартная панель без экспортированного файла удаляется при следующей миграции. Остальные панели относятся к этому сайту."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar/sidebar.json
+msgctxt "Sidebar"
+msgid "What this sidebar is called, on screen and as its record name (`autoname: field:title`). Defaults to the module's name, and the default is stored -- so a module's own sidebar keeps the name it has always had, and a second sidebar under that module is told apart by being called something else. `unique` on top of that adds one thing the primary key does not: it refuses a second sidebar claiming the title of a row whose name has drifted away from it -- a legacy row, or one written straight to the table."
+msgstr "Название панели на экране и имя записи (`autoname: field:title`). По умолчанию сохраняется имя модуля. Чтобы добавить вторую панель модуля, задайте другое название. Правило `unique` запрещает совпадение даже со старой записью, у которой совпадает название, но отличается имя записи."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "0 means this row references a base item: non-empty fields override it, empty fields mean no opinion. 1 means a full item the layer added, rendered as it stands."
+msgstr "0: ссылка на исходный пункт. Заполненные поля заменяют значения, пустые их наследуют. 1: новый пункт, отображается как есть."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "On a customization row: an ordered JSON list of where this layer puts the item, each naming after, before or parent_key (a section). The first that resolves wins. A layer whose rows carry this stores only its changes; one whose rows do not is a whole arrangement, resolved as it always was."
+msgstr "Упорядоченный JSON-список мест вставки: `after` (после), `before` (перед) или `parent_key` (раздел). Берётся первое найденное место. Новые настройки хранят только изменения, старые записи могут хранить порядок целиком."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "Anchors"
+msgstr "Места вставки"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgid "Only meaningful on a `Custom Sidebar`, where a row is either a reference to a base item or an item the site or the user added."
+msgstr "Только для `Custom Sidebar`: строка либо ссылается на исходный пункт, либо добавляет пункт сайта или пользователя."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "Hide this item. Explicit rather than implied by the row's presence, which is what lets a user's `hidden: 0` un-hide something the site hid."
+msgstr "Явно задаёт видимость пункта. Благодаря этому `hidden: 0` в личных настройках может снова показать пункт, который скрыт на сайте."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "This module is the linked entity's default home — where it opens when nothing else decides — even when another app defines it. A sidebar that already lists the entity still holds you, so this settles cold entry rather than overriding where you are. Flag what you mean to own: a claim is declarative, so set it on the entities your app is about rather than only where you expect the default to disagree with you. Only an app-shipped sidebar may claim."
+msgstr "Этот модуль открывает связанный объект, если не выбрано другое место. Если пользователь уже находится на панели, где есть этот объект, панель сохраняется. Задать модуль по умолчанию может только панель, входящая в приложение."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "Is Default Module"
+msgstr "Модуль по умолчанию"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "What kind of item this is: DocType, Report, Section, View... The kinds are records apps ship (`Sidebar Item Type`). Rows written before it existed said this with `type` and `link_type`, which import still reads."
+msgstr "Вид пункта: тип документа, отчёт, раздел, представление и другие. Виды поставляются приложениями как `Sidebar Item Type`. Импорт также читает `type` и `link_type` из старых записей."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "Which item this row is. On a shipped row, a fixed key the app gives it, such as `leads` or `public_views`: the row is then recognised by it whatever its label or link, so an app may rename a section without detaching what sites and users changed. Blank on a shipped row means it is recognised by its own columns, as before. On a `Custom Sidebar` row, the key of the item a reference names when its columns cannot: a fixed key, or the hash of an unlinked row's type and label."
+msgstr "Постоянный ключ пункта, например `leads` или `public_views`. С ним переименование подписи или смена ссылки не сбрасывает настройки сайта и пользователей. Если ключ в приложении не указан, пункт определяется по действующим полям. На `Custom Sidebar` ключ позволяет сослаться на пункт, а для несвязываемого пункта используется хеш его вида и подписи."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "The DocType `Link To` names a record of. Filled from the item type when left blank."
+msgstr "Тип документа, запись которого указана в `Link To`. Если поле пустое, тип берётся из вида пункта."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "On a customization row: the JSON list of fields this layer sets on the item, so a field not listed follows the layer below. Blank on rows saved before layers stored only their changes, where a non-empty label or icon overrides."
+msgstr "JSON-список полей, которые заменяет этот уровень настроек. Остальные значения наследуются. У старых записей список пустой, и заменяются только заполненная подпись или значок."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "Overrides"
+msgstr "Переопределения"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item/sidebar_item.json
+msgctxt "Sidebar Item"
+msgid "Path inside the page, e.g. \"payroll\" opens /desk/<page>/payroll. No leading slash, query or fragment."
+msgstr "Путь внутри страницы. Например, \"payroll\" открывает /desk/<page>/payroll. Указывайте без начальной косой черты, строки запроса и фрагмента."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgid "A kind of sidebar item. Code-owned: an app ships each row as a file beside the code that draws and permits it, so a site cannot create one."
+msgstr "Вид пункта боковой панели. Определяется в коде приложения: каждая запись поставляется файлом вместе с кодом отображения и проверки прав. Сам сайт такие виды не создаёт."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Whether a site or a user may add an item of this kind to a sidebar."
+msgstr "Может ли администратор сайта или пользователь добавить пункт этого вида в боковую панель."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Addable"
+msgstr "Можно добавлять"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "The module this row is exported to and imported from. Its app decides which sidebars may add the type: Frappe's types go everywhere, another app's only to that app's sidebars."
+msgstr "Модуль, в который экспортируется и из которого импортируется запись. Виды Frappe доступны на всех панелях. Виды другого приложения доступны только на его панелях."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Which rule decides whether a user sees an item of this kind. Custom hands every item of the kind to the type's own `can_see`."
+msgstr "Как определяется видимость пунктов этого вида. Пользовательское правило передаёт проверку обработчику `can_see` для указанного вида."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Permission Rule"
+msgstr "Правило видимости"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Always Visible"
+msgstr "Всегда виден"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Derived From Children"
+msgstr "По видимости вложенных пунктов"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Permitted Page"
+msgstr "Есть доступ к странице"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Readable DocType"
+msgstr "Есть право чтения типа документа"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Copied onto an item's blank Link DocType. Blank for kinds whose items choose their own, and for kinds that open nothing."
+msgstr "Подставляется, если тип документа для ссылки не указан. Если пункт сам выбирает тип или ничего не открывает, оставьте пустым."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Target DocType"
+msgstr "Целевой тип документа"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "What an item of this kind is, such as DocType, Report or View. Stored on `Sidebar Item.item_type`."
+msgstr "Вид пункта, например тип документа, отчёт или представление. Сохраняется в `Sidebar Item.item_type`."
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgctxt "Sidebar Item Type"
+msgid "Type Name"
+msgstr "Название вида"
+
+#. Otkrytie staff navigation and documents
+#: frappe/desk/doctype/sidebar_item_type/sidebar_item_type.json
+msgid "Sidebar Item Type"
+msgstr "Вид пункта боковой панели"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/appointment_letter_template/appointment_letter_template.json
+msgctxt "Appointment Letter Template"
+msgid "Use placeholders like {{ ctc }} or {{ appointment_date }}."
+msgstr "Используйте подстановки, например {{ ctc }} или {{ appointment_date }}."
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/appointment_letter_template/appointment_letter_template.json
+msgctxt "Appointment Letter Template"
+msgid "Letter Body"
+msgstr "Текст письма"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json
+msgctxt "Bank Details Change Request"
+msgid "New Bank Details"
+msgstr "Новые банковские реквизиты"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json
+msgctxt "Bank Details Change Request"
+msgid "A cancelled cheque or a bank statement of the new account"
+msgstr "Аннулированный чек или банковская выписка по новому счёту."
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json
+msgctxt "Bank Details Change Request"
+msgid "Proof"
+msgstr "Подтверждение"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json
+msgctxt "Bank Details Change Request"
+msgid "Rejection Reason"
+msgstr "Причина отклонения"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json
+msgid "Bank Details Change Request"
+msgstr "Запрос на изменение банковских реквизитов"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_document/employee_document.json
+msgctxt "Employee Document"
+msgid "Document Number"
+msgstr "Номер документа"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_document/employee_document.json
+msgctxt "Employee Document"
+msgid "When HR last accepted this document"
+msgstr "Когда отдел кадров последний раз принял этот документ."
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_document/employee_document.json
+msgctxt "Employee Document"
+msgid "Verified On"
+msgstr "Дата проверки"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_document_type/employee_document_type.json
+msgctxt "Employee Document Type"
+msgid "Has an Expiry Date"
+msgstr "Есть срок действия"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_document_type/employee_document_type.json
+msgctxt "Employee Document Type"
+msgid "Has a Number"
+msgstr "Есть номер"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_document_type/employee_document_type.json
+msgctxt "Employee Document Type"
+msgid "Required from Every Employee"
+msgstr "Обязателен для каждого сотрудника"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_document_type/employee_document_type.json
+msgid "Employee Document Type"
+msgstr "Вид документа сотрудника"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_profile_section/employee_profile_section.json
+msgctxt "Employee Profile Section"
+msgid "Section Type"
+msgstr "Тип раздела"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_profile_section/employee_profile_section.json
+msgctxt "Employee Profile Section"
+msgid "Cover"
+msgstr "Обложка"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_profile_section/employee_profile_section.json
+msgctxt "Employee Profile Section"
+msgid "Headline"
+msgstr "Заголовок"
+
+#. Otkrytie staff navigation and documents
+#: hrms/hr/doctype/employee_profile_section/employee_profile_section.json
+msgctxt "Employee Profile Section"
+msgid "Photos"
+msgstr "Фотографии"
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_holiday_list/create_holiday_list.json
+msgid "The weekly offs and public holidays your employees get. See [Holiday List](https://docs.frappe.io/hr/holiday-list)."
+msgstr "Выходные дни по графику и праздничные дни сотрудников. См. [Календарь выходных](https://docs.frappe.io/hr/holiday-list)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_holiday_list/create_holiday_list.json
+msgid "Set your holidays"
+msgstr "Настройте выходные дни"
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_allocation/create_leave_allocation.json
+msgid "The days an employee can take of a leave type in a period. See [Leave Allocation](https://docs.frappe.io/hr/leave-allocation)."
+msgstr "Дни отпуска определённого вида, доступные сотруднику за период. См. [Начисление отпуска](https://docs.frappe.io/hr/leave-allocation)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_allocation/create_leave_allocation.json
+msgid "Give an employee leave"
+msgstr "Начислите отпуск сотруднику"
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_application/create_leave_application.json
+msgid "An employee's request for time off. Their leave approver approves and submits it. See [Leave Application](https://docs.frappe.io/hr/leave-application)."
+msgstr "Заявление сотрудника на отпуск. Ответственный согласует и проводит его. См. [Заявление на отпуск](https://docs.frappe.io/hr/leave-application)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_application/create_leave_application.json
+msgid "Approve a leave request"
+msgstr "Согласуйте заявление на отпуск"
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_policy/create_leave_policy.json
+msgid "How many days of each leave type an employee gets in a year. See [Leave Policy](https://docs.frappe.io/hr/leave-policy)."
+msgstr "Сколько дней отпуска каждого вида сотрудник получает за год. См. [Правила отпусков](https://docs.frappe.io/hr/leave-policy)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_policy/create_leave_policy.json
+msgid "Bundle leave types into a policy"
+msgstr "Объедините виды отпусков в правила"
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_type/create_leave_type.json
+msgid "A kind of leave, such as casual or sick, and its rules. See [Leave Type](https://docs.frappe.io/hr/leave-type)."
+msgstr "Вид отпуска и правила его предоставления, например отпуск по личным обстоятельствам или по болезни. См. [Вид отпуска](https://docs.frappe.io/hr/leave-type)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/create_leave_type/create_leave_type.json
+msgid "Add a leave type"
+msgstr "Добавьте вид отпуска"
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/view_employee_leave_balance/view_employee_leave_balance.json
+msgid "How much of each leave type every employee has left."
+msgstr "Сколько дней отпуска каждого вида осталось у каждого сотрудника."
+
+#. Otkrytie staff navigation and documents
+#: hrms/leaves/onboarding_step/view_employee_leave_balance/view_employee_leave_balance.json
+msgid "Check leave balances"
+msgstr "Проверьте остатки отпусков"
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_attendance/create_attendance.json
+msgid "Whether an employee was present, absent or on leave on a day. See [Attendance](https://docs.frappe.io/hr/attendance)."
+msgstr "Отметка о том, был ли сотрудник на работе, отсутствовал или находился в отпуске. См. [Посещаемость](https://docs.frappe.io/hr/attendance)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_attendance/create_attendance.json
+msgid "Mark attendance"
+msgstr "Отметьте посещаемость"
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_attendance_request/create_attendance_request.json
+msgid "An employee's request to be marked present for days on duty or working from home. See [Attendance Request](https://docs.frappe.io/hr/attendance-request)."
+msgstr "Запрос сотрудника отметить явку за дни работы вне офиса или из дома. См. [Запрос об отметке посещаемости](https://docs.frappe.io/hr/attendance-request)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_attendance_request/create_attendance_request.json
+msgid "Request attendance"
+msgstr "Запросите отметку посещаемости"
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_employee_checkin/create_employee_checkin.json
+msgid "A punch from a biometric device or the mobile app. Auto attendance turns these into attendance. See [Employee Checkin](https://docs.frappe.io/hr/employee-checkin)."
+msgstr "Отметка с биометрического устройства учёта входа или из мобильного приложения. По таким отметкам система может автоматически вести посещаемость. См. [Отметка прихода и ухода](https://docs.frappe.io/hr/employee-checkin)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_employee_checkin/create_employee_checkin.json
+msgid "Record a check-in"
+msgstr "Запишите отметку прихода или ухода"
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_shift_assignment/create_shift_assignment.json
+msgid "Puts an employee on a shift from a date. See [Shift Assignment](https://docs.frappe.io/hr/shift-assignment)."
+msgstr "Назначение сотруднику смены с указанной даты. См. [Назначение смены](https://docs.frappe.io/hr/shift-assignment)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_shift_assignment/create_shift_assignment.json
+msgid "Assign a shift"
+msgstr "Назначьте смену"
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_shift_type/create_shift_type.json
+msgid "A shift's working hours and the rules for marking attendance from check-ins. See [Shift Type](https://docs.frappe.io/hr/shift-type)."
+msgstr "Время работы смены и правила определения посещаемости по отметкам прихода и ухода. См. [Тип смены](https://docs.frappe.io/hr/shift-type)."
+
+#. Otkrytie staff navigation and documents
+#: hrms/shift_and_attendance/onboarding_step/create_shift_type/create_shift_type.json
+msgid "Define a shift"
+msgstr "Задайте тип смены"
