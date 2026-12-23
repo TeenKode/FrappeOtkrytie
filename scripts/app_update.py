@@ -16,9 +16,10 @@ import time
 from app_release_guard import require
 from app_update_backup import archive, archive_images, backup_destination, local_space, rehearse, sha
 from app_update_release import DEV1, HISTORICAL, relation, select
+from app_update_health import FRONTEND_CHECK, health, SafeHealthError
 
 STATE = Path("/var/lib/otkrytie-update")
-APPS = ("backend", "frontend", "websocket", "queue-short", "queue-long", "scheduler")
+APPS = ("backend", "websocket", "frontend", "queue-short", "queue-long", "scheduler")
 TARGET = (*APPS, "configurator")
 INFRA = ("db", "redis-cache", "redis-queue")
 ID = r"sha256:[0-9a-f]{64}"
@@ -27,22 +28,47 @@ BENCH = "/home/frappe/frappe-bench"
 ACTIVE = "transaction.json"
 
 
+class SafeCommandError(RuntimeError):
+    """Only closed operation/error classes. Never format argv, stdout or stderr."""
+
+
+def failure_message(args, output, code):
+    operation = "command"
+    words = tuple(str(x) for x in args)
+    if words[0] == "docker" and len(words) >= 2:
+        op = words[1]
+        operation = "docker " + (op if op in {"compose","image","inspect","exec","cp","info","start","stop","update","run","ps","volume","network","container","context","rm"} else "command")
+        if op == "compose":
+            if "--force-recreate" in words or "up" in words:
+                operation = "compose up " + (words[-1] if words[-1] in APPS else "service")
+            elif "set-maintenance-mode" in words and words[-1] in {"on","off"}:
+                operation = "bench maintenance " + words[-1]
+            elif "otkrytie.checks.verify_site" in words: operation = "bench verify-site"
+            elif FRONTEND_CHECK in words and words[-1] in {"maintenance","live"}:
+                operation = "frontend HTTP check (" + words[-1] + ")"
+            elif "migrate" in words: operation = "bench migrate"
+            elif "ready-for-migration" in words: operation = "bench ready-for-migration"
+            elif "--hash" in words: operation = "compose configuration hash"
+        elif "new-site" in words: operation = "isolated bench new-site"
+        elif "backup" in words: operation = "native backup"
+        elif "otkrytie.checks.verify_site" in words: operation = "bench verify-site"
+    known = ("No space left on device","Permission denied","Connection refused","Access denied",
+             "ModuleNotFoundError","FileNotFoundError","OperationalError","TimeoutError","JSONDecodeError",
+             "address already in use","port is already allocated","is not running","name is already in use",
+             "read-only file system","Temporary failure in name resolution","Unexpected frontend response")
+    hint = next((v for v in known if v.lower() in output.lower()), None)
+    # The HTTP diagnostic produces only these bounded labels/ranges.
+    if operation.startswith("frontend HTTP check"):
+        m = re.search(r"OTK_HTTP=(HTTP_[1-5][0-9]{2}(?:_NOT_PONG)?|TIMEOUT|CONNECTION_REFUSED|DNS|NETWORK|REDIRECT_REJECTED)",output)
+        if m: hint = m[1]
+    return f"{operation}: exit {code}" + (" (" + hint + ")" if hint else "")
+
+
 def run(*args, data=None):
     p = subprocess.run([str(x) for x in args], input=data, stdout=subprocess.PIPE,
                        stderr=subprocess.PIPE, text=True)
     if p.returncode:
-        # Compose/config/backup output can include environment or personal data.
-        # Show only operation, not data, credentials or untrusted error output.
-        op = next((x for x in ("ready-for-migration", "migrate", "backup", "restore", "buildx", "verify_site")
-                   if x in args), args[1] if len(args) > 1 else args[0])
-        # Emit only a closed vocabulary of useful failure classes, never
-        # database passwords, arbitrary stdout/stderr, records or SQL.
-        known=("No space left on device","Permission denied","Connection refused","Access denied",
-               "ModuleNotFoundError","FileNotFoundError","OperationalError","TimeoutError","JSONDecodeError")
-        hint=next((x for x in known if x in (p.stdout + p.stderr)),"")
-        if "new-site" in args: op="isolated bench new-site"
-        elif "otkrytie.checks.verify_site" in args: op="verify_site"
-        raise RuntimeError(f"{Path(str(args[0])).name} {op}: exit {p.returncode}" + (" ("+hint+")" if hint else ""))
+        raise SafeCommandError(failure_message(args,p.stdout + p.stderr,p.returncode))
     return p.stdout.strip()
 
 
@@ -52,6 +78,10 @@ def docker(*args, **kwargs):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def json_digest(obj):
+    return digest(json.dumps(obj,sort_keys=True,separators=(",",":")).encode())
 
 
 def atomic(path, data, mode=0o600):
@@ -226,6 +256,7 @@ class Stack:
                     and ext.get("image") == oldref and nxt.get("image") == tag):
                 ext["image"] = tag
         require(new == expected, "Rendered Compose change goes beyond the app image; refusing")
+        self.proposed_config_digest = json_digest(new)
         return data, proposed
 
 
@@ -324,7 +355,7 @@ def local_pins(record, create=False):
     verify_candidate(images[old], images[base], {"source_revision": record["old_revision"]}, record["old_wheel"])
 
 
-def check_saved_pins(t, *, verify_files=False):
+def checked_backup_record(t, *, verify_files=False):
     dest = Path(t["dest"]); recovery = dest / "recovery.json"
     manifest = dest / "checksums.json"
     require(not manifest.is_symlink() and sha(manifest) == t.get("backup_checksum"), "Recovery checksum manifest mismatch")
@@ -337,7 +368,11 @@ def check_saved_pins(t, *, verify_files=False):
             file = dest / rel
             require(file.is_relative_to(dest) and file.resolve(strict=True) == file and file.is_file()
                     and sha(file) == expected, "Recovery file missing or checksum mismatch")
-    local_pins(record)
+    return record
+
+
+def check_saved_pins(t, *, verify_files=False):
+    local_pins(checked_backup_record(t, verify_files=verify_files))
 
 
 def phase(t, label):
@@ -347,11 +382,19 @@ def phase(t, label):
 
 
 def finish(t, result):
-    phase(t, result)
-    os.replace(STATE / ACTIVE, STATE / ("receipt-" + t["run"] + ".json"))
-    fd = os.open(STATE, os.O_RDONLY)
+    # Make the receipt durable before removing the active (still resumable)
+    # journal. Do not mark the in-memory result before both operations succeed.
+    done=dict(t,phase=result); receipt=STATE/("receipt-"+t["run"]+".json")
+    if receipt.exists():
+        old=json.loads(receipt.read_text())
+        require(old.get("run")==t["run"] and old.get("phase")==result and old.get("candidate")==t.get("candidate"),
+                "Recovery receipt conflicts with active transaction")
+    save(receipt,done)
+    (STATE/ACTIVE).unlink()
+    fd=os.open(STATE,os.O_RDONLY)
     try: os.fsync(fd)
     finally: os.close(fd)
+    t.update(done); print(result,flush=True)
 
 
 def verify_stopped(name, row, drained_dispatcher=False):
@@ -401,6 +444,214 @@ def restore_pre(s, t):
     finish(t, "restored-before-migration")
 
 
+def volume_identity(name):
+    v = json.loads(docker("volume","inspect",name))[0]
+    # Do not store or print raw plugin options (they may contain credentials).
+    require(v["Name"] == name and v.get("CreatedAt"), "Cannot establish named volume identity")
+    return json_digest({k:v.get(k) for k in ("Name","Driver","Scope","Mountpoint","CreatedAt","Options","Labels")})
+
+
+SITE_ROUTE = """
+import hashlib,json,pathlib,sys
+site=sys.argv[1]; p=pathlib.Path("sites")
+names=sorted(i.parent.name for i in p.glob("*/site_config.json"))
+if names!=[site]: raise ValueError("Expected the single recorded site")
+# Only a fingerprint of effective routing/keys leaves the container. A normal
+# migration may update unrelated settings; never compare maintenance flags.
+conf={}
+for f in (p/"common_site_config.json",p/site/"site_config.json"):
+    if f.is_symlink(): raise ValueError("Unexpected configuration link")
+    conf.update(json.loads(f.read_text()))
+ids={k:v for k,v in conf.items() if k.startswith(("db_","redis_","read_db_","slave_")) or k in ("encryption_key","backup_encryption_key")}
+if not ids.get("db_name"): raise ValueError("Missing site database identity")
+print(hashlib.sha256(json.dumps(ids,sort_keys=True,separators=(",",":")).encode()).hexdigest())
+"""
+
+
+def db_volume(row):
+    mounts=[m for m in row["Mounts"] if m["Destination"]=="/var/lib/mysql"]
+    if len(mounts)!=1 or mounts[0].get("Type")!="volume": return None
+    name=mounts[0].get("Name")
+    require(isinstance(name,str) and name, "Cannot establish database volume identity")
+    return {"name":name,"identity":volume_identity(name)}
+
+
+def site_identity(site,volume,iid,be=None):
+    command = ((("exec",be,"env/bin/python") if be is not None else
+                ("run","--rm","--pull","never","--network","none","--read-only","--mount",
+                 f"type=volume,source={volume},target={BENCH}/sites,readonly,volume-nocopy",
+                 "--entrypoint",BENCH+"/env/bin/python",iid)))
+    value=docker(*command,"-IB","-c",SITE_ROUTE,site)
+    require(re.fullmatch(r"[0-9a-f]{64}",value),"Cannot read site routing identity")
+    return value
+
+
+def progress(t, operation):
+    t["operation"] = operation
+    t.pop("last_error",None)
+    save(STATE / ACTIVE,t)
+    print(operation,flush=True)
+
+
+def assert_resume_identity(s,t,*,verify_files=True):
+    require(t["phase"] == "validated" and "validation" in t,
+            "Resume requires a validated transaction with recorded recovery identities; legacy runs require manual verification")
+    v = t["validation"]
+    require(v["project"] == s.project and v["site"] == s.site and v["config"] == json_digest(s.c)
+            and sha(s.ov) == t["after"] and all(sha(Path(p)) == h for p,h in t["other_inputs"].items()),
+            "Site or Compose inputs changed; no resume")
+    cfg = s.config()
+    require(json_digest(cfg) == v["rendered"], "Rendered Compose configuration changed; no resume")
+    target = cfg["services"]["backend"]["image"]
+    require(all(cfg["services"][n].get("image") == target and cfg["services"][n].get("pull_policy") == "never"
+                for n in TARGET) and image(target)["Id"] == t["candidate"], "Candidate image/tag changed; no resume")
+    require(volume_identity(v["volume"]) == v["volume_identity"], "Original sites volume changed; no resume")
+    rec = checked_backup_record(t,verify_files=verify_files)
+    require(rec["project"] == s.project and rec["site"] == s.site and rec["volume"] == v["volume"]
+            and set(rec["before_services"]) == set(t["previous"]), "Backup and transaction identities differ")
+    if rec.get("image_storage") == PIN_MODE: local_pins(rec)
+    verify_candidate(image(t["candidate"]), image(rec["original_id"]), {"source_revision":t["revision"]}, t["wheel"])
+    require(v["versions"] == dict(rec["versions"],otkrytie=t["tag"].removeprefix("app-v").replace("-dev.",".dev")),
+            "Target version and verified backup do not match")
+    # Never start a previously inactive service, reuse a foreign container, or
+    # accept a newly created DB using the same image/version as the original.
+    seen = {}; active = set(t["previous"])
+    require(set(v["infra"]) == set(INFRA) and "backend" in active and active <= set((*APPS,"cron")),
+            "Unexpected recorded service set")
+    for cid in docker("ps","-aq","--no-trunc","--filter","label=com.docker.compose.project="+s.project).split():
+        row = live(cid); lab = row["Config"]["Labels"]; n=lab["com.docker.compose.service"]; st=row["State"]["Status"]
+        require(st in ("running","exited","created"), "Unstable project container; no resume")
+        if n not in active | set(INFRA):
+            require(st != "running" and row["HostConfig"]["RestartPolicy"]["Name"] in ("","no","on-failure","unless-stopped"),
+                    "Unrecorded running/restarting service; no resume")
+            continue
+        require(n not in seen and lab.get("com.docker.compose.oneoff","").lower() != "true", "Ambiguous project service; no resume")
+        seen[n]=row
+        if n in INFRA:
+            require(row["Id"] == v["infra"][n] and st=="running", "Original infrastructure changed: " + n)
+        elif n=="cron":
+            require(row["Id"] == t["previous"][n], "Cron identity changed; no resume")
+        elif row["Image"] == t["candidate"]:
+            require(lab.get("com.docker.compose.project.config_files","").split(",")==list(map(str,s.files))
+                    and lab.get("com.docker.compose.config-hash")==s.dc("config","--hash",n).split()[-1],
+                    "Candidate service configuration changed: " + n)
+            if n=="backend":
+                require(any(m.get("Type")=="volume" and m.get("Name")==v["volume"] and m.get("Destination")==BENCH+"/sites"
+                            for m in row["Mounts"]), "Unexpected backend volume; no resume")
+        else:
+            require(st!="running" and row["Id"] == t["previous"][n] and row["Image"] == t["old"],
+                    "Unrecognized or active previous-image service; no resume")
+    require(set(INFRA)<=seen.keys() and ("cron" not in active or "cron" in seen), "Missing original infrastructure/cron")
+    dbvol=db_volume(seen["db"])
+    require(dbvol and dbvol==v.get("db_volume"), "No matching verified named MariaDB volume; manual recovery required")
+    for cid in docker("ps","-q","--no-trunc","--filter","volume="+dbvol["name"]).split():
+        if cid!=seen["db"]["Id"]:
+            require(not any(m.get("Name")==dbvol["name"] and m.get("RW",True) for m in live(cid)["Mounts"]),
+                    "External writable mount of database volume; no resume")
+    consumers=set(docker("ps","-q","--no-trunc","--filter","volume="+v["volume"]).split())
+    require(consumers<={r["Id"] for r in seen.values()}, "External writer on sites volume; no resume")
+    backend=seen.get("backend")
+    be=backend["Id"] if backend and backend["State"]["Status"]=="running" else None
+    require(site_identity(s.site,v["volume"],t["candidate"],be)==v["site_identity"],"Site configuration changed; no resume")
+    return seen
+
+
+def fence_validated(s,t):
+    """Best effort on each *known* active service, even if a different one failed."""
+    failures=[]
+    def attempt(name,fn):
+        try: fn(); return True
+        except Exception: failures.append(name); return False
+    ids = docker("ps","-aq","--no-trunc","--filter","label=com.docker.compose.project="+s.project).split()
+    rows = []
+    for cid in ids:
+        try:
+            row=live(cid); n=row["Config"]["Labels"].get("com.docker.compose.service")
+            if row["Config"]["Labels"].get("com.docker.compose.oneoff","").lower()=="true": continue
+            if n in t["previous"] and (row["Id"]==t["previous"][n] or (n in APPS and row["Image"]==t["candidate"])):
+                rows.append((n,row))
+        except Exception: failures.append("inspect")
+    safe_backends=set()
+    for n,row in rows:
+        if n=="backend" and row["Image"]==t["candidate"] and row["State"]["Status"]=="running":
+            if attempt("maintenance",lambda:docker("exec",row["Id"],"bench","--site",s.site,"set-maintenance-mode","on")):
+                safe_backends.add(row["Id"])
+    for n,row in sorted(rows,key=lambda x:0 if x[0] in ("frontend","cron") else 2 if x[0]=="backend" else 1):
+        cid=row["Id"]
+        if cid in safe_backends: continue
+        # Includes stopped recorded containers. An exited restart:always cron
+        # can otherwise revive when dockerd restarts even if docker start failed.
+        attempt(n,lambda:docker("update","--restart","no",cid))
+        if row["State"]["Status"] not in ("exited","created"):
+            attempt(n,lambda:docker("stop","-t","120",cid))
+    require(not failures, "Some controls could not be fenced; keep ingress/writers closed manually")
+
+
+def finish_validated(s, t, seen=None):
+    v=t["validation"]; prev=t["previous"]; checked=v["versions"]; iid=t["candidate"]
+    bring=("up","-d","--no-deps","--no-build","--pull","never","--force-recreate")
+    def start(n):
+        progress(t,"start "+n)
+        row=(seen or {}).get(n)
+        if row is not None and row["Image"]==iid:
+            if row["State"]["Status"]!="running": docker("start",row["Id"])
+        else: s.dc(*bring,n)
+    if seen is not None:
+        # A power cut can leave the site out of maintenance, with cron still
+        # stopped. Re-fence *before* serving anything. No old backend is started.
+        fence_validated(s,t)
+        seen=assert_resume_identity(s,t,verify_files=False)
+    start("backend")
+    if seen is not None:
+        s.bench("set-maintenance-mode","on")
+    progress(t,"verify candidate backend")
+    require(json.loads(s.bench("execute","otkrytie.checks.verify_site"))["versions"] == checked, "Backend verification failed")
+    for n in APPS:
+        if n!="backend" and n in prev: start(n)
+    restored=s.running()
+    require(all(restored[n]["Id"]==v["infra"][n] for n in INFRA), "Database or Redis was recreated")
+    require(all(restored[n]["Image"]==iid for n in APPS if n in prev)
+            and any(m.get("Name")==v["volume"] and m["Destination"]==BENCH+"/sites" for m in restored["backend"]["Mounts"]),
+            "Final images or site volume differ")
+    for n in APPS:
+        if n in prev and restart_policy(restored[n])!=t["policies"][n]:
+            docker("update","--restart",t["policies"][n] or "no",restored[n]["Id"])
+    require(json.loads(s.bench("execute","otkrytie.checks.verify_site"))["versions"]==checked,"Backend verification failed")
+    if "frontend" in prev:
+        progress(t,"check frontend in maintenance")
+        health(s,restored["frontend"],"maintenance",sha,route=v["probe"])
+    progress(t,"leave maintenance")
+    s.bench("set-maintenance-mode","off")
+    if "frontend" in prev:
+        progress(t,"check frontend live")
+        health(s,restored["frontend"],"live",sha,route=v["probe"])
+    if "cron" in prev:
+        progress(t,"restore cron")
+        docker("update","--restart",t["policies"]["cron"] or "no",prev["cron"])
+        docker("start",prev["cron"])
+    final=s.running()
+    require(set(final)==set(prev)|set(INFRA) and all(restart_policy(final[n])==t["policies"][n] for n in prev)
+            and all(final[n]["Id"]==v["infra"][n] for n in INFRA) and all(final[n]["Image"]==iid for n in APPS if n in prev)
+            and ("cron" not in prev or final["cron"]["Id"]==prev["cron"]),
+            "Final service identities or restart policies differ; not marking complete")
+    finish(t,"complete")
+    print(f"Updated {s.site}: {checked['otkrytie']}. Verified recovery copy: {t['dest']}")
+
+
+def interrupted(s,t,error):
+    t["last_error"]=str(error) if isinstance(error,(SafeCommandError,SafeHealthError)) else "Service/finalization check interrupted"
+    try:
+        save(STATE/ACTIVE,t)
+    except Exception:
+        print("Could not persist the last operation; keep the existing journal and check storage.",file=sys.stderr)
+    finally:
+        # ENOSPC/read-only state after maintenance-off must never prevent
+        # independently fencing the real writers and entrance.
+        try: fence_validated(s,t)
+        except Exception: print("Check ingress/maintenance and fence writers manually before recovery.",file=sys.stderr)
+    print("Interrupted after migration boundary. No automatic downgrade/restore. See status; backup:",t["dest"],file=sys.stderr)
+
+
 def transact(s, versions, state, a, src, dist, plan):
     rows, oldref, old, labels, base, original, live_versions, volume = state
     ver = a["version"]
@@ -433,6 +684,9 @@ def transact(s, versions, state, a, src, dist, plan):
             local_space(docker, destroot, rows, s.site, STATE)
             verify_candidate(image(old), image(base), {"source_revision": expected[0]}, expected[1])
     capacity()
+    probe=health(s,rows["frontend"],"live",sha,ca=getattr(s,"health_ca",None)) if "frontend" in rows else None
+    if probe:
+        print("Verified frontend route before maintenance:",probe["mode"],probe.get("port",""),flush=True)
     print(f"{s.site}: {live_versions['otkrytie']} -> {ver}; {a['tag']} @ {a['source_revision']}\n"
           f"Base unchanged: {base}\nExisting services: {', '.join(sorted(rows))}; backup ({mode}): {destroot}", flush=True)
     if plan:
@@ -493,6 +747,9 @@ def transact(s, versions, state, a, src, dist, plan):
     capacity()
     if mode == "local":
         local_pins(recovery)
+    volume_stamp = volume_identity(volume)
+    db_stamp=db_volume(rows["db"])
+    route_stamp = site_identity(s.site,volume,old,rows["backend"]["Id"])
     phase(t, "prepared")
     try:
         phase(t, "fencing")
@@ -518,8 +775,8 @@ def transact(s, versions, state, a, src, dist, plan):
                            inputs[-1] if len(inputs) > len(s.files) else None)
         rehearse(docker, prev["backend"], old, rows["db"]["Image"], rows["redis-queue"]["Image"],
                  s.site, dest, files, live_versions)
+        t["backup_checksum"] = sha(dest / "checksums.json")
         if mode == "local":
-            t["backup_checksum"] = sha(dest / "checksums.json")
             check_saved_pins(t)  # re-read durable metadata and pins before the migration boundary
         phase(t, "verified")
         stop(("backend",))
@@ -536,72 +793,27 @@ def transact(s, versions, state, a, src, dist, plan):
         once("bench", "--site", s.site, "migrate")
         checked = oneoff_versions(once("bench","--site",s.site,"execute","otkrytie.checks.verify_site"))
         require(checked == dict(versions, otkrytie=ver), "Migrated app/version verification failed")
+        t["validation"] = dict(project=s.project,site=s.site,config=json_digest(s.c),rendered=s.proposed_config_digest,
+                               volume=volume,volume_identity=volume_stamp,db_volume=db_stamp,site_identity=route_stamp,probe=probe,infra={n:rows[n]["Id"] for n in INFRA},versions=checked)
         phase(t, "validated")
-        # Restore the prior app services under maintenance; cron is held until validation.
-        appnames = [n for n in APPS if n in prev]
-        bring_up = ("up","-d","--no-deps","--no-build","--pull","never","--force-recreate")
-        s.dc(*bring_up, "backend")
-        require(json.loads(s.bench("execute","otkrytie.checks.verify_site"))["versions"] == checked, "Backend verification failed")
-        for name in appnames:
-            if name != "backend": s.dc(*bring_up,name)
-        restored = s.running()
-        require(all(restored[n]["Id"] == rows[n]["Id"] for n in INFRA), "Database or Redis was recreated")
-        require(all(restored[n]["Image"] == image_id for n in appnames) and
-                any(m.get("Name") == volume and m["Destination"] == BENCH+"/sites" for m in restored["backend"]["Mounts"]),
-                "Final images or site volume differ")
-        require(json.loads(s.bench("execute","otkrytie.checks.verify_site"))["versions"] == checked, "Backend verification failed")
-        if "frontend" in prev:
-            # Only probe service-to-service HTTP. No host ports or proxy configuration change.
-            s.dc("exec","-T","backend","env/bin/python","-c",FRONTEND_CHECK,s.site,"maintenance")
-        s.bench("set-maintenance-mode","off")
-        if "frontend" in prev:
-            s.dc("exec","-T","backend","env/bin/python","-c",FRONTEND_CHECK,s.site,"live")
-        if "cron" in prev:
-            docker("update","--restart",t["policies"]["cron"] or "no",prev["cron"])
-            docker("start",prev["cron"])
-        finish(t, "complete")
-        print(f"Updated {s.site}: {ver}. Verified recovery copy: {dest}")
-    except BaseException:
+        finish_validated(s,t)
+    except BaseException as error:
         if t["phase"] in ("prepared","fencing","backup","verified","switching"):
-            restore_pre(s, t)
-        else:
-            if t["phase"] != "complete":
-                try:
-                    online=s.running()
-                    if "backend" in online: s.bench("set-maintenance-mode","on")
-                    for name in ("frontend","websocket","cron","scheduler","queue-short","queue-long"):
-                        if name in online:
-                            docker("update","--restart","no",online[name]["Id"])
-                            docker("stop","-t","120",online[name]["Id"])
-                except Exception:
-                    print("Check ingress/maintenance and fence writers manually before recovery.",file=sys.stderr)
-            print("Update interrupted after migration boundary. No automatic downgrade/restore. See status; backup:",dest,file=sys.stderr)
+            restore_pre(s,t)
+        elif t["phase"] != "complete": interrupted(s,t,error)
         raise
 
 
-FRONTEND_CHECK = """
-from urllib import request,error
-import time,json,sys
-opener=request.build_opener(request.ProxyHandler({}))
-req=request.Request("http://frontend:8080/api/method/ping", headers={"Host":sys.argv[1]})
-for i in range(30):
-    try:
-        with opener.open(req,timeout=2) as r:
-            if json.load(r).get("message")=="pong": break  # Frappe 16 permits reads under maintenance
-    except error.HTTPError as e:
-        if sys.argv[2]=="maintenance" and e.code==503: break
-    except (OSError,ValueError):
-        pass
-    time.sleep(1)
-else: raise RuntimeError("Unexpected frontend response")
-"""
+
+
 
 
 def main(argv=None):
     global STATE
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery","check-local-backup"))
+    p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery","resume","check-local-backup"))
     p.add_argument("--tag")
+    p.add_argument("--health-ca", type=Path, help="Additional trusted local CA PEM for this frontend probe only")
     p.add_argument("--run", help="Recovery receipt ID for check-local-backup")
     p.add_argument("--ack-run", help="Manually recovered transaction ID")
     p.add_argument("--state-dir", type=Path, default=STATE)
@@ -614,6 +826,7 @@ def main(argv=None):
     p.add_argument("--backup-mode", choices=("independent","local"))
     args = p.parse_args(argv)
     require((args.run is not None) == (args.action == "check-local-backup"), "Use --run only with check-local-backup")
+    require(not args.health_ca or args.action in ("init","plan","apply"), "--health-ca is only for init/plan/apply")
     os.umask(0o077)
     if args.action not in ("init","set-backup"):
         require(args.backup_dir is None and args.backup_mode is None, "Backup options require init or set-backup")
@@ -639,12 +852,15 @@ def main(argv=None):
                    env_file=priv(Path(args.env_file)) if args.env_file else None,
                    backup_mode=args.backup_mode or "independent",
                    backup_dir=str(backup_destination(args.backup_dir or "/mnt/otkrytie-backup", args.backup_mode or "independent")))
+            if args.health_ca: c["health_ca"]=priv(args.health_ca)
             require(len(set(c["files"])) == len(c["files"]), "Duplicate Compose input")
             context(); Stack(c).preflight(); save(cfg,c)
             print("Configuration verified. Run otkrytie-update plan or otkrytie-update.")
             return
         c=json.loads(cfg.read_text())
         s=Stack(c)
+        ca=args.health_ca or c.get("health_ca")
+        s.health_ca=priv(Path(ca)) if ca and args.action in ("apply","plan") else None
         if args.action == "check-local-backup":
             require(re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}", args.run), "Invalid recovery run ID")
             path = STATE / ("receipt-" + args.run + ".json")
@@ -657,7 +873,20 @@ def main(argv=None):
             t=json.loads((STATE/ACTIVE).read_text())
             print("Interrupted update:", t["run"], t["phase"], "backup:", t["dest"])
             if args.action=="status":
-                print("Use recover only before migration; otherwise use the documented isolated recovery and accept-recovery.")
+                if t.get("operation"): print("Last operation:",t["operation"])
+                if t.get("last_error"): print("Failure:",t["last_error"])
+                if t["phase"]=="validated" and t.get("validation"):
+                    print("After correcting the cause: otkrytie-update resume --ack-run",t["run"])
+                else: print("Use recover only before migration; otherwise use the documented isolated recovery and accept-recovery.")
+                return
+            if args.action=="resume":
+                require(args.ack_run==t["run"],"Explicitly name the validated transaction")
+                context()
+                seen=assert_resume_identity(s,t)  # validate all recoverable identities before any mutation
+                try: finish_validated(s,t,seen)
+                except BaseException as error:
+                    if t["phase"]!="complete": interrupted(s,t,error)
+                    raise
                 return
             if args.action=="accept-recovery":
                 require(args.ack_run == t["run"], "Explicitly name the transaction after manual verification")
@@ -675,7 +904,7 @@ def main(argv=None):
             save(cfg, dict(c, backup_mode=args.backup_mode, backup_dir=str(path)))
             print(f"Configured {args.backup_mode} backups at {path}. Existing backups and receipts are unchanged.")
             return
-        require(args.action not in ("recover","accept-recovery"),"No interrupted transaction")
+        require(args.action not in ("recover","accept-recovery","resume"),"No interrupted transaction")
         context()
         state=s.preflight()
         if args.action=="status":

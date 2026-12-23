@@ -187,6 +187,7 @@ class UpdateTests(unittest.TestCase):
             tx=dict(phase="switching",run="test",mode=0o600,other_inputs={},
                     before=cli.sha(orig),after=cli.sha(s.ov),old=ident,old_ref="local:old",before_file=str(orig),
                     previous={"backend":"old-be","cron":"old-cron"},policies={"backend":"unless-stopped","cron":"always"})
+            (p/cli.ACTIVE).write_text(json.dumps(tx))
             cli.restore_pre(s,tx)
             self.assertEqual(s.ov.read_bytes(),b"old\n")
             self.assertEqual([c.args for c in docker.call_args_list if c.args[0]=="start"],[("start","old-be"),("start","old-cron")])
