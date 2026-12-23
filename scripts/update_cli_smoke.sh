@@ -108,10 +108,16 @@ assert_hop() {
   test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$candidate")" = "$revision"
   test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.wheel-sha256" }}' "$candidate")" = "$wheel"
   test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$candidate")" = "$base_id"
-  ids=$("${c[@]}" ps -q)
-  "${cli[@]}" "$@" | tee "$w/noop.log"
-  grep -Fx "Already current: $ver. No services, images or data changed." "$w/noop.log"
-  test "$ids" = "$("${c[@]}" ps -q)"
+  if [[ $route == adjacent ]]; then
+    ids=$("${c[@]}" ps -q)
+    "${cli[@]}" "$@" | tee "$w/noop.log"
+    grep -Fx "Already current: $ver. No services, images or data changed." "$w/noop.log"
+    test "$ids" = "$("${c[@]}" ps -q)"
+    echo "Verified same-version CLI for $ver was a no-op."
+  fi
+  # The adjacent dev5 case above already tests the exact target's no-op.
+  # Repeating it on the direct fixture only downloads the same release again.
+  # Prioritize the independent post-upgrade restore here instead.
   assert_fixture
   receipt=$(jq -sre --arg old "$previous_image" --arg new "$candidate" --arg src "$revision" --arg sha "$wheel" --argjson n "$count" '
     select(length == $n) | map(select(.phase == "complete" and .old == $old and .candidate == $new and .revision == $src and .wheel == $sha))
@@ -122,7 +128,7 @@ assert_hop() {
   "${cli[@]}" check-local-backup --run "$receipt"
   jq -e --arg base "$base_id" --arg old "$previous_image" '.original_id == $base and .retained_id == $old and .backup_mode == "local"' "$w/backup/$receipt/recovery.json"
   test "$(find "$w/backup" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq "$count"
-  echo "Verified published $ver: $revision, wheel $wheel; isolated restore, fixture/infra preserved; repeat was a no-op."
+  echo "Verified published $ver: $revision, wheel $wheel; isolated restore, fixture/infra preserved."
 }
 # Isolated fork of a *real* dev1 backup. Restore the already seeded database
 # instead of rebuilding an image or installing the upstream apps again.
