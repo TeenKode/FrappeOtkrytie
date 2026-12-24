@@ -1,0 +1,1043 @@
+context	source	russian	groups
+	(A) Balance Qty	(A) Количественный остаток	stock
+	(B) Expected Balance Qty	(B) Расчётный количественный остаток	stock
+	(C) Change in Stock Value	(C) Изменение стоимости запасов	stock
+	(D) Expected Change in Stock Value	(D) Расчётное изменение стоимости запасов	stock
+	(E) Valuation Rate	(E) Стоимость единицы	stock
+	(F) Expected Valuation Rate	(F) Расчётная стоимость единицы	stock
+	(G) Balance Stock Value	(G) Стоимость остатка	stock
+	(H) Expected Balance Stock Value	(H) Расчётная стоимость остатка	stock
+	+ {0} more rows in this document — all print in the real output	Других строк в документе: {0}. При печати будут выведены все.	printing
+	+{0} more	ещё {0}	stock
+	1 batch that shares one value	1 партия с общей стоимостью единицы	stock
+	1 entry	1 запись	stock
+	1 entry below was recalculated because of it.	По этой причине одна из записей ниже была пересчитана.	stock
+	1 entry has figures that don't add up	В одной из записей ниже есть расхождение	stock
+	1 entry was posted with an earlier date	Одна запись проведена задним числом	stock
+	1 notice	1 замечание	stock
+	1 of N	1 из N	printing
+	1 print format	1 печатная форма	printing
+	1 raw material	1 материал	stock
+	1 serial number	1 серийный номер	stock
+	A batch valued batch by batch keeps its own value per unit, and stock leaves it at that value.	При отдельной оценке партии её запасы выбывают по собственной стоимости единицы этой партии.	stock
+	A company that makes the items you buy or sell.	Компания, которая изготавливает закупаемые или продаваемые позиции.	stock
+	A design with the status {0} cannot be changed. Make a new revision to change it.	Конструкцию со статусом «{0}» нельзя изменить. Для изменений создайте новую редакцию.	stock
+	A draft {0} already exists for this Pick List: {1}. Do you still want to create a new one?	Для этого листа подбора уже есть черновик документа «{0}»: {1}. Создать ещё один?	stock
+	A group of units of an item made or received together.	Группа единиц одной позиции, изготовленных или полученных вместе.	stock
+	A grouping of inspection parameters.	Набор показателей контроля качества.	stock
+	A grouping of units, like weight or length.	Группа единиц измерения, например единицы массы или длины.	stock
+	A grouping of warehouses, like transit or store.	Категория складов, например транзитный или торговый склад.	stock
+	A kind of stock entry, like material transfer or manufacture.	Вид складской операции, например перемещение материалов или выпуск продукции.	stock
+	A kind of workstation, with its costs.	Категория рабочих мест и связанные с ней затраты.	stock
+	A later entry against {0} moved the stock this entry reserved. Cancel it first.	Запасы, зарезервированные этим документом, перемещены более поздней операцией по {0}. Сначала отмените её.	stock
+	A machine or place where operations are done.	Станок или рабочее место, на котором выполняются операции.	stock
+	A newer revision of this design already exists.	У этой конструкции уже есть более новая редакция.	stock
+	A parcel size you ship often.	Типовой размер грузового места для отправки.	stock
+	A parcel you send through a carrier.	Отправление, передаваемое перевозчику.	stock
+	A phantom BOM cannot use 'Produce Item per Operation'.	Для фантомной спецификации нельзя включить выпуск продукции после каждой операции.	stock
+	A product or service you buy, sell or keep in stock.	Товар или услуга для закупки или продажи. Для складских позиций ведётся учёт остатков.	stock
+	A property item variants differ by, like size or colour.	Свойство, которым отличаются варианты позиции, например размер или цвет.	stock
+	A purchase return goes out at the rate on the receipt it reverses.	При возврате поставщику применяется стоимость исходного поступления.	stock
+	A recalculation is queued for this item and warehouse. The rates below may change once it finishes.	Для этой позиции и склада пересчёт поставлен в очередь. После завершения приведённые значения могут измениться.	stock
+	A repost is already queued for this item and warehouse.	Пересчёт для этой позиции и склада уже в очереди.	stock
+	A return goes out at the rate on the document it reverses, {0}. Taking out a value different from the average changes the average of the stock left. If stock values are recalculated later, for example after a backdated entry or a Landed Cost Voucher, this return is valued at the average instead.	Возврат списывается по стоимости исходного поступления: {0}. Если она отличается от средней, средняя стоимость оставшегося запаса меняется. При последующем пересчёте, например из-за документа задним числом или дополнительных расходов на поступление, возврат будет оценён уже по средней стоимости.	stock
+	A return takes the lot that came in at the same rate	При возврате выбирается слой поступления по той же стоимости	stock
+	A row in {0} was removed because its design part is not in the new design file.	Строка в «{0}» удалена: соответствующей детали нет в новом файле конструкции.	stock
+	A set of item prices for buying, selling or both.	Цены номенклатуры для закупки, продажи или обеих операций.	stock
+	A single unit of an item, tracked by its own number.	Отдельный экземпляр позиции с собственным серийным номером.	stock
+	A snippet named {0} already exists for {1}.	Для «{1}» уже есть фрагмент с названием «{0}».	printing
+	A step in making an item, like cutting or assembly.	Отдельный этап изготовления изделия, например раскрой или сборка.	stock
+	A vehicle's route to deliver to several customers.	Маршрут автомобиля для доставки нескольким клиентам.	stock
+	A view of your workstations and what each is doing.	Обзор рабочих мест и выполняемых на них операций.	stock
+	A {0} cannot be made from a {1} Blanket Order	По рамочному договору типа «{1}» нельзя создать документ «{0}».	stock
+	Account {0} must be a non-group account of type Stock	Счёт {0} должен быть отдельным счётом типа «Запасы», а не группой счетов.	stock
+	Active Subcontracted Items	Позиций, передаваемых в субподряд	stock
+	Add a section	Добавить раздел	printing
+	Add raw materials to the finished good.	Добавьте материалы для готового изделия.	stock
+	Add to Transit cannot be enabled on the standard Stock Entry Type {0}. Create a separate Stock Entry Type for transit transfers.	У стандартного типа складской операции {0} нельзя включить перемещение через транзитный склад. Создайте для этого отдельный тип операции.	stock
+	Adds freight, duty and other charges to the cost of received items.	Включает перевозку, пошлины и другие расходы в себестоимость полученных позиций.	stock
+	Adds up to	Итого	stock
+	Adjusted By	Документ корректировки	stock
+	Adjustment Date	Дата корректировки	stock
+	Adjustment Entry	Корректировочная запись	stock
+	Adjustment Entry can only be used by the system from the Stock Valuation Comparison report. Users can only select the purpose Opening Stock to add opening stock, or Stock Reconciliation to update stock quantity or valuation rate.	Корректировочную запись может сформировать только система из отчёта сравнения стоимости запасов. Для ручного ввода начальных остатков выберите «Начальные остатки», для изменения количества или стоимости единицы — «Сверка складских остатков».	stock
+	Adjustment Time	Время корректировки	stock
+	After converting	После преобразования	printing
+	After the adjustment, Item {0} in Warehouse {1} would hold a qty of {2} worth {3}, instead of {4} worth {5}.	После корректировки для позиции {0} на складе {1} получится остаток {2} на сумму {3} вместо {4} на сумму {5}.	stock
+	Align center	Выровнять по центру	printing
+	Align left	Выровнять по левому краю	printing
+	Align right	Выровнять по правому краю	printing
+	All Differences	Все расхождения	stock
+	All Entries	Все записи	stock
+	All Stock Ledger Entries and Serial and Batch Bundles of the selected vouchers will be cancelled and reposting will be queued. Continue?	Все записи складского регистра и наборы серийных номеров и партий по выбранным документам будут отменены. Пересчёт будет поставлен в очередь. Продолжить?	stock
+	All available columns added.	Все доступные столбцы добавлены.	printing
+	All batches share one value per unit.	Для всех партий используется общая стоимость единицы.	stock
+	All batches together	Все партии вместе	stock
+	All items have already been delivered	Все позиции уже отгружены.	stock
+	All parts are mapped to items	Все детали сопоставлены с номенклатурой	stock
+	All serial numbers together	Все серийные номера вместе	stock
+	All units share one average rate.	Для всех единиц применяется одна средняя стоимость.	stock
+	Already Paused	Работа уже приостановлена	stock
+	Already Started	Работа уже начата	stock
+	An agreement to buy or sell an item at a fixed price over a period.	Соглашение о закупке или продаже позиции по фиксированной цене на определённый срок.	stock
+	An extra way to tag stock, like a rack or bin.	Дополнительный признак складского учёта, например стеллаж или ячейка.	stock
+	An item you can use in place of another.	Позиция, которой можно заменить другую.	stock
+	An order for a subcontractor to make items from your materials.	Заказ подрядчику на изготовление продукции из ваших материалов.	stock
+	An order to make a quantity of an item.	Задание на изготовление определённого количества изделия.	stock
+	An order to make items for a customer from materials they send.	Заказ на изготовление продукции для заказчика из переданного им сырья.	stock
+	Applying…	Применение…	printing
+	Ask a Stock Manager to repost from this entry.	Попросите сотрудника с ролью управляющего складом запустить пересчёт с этой записи.	stock
+	Assemblies {0} and {1} are mapped to item {2} but have different raw materials.	Сборочные единицы {0} и {1} сопоставлены с одной позицией {2}, но у них разные материалы.	stock
+	Attach a STEP file (.step or .stp) or a CSV file.	Прикрепите файл STEP (.step или .stp) либо CSV.	stock
+	Autosave failed	Не удалось сохранить автоматически	printing
+	Average per unit	Средняя стоимость единицы	stock
+	BOM Operations	Операции спецификации	stock
+	BOM {0} is the BOM of an operation in {1}, which track semi-finished goods. Amend those BOMs to use the new BOM so their operation materials are fetched again.	Спецификация {0} используется в операциях спецификаций {1}, в которых учитываются полуфабрикаты. Создайте исправленные версии этих спецификаций с новой спецификацией, чтобы материалы операций загрузились заново.	stock
+	BOM {0} must be active and submitted.	Спецификация {0} должна быть действующей и проведённой.	stock
+	BOM {0} uses itself as a raw material.	Спецификация {0} использует саму себя в качестве сырья.	stock
+	BOMs are already created from this design. Cancel them to create them again.	По этой конструкции уже созданы спецификации. Чтобы создать их заново, сначала отмените существующие.	stock
+	Back to the editor	Назад в редактор	printing
+	Backdated	Задним числом	stock
+	Backdated Entry Before Adjustment Entry	Операция с датой до корректировки	stock
+	Background image loaded from a web address	Фоновое изображение загружается по веб-адресу	printing
+	Barcode that is not a QR code	Штрихкод другого типа, не QR-код	printing
+	Batch Nos {0} does not belong to Item {1}	Партии {0} не относятся к позиции {1}.	stock
+	Batch Size cannot be negative.	Размер партии не может быть отрицательным.	stock
+	Batch value	Стоимость партии	stock
+	Batch {0} does not belong to Item {1}	Партия {0} не относится к позиции {1}.	stock
+	Batch {0} has no stock left in {1}.	На складе {1} не осталось запасов партии {0}.	stock
+	Batch {0} in {1} holds {2} worth {3}, so each unit is valued at {4}.	На складе {1} по партии {0} осталось {2} на сумму {3}, по {4} за единицу.	stock
+	Batch {0} is not available in the selected warehouse {1}	Партия {0} недоступна на выбранном складе {1}.	stock
+	Batch {0} went out at {1}, not its own {2}.	Списание из партии {0} выполнено по {1}, а не по её собственной стоимости {2}.	stock
+	Batches Exists In Future Transaction(s)	Партии используются в более поздних операциях	stock
+	Batches not valued batch by batch share one value per unit, and stock leaves them at that shared value.	При общей оценке нескольких партий запасы выбывают по общей стоимости единицы.	stock
+	Batches share one value	Общая оценка для нескольких партий	stock
+	Blanket Order {0} is a {1} order and cannot be used on a {2}	Рамочный договор {0} имеет тип «{1}» и не может использоваться в документе «{2}».	stock
+	Blanket Order {0} is for {1}, not {2}	В рамочном договоре {0} указан контрагент {1}, а не {2}.	stock
+	Blanket Order {0} is in {1}, not {2}	Валюта рамочного договора {0} — {1}, а не {2}.	stock
+	Brands	Бренды	stock
+	Build a multi-level BOM by hand or from a CAD design, plan its operations, and create the BOMs.	Создайте многоуровневую структуру изделия вручную или по файлу САПР, спланируйте операции и сформируйте спецификации.	stock
+	Came back through {0} {1} on {2} at {3}	Возврат по документу «{0}» {1} от {2} по стоимости {3}	stock
+	Came back through {0} {1} on {2} at {3}, but went out at {4}	Возврат по документу «{0}» {1} от {2} по стоимости {3}; ранее списано по {4}	stock
+	Came in through {0} {1} on {2} at {3}	Поступление по документу «{0}» {1} от {2} по стоимости {3}	stock
+	Came in through {0} {1} on {2} at {3}, but went out at {4}	Поступление по документу «{0}» {1} от {2} по стоимости {3}; списано по {4}	stock
+	Can't check this condition	Не удалось проверить условие	printing
+	Cancel Asset Repair {0} instead, it cancels this Stock Entry	Отмените ремонт основного средства {0}. При этом будет отменён и этот складской документ.	stock
+	Cancel Stock Ledger Entries	Отменить записи складского регистра	stock
+	Cannot Combine Orders	Нельзя объединить заказы	stock
+	Cannot activate BOM {0} because sub-assembly BOMs {1} are not active	Нельзя активировать спецификацию {0}: спецификации сборочных единиц {1} неактивны.	stock
+	Cannot cancel: receipts of {0} {1} already consumed the stock this entry reserved at the supplier. Cancel those receipts first.	Нельзя отменить документ: запасы, которые он зарезервировал у поставщика, уже израсходованы по поступлениям для документа «{0}» {1}. Сначала отмените эти поступления.	stock
+	Cannot cancel: {0} {1} would then supply {2} less of Batch {3} of Item {4} than its receipts already consumed.	Отмена невозможна: после неё по документу «{0}» {1} поставленное количество позиции {4} из партии {3} будет на {2} меньше уже израсходованного по поступлениям.	stock
+	Cannot cancel: {0} {1} would then supply {2} less of Item {3} than its receipts already consumed and its returns took back.	Отмена невозможна: после неё по документу «{0}» {1} поставленное количество позиции {3} будет на {2} меньше суммарного расхода по поступлениям и уже оформленным возвратам.	stock
+	Cannot create a Subcontracting Order against Purchase Order {0} because it is {1}.	Нельзя создать заказ подрядчику по заказу поставщику {0}. Статус заказа поставщику: {1}.	stock
+	Cannot deactivate or cancel BOM as it is used in the active Subcontracting BOM {0}	Нельзя деактивировать или отменить спецификацию: она используется в действующей спецификации субподряда {0}.	stock
+	Cannot disable {0}, as there are BOMs with operations.	Нельзя отключить «{0}»: существуют спецификации с операциями.	stock
+	Cannot generate the closing balance of Stock Closing Entry {0} while Repost Item Valuation entries dated on or before {1} are pending. Try again once they are completed.	Нельзя сформировать конечный остаток по документу закрытия склада {0}: остались незавершённые задания на пересчёт стоимости с датой не позже {1}. Повторите попытку после их завершения.	stock
+	Cannot plan {0} {1} of Item {2} against Sales Order {3}. Only {4} {1} is left to plan.	Для заказа клиента {3} нельзя запланировать {0} {1} позиции {2}: осталось запланировать только {4} {1}.	stock
+	Cannot regenerate Stock Closing Entry {0} because the later Stock Closing Entry {1} is built on it. Cancel {1} first.	Нельзя заново сформировать документ закрытия склада {0}: на нём основан более поздний документ {1}. Сначала отмените {1}.	stock
+	Cannot repost item valuation from {0} because {1} {2} falls in the closed Accounting Period {3}	Нельзя начать пересчёт стоимости с {0}: документ «{1}» {2} относится к закрытому учётному периоду {3}.	stock
+	Cannot set the status of a Subcontracting Order to {0}.	Заказу подрядчику нельзя присвоить статус «{0}».	stock
+	Cannot use {0} as {1} is disabled in {2}	Нельзя использовать «{0}»: параметр «{1}» отключён в настройках «{2}».	stock
+	Canvas	Область макета	printing
+	Changes from {0}	Изменения относительно {0}	stock
+	Checks an item against its quality parameters.	Проверка позиции по заданным показателям качества.	stock
+	Choose a starting point for your print format.	Выберите основу печатной формы.	printing
+	Choose an item and a warehouse	Выберите позицию и склад	stock
+	Chromium unavailable: this format uses a Typst block.	Chromium недоступен: форма содержит блок Typst.	printing
+	Claimed amount {0} for Vendor Invoice {1} exceeds its unclaimed amount {2}	Распределяемая сумма {0} по счёту поставщика {1} превышает ещё не распределённую сумму {2}.	stock
+	Closes stock balances for a period so reports run faster.	Фиксирует складские остатки за период, чтобы ускорить построение отчётов.	stock
+	Colours that are not hex codes: {0}	Цвета заданы не шестнадцатеричными кодами: {0}	printing
+	Company cannot be changed for Warehouse {0} as it has child warehouses	Нельзя изменить компанию склада {0}: у него есть дочерние склады.	stock
+	Company cannot be changed for Warehouse {0} as it has stock transactions	Нельзя изменить компанию склада {0}: по нему есть складские операции.	stock
+	Company must be text	Компания должна быть указана текстом.	stock
+	Compare with Previous Revision	Сравнить с предыдущей редакцией	stock
+	Complete in Job Card	Завершить в рабочей карте	stock
+	Components Returned	Компоненты возвращены	stock
+	Components can be returned only against a draft Job Card, or after Work Order {0} is Completed or Closed	Компоненты можно вернуть только по черновику рабочей карты либо после завершения или закрытия производственного заказа {0}.	stock
+	Content must be a JSON object	Содержимое должно быть объектом JSON	printing
+	Content must be valid JSON	Содержимое должно быть в формате JSON	printing
+	Continue to Transfer	Перейти к перемещению	stock
+	Convert	Преобразовать	printing
+	Convert All	Преобразовать все	printing
+	Convert every Print Designer format on this list?	Преобразовать все формы Print Designer из этого списка?	printing
+	Convert {0}	Преобразовать «{0}»	printing
+	Converted 1 format	Преобразована 1 форма	printing
+	Converted from the old Print Format Builder	Преобразовано из прежнего конструктора печатных форм	printing
+	Converted to {0}	Результат преобразования: {0}	printing
+	Converted with changes	Преобразовано с изменениями	printing
+	Converted {0}	Преобразовано: {0}	printing
+	Converted {0} formats	Преобразовано форм: {0}	printing
+	Converting turns a Print Designer format into a print format editor format with the same name, so everything that prints with it keeps working. Convert shows both side by side first.	При преобразовании вместо формы Print Designer создаётся форма для редактора с тем же именем, поэтому существующие ссылки на печать продолжают работать. Перед преобразованием можно сравнить обе версии рядом.	printing
+	Could not convert this print format	Не удалось преобразовать эту печатную форму	printing
+	Could not get directions from Google Maps. Please check the Error Log.	Не удалось получить маршрут из Google Карт. Проверьте журнал ошибок.	stock
+	Could not load older entries	Не удалось загрузить более ранние записи	stock
+	Could not load the breakdown	Не удалось загрузить расшифровку	stock
+	Could not load this image	Не удалось загрузить изображение	printing
+	Could not prepare the PDF for printing. Try Download PDF.	Не удалось подготовить PDF к печати. Попробуйте скачать PDF.	printing
+	Could not render the preview	Не удалось сформировать предпросмотр	printing
+	Could not work out what the stock is made of. Reload the page to try again.	Не удалось определить состав остатка. Обновите страницу и попробуйте ещё раз.	stock
+	Couldn't render this letter head for the previewed document	Не удалось отобразить бланк для выбранного документа	printing
+	Couldn't render this template for the previewed document	Не удалось отобразить этот шаблон для выбранного документа	printing
+	Create BOMs	Создать спецификации	stock
+	Create Items for Parts Without an Item	Создать позиции номенклатуры для несопоставленных деталей	stock
+	Create Missing Items	Создать недостающие позиции	stock
+	Currency of Price List {0} cannot be changed because it has {1} Item Prices in {2}. Create a new Price List for {3} instead.	Нельзя изменить валюту прайс-листа {0}: в нём есть цены в валюте {2}, количество записей — {1}. Создайте отдельный прайс-лист для валюты {3}.	stock
+	Current BOM and New BOM must have the same company and currency	У текущей и новой спецификаций должны совпадать компания и валюта.	stock
+	Current version	Текущая версия	printing
+	Currently hidden	Сейчас скрыто	printing
+	Currently visible	Сейчас отображается	printing
+	Custom CSS in the Style box	Пользовательский CSS в поле «Стиль»	printing
+	Custom CSS on fields: {0}	Пользовательский CSS в полях: {0}	printing
+	Custom HTML format	Пользовательская форма HTML	printing
+	Custom Table	Пользовательская таблица	printing
+	Customer cannot be changed for Warehouse {0} as it has stock transactions	Нельзя изменить клиента склада {0}: по нему есть складские операции.	stock
+	Customers can be notified only for a submitted Delivery Trip	Уведомить клиентов можно только по проведённому рейсу доставки.	stock
+	Date format	Формат даты	printing
+	Default In-Transit Warehouse {0} must be a Transit ledger warehouse of Company {1}	Транзитный склад по умолчанию {0} должен быть отдельным складом типа «Транзит» в компании {1}.	stock
+	Default Price List {0} is not applicable for {1}	Прайс-лист по умолчанию {0} не применим для «{1}».	stock
+	Defaults to the company's Stock Adjustment Account	По умолчанию используется счёт корректировки запасов компании	stock
+	Delete Design	Удалить макет	printing
+	Delete the Print Designer design of <b>{0}</b>?	Удалить макет Print Designer для <b>{0}</b>?	printing
+	Delete the version {0}? This cannot be undone.	Удалить версию «{0}»? Отменить удаление нельзя.	printing
+	Deleted custom fields related to the dimension {0}	Пользовательские поля, связанные с аналитикой {0}, удалены.	stock
+	Deleted the Print Designer design of {0}	Макет Print Designer для «{0}» удалён	printing
+	Delivered {0}	Отгружено {0}	stock
+	Delivery Note {0} is cancelled	Документ отгрузки {0} отменён.	stock
+	Delivery Notes are already on another Delivery Trip: {0}	Документы отгрузки уже включены в другой рейс: {0}.	stock
+	Delivery Notes {0} do not belong to Company {1}	Документы отгрузки {0} не относятся к компании {1}.	stock
+	Delivery Trends	Динамика стоимости отгрузок	stock
+	Did you mean {0}?	Возможно, вы имели в виду «{0}»?	stock
+	Difference Account {0} cannot be a Stock account	Счёт разниц {0} не может быть счётом учёта запасов.	stock
+	Discard your unapplied changes and go back to what this format prints?	Отменить неприменённые изменения и вернуться к версии, используемой для печати?	printing
+	Discarding…	Отмена изменений…	printing
+	Dispatch Attachment {0} must be a Print Format for Delivery Note	Вложение при отправке {0} должно быть формой печати документа отгрузки.	stock
+	Do you want to continue?	Продолжить?	stock
+	Downtime overlaps with {0} for workstation {1}	Время простоя рабочего места {1} пересекается с записью {0}.	stock
+	Draft data must be an object	Данные черновика должны быть объектом	printing
+	Draft discarded	Черновик удалён	printing
+	Drop fields here	Перетащите сюда поля	printing
+	Duplicate Additional Cost	Дополнительные затраты указаны дважды	stock
+	Each batch keeps its own value per unit, so the stock value is the sum of the batches.	Каждая партия оценивается по собственной стоимости единицы. Стоимость остатка складывается из стоимостей партий.	stock
+	Each batch keeps its own value per unit.	Каждая партия использует собственную стоимость единицы.	stock
+	Each serial number keeps the value it came in at, so the stock value is the sum of those values.	У каждого серийного номера сохраняется его стоимость поступления. Стоимость остатка равна сумме стоимостей этих экземпляров.	stock
+	Each serial number keeps the value it came in at.	За каждым серийным номером сохраняется его стоимость поступления.	stock
+	Earlier lots are replaced by this one lot.	Предыдущие слои поступления заменяются одним новым слоем.	stock
+	Edit Letter Head HTML	Изменить HTML бланка	printing
+	Edit Typst	Изменить код Typst	printing
+	Empty Typst block	Пустой блок Typst	printing
+	Empty canvas. Drag and drop fields to build from scratch.	Пустая область. Чтобы создать макет с нуля, перетащите сюда поля.	printing
+	Empty text	Нет текста	printing
+	Enable Automatically Create New Batch when entering Opening Stock for a batched item.	Для ввода начального остатка позиции с партионным учётом включите автоматическое создание новой партии.	stock
+	Enable Operations & Job Cards	Включить операции и рабочие карты	stock
+	Enable developer mode to create a standard Print Format Snippet	Чтобы создать стандартный фрагмент печатной формы, включите режим разработчика	printing
+	Enter the Incoming Rate (Costing) in the {0} Item table.	Введите учётную стоимость поступления в таблице позиций документа «{0}».	stock
+	Entered on {0}, after {1} with a later date. {2}	Внесено {0}, уже после записей с более поздней датой ({1}). {2}	stock
+	Entered on {0}. Changed later by: {1}.	Внесено {0}. Последующие изменения: {1}.	stock
+	Entered on {0}. Until the recalculation runs, the figures above are not final. It will take these into account: {1}.	Внесено {0}. До пересчёта приведённые значения предварительные. При пересчёте будут учтены: {1}.	stock
+	Entries added or cancelled with an earlier date changed {0} below.	Внесение или отмена документов задним числом повлияли на записи ниже ({0}).	stock
+	Entries with an earlier date were added later, but this rate did not change	Позже внесены операции с более ранней датой, но эта оценка не изменилась	stock
+	Every receipt is kept as its own lot, with its own rate.	Каждое поступление хранится как отдельный слой со своей стоимостью единицы.	stock
+	Every row of Item {0} in {1} {2} already has a Quality Inspection	Для каждой строки позиции {0} документа «{1}» {2} уже есть проверка качества.	stock
+	Every unit is valued at one fixed standard cost.	Для каждой единицы применяется одна фиксированная нормативная стоимость.	stock
+	Excess Return	Возвращаемое количество превышено	stock
+	Expected Value Based On	Основание расчётной оценки	stock
+	Fetch Value From {0} is not a {1} field of the parent document	Источник значения «{0}» должен быть полем родительского документа со ссылкой на «{1}».	stock
+	Field Template block	Блок шаблона поля	printing
+	Field label	Подпись поля	printing
+	Field saved as snippet	Поле сохранено как фрагмент	printing
+	Finished Good Quantity Exceeded	Превышено количество готовой продукции	stock
+	Finished Good Quantity {0} is more than the {1} that the returned components cover. Set it to {1} or less.	Производству из возвращённых компонентов соответствует только {1} готовой продукции, а указано {0}. Укажите {1} или меньше.	stock
+	First Difference per Item-Warehouse	Первое расхождение по каждой паре «позиция — склад»	stock
+	First in, first out. The oldest lot is used first.	FIFO: первыми списываются единицы из самого раннего слоя поступления.	stock
+	Fix Differences	Исправить расхождения	stock
+	Fix These Before Creating BOMs	Исправьте замечания перед созданием спецификаций	stock
+	Fix These Steps	Исправьте указанные шаги	stock
+	Font size	Размер шрифта	printing
+	For Quantity ({0}) cannot be more than {1}, the qty transferred to Work Order {2} that is not yet produced.	Указанное количество ({0}) не может превышать {1}: именно на столько переданы материалы по производственному заказу {2}, а продукция ещё не выпущена.	stock
+	For Warehouse {0} must be a non-group warehouse under {1}.	Выберите отдельный склад внутри группы {1}, а не группу складов. Сейчас указано: {0}.	stock
+	Generating preview…	Подготовка предпросмотра…	printing
+	Give the version a name	Укажите название версии	printing
+	Grid	Сетка	printing
+	HTML block	Блок HTML	printing
+	Height	Высота	printing
+	Hide calculation	Скрыть расчёт	stock
+	Hide colon	Скрыть двоеточие	printing
+	Horizontal	По горизонтали	printing
+	How do you want to start?	С чего вы хотите начать?	printing
+	How it works:	Как рассчитывается:	stock
+	How long it takes to get or make an item.	Срок получения или изготовления позиции.	stock
+	How much of each item to make, and when.	Сколько и когда нужно произвести по каждой позиции.	stock
+	How much you expect to sell, to plan production.	Прогноз объёмов продаж для планирования производства.	stock
+	How was this calculated?	Как это рассчитано?	stock
+	How we got here, newest first	История оценки, от новых операций к старым	stock
+	If set, only users with one of these roles can print with this format.	Если выбрать роли, эту форму для печати смогут использовать только пользователи хотя бы с одной из них.	printing
+	If you want auto pick batch bundle, then kindly set Batch Number Series in Item {0}	Для автоматического подбора партий задайте для позиции {0} серию нумерации партий.	stock
+	If you want auto pick serial bundle, then kindly set Serial No Series in Item {0}	Для автоматического подбора серийных номеров задайте для позиции {0} серию нумерации серийных номеров.	stock
+	If you want auto pick serial/batch bundle, then kindly enable 'Auto Create Serial and Batch Bundle' in Stock Settings.	Для автоматического подбора включите создание наборов серийных номеров и партий в настройках склада.	stock
+	Ignore Differences Below	Не учитывать расхождения меньше	stock
+	Image loaded from a web address	Изображение загружается по веб-адресу	printing
+	Include Item in Manufacturing	Использовать позицию в производстве	stock
+	Incorrect Stock Entry	Неверный складской документ	stock
+	Increment must be greater than 0	Шаг должен быть больше нуля.	stock
+	Invalid 3D Model	Недопустимая 3D-модель	stock
+	Invalid BOM	Недопустимая спецификация	stock
+	Invalid Design File	Недопустимый файл конструкции	stock
+	Invalid Item Code	Недопустимый код позиции	stock
+	Invalid Parent Node	Недопустимый родительский узел	stock
+	Invalid Snippet	Некорректный фрагмент	printing
+	Invalid Typst markup	Некорректная разметка Typst	printing
+	Invalid sort order	Недопустимый порядок сортировки	stock
+	Invalid value for {0}	Недопустимое значение для «{0}»	printing
+	Inventory Dimension {0} cannot be deleted as stock transactions exist against it	Нельзя удалить аналитику складского учёта {0}: по ней уже есть операции.	stock
+	Inward Order Summary	Сводка по принятым заказам на переработку	stock
+	Issued {0}	Списано {0}	stock
+	It contains {0}, which cannot be used. Use only letters, numbers, spaces and {1}.	Недопустимый фрагмент: {0}. Используйте только буквы, цифры, пробелы и {1}.	stock
+	It has more than one running number ({0}), but only the first one is used. Keep only one.	Указано несколько порядковых номеров ({0}), но используется только первый. Оставьте один.	stock
+	It has no stock transactions by then.	На эту дату по позиции ещё нет складских операций.	stock
+	It is blended with the {0} already in stock.	Поступившее количество объединяется с имеющимся остатком ({0}).	stock
+	It is kept as a new lot.	Это поступление учитывается отдельным слоем оценки.	stock
+	It left {0} of value behind, because it went out at a different value than it came in at.	Осталась стоимость {0}: стоимость выбытия отличалась от стоимости поступления.	stock
+	It went out at {0}.	При выбытии стоимость за единицу составляла {0}.	stock
+	Item Price cannot be created for the template item {0}	Для шаблона номенклатуры {0} нельзя создать цену.	stock
+	Item Search Index needs SQLite {0} or later. This server has SQLite {1}.	Для индекса поиска номенклатуры требуется SQLite версии {0} или новее. На сервере установлена версия {1}.	stock
+	Item Shortage Summary	Сводка по дефициту позиций	stock
+	Item Standard Cost {0} was created by Stock Reconciliation {1}. Cancel the Stock Reconciliation instead.	Запись стандартной себестоимости {0} создана документом сверки складских остатков {1}. Для её отмены отмените документ сверки.	stock
+	Item {0} has negative stock in {1}. Bring the stock to zero or above before setting a new Standard Valuation Rate.	По позиции {0} на складе {1} отрицательный остаток. Перед изменением нормативной стоимости доведите остаток до нуля или выше.	stock
+	Item {0} in Warehouse {1} cannot be adjusted on {2}: {3}	Позицию {0} на складе {1} нельзя скорректировать на {2}: {3}	stock
+	Item {0} in Warehouse {1} was adjusted by {2} on {3}, so no stock transaction dated before it can be posted or cancelled. Post it on or after that date, or cancel the Adjustment Entry first.	Остатки позиции {0} на складе {1} скорректированы документом {2} на {3}. Более ранние складские операции по ней нельзя ни провести, ни отменить. Укажите эту или более позднюю дату либо сначала отмените корректировку.	stock
+	Item {0} is missing from this disassembly. Get the items again.	В документе разборки не хватает позиции {0}. Загрузите позиции заново.	stock
+	Item {0} is not a batch or serial no item	Для позиции {0} не ведётся учёт по партиям или серийным номерам.	stock
+	Item {0} is not a row of {1} {2}.	В документе «{1}» {2} нет строки позиции {0}.	stock
+	Item {0} is not a stock item.	Для позиции {0} не ведётся складской учёт.	stock
+	Item {0} is not part of the BOM {1} and cannot be added to this disassembly.	Позиция {0} не входит в спецификацию {1}, поэтому её нельзя добавить при разборке.	stock
+	Item {0} must be a stock Item	Для позиции {0} должен вестись складской учёт.	stock
+	Item {0} quantity ({1} in stock UOM) does not match the BOM quantity {2}.	Количество позиции {0} в складских единицах ({1}) не совпадает с количеством по спецификации ({2}).	stock
+	Item {0}: cannot return {1} to the store, {2} {3} has only {4} of it left unconsumed.	Позиция {0}: запрошенное количество к возврату — {1}, но по документу «{2}» {3} не использовано лишь {4}.	stock
+	Items To Be Delivered	Позиции к отгрузке	stock
+	Items of this Stock Entry come from Job Card {0}. Use Record Output on the Job Card instead of Get Items.	Позиции этого складского документа взяты из рабочей карты {0}. Вместо загрузки позиций зарегистрируйте выпуск в рабочей карте.	stock
+	Items received from a subcontractor.	Позиции, полученные от подрядчика.	stock
+	Items received from a supplier.	Позиции, полученные от поставщика.	stock
+	Items shipped to a customer.	Позиции, отгруженные клиенту.	stock
+	Items {0} are not Customer Provided Items	Позиции {0} не отмечены как предоставляемые заказчиком.	stock
+	Its batches share one value per unit.	Для этих партий используется общая стоимость единицы.	stock
+	Its difference on {0} is not before the adjustment date.	Дата расхождения ({0}) не предшествует дате корректировки.	stock
+	Its stock qty and value are already right on this date.	На эту дату количество и стоимость запасов уже верны.	stock
+	Its stock should be negative on this date, which cannot be counted in.	На эту дату расчётный остаток отрицательный. Зафиксировать такое количество при сверке нельзя.	stock
+	Job Card Required	Требуется рабочая карта	stock
+	Job Card {0} has more components returned than transferred. Cancel its return entries first.	По рабочей карте {0} возвращено больше компонентов, чем перемещено. Сначала отмените документы возврата.	stock
+	Job Card {0} has no completed quantity yet. Click Start Job when the work begins, then click Complete Job and enter the quantity made. After that you can submit it.	В рабочей карте {0} ещё нет выпущенного количества. В начале работы нажмите «Начать работу», затем «Завершить работу» и укажите фактический выпуск. После этого карту можно провести.	stock
+	Job Card {0} has no running time log. Start the job, or add a time log with a From Time, then complete it.	В рабочей карте {0} нет открытой записи о времени. Начните работу или добавьте запись со временем начала, затем завершите её.	stock
+	Job Card {0} is already paused.	Работа по карте {0} уже приостановлена.	stock
+	Job Card {0} is already started for {1}.	Работа по карте {0} уже начата. Исполнитель: {1}.	stock
+	Job Card {0} is not for workstation {1}	Рабочая карта {0} не относится к рабочему месту {1}.	stock
+	Job Card {0} is not open	Рабочая карта {0} не открыта.	stock
+	Job Card {0} is not paused.	Работа по карте {0} не приостановлена.	stock
+	Job Card {0} is paused. Resume it instead.	Работа по карте {0} приостановлена. Возобновите её, а не начинайте заново.	stock
+	Job Card {0} still has a running time log. Set its To Time, then resume.	В рабочей карте {0} осталась незакрытая запись о времени. Укажите время окончания, затем возобновите работу.	stock
+	Job Card {0}: Completed Qty and Process Loss of operation {1} add up to {2}, but the previous operation {3} completed only {4}. Reduce {5} to {6}.	Рабочая карта {0}: суммарный выпуск и технологические потери по операции {1} составляют {2}, а на предыдущей операции {3} выпущено только {4}. Уменьшите «{5}» до {6}.	stock
+	Job Not Done Yet	Работа ещё не завершена	stock
+	Keeps its own value per unit	Собственная стоимость единицы	stock
+	Label gap	Отступ от подписи	printing
+	Last Step	Последний шаг	stock
+	Last in, first out. The newest lot is used first.	LIFO: первыми списываются единицы из самого позднего слоя поступления.	stock
+	Leave anyway	Всё равно уйти	printing
+	Leave blank to show every row. Reference the row with	Оставьте пустым, чтобы показать все строки. Для обращения к строке используйте	printing
+	Letterhead footer with HTML content	Нижний колонтитул бланка с HTML-содержимым	printing
+	Letterhead with HTML content	Бланк с HTML-содержимым	printing
+	Letterhead with custom CSS	Бланк с пользовательским CSS	printing
+	Load a document to see live status	Загрузите документ, чтобы увидеть текущее состояние	printing
+	Lots after	Слои после операции	stock
+	Lots before	Слои до операции	stock
+	Make Adjustment Entry	Создать корректировочную запись	stock
+	Makes	Выпускает	stock
+	Manufactured Items Value	Стоимость оприходованной продукции за текущий месяц	stock
+	Manufactured Qty ({0}) cannot be less than the Disassembled Qty ({1}) of Work Order {2}. Cancel the disassembly first.	Объём производства ({0}) не может быть меньше разобранного количества ({1}) по производственному заказу {2}. Сначала отмените разборку.	stock
+	Map Items	Сопоставить с номенклатурой	stock
+	Map an item to these parts: {0}	Сопоставьте с номенклатурой следующие детали: {0}.	stock
+	Map the finished good to an item.	Сопоставьте готовое изделие с позицией номенклатуры.	stock
+	Matched On	Основание совпадения	stock
+	Matching parts to items...	Сопоставление деталей с номенклатурой…	stock
+	Material Request {0} is stopped	Заявка на материалы {0} остановлена.	stock
+	Materials row #{0}	Строка {0} в таблице материалов	stock
+	Migrate Print Designer Formats	Перенос форм из Print Designer	printing
+	Missing Design Name	Не указано название конструкции	stock
+	Missing Disassembly Item	В документе разборки не хватает позиции	stock
+	Mixed	Разные значения	printing
+	Module is required for a standard Print Format Snippet	Для стандартного фрагмента печатной формы укажите модуль	printing
+	Module is required for a standard Print Template	Для стандартного шаблона печати укажите модуль	printing
+	Move Materials	Переместить материалы	stock
+	Move the raw materials to the Work In Progress warehouse {0} first. Click Move Materials on Job Card {1} and submit the Stock Entry it opens. Then click Start Job.	Сначала переместите материалы на склад незавершённого производства {0}. В рабочей карте {1} нажмите «Переместить материалы» и проведите открывшийся складской документ. Затем начните работу.	stock
+	Muted	Приглушённый	printing
+	Needs repost	Требуется пересчёт	stock
+	New BOM {0} must be submitted and active	Новая спецификация {0} должна быть проведена и действовать.	stock
+	New Revision	Новая редакция	stock
+	Nil	Ноль	stock
+	No Credit Note was created because the returned items were not invoiced	Кредит-нота не создана: по возвращённым позициям не выставлялся счёт.	stock
+	No HTML content yet.	HTML-содержимое пока отсутствует.	printing
+	No Running Time Log	Нет открытой записи о времени	stock
+	No active Subcontracting BOM found for Finished Good {0}. Please select the Service Item manually for these rows.	Для готовой продукции {0} не найдена действующая спецификация субподряда. Выберите услуги в этих строках вручную.	stock
+	No barcode value — set one in the panel	Нет значения для штрихкода. Укажите его на панели.	printing
+	No columns configured	Столбцы не настроены	printing
+	No image — set one in the panel	Нет изображения. Укажите его на панели.	printing
+	No letter head	Без бланка	printing
+	No linked field set	Не указано связанное поле	printing
+	No matching field	Подходящее поле не найдено	printing
+	No open Sales Orders found for this Sales Forecast's items. Use {0} to see the forecasted demand.	По позициям этого прогноза продаж нет открытых заказов клиентов. Для просмотра прогнозируемого спроса используйте {0}.	stock
+	No raw materials	Материалы не указаны	stock
+	No source table selected	Не выбрана исходная таблица	printing
+	No stock in hand	Остатков на складе нет	stock
+	No stock is left, so the stock value is {0}.	Запасов не осталось. Стоимость остатка: {0}.	stock
+	No stock movements	Складских движений нет	stock
+	No units are left, but {0} of value stayed behind, because it went out at a different value than it came in at.	В единицах остаток нулевой, но в стоимости осталось {0}: стоимость выбытия отличалась от стоимости поступления.	stock
+	No units moved, but the stock value changed by {0}.	Количественного движения не было, но стоимость запасов изменилась на {0}.	stock
+	No value to encode	Нет значения для кодирования	printing
+	Not Allowed Purpose	Недопустимое назначение операции	stock
+	Not Enough Stock	Недостаточно запасов	stock
+	Not Paused	Работа не приостановлена	stock
+	Not made in the Print Format Editor	Создано не в редакторе печатных форм	printing
+	Not permitted to read BOM {0}	Нет прав на чтение спецификации {0}	stock
+	Not permitted to view Contact {0}	Нет прав на просмотр контакта {0}.	stock
+	Nothing picked in this Pick List is left to deliver.	Всё отобранное по этому листу уже отгружено.	stock
+	Nothing to Produce	Нет позиций для производства	stock
+	Nothing to migrate	Нет форм для переноса	printing
+	Nothing to paste	Нечего вставить	printing
+	Notices	Замечания	stock
+	Now {0} worth {1}	Теперь {0} на сумму {1}	stock
+	Number of periods must be greater than zero	Количество периодов должно быть больше нуля.	stock
+	Numeric Values cannot be changed for Attribute {0} as it is used in variants	Нельзя изменить режим числовых значений атрибута {0}: он используется в вариантах позиций.	stock
+	Older entries are not shown. The explanation picks up from here.	Более ранние записи не показаны. Расшифровка начинается отсюда.	stock
+	On {0}, {1} has {2} in stock, valued at {3}.	На {0} склад {1}: остаток {2}, оценка — {3}.	stock
+	On {0}, {1} holds {2} worth {3}, so each unit is valued at {4}.	На {0} склад {1}: остаток {2} на сумму {3}, по {4} за единицу.	stock
+	On {0}, {1} holds {2} worth {3}.	На {0} склад {1}: остаток {2} на сумму {3}.	stock
+	Only CSS properties go here. Put rules with selectors in Print Settings, under Custom CSS.	Здесь указывают только свойства CSS. Правила с селекторами добавьте в раздел пользовательского CSS в настройках печати.	printing
+	Only a submitted Delivery Note can be closed or reopened	Закрыть или повторно открыть можно только проведённый документ отгрузки.	stock
+	Only a submitted Production Plan can be closed or re-opened	Закрыть или повторно открыть можно только проведённый план производства.	stock
+	Only a submitted Purchase Receipt can be closed or reopened	Закрыть или повторно открыть можно только проведённый документ поступления от поставщика.	stock
+	Only a submitted Repost Item Valuation with status Failed can be restarted	Повторно запустить можно только проведённое задание на пересчёт стоимости, завершившееся ошибкой.	stock
+	Only a submitted Subcontracting Inward Order can be closed or re-opened.	Закрыть или повторно открыть можно только проведённый входящий заказ на переработку.	stock
+	Only a submitted Subcontracting Order can be closed or re-opened.	Закрыть или повторно открыть можно только проведённый заказ подрядчику.	stock
+	Only a submitted Work Order can be closed, stopped or resumed	Закрыть, остановить или возобновить можно только проведённый производственный заказ.	stock
+	Only one step can be the Last Step, but it is ticked on steps {0}.	Последним может быть только один шаг. Сейчас отмечены шаги: {0}.	stock
+	Only stock items can be forecast: {0}	Прогноз можно составлять только для позиций складского учёта: {0}.	stock
+	Only {0} {1} of {2} is pending to request in Job Card {3}.	По рабочей карте {3} для позиции {2} осталось запросить только {0} {1}.	stock
+	Operation Name	Название операции	stock
+	Operation {0} has already completed or lost {1}, more than the {2} that operation {3} would have. Cancel the Job Cards of operation {0} first.	По операции {0} объём выпуска и потерь уже составляет {1}. Это больше количества {2}, которое останется у операции {3}. Сначала отмените рабочие карты операции {0}.	stock
+	Operations Not Enabled	Производственные операции отключены	stock
+	Operations row #{0}	Строка {0} в таблице операций	stock
+	Output Item not set	Не указана выходная позиция	stock
+	PDF Generator set to Chromium: {0}	Для создания PDF выбран Chromium: {0}	printing
+	Packing Slip cannot be cancelled as Delivery Note {0} is already submitted.	Нельзя отменить упаковочный лист: документ отгрузки {0} уже проведён.	stock
+	Padding	Внутренние отступы	printing
+	Page break must follow a section	Разрыв страницы можно добавить только после раздела	printing
+	Parent Warehouse {0} must be a group warehouse of Company {1}	Родительский склад {0} должен быть группой складов компании {1}.	stock
+	Parent Warehouse {0} must be a group warehouse of company {1}	Родительский склад {0} должен быть группой складов компании {1}.	stock
+	Part Name	Название детали	stock
+	Part Number	Обозначение детали	stock
+	Part {0} is inside its own assembly.	Деталь {0} входит в состав собственной сборочной единицы.	stock
+	Part {0} is mapped to item {1}, which is also its own assembly.	Деталь {0} сопоставлена с позицией {1}, которая является её собственной сборочной единицей.	stock
+	Part {0} was removed because its assembly is not in the new design file.	Деталь {0} удалена: в новом файле конструкции нет её сборочной единицы.	stock
+	Parts Without an Item	Детали без позиции номенклатуры	stock
+	Parts from the submitted design file cannot be removed: {0}	Из проведённой конструкции нельзя удалить детали, взятые из файла: {0}.	stock
+	Parts {0} and {1} in the same assembly are mapped to item {2}.	Детали {0} и {1} из одной сборочной единицы сопоставлены с одной позицией {2}.	stock
+	Paused	Приостановлено	stock
+	Pending Qty {0} cannot be more than the {1} left after the Total Completed Qty	Оставшееся количество {0} не может превышать {1} после вычета уже выполненного объёма.	stock
+	Pending Repost	Пересчёт ожидает выполнения	stock
+	Pick a record in the toolbar above to preview it.	Для предпросмотра выберите запись на верхней панели.	printing
+	Pick a source table	Выберите исходную таблицу	printing
+	Pick a {0} to preview...	Выберите документ для предпросмотра: {0}…	printing
+	Pick columns	Выбрать столбцы	printing
+	Pickup Date cannot be before today	Дата забора груза не может быть раньше сегодняшней.	stock
+	Plans the work orders and materials needed for your demand.	Планирует производственные заказы и материалы с учётом потребности.	stock
+	Please correct {0} in the {1} section of the {2} tab. {3} has these problems:	Исправьте «{0}» в разделе «{1}» на вкладке «{2}». Замечания к «{3}»:	stock
+	Please delete Item Lead Time {0}, before merging {1} into {2}	Перед объединением {1} с {2} удалите запись срока поставки позиции {0}.	stock
+	Please set Serial No Series in the item {0} or create Serial and Batch Bundle manually.	Задайте серию нумерации серийных номеров для позиции {0} или создайте набор номеров и партий вручную.	stock
+	PlutoPrint (light)	PlutoPrint (облегчённый)	printing
+	PlutoPrint renderer unavailable	Обработчик PlutoPrint недоступен	printing
+	Post this entry after the revaluation on {0}.	Проведите эту операцию после переоценки от {0}.	stock
+	Posting Date and Time {0} cannot be before {1}, when Stock Entry {2} manufactured this finished good.	Дата и время проведения {0} не могут быть раньше {1}: тогда был оформлен выпуск готовой продукции складским документом {2}.	stock
+	Posting Date and Time {0} cannot be before {1}, when Stock Entry {2} sent this material.	Дата и время проведения {0} не могут быть раньше {1}: тогда материал был отправлен складским документом {2}.	stock
+	Pre-filled with all document fields. Customize from there.	В макет включены поля документа, доступные для печати. Их состав и расположение можно изменить.	printing
+	Preparing PDF...	Подготовка PDF…	printing
+	Previous Quantity	Предыдущее количество	stock
+	Price List {0} is not applicable for country {1}	Прайс-лист {0} не применяется для страны {1}.	stock
+	Price List {0} is the default in {1}, so it must stay applicable for {2}	Прайс-лист {0} выбран по умолчанию в «{1}», поэтому должен оставаться доступным для «{2}».	stock
+	Price UOM	Единица измерения цены	stock
+	Print Settings updated	Настройки печати обновлены	printing
+	Print if empty	Печатать, даже если нет данных	printing
+	Print report	Распечатать отчёт	printing
+	Production Plan {0} is {1}	План производства {0}: статус «{1}».	stock
+	Published version	Опубликованная версия	printing
+	Purchase Orders {0} have different currencies, taxes or discounts, so they cannot share one Purchase Receipt. Make one Subcontracting Receipt for each Purchase Order.	Заказы поставщикам {0} различаются валютой, налогами или скидками. Оформить их одним поступлением нельзя. Создайте отдельное поступление от переработчика по каждому заказу поставщику.	stock
+	Purchase Receipt {0} is already made against Subcontracting Receipt {1}	По поступлению от переработчика {1} уже создан документ поступления от поставщика {0}.	stock
+	Quality Inspection {0} is used by {1} {2}. Cancel {2} first.	Проверка качества {0} используется в документе «{1}» {2}. Сначала отмените {2}.	stock
+	Quantity Changed	Количество изменено	stock
+	Raw Materials Not Moved	Материалы ещё не перемещены	stock
+	Raw Materials To Be Received	Сырьё к получению	stock
+	Recalculate Valuation Rate is only allowed for a Purchase Receipt or a Purchase Invoice with Update Stock	Пересчитать оценочную цену можно только по поступлению от поставщика или по счёту от поставщика с обновлением запасов.	stock
+	Recalculated	Пересчитано	stock
+	Recalculates stock values after a backdated change.	Пересчитывает стоимость запасов после изменений задним числом.	stock
+	Recalculating those entries failed.	Не удалось пересчитать эти записи.	stock
+	Receipt Document Type {0} is not supported	Тип документа поступления «{0}» не поддерживается.	stock
+	Receive	Приём	stock
+	Received {0}	Получено {0}	stock
+	Received {0} at {1}.	Получено {0} по стоимости {1}.	stock
+	Received {0} back against {1}	Получено по возврату: {0}. Исходный документ: {1}	stock
+	Received {0} back against {1} at {2}.	Возврат {0} по документу {1} принят по стоимости {2}.	stock
+	Record Output	Зарегистрировать выпуск	stock
+	Remove selected	Удалить выбранное	printing
+	Replace a BOM everywhere it is used, or update the cost of all BOMs.	Заменяет спецификацию во всех местах её применения или пересчитывает стоимость всех спецификаций.	stock
+	Replace your current draft with {0}? Nothing prints differently until you Save & Apply.	Заменить текущий черновик версией «{0}»? Печать не изменится, пока вы не выберете «Сохранить и применить».	printing
+	Reports such as Stock Balance show this average, but a delivery or issue uses the value of the serial number it takes.	Отчёты, например по складским остаткам, показывают среднюю оценку. При отгрузке или списании применяется стоимость конкретного серийного номера.	stock
+	Reports such as Stock Balance show this average, but a delivery or issue uses the value per unit of the batch it takes from.	Отчёты, например по складским остаткам, показывают среднюю оценку. При отгрузке или списании применяется стоимость единицы конкретной партии.	stock
+	Repost Item Valuation will be made for:	Задания на пересчёт стоимости будут созданы для:	stock
+	Repost from this entry	Пересчитать с этой записи	stock
+	Repost from {0}	Пересчитать начиная с {0}	stock
+	Repost {0} is already pending.	Пересчёт {0} уже ожидает выполнения.	stock
+	Repost {0} queued	Пересчёт {0} поставлен в очередь	stock
+	Reposting could not be queued for:	Не удалось поставить в очередь пересчёт для:	stock
+	Reposting from {0} recalculates it and every entry after it.	При пересчёте начиная с {0} будут обновлены эта запись и все последующие.	stock
+	Reposting has been queued for:	Пересчёт поставлен в очередь для:	stock
+	Reposting will start within the timeslot configured in {0}	Пересчёт начнётся в интервале времени, заданном в «{0}».	stock
+	Request Missing Materials	Запросить недостающие материалы	stock
+	Requested Quantity	Запрошенное количество	stock
+	Reserved Quantity for Production Plan	Зарезервировано для плана производства	stock
+	Reserved Quantity for Subcontracting	Зарезервировано для субподряда	stock
+	Restore this version	Восстановить эту версию	printing
+	Restoring…	Восстановление…	printing
+	Return quantity {0} is more than the quantity {1} transferred against Job Card {2}.	Возвращаемое количество {0} превышает количество {1}, переданное по рабочей карте {2}.	stock
+	Returned {0} against {1}	Возвращено {0} по документу {1}	stock
+	Revisions	Редакции	stock
+	Routing Required	Требуется технологический маршрут	stock
+	Routing {0} is disabled	Технологический маршрут {0} отключён.	stock
+	Row #{0}: Acceptance Criteria Formula is required for parameter {1}	Строка {0}: задайте формулу приёмки для показателя {1}.	stock
+	Row #{0}: Acceptance Criteria Value is required for parameter {1}	Строка {0}: задайте допустимое значение для показателя {1}.	stock
+	Row #{0}: Account {1} must be an Expense ledger account of company {2}	Строка {0}: счёт {1} должен быть счётом расходов для проводок компании {2}.	stock
+	Row #{0}: BOM {1} is not an active, submitted BOM of item {2}.	Строка {0}: {1} не является действующей проведённой спецификацией позиции {2}.	stock
+	Row #{0}: Cannot return {1} of Batch {2}, only {3} was delivered and not returned yet.	Строка {0}: нельзя вернуть {1} из партии {2}. Из отгруженного количества ещё не возвращено только {3}.	stock
+	Row #{0}: Company {1} already has an expense account	Строка {0}: для компании {1} уже задан счёт расходов.	stock
+	Row #{0}: Contact {1} does not belong to Customer {2}	Строка {0}: контакт {1} не относится к клиенту {2}.	stock
+	Row #{0}: Default Inventory Account {1} must be a Stock account that is not a group.	Строка {0}: счёт учёта запасов по умолчанию {1} должен быть отдельным счётом типа «Запасы», а не группой.	stock
+	Row #{0}: Delivery Date {1} cannot be before From Date {2}	Строка {0}: дата поставки {1} не может быть раньше даты начала {2}.	stock
+	Row #{0}: Delivery Note {1} is added more than once	Строка {0}: документ отгрузки {1} добавлен несколько раз.	stock
+	Row #{0}: Delivery Note {1} must be submitted	Строка {0}: документ отгрузки {1} должен быть проведён.	stock
+	Row #{0}: Demand Qty is mandatory	Строка {0}: укажите объём спроса.	stock
+	Row #{0}: Item Template {1} cannot be planned.	Строка {0}: нельзя включить в план шаблон номенклатуры {1}.	stock
+	Row #{0}: Item {1} does not match item {2} sent by {3}.	Строка {0}: позиция {1} отличается от позиции {2}, отправленной по документу {3}.	stock
+	Row #{0}: Item {1} has Operation {2}. Set a Routing to create BOMs with operations.	Строка {0}: для позиции {1} указана операция {2}. Чтобы создать спецификации с операциями, задайте технологический маршрут.	stock
+	Row #{0}: Item {1} is not an alternative of Item {2}	Строка {0}: позиция {1} не является заменой для позиции {2}.	stock
+	Row #{0}: Item {1} is not in Blanket Order {2}	Строка {0}: позиции {1} нет в рамочном договоре {2}.	stock
+	Row #{0}: Item {1} is transferred more than the {2} allowed in {3}.	Строка {0}: по позиции {1} перемещено больше, чем разрешено в документе {3}: предел {2}.	stock
+	Row #{0}: Item {1} must be a stock item with Supply Raw Materials for Purchase enabled for a Subcontracting Material Request	Строка {0}: для заявки на материалы для субподряда у позиции {1} должен вестись складской учёт и должна быть включена передача сырья при закупке.	stock
+	Row #{0}: Item {1} must be taken from {2}, where {3} sent it.	Строка {0}: позицию {1} необходимо взять со склада {2}, куда её направили по документу {3}.	stock
+	Row #{0}: Item {1} was picked from {2}, not {3}.	Строка {0}: позиция {1} была отобрана со склада {2}, а не {3}.	stock
+	Row #{0}: Minimum Value cannot be greater than Maximum Value for parameter {1}	Строка {0}: минимум для показателя {1} не может превышать максимум.	stock
+	Row #{0}: Only {1} of Item {2} can be returned against Subcontracting Order {3}	Строка {0}: по заказу подрядчику {3} можно вернуть только {1} позиции {2}.	stock
+	Row #{0}: Only {1} {2} of {3} returned in {4} can still be credited. Invoices or credit notes of {5} already cover the rest.	Строка {0}: для возвращённой по документу {4} позиции {3} кредит-ноту ещё можно оформить только на {1} {2}. Остальное количество уже учтено в счетах или кредит-нотах по документу {5}.	stock
+	Row #{0}: Parameter {1} is added more than once	Строка {0}: показатель {1} добавлен несколько раз.	stock
+	Row #{0}: Parcel count must be at least 1	Строка {0}: количество грузовых мест должно быть не меньше одного.	stock
+	Row #{0}: Parcel {1} cannot be negative	Строка {0}: параметр грузового места «{1}» не может быть отрицательным.	stock
+	Row #{0}: Parent Node {1} does not exist.	Строка {0}: родительского узла {1} не существует.	stock
+	Row #{0}: Rate {1} differs from the rate {2} agreed in Blanket Order {3}	Строка {0}: цена {1} отличается от цены {2}, согласованной в рамочном договоре {3}.	stock
+	Row #{0}: Serial and Batch Bundle {1} belongs to {2} {3}. Select or create another bundle.	Строка {0}: набор серийных номеров и партий {1} относится к документу «{2}» {3}. Выберите или создайте другой набор.	stock
+	Row #{0}: Since 'Produce Item per Operation' is enabled, the BOM {1} cannot be used for Sub Assembly Items	Строка {0}: при включённом выпуске после каждой операции спецификацию {1} нельзя использовать для сборочных единиц.	stock
+	Row #{0}: Source Warehouse is required for item {1} before Submit	Строка {0}: перед проведением укажите склад-источник для позиции {1}.	stock
+	Row #{0}: Target Warehouse must be {1}, as on Delivery Note {2}	Строка {0}: склад назначения должен совпадать со складом {1} из документа отгрузки {2}.	stock
+	Row #{0}: The Finished Good row of Secondary Item {1} is not on this receipt. Remove the Secondary Item row.	Строка {0}: в этом поступлении нет строки готовой продукции для сопутствующей позиции {1}. Удалите строку сопутствующей позиции.	stock
+	Row #{0}: This Additional Costs row repeats a cost of the Subcontracting Order. Remove it.	Строка {0}: эти дополнительные затраты уже учтены в заказе подрядчику. Удалите повторяющуюся строку.	stock
+	Row #{0}: UOM {1} has no conversion factor in Item {2}. Add it to the Item's UOMs table, or disable {3} in Stock Settings.	Строка {0}: у позиции {2} нет коэффициента пересчёта для единицы {1}. Добавьте его в таблицу единиц измерения или отключите «{3}» в настройках склада.	stock
+	Row #{0}: Work Order {1} does not allow alternative items	Строка {0}: производственный заказ {1} не разрешает замену позиций аналогами.	stock
+	Row #{0}: attach the 3D model as a STEP, STL or GLB file.	Строка {0}: прикрепите 3D-модель в формате STEP, STL или GLB.	stock
+	Row #{0}: select the serial and batch numbers for the new quantity of Item {1}	Строка {0}: укажите серийные номера и партии для нового количества позиции {1}.	stock
+	Row #{0}: set the Part Number or the Item.	Строка {0}: укажите обозначение детали или позицию номенклатуры.	stock
+	Row #{0}: the placements in the model are not valid.	Строка {0}: недопустимые данные о размещении в модели.	stock
+	Row #{0}: the selected serial / batch qty is {1} but the picked qty is {2}. Select only what was picked.	Строка {0}: выбрано по серийным номерам или партиям {1}, фактически отобрано {2}. Укажите только отобранное количество.	stock
+	Row #{0}: {1} is received but is neither the finished good nor a secondary item. Set its Secondary Item Type or remove the row.	Строка {0}: позиция {1} поступает на склад, но не отмечена ни как готовая продукция, ни как сопутствующая позиция. Укажите тип сопутствующей позиции или удалите строку.	stock
+	Row #{0}: {1} {2} must be in the company currency {3}.	Строка {0}: для поля «{1}» счёт {2} должен быть в валюте компании {3}.	stock
+	Row {0}: Account {1} cannot be used for landed cost charges	Строка {0}: счёт {1} нельзя использовать для дополнительных расходов на поступление.	stock
+	Row {0}: Applicable Charges for Item {1} cannot be negative	Строка {0}: распределённые расходы по позиции {1} не могут быть отрицательными.	stock
+	Row {0}: Applicable Charges for Item {1} cannot be positive	Строка {0}: распределённые расходы по позиции {1} не могут быть положительными.	stock
+	Row {0}: Conversion Factor must be greater than zero.	Строка {0}: коэффициент пересчёта должен быть больше нуля.	stock
+	Row {0}: Employee {1} is already working at this time on another Job Card	Строка {0}: в это время сотрудник {1} уже работает по другой рабочей карте.	stock
+	Row {0}: Employee {1} is already working from {2} to {3} on Job Card {4}	Строка {0}: сотрудник {1} уже работает с {2} до {3} по рабочей карте {4}.	stock
+	Row {0}: Finished Good {1} has no Service Item row.	Строка {0}: для готовой продукции {1} нет строки услуги.	stock
+	Row {0}: Item {1} is not the Finished Good of Purchase Order {2}.	Строка {0}: позиция {1} не является готовой продукцией по заказу поставщику {2}.	stock
+	Row {0}: Landed Cost Voucher can only be made against a Manufacture or Repack Stock Entry. Stock Entry {1} is a {2}.	Строка {0}: дополнительные расходы можно распределить только по складскому документу выпуска или переупаковки. Тип документа {1}: {2}.	stock
+	Row {0}: Service Item {1} and its rate must match Purchase Order {2}.	Строка {0}: услуга {1} и её цена должны совпадать с данными заказа поставщику {2}.	stock
+	Row {0}: Subcontracted Item {1} is not a finished good of {2} {3}	Строка {0}: позиция субподряда {1} не является готовой продукцией документа «{2}» {3}.	stock
+	Row {0}: Total packed qty cannot be greater than {1} for the Item {2}.	Строка {0}: общее упакованное количество позиции {2} не может превышать {1}.	stock
+	Row {0}: level {1} does not follow the level of the row above.	Строка {0}: уровень {1} не согласуется с уровнем в предыдущей строке.	stock
+	Rows {0}: the items already have stock transactions in these warehouses, use the purpose Stock Reconciliation instead of Opening Stock	Строки {0}: по этим позициям уже есть операции на указанных складах. Вместо ввода начальных остатков выберите сверку складских остатков.	stock
+	Running Time Log	Незакрытая запись о времени	stock
+	Sales Forecast {0} already has Master Production Schedule {1}	Для прогноза продаж {0} уже создан основной производственный график {1}.	stock
+	Sales Order Item {0} does not belong to {1}	Строка заказа клиента {0} не относится к {1}.	stock
+	Sales Order Qty Exceeded	Превышено количество в заказе клиента	stock
+	Same as what prints	Совпадает с версией для печати	printing
+	Save & Apply	Сохранить и применить	printing
+	Save & Apply Print Format	Сохранить и применить печатную форму	printing
+	Save Field as Snippet	Сохранить поле как фрагмент	printing
+	Save Section as Snippet	Сохранить раздел как фрагмент	printing
+	Save and Submit	Сохранить и провести	stock
+	Save as snippet	Сохранить как фрагмент	printing
+	Save failed	Не удалось сохранить	printing
+	Save the Letter Head to preview your changes.	Сохраните бланк, чтобы увидеть изменения в предпросмотре.	printing
+	Save the Production Plan before creating Material Requests	Сохраните план производства, прежде чем создавать заявки на материалы.	stock
+	Save the design before creating BOMs.	Сохраните конструкцию, прежде чем создавать спецификации.	stock
+	Save version	Сохранить версию	printing
+	Saved versions	Сохранённые версии	printing
+	Saving…	Сохранение…	printing
+	Secondary	Дополнительный	printing
+	Section saved as snippet	Раздел сохранён как фрагмент	printing
+	Sections hold the columns and fields of your document.	В разделах размещаются столбцы и поля документа.	printing
+	See how the stock value and the value per unit were worked out, one entry at a time.	Проследите по каждой операции, как менялись стоимость остатка и стоимость единицы.	stock
+	Select either Items or Item Groups, not both	Выберите либо позиции, либо группы номенклатуры, но не оба фильтра одновременно.	stock
+	Select the differences to fix.	Выберите расхождения, которые нужно исправить.	stock
+	Select the parts to map and set their items.	Выберите детали для сопоставления и укажите их позиции номенклатуры.	stock
+	Select the stock Account to compare with the stock value	Выберите счёт учёта запасов для сравнения с их складской стоимостью.	stock
+	Selected Qty Does Not Match Picked Qty	Выбранное количество не совпадает с отобранным	stock
+	Selection	Выбранные элементы	printing
+	Send materials for Job Card {0} to the supplier from its Subcontracting Order.	Материалы по рабочей карте {0} следует отправить поставщику через заказ подрядчику.	stock
+	Serial No / Batch No are mandatory for Item {0}	Для позиции {0} обязательны серийные номера или номера партий.	stock
+	Serial No Exists In Future Transaction(s)	Серийный номер используется в более поздних операциях	stock
+	Serial No and Batch No are not allowed for Item {0}	Для позиции {0} нельзя указывать ни серийные номера, ни номера партий.	stock
+	Serial No {0} does not belong to Batch No {1}	Серийный номер {0} не относится к партии {1}.	stock
+	Serial No {0} is already present in the warehouse {1}.	Серийный номер {0} уже находится на складе {1}.	stock
+	Serial No {0} is in warehouse {1} but is reserved for {2} {3} via {4}. Please use an unreserved serial number or cancel the reservation.	Серийный номер {0} находится на складе {1}, но зарезервирован под документ «{2}» {3} через {4}. Выберите свободный серийный номер или снимите резерв.	stock
+	Serial No {0} is not present in the warehouse {1}.	Серийного номера {0} нет на складе {1}.	stock
+	Serial Nos {0} does not belong to Item {1}	Серийные номера {0} не относятся к позиции {1}.	stock
+	Serial Number Series is mandatory when entering Opening Stock for a serialized item.	Для ввода начального остатка позиции с серийным учётом укажите серию нумерации.	stock
+	Serial and Batch Bundle not set for item {0} in warehouse {1}	Для позиции {0} на складе {1} не указан набор серийных номеров и партий.	stock
+	Serial and Batch Bundle {0} is not posted by {1} {2}. A bundle is submitted with the transaction it belongs to.	Набор серийных номеров и партий {0} не проведён документом «{1}» {2}. Набор проводится вместе со своим документом.	stock
+	Serial and Batch Reservation cannot be updated as the Stock Reservation Entry has already been delivered, consumed or transferred.	Изменить резерв серийных номеров и партий нельзя: по нему уже была отгрузка, списание или перемещение.	stock
+	Serial number {0} is in {1}, valued at {2}. It keeps this value until it goes out.	Серийный номер {0} находится на складе {1}; его стоимость — {2}. Она сохраняется до выбытия.	stock
+	Serial number {0} is no longer in {1}.	Серийного номера {0} больше нет на складе {1}.	stock
+	Service Item Not Set	Не указана услуга	stock
+	Set as Default Format	Использовать по умолчанию	printing
+	Set the Design Name or the Finished Good.	Укажите название конструкции или готовое изделие.	stock
+	Set {0} in Item {1} or disable {2} in {3}	Укажите «{0}» в карточке позиции {1} или отключите «{2}» в настройках «{3}».	stock
+	Sets stock quantities and values to what is actually in your warehouses.	Приводит учётное количество и стоимость запасов в соответствие с фактическими остатками на складах.	stock
+	Shares one value with other batches	Общая стоимость единицы с другими партиями	stock
+	Ship as files in an app, tracked in git.	Хранить в приложении как файлы под управлением Git.	printing
+	Show Differences Settled by Adjustment Entries	Показывать расхождения, устранённые корректировками	stock
+	Show Incorrect Entries	Показать записи с расхождениями	stock
+	Show all {0}	Показать все: {0}	stock
+	Show calculation	Показать расчёт	stock
+	Show fewer	Показать меньше	stock
+	Show older entries	Показать более ранние записи	stock
+	Since the stock reconciliation exists for future dates, cancel it first. For Serial/Batch, if you want to make a backdated transaction, avoid using stock reconciliation. For more details about the transaction, please refer to the list below.	На более позднюю дату уже проведена сверка складских остатков. Сначала отмените её. Для операции задним числом по серийным номерам или партиям избегайте использования документа сверки остатков. Связанные операции перечислены ниже.	stock
+	Since you are reposting transactions from the previous fiscal year {0}, the closing balances of that fiscal year can change. The reposting might also take time to complete.	Пересчитываются операции за предыдущий финансовый год ({0}). Конечные остатки за этот год могут измениться. Пересчёт может занять длительное время.	stock
+	Snapshot Report	Отчёт по снимку остатков	stock
+	Snippet name	Название фрагмента	printing
+	Some batches keep their own value per unit and the rest share one, so the stock value is the sum of both.	У части партий собственная стоимость единицы, у остальных — общая. Стоимость остатка складывается из стоимостей обеих групп.	stock
+	Some batches keep their own value per unit, the rest share one.	У части партий своя стоимость единицы; остальные используют общую.	stock
+	Some entries were recalculated	Часть записей пересчитана	stock
+	Some formats were not converted	Некоторые формы не удалось преобразовать	printing
+	Some of its serial nos or batches should be short of stock on this date.	На эту дату расчётный остаток по части серийных номеров или партий отрицательный.	stock
+	Something an item is checked for, like weight or colour.	Критерий проверки позиции, например вес или цвет.	stock
+	Something went wrong while working out the rates.	Не удалось рассчитать стоимость единицы.	stock
+	Space Between	Равные промежутки между элементами	printing
+	Space Evenly	Одинаковые промежутки между элементами и по краям	printing
+	Spacing	Интервалы	printing
+	Split across pages	Разрешить перенос между страницами	printing
+	Standard Stock Entry Type {0} cannot be deleted	Стандартный тип складской операции {0} нельзя удалить.	stock
+	Standard is used when no default is set	Если форма по умолчанию не выбрана, используется стандартная	printing
+	Start blank	Начать с пустого макета	printing
+	Start from default	Начать со стандартного макета	printing
+	Start with	С чего начать	printing
+	Start: no stock in this warehouse	На начало периода: складской остаток отсутствовал	stock
+	Start: {0} had nothing in this warehouse	На начало периода: на складе не было остатка по {0}	stock
+	Start: {0} worth {1}	На начало периода: {0} на сумму {1}	stock
+	Starting from the default layout instead.	Вместо неё использован стандартный макет.	printing
+	Static value	Фиксированное значение	printing
+	Status Cancelled can only be set by cancelling the Quality Inspection	Чтобы присвоить статус «Отменено», отмените документ проверки качества.	stock
+	Status {0} cannot be set manually.	Статус «{0}» нельзя назначить вручную.	stock
+	Step {0} ({1})	Шаг {0} ({1})	stock
+	Still used: {0}	По-прежнему используется: {0}	printing
+	Stock Closing Entry Failed	Не удалось закрыть складской период	stock
+	Stock Closing Entry {0} must be submitted to generate the closing balance	Чтобы сформировать конечный остаток, проведите документ закрытия склада {0}.	stock
+	Stock Ledger Entries of Cancelled Vouchers	Записи складского регистра по отменённым документам	stock
+	Stock Ledger Entries of the selected vouchers have been cancelled and reposting has been queued.	Записи складского регистра по выбранным документам отменены. Пересчёт поставлен в очередь.	stock
+	Stock Ledger Entry {0} does not belong to this item and warehouse	Запись складского регистра {0} не относится к этой позиции и складу.	stock
+	Stock Ledger Entry {0} does not exist	Запись складского регистра {0} не найдена.	stock
+	Stock Reposting Ongoing	Выполняется пересчёт складского учёта	stock
+	Stock Reservation Entry {0} is already used by {1} {2}. Close the {1} to release the unused stock.	Резерв {0} уже использован в документе «{1}» {2}. Чтобы освободить неиспользованный остаток, закройте документ типа «{1}».	stock
+	Stock Valuation Comparison	Сравнение стоимости запасов	stock
+	Stock Value Difference	Изменение стоимости запасов	stock
+	Stock cannot exist for Item {0} since it has variants	По позиции {0} нельзя вести остатки: она является шаблоном с вариантами.	stock
+	Stock count	Пересчёт количества	stock
+	Stock is kept at the standard cost, {0} per unit.	Запасы учитываются по нормативной стоимости: {0} за единицу.	stock
+	Stock is now below zero. It is valued at {0} per unit until new stock comes in.	Остаток стал отрицательным. До следующего поступления он оценивается по {0} за единицу.	stock
+	Stock set aside for a sales order or production.	Запасы, зарезервированные для заказа клиента или производства.	stock
+	Stock value	Стоимость складского остатка	stock
+	Stock values are being recalculated	Стоимость запасов пересчитывается	stock
+	Stock values could not be recalculated	Не удалось пересчитать стоимость запасов	stock
+	Stock values for {0} in {1} will be recalculated from {2} onward. Later entries and their accounting entries may change. The repost runs in the background.	Стоимость позиции {0} на складе {1} будет пересчитана начиная с {2}. Последующие складские записи и связанные с ними проводки могут измениться. Пересчёт выполняется в фоне.	stock
+	Stock values were recalculated after this return, so it now goes out at the average. All units here share one average, so the stock left keeps the same average.	После возврата стоимость запасов была пересчитана, поэтому теперь возврат оценён по средней стоимости. Она едина для всех этих единиц и не меняется у оставшегося запаса.	stock
+	Stock was below zero, so this first covers the shortage.	До этого остаток был отрицательным, поэтому поступление сначала покрывает недостачу.	stock
+	Stock was counted and set to {0} at {1} each.	По результатам пересчёта запасов остаток установлен на уровне {0} по {1} за единицу.	stock
+	Striped	Чередующиеся полосы	printing
+	Subcontracted Job Card	Рабочая карта субподряда	stock
+	Subcontracting Inward Order Count	Проведённые входящие заказы на переработку за квартал	stock
+	Subcontracting Outward Order Count	Проведённые заказы подрядчикам за квартал	stock
+	Submit Job Card {0} before making its Manufacture entry	Прежде чем оформлять выпуск продукции, проведите рабочую карту {0}.	stock
+	Submit Subcontracting Receipt {0} before making a Purchase Receipt	Прежде чем оформлять поступление от поставщика, проведите поступление от переработчика {0}.	stock
+	Submit this design before creating BOMs.	Перед созданием спецификаций проведите конструкцию.	stock
+	Submit this design before making a new revision.	Перед созданием новой редакции проведите конструкцию.	stock
+	Suggest Items	Подобрать позиции	stock
+	Switch {0} to {1}?	Переключить на «{1}» ({0})?	printing
+	Switched back to Chromium: {0}	Вновь выбран Chromium: {0}	printing
+	System default	Системное значение по умолчанию	printing
+	Templates cannot be merged	Шаблоны нельзя объединять.	stock
+	Templating	Язык шаблона	printing
+	That is the same rate it went out at.	Стоимость за единицу та же, что и при выбытии.	stock
+	The BOMs are being created. The status changes when they are ready.	Спецификации создаются. Статус изменится, когда они будут готовы.	stock
+	The BOMs could not be created. See the Error Log in the Details tab.	Не удалось создать спецификации. Откройте журнал ошибок на вкладке с подробностями.	stock
+	The BOMs of this design are being created. Wait until the status changes.	Идёт создание спецификаций для этой конструкции. Дождитесь изменения статуса.	stock
+	"The Batch {0} of an item {1} has negative stock in the warehouse {2}{3}.
+			Please add a stock quantity of {4} to proceed with this entry.
+			If it is not possible to make an adjustment entry, please enable 'Allow Negative Stock for Batch' in the batch {0} or in the Stock Settings to proceed.
+			However, enabling this setting may lead to negative stock in the system.
+			So please ensure the stock levels are adjusted as soon as possible to maintain the correct valuation rate."	"У партии {0} позиции {1} отрицательный остаток на складе {2}{3}.
+Чтобы провести эту операцию, добавьте на склад {4}.
+Если корректировку оформить невозможно, разрешите отрицательный остаток для партии {0} или включите соответствующий параметр в настройках склада.
+После этого система может допускать отрицательные остатки.
+Скорректируйте остатки как можно скорее, чтобы оценочная стоимость оставалась верной."	stock
+	The CSV file has no parts.	В CSV-файле нет деталей.	stock
+	The CSV file needs a Level or an Item Number column.	В CSV-файле нужен столбец Level или Item Number.	stock
+	The CSV file needs a Part Number or a Part Name column.	В CSV-файле нужен столбец Part Number или Part Name.	stock
+	The CSV file needs a Quantity column.	В CSV-файле нужен столбец Quantity.	stock
+	The STEP file has an assembly that contains itself.	В STEP-файле есть сборочная единица, включающая саму себя.	stock
+	The STEP file has more than {0} parts.	В STEP-файле больше {0} деталей.	stock
+	The STEP file has no product structure.	В STEP-файле нет структуры изделия.	stock
+	The STEP file is incomplete or damaged.	STEP-файл неполон или повреждён.	stock
+	The STEP file refers to a missing {0} #{1}.	STEP-файл ссылается на отсутствующий элемент «{0}» №{1}.	stock
+	The Serial and Batch Bundle {0} does not belong to Item {1} or Warehouse {2} or {3} no {4}	Набор серийных номеров и партий {0} не соответствует позиции {1}, складу {2} или документу «{3}» №{4}.	stock
+	The Standard Cost of Item {0} applies to the whole company. Add rows for warehouses {1} that hold its stock, or change the rate through Item Standard Cost.	Нормативная стоимость позиции {0} действует для всей компании. Добавьте строки для складов {1}, где она хранится, либо измените стоимость отдельным документом нормативной себестоимости.	stock
+	The Typst block in {0} does not compile: {1}	Не удалось скомпилировать блок Typst формы «{0}»: {1}	printing
+	The Typst block in {0} has a template error: {1}	Ошибка в шаблоне блока Typst формы «{0}»: {1}	printing
+	The average per unit is the value of all batches divided by all units. Reports show this average, but stock goes out at a batch's own value or at the shared value.	Средняя стоимость единицы — общая стоимость партий, делённая на общее количество. Отчёты показывают среднюю, но при выбытии применяется собственная стоимость партии или общая для её группы.	stock
+	The average per unit is the value of all batches divided by all units. Reports show this average, but stock never goes out at it.	Средняя стоимость единицы — общая стоимость всех партий, делённая на общее количество единиц. Отчёты показывают среднюю, но при списании применяется стоимость единицы конкретной партии.	stock
+	The average per unit is the value of all serial numbers in stock divided by their count. Reports show this average, but stock never goes out at it.	Средняя стоимость единицы — суммарная стоимость экземпляров в наличии, делённая на их количество. Отчёты показывают среднюю, но экземпляр списывается по собственной стоимости.	stock
+	The batch values recorded on each entry add up to a different total than the stock ledger.	Сумма стоимостей партий по операциям отличается от итоговой суммы в складском регистре.	stock
+	The contents and weight of each package in a delivery.	Содержимое и вес каждого грузового места в поставке.	stock
+	The difference from the purchase rate is booked to the Purchase Price Variance account.	Разница с закупочной ценой отражается на счёте отклонений закупочной цены.	stock
+	The driver must be active to submit a Delivery Trip.	Чтобы провести рейс доставки, выберите действующего водителя.	stock
+	The driver's licence must be valid on the departure date.	На дату выезда водительское удостоверение должно действовать.	stock
+	The explanation starts from the last time stock was zero or was counted.	Расшифровка начинается с последнего нулевого остатка или последней сверки фактического количества.	stock
+	The finished good rows receive {0}, which is more than the Finished Good Quantity {1}. Set Finished Good Quantity to {0} and get the items again, or reduce the finished good rows.	В строках готовой продукции указано к поступлению {0}, а общее количество выпуска — {1}. Укажите количество выпуска {0} и заново загрузите позиции либо уменьшите количество в строках выпуска.	stock
+	The items and quantities to pick from the warehouse.	Какие позиции и в каком количестве нужно отобрать на складе.	stock
+	The last recalculation for this item and warehouse failed, so the rates below may be out of date.	Последний пересчёт для этой позиции и склада завершился ошибкой. Показанные значения могли устареть.	stock
+	The latest changes could not be saved and will be lost if you leave.	Последние изменения не удалось сохранить. Если уйти, они будут потеряны.	printing
+	The latest changes to this print format are not saved.	Последние изменения печатной формы не сохранены.	printing
+	The latest changes to {0} could not be saved.	Не удалось сохранить последние изменения в «{0}».	printing
+	The lots add up to {0} worth {1}, not {2} worth {3}.	Сумма слоёв: {0} на сумму {1}, а не {2} на сумму {3}.	stock
+	The materials a subcontractor uses to make an item for you.	Материалы, из которых подрядчик изготавливает изделие по вашему заказу.	stock
+	The materials and operations it takes to make an item.	Материалы и операции, необходимые для изготовления позиции.	stock
+	The order of operations to make an item.	Последовательность операций для изготовления изделия.	stock
+	The other {0} comes from older entries this page cannot trace.	Оставшаяся разница ({0}) относится к более ранним операциям, которые не удаётся проследить на этой странице.	stock
+	The parameters to check an item for.	Показатели, по которым проверяют позицию.	stock
+	The planned cost of an item, to compare with what it actually cost.	Плановая себестоимость позиции для сравнения с фактической.	stock
+	The price of an item in a price list.	Цена позиции в конкретном прайс-листе.	stock
+	The progress of a BOM replacement or cost update.	Ход замены спецификации или перерасчёта стоимости.	stock
+	The purchase rate does not change the stock value. Each unit is kept at the standard cost.	Закупочная цена не меняет стоимость складского остатка: единицы учитываются по нормативной стоимости.	stock
+	The reference document {0} can not be an Inventory Dimension.	Связанным типом документа «{0}» не может быть аналитика складского учёта.	stock
+	The reference document {0} can not be child table.	Связанный тип документа «{0}» не может быть дочерней таблицей.	stock
+	The reposting data file {0} is corrupted. Resuming this repost without it would silently skip the affected transactions during GL reposting. Restart the repost to regenerate it.	Файл данных пересчёта {0} повреждён. Если продолжить без него, связанные операции будут пропущены при пересчёте бухгалтерских проводок. Начните пересчёт заново, чтобы сформировать файл снова.	stock
+	The reposting data file {0} is missing. Resuming this repost without it would silently skip the affected transactions during GL reposting. Restart the repost to regenerate it.	Файл данных пересчёта {0} не найден. Если продолжить без него, связанные операции будут пропущены при пересчёте бухгалтерских проводок. Начните пересчёт заново, чтобы восстановить файл.	stock
+	The rows of Item {0} in Warehouse {1} are not the stock it should hold on this date. Make the Adjustment Entry again from the Stock Valuation Comparison report.	Строки позиции {0} на складе {1} не соответствуют расчётному остатку на эту дату. Сформируйте корректировку заново из отчёта сравнения стоимости запасов.	stock
+	The running number {0} must be separated from the text next to it by a dot (.). Write it as {1}.	Отделите порядковый номер {0} от соседнего текста точкой (.). Например: {1}.	stock
+	The serial numbers and batches moved in a transaction.	Серийные номера и партии, задействованные в складской операции.	stock
+	The stock qty and value of the selected items are set right on this date, without reposting. Stock and accounting reports before it keep the old values, and no stock transaction can be posted before it for these items afterwards.	Количество и стоимость выбранных позиций будут исправлены на указанную дату без пересчёта прошлых операций. Складские и бухгалтерские отчёты за предшествующий период сохранят прежние значения. После корректировки проводить более ранние складские операции по этим позициям будет нельзя.	stock
+	The stock value is {0} less than its {1} add up to	Стоимость остатка на {0} ниже суммы по составляющим. Группа: {1}	stock
+	The stock value is {0} more than its {1} add up to	Стоимость остатка на {0} выше суммы по составляющим. Группа: {1}	stock
+	The tariff code an item is declared under at customs.	Код товарной классификации, под которым позицию декларируют на таможне.	stock
+	The total Work Order quantity {0} in Material Request {1} cannot be greater than allowed requested quantity {2} for Item {3}	Общее количество {0} по производственным заказам для заявки {1} не может превышать допустимое запрошенное количество {2} по позиции {3}.	stock
+	The type of transaction of Serial and Batch Bundle {0} is {1} but as per the Actual Qty {2} for the item {3} in the {4} {5} the type of transaction should be {6}	Для набора серийных номеров и партий {0} указан тип операции «{1}». По фактическому количеству {2} позиции {3} в документе «{4}» {5} требуется тип «{6}».	stock
+	The user can not change value of the field {0} because stock transactions exists against the dimension {1}.	Нельзя изменить поле «{0}»: по аналитике складского учёта {1} уже есть операции.	stock
+	The value per unit is the value of the lots left, divided by the units left.	Стоимость единицы равна суммарной стоимости оставшихся слоёв, делённой на оставшееся количество.	stock
+	The work done for one operation of a work order.	Работы, выполненные по одной операции производственного заказа.	stock
+	The {0} # {1} does not exist	Документ «{0}» №{1} не найден.	stock
+	The {0} # {1} should be submitted first.	Сначала проведите документ «{0}» №{1}.	stock
+	There are no differences to fix.	Нет расхождений для исправления.	stock
+	There are no item variants for the selected filters	По выбранным фильтрам варианты позиций не найдены.	stock
+	There are no letters or numbers before the running number, so every {0} would look like {1} for every item. Add a prefix before it, for example {2}.	До порядкового номера нет букв или цифр, поэтому для любой позиции значение «{0}» будет выглядеть как «{1}». Добавьте перед номером префикс, например {2}.	stock
+	There are no stock entries for {0} in {1}.	Для позиции {0} на складе {1} нет записей складского учёта.	stock
+	There was no stock before, so the value per unit is simply {0}.	До операции запаса не было, поэтому стоимость единицы равна {0}.	stock
+	There was no stock left to take from, so it goes out at {0}.	Остатка для списания не было, поэтому применена стоимость единицы {0}.	stock
+	These already have a pending repost and are left out:	Для следующих позиций пересчёт уже ожидает выполнения, поэтому они исключены:	stock
+	These batches are not valued batch by batch, so they share one value per unit.	Эти партии не оцениваются отдельно, поэтому используют общую стоимость единицы.	stock
+	These cannot be reposted and are left out:	Для следующих позиций пересчёт невозможен, поэтому они исключены:	stock
+	These cannot be settled by an Adjustment Entry and need a repost:	Для следующих позиций корректировочной записи недостаточно, нужен пересчёт:	stock
+	These fields no longer exist in the DocType and were removed from the layout: {0}	Этих полей больше нет в типе документа, поэтому они удалены из макета: {0}	printing
+	These raw materials are short in their source warehouse, so the transfer cannot be submitted yet.	На складах-источниках не хватает перечисленных материалов. Пока их недостаточно, провести перемещение нельзя.	stock
+	This can't be saved with a Typst block: {0}	Не удалось сохранить форму с блоком Typst: {0}	printing
+	This design has a newer revision. Create BOMs from the latest revision.	У этой конструкции есть более новая редакция. Создайте спецификации из последней редакции.	stock
+	This design has no previous revision.	У этой конструкции нет предыдущей редакции.	stock
+	This document is a draft and cannot be printed.	Это черновик документа. Его нельзя распечатать.	printing
+	This document is cancelled and cannot be printed.	Документ отменён. Его нельзя распечатать.	printing
+	This format cannot use the PlutoPrint renderer: {0}	Эта форма не поддерживает обработчик PlutoPrint: {0}	printing
+	This format cannot use the Typst renderer: {0}	Эта форма не поддерживает обработчик Typst: {0}	printing
+	This format uses a Typst block, so its PDF Renderer must be Typst.	Форма содержит блок Typst, поэтому для создания PDF нужно выбрать Typst.	printing
+	This happens when stock goes out at a different value than it came in at.	Так бывает, когда стоимость списания отличается от стоимости поступления.	stock
+	This is the whole history of {0} in this warehouse.	Показана вся история позиции {0} на этом складе.	stock
+	This makes a Stock Entry that puts {0} made in this Job Card into {1}.	Будет создан складской документ: выпуск {0} по этой рабочей карте будет оприходован. Место назначения: {1}.	stock
+	This receipt has a zero rate, so it adds no value.	Стоимость единицы при поступлении равна нулю, поэтому стоимость остатка не увеличилась.	stock
+	This revision has the same parts as {0}.	В этой редакции те же детали, что и в {0}.	stock
+	This site has no Print Designer formats.	На этом сайте нет форм Print Designer.	printing
+	This started earlier, on {0}. Reposting starts there.	Расхождение возникло раньше, {0}. Пересчёт начнётся с этой даты.	stock
+	This version does not belong to {0}	Эта версия не относится к «{0}»	printing
+	This was recalculated after earlier-dated entries changed	Эта запись пересчитана после изменения более ранних операций	stock
+	Those entries are waiting to be recalculated.	Эти записи ожидают пересчёта.	stock
+	Those entries were recalculated.	Эти записи пересчитаны.	stock
+	Tick Last Step on the step that makes {0}. Its Output Item must be {0}.	Отметьте как последний тот шаг, на котором выпускается {0}. Его выходная позиция должна быть {0}.	stock
+	Time a workstation stood idle, and why.	Когда и по какой причине простаивало рабочее место.	stock
+	To Date cannot be a future date	Дата окончания не может быть в будущем.	stock
+	To Move	К перемещению	stock
+	To Time must be after From Time	Время окончания должно быть позже времени начала.	stock
+	To use operations, enable {0} in {1}.	Чтобы использовать операции, включите «{0}» в настройках «{1}».	stock
+	Total qty {0} of Serial and Batch Bundle {1} is not equal to Actual Qty {2} in the {3} {4}	Общее количество {0} в наборе серийных номеров и партий {1} не совпадает с фактическим количеством {2} в документе «{3}» {4}.	stock
+	Total quantity {0} in the Serial and Batch Bundle {1} does not match with the quantity {2} for the Item {3} in the {4} # {5}	Итоговое количество {0} в наборе серийных номеров и партий {1} не совпадает с количеством {2} по позиции {3} в документе «{4}» №{5}.	stock
+	Transaction not allowed against closed Work Order {0}	Нельзя проводить операции по закрытому производственному заказу {0}.	stock
+	Transfer materials for Work Order {0} from its Job Cards.	Оформите передачу материалов по производственному заказу {0} через его рабочие карты.	stock
+	Typst (fast)	Typst (быстрый)	printing
+	Typst Markup	Разметка Typst	printing
+	Typst block requires the Typst renderer	Для блока Typst нужен обработчик Typst	printing
+	Typst cannot render:	Typst не может отобразить:	printing
+	Typst renderer unavailable	Обработчик Typst недоступен	printing
+	UOM {0} cannot be removed from the Item as Item Price {1} uses it.	Нельзя удалить единицу измерения {0} у позиции: она используется в записи цены {1}.	stock
+	UOM {0} has no conversion factor in Item {1}.	В карточке позиции {1} нет коэффициента пересчёта для единицы {0}.	stock
+	Uncancelled Serial and Batch Bundle	Неотменённый набор серийных номеров и партий	stock
+	Under FIFO the oldest lot goes out first	При FIFO в первую очередь списывается самый старый слой поступления	stock
+	Under LIFO the newest lot goes out first	При LIFO в первую очередь списывается самый новый слой поступления	stock
+	Units don't add up: should be {0}, the ledger says {1}.	Расхождение в количестве: по расчёту {0}, в регистре {1}.	stock
+	Units in batch	Количество в партии	stock
+	Units in stock	Количество на складе	stock
+	Unsupported target document type	Этот тип документа назначения не поддерживается	stock
+	Untitled section	Раздел без названия	printing
+	Unvalued Output	Выпуск без стоимостной оценки	stock
+	Use Copy	Использовать копию	printing
+	Use {0}	Использовать {0}	printing
+	Use {0} for values from the document.	Для подстановки значений из документа используйте {0}.	printing
+	Valid Upto	Действует до	stock
+	Valuation Rate Breakdown	Расшифровка оценки запасов	stock
+	Value change	Изменение стоимости	stock
+	Value doesn't add up: should be {0}, the ledger says {1}.	Расхождение в стоимости: по расчёту {0}, в регистре {1}.	stock
+	Value of goods must be greater than 0	Стоимость товаров должна быть больше нуля.	stock
+	Value per unit	Стоимость единицы	stock
+	Value per unit × units gives {0}, but the ledger says {1}.	Стоимость единицы, умноженная на количество, даёт {0}, а в регистре указано {1}.	stock
+	Valued batch by batch	Отдельная оценка каждой партии	stock
+	Valued by {0}	Метод оценки: {0}	stock
+	Valued per serial number	Оценка по серийным номерам	stock
+	Version History	История версий	printing
+	Version deleted	Версия удалена	printing
+	Version history	История версий	printing
+	Version name	Название версии	printing
+	Version restored	Версия восстановлена	printing
+	Version saved	Версия сохранена	printing
+	Vertical	По вертикали	printing
+	View Repost Item Valuation	Открыть задание на пересчёт стоимости	stock
+	Viewing {0} ({1}). Editing is off.	Просмотр «{0}» ({1}). Редактирование отключено.	printing
+	Waiting	В ожидании	stock
+	Waiting for recalculation after an earlier-dated entry	Ожидается пересчёт после операции задним числом	stock
+	Waiting for recalculation. These figures are not final yet.	Ожидается пересчёт. Эти значения пока не окончательные.	stock
+	Warehouse Mismatch	Склад не совпадает	stock
+	Warehouse Stock Summary	Сводка складских остатков	stock
+	Warehouse Type {0} is required by the system and cannot be deleted	Тип склада {0} нужен системе и не может быть удалён.	stock
+	Warehouse {0} can not be converted to group as it is an Item's default warehouse	Нельзя преобразовать склад {0} в группу: он выбран для позиции как склад по умолчанию.	stock
+	Warehouse {0} can not be converted to group as quantity exists for Item {1}	Нельзя преобразовать склад {0} в группу: есть остаток позиции {1}.	stock
+	Warehouse {0} cannot be disabled as stock exists for Item {1}	Нельзя отключить склад {0}: на нём есть остаток позиции {1}.	stock
+	Warehouse {0} is a group warehouse	Склад {0} является группой складов.	stock
+	Warehouse {0} must be an enabled warehouse that is not a group.	Склад {0} должен быть включён и не может быть группой складов.	stock
+	Went out at {0} each, not the average {1}.	Списано по {0} за единицу, а не по средней стоимости {1}.	stock
+	Went out at {0}, not the batch's own {1}.	Списано по {0}, а не по собственной стоимости партии {1}.	stock
+	What prints now	Что сейчас выводится на печать	printing
+	What the stock is made of	Состав складского остатка	stock
+	When a serial number comes in, it keeps the value it came in at.	При поступлении за серийным номером закрепляется стоимость поступления данного экземпляра.	stock
+	When it goes out, it leaves at that same value, whatever the average is.	Экземпляр выбывает по своей стоимости независимо от средней.	stock
+	When stock comes in, its value is added to what you already have, and the total is divided by the new quantity.	При поступлении стоимость добавляется к стоимости имеющегося остатка, затем результат делится на новое количество.	stock
+	When stock comes into a batch, its value is added to that batch only.	Стоимость поступления прибавляется только к стоимости той партии, в которую приняты единицы.	stock
+	When stock comes into any batch, its value is added to the shared value.	При поступлении в любую из этих партий стоимость поступления прибавляется к общей стоимости.	stock
+	When stock goes out of a batch, it leaves at that batch's value per unit: the batch's value divided by its units.	Запасы выбывают из партии по её собственной стоимости единицы: стоимость партии делится на количество единиц в ней.	stock
+	When stock goes out of any batch, it leaves at the shared value per unit, not at the rate that batch was bought at.	При выбытии из любой из этих партий применяется общая стоимость единицы, а не закупочная цена данной партии.	stock
+	When stock goes out, it also leaves at the standard cost.	При выбытии запасы также списываются по нормативной стоимости.	stock
+	When stock goes out, it leaves at that average, so the average does not move.	При выбытии используется действующая средняя стоимость, поэтому средняя не меняется.	stock
+	When stock goes out, units are taken from the newest lot first.	При выбытии сначала расходуются единицы из самого позднего слоя поступления.	stock
+	When stock goes out, units are taken from the oldest lot first.	При выбытии сначала расходуются единицы из самого раннего слоя поступления.	stock
+	When this was entered it went out at {0}. It is {1} now.	При вводе операция была оценена по {0} за единицу. Теперь стоимость списания — {1}.	stock
+	When this was entered the value per unit after it was {0}. It is {1} now.	При вводе стоимость единицы после этой операции составляла {0}. Теперь она равна {1}.	stock
+	Which warehouse received items go to.	Правило, определяющее, на какой склад поместить поступившие позиции.	stock
+	Why {0} and not the average of {1}?	Почему {0}, а не средняя стоимость {1}?	stock
+	Why {0} and not the {1} on {2}?	Почему {0}, а не {1}, как в документе {2}?	stock
+	Work Order status cannot be set to {0}	Производственному заказу нельзя присвоить статус «{0}».	stock
+	Work Order {0} is already Closed	Производственный заказ {0} уже закрыт.	stock
+	Working draft · not applied yet	Рабочий черновик · ещё не применён	printing
+	Workstation Type {0} has no enabled Workstation	Нет включённых рабочих мест типа «{0}».	stock
+	Write Typst here. Use {0} for values from the document. Check the PDF preview to see the result.	Введите код Typst. Для подстановки значений из документа используйте {0}. Чтобы увидеть результат, откройте предпросмотр PDF.	printing
+	You are not allowed to print with {0}	У вас нет прав на печать с использованием «{0}»	printing
+	You are not permitted to access Company {0}	У вас нет доступа к компании {0}.	stock
+	You are not permitted to change Print Settings	У вас нет прав на изменение настроек печати	printing
+	You are not permitted to repair the Stock Ledger Entries of {0} {1}	У вас нет прав на исправление записей складского регистра по документу «{0}» {1}.	stock
+	You cannot read the design file {0}.	У вас нет прав на чтение файла конструкции {0}.	stock
+	You cannot read {0} documents, so there is nothing to preview	У вас нет прав на чтение документов «{0}», поэтому предпросмотр недоступен	printing
+	You opened this entry from the Stock Ledger	Эта запись открыта из складского регистра	stock
+	an operator	оператор	stock
+	applied the editor draft	применён черновик из редактора	printing
+	from {0}	начиная с {0}	stock
+	saved version {0}	сохранена версия «{0}»	printing
+	serial numbers	серийные номера	stock
+	the target warehouse	склад назначения	stock
+	{0} As the full stock is reserved for other transactions, you're not allowed to consume the stock.	{0} Весь остаток зарезервирован для других операций. Использовать его сейчас нельзя.	stock
+	{0} As {1} units are reserved for other sales orders, you are allowed to consume only {2} units.	{0} Для других заказов клиентов зарезервировано {1} единиц, поэтому можно использовать не более {2}.	stock
+	{0} and {1} are mapped to item {2}. Only one BOM can be made for an item.	Элементы {0} и {1} сопоставлены с одной позицией {2}. Для одной позиции можно создать только одну спецификацию.	stock
+	{0} and {1} more	{0} и ещё {1}	printing,stock
+	{0} at the current value per unit, {1}.	{0} по текущей стоимости единицы: {1}.	stock
+	{0} at the standard cost, {1}.	{0} по нормативной себестоимости: {1}.	stock
+	{0} at the value each serial number came in at, {1} in total.	{0} по стоимости поступления каждого серийного номера. Итого: {1}.	stock
+	{0} at {1}	{0} по {1}	stock
+	{0} at {1} each, the value the serial number came in at.	{0} по {1} за единицу — это стоимость поступления данного серийного номера.	stock
+	{0} at {1} each.	{0} по {1} за единицу.	stock
+	{0} at {1}, the rate it came in at.	{0} по стоимости поступления: {1}.	stock
+	{0} average per unit	В среднем {0} за единицу	stock
+	{0} batches that share one value	Партий с общей стоимостью единицы: {0}	stock
+	{0} cannot be changed for Serial No.	Для серийного номера нельзя изменить «{0}».	stock
+	{0} draft {1} documents already exist for this Pick List: {2}. Do you still want to create a new one?	Для этого листа подбора уже есть черновики документа «{1}»: {0} шт. ({2}). Создать ещё один?	stock
+	{0} entries	записей: {0}	stock
+	{0} entries below were recalculated because of it.	По этой причине пересчитаны записи ниже. Количество: {0}.	stock
+	{0} entries have figures that don't add up	Записей с расхождениями ниже: {0}	stock
+	{0} entries were posted with an earlier date	Записей, проведённых задним числом: {0}	stock
+	{0} for {1} in total.	{0}. Итого: {1}.	stock
+	{0} from batch {1} at {2} each, the batch's own value per unit.	{0} из партии {1} по {2} за единицу — по собственной стоимости этой партии.	stock
+	{0} from batch {1} at {2} each, the value it shares with other batches.	{0} из партии {1} по {2} за единицу — по общей стоимости для нескольких партий.	stock
+	{0} from {1} batches, each at its own value per unit: {2} in total.	{0} из нескольких партий ({1}), по стоимости единицы своей партии. Итого: {2}.	stock
+	{0} has changed since you opened it. Refresh to get the latest version.	«{0}» изменено после открытия. Обновите страницу, чтобы загрузить последнюю версию.	printing
+	{0} has no raw materials. Click Add Raw Materials for this step in the Steps section, or select a BOM for its output item {1}.	{0}: не указаны материалы. В разделе шагов нажмите «Добавить сырьё» для этого шага или выберите спецификацию выходной позиции {1}.	stock
+	{0} in {1}	{0} в {1}	stock
+	{0} into batch {1} at {2} each.	В партию {1} поступило {0} по {2} за единицу.	stock
+	{0} into {1} batches, worth {2}.	Поступило {0}. Число партий: {1}. Общая стоимость: {2}.	stock
+	{0} is empty — click to add	«{0}» не заполнено. Нажмите, чтобы добавить	printing
+	{0} is mandatory for a {1} Blanket Order	Для рамочного договора типа «{1}» укажите «{0}».	stock
+	{0} is missing an opening {{ or a closing }}.	В «{0}» не хватает открывающей {{ или закрывающей }} скобки.	stock
+	{0} is not a classic print format	«{0}» не является классической печатной формой	printing
+	{0} is not a field of {1}, so it would be left blank.	В документе «{1}» нет поля «{0}», поэтому вместо его значения будет подставлена пустая строка.	stock
+	{0} is not a valid condition: {1}	Недопустимое условие «{0}»: {1}	printing
+	{0} is rendered from an HTML file and cannot be edited in the Print Format Editor.	«{0}» формируется из HTML-файла. Изменить эту форму в редакторе печатных форм нельзя.	printing
+	{0} is rendered from an HTML file, so this format starts from the standard layout	«{0}» формируется из HTML-файла, поэтому за основу взят стандартный макет	printing
+	{0} is required for the {1} party	Для стороны «{1}» укажите «{0}».	stock
+	{0} items created	Создано позиций: {0}	stock
+	{0} more	ещё {0}	stock
+	{0} more did the same.	Та же причина у других записей ({0}).	stock
+	{0} must be a group warehouse of company {1}.	{0} должен быть группой складов компании {1}.	stock
+	{0} must be a hex color code like #1a5fb4	Для «{0}» нужен шестнадцатеричный код цвета, например #1a5fb4	printing
+	{0} must be greater than 0	Значение поля «{0}» должно быть больше нуля.	stock
+	{0} must be on its own between dots, otherwise it is left blank. Write it as {1}.	Фрагмент {0} должен стоять между точками отдельно, иначе его значение не будет подставлено. Запишите его так: {1}.	stock
+	{0} must be text	Значение «{0}» должно быть текстом	printing
+	{0} must be the same as in Purchase Order {1}.	Значение «{0}» должно совпадать со значением в заказе поставщику {1}.	stock
+	{0} must be {1}, the same as in {2}	Для поля «{0}» требуется значение «{1}», как в документе {2}.	stock
+	{0} notices	Замечаний: {0}	stock
+	{0} now prints with {1}	Для печати «{0}» теперь используется «{1}»	printing
+	{0} parts mapped	Сопоставлено деталей: {0}	stock
+	{0} per unit	{0} за единицу	stock
+	{0} print formats	Печатных форм: {0}	printing
+	{0} raw materials	Материалов: {0}	stock
+	{0} saved section(s) already exist by name and were not imported	Не импортированы разделы, названия которых уже используются. Количество: {0}	printing
+	{0} serial numbers	Серийных номеров: {0}	stock
+	{0} step {1} ({2})	{0}: шаг {1} ({2})	stock
+	{0} still use wkhtmltopdf.	По-прежнему используется wkhtmltopdf ({0}).	printing
+	{0} still uses wkhtmltopdf.	По-прежнему используется wkhtmltopdf ({0}).	printing
+	{0} still waiting, so their figures are not final yet.	Ожидают пересчёта: {0}. Показатели по ним пока не окончательные.	stock
+	{0} switched	Переключение завершено ({0})	printing
+	{0} worth {1}.	{0} на сумму {1}.	stock
+	{0} {1} dated {2}, cancelled on {3}	Документ «{0}» {1} от {2}; отменён {3}	stock
+	{0} {1} dated {2}, entered on {3}	Документ «{0}» {1} от {2}; внесён {3}	stock
+	{0} {1} does not belong to Company {2}	Документ «{0}» {1} не относится к компании {2}.	stock
+	{0} {1} does not belong to item {2}	Объект «{0}» {1} не относится к позиции {2}.	stock
+	{0} {1} does not belong to {2} {3}	Документ «{0}» {1} не относится к документу «{2}» {3}.	stock
+	{0} {1} has no conversion factor in this Item. Add it to the UOMs table, or disable {2} in Stock Settings.	Для «{0}» {1} у этой позиции нет коэффициента пересчёта. Добавьте его в таблицу единиц измерения или отключите «{2}» в настройках склада.	stock
+	{0} {1} must be submitted to reserve stock against it.	Чтобы создать резерв по документу «{0}» {1}, сначала проведите его.	stock
+	{0} {1} on {2} sent out {3} at {4} each instead of {5}.	По документу «{0}» {1} от {2} списано {3} по {4} за единицу вместо {5}.	stock
+	{0}, so {1} per unit, was {2}.	{0}; стоимость единицы — {1}, до операции — {2}.	stock
+	{0}, so {1} per unit.	{0}; стоимость единицы — {1}.	stock
+	{0}, was {1}.	{0}; до операции: {1}.	stock
+	{0}, {1} in total.	{0}. Общая стоимость: {1}.	stock
+	{0}. The details are in the Error Log.	{0}. Подробности есть в журнале ошибок.	printing
+	{0}. The value per unit did not change.	{0}. Стоимость единицы не изменилась.	stock
+	{0}: add raw materials or operations.	{0}: добавьте материалы или операции.	stock
+	{0}: an operation can use only the output of an earlier operation.	{0}: операция может использовать только результат одной из предыдущих операций.	stock
+	{0}: an operation output can be used only when each operation produces an item.	{0}: использовать результат другой операции можно только при включённом выпуске продукции после каждой операции.	stock
+	{0}: choose an earlier operation of this BOM.	{0}: выберите одну из предыдущих операций этой спецификации.	stock
+	{0}: choose one design part, one item or one earlier operation output.	{0}: выберите один источник: деталь конструкции, позицию номенклатуры или результат одной из предыдущих операций.	stock
+	{0}: choose the Output Item, that is the item this step makes.	{0}: выберите выходную позицию, которую выпускают на этом шаге.	stock
+	{0}: choose the item this step makes.	{0}: выберите позицию, которую выпускают на этом шаге.	stock
+	{0}: design part node {1} does not exist.	{0}: узла детали {1} нет в конструкции.	stock
+	{0}: map an item before creating its BOM.	{0}: перед созданием спецификации сопоставьте элемент с позицией номенклатуры.	stock
+	{0}: map an item for every raw material.	{0}: сопоставьте каждый материал с позицией номенклатуры.	stock
+	{0}: set the Workstation Type.	{0}: укажите тип рабочего места.	stock
+	{0}: set the operation time.	{0}: укажите длительность операции.	stock
+	{0}: the operation is not part of this BOM.	{0}: операция не входит в эту спецификацию.	stock
+	{0}: this is the Last Step, so its Output Item must be {1}.	{0}: это последний шаг, поэтому выходной позицией должна быть {1}.	stock
+	{0}: {1} moved out of {2}	{0}: перемещено {1} из {2}	stock
+BOM	Components	Компоненты	stock
+BOM	Each operation produces its own output item and puts it in stock, for example Cut Sheet, then Painted Sheet, then the final Box.	На каждой операции выпускается и приходуется своя позиция: например, сначала раскроенный лист, затем окрашенный лист и, наконец, готовый короб.	stock
+BOM	Produce Item per Operation	Оприходовать продукцию после каждой операции	stock
+BOM Creator	Design	Конструкция	stock
+BOM Creator	Design File	Файл конструкции	stock
+BOM Creator	Design Name	Название конструкции	stock
+BOM Creator	Each operation makes an item that a later operation can use. The last operation makes the finished good.	На каждой операции выпускается позиция, которую можно использовать на следующих операциях. На последней выпускается готовое изделие.	stock
+BOM Creator	Item Group for New Items	Группа номенклатуры для новых позиций	stock
+BOM Creator	Item group of the items created from design parts.	Группа номенклатуры для позиций, созданных из деталей конструкции.	stock
+BOM Creator	Part Number	Обозначение детали	stock
+BOM Creator	Part number of the top assembly in the design file.	Обозначение сборочной единицы верхнего уровня в файле конструкции.	stock
+BOM Creator	Previous Revision	Предыдущая редакция	stock
+BOM Creator	Produce Item per Operation	Оприходовать продукцию после каждой операции	stock
+BOM Creator	Revision	Редакция	stock
+BOM Creator	STEP file (.step or .stp) or CSV file. A CSV file needs a Level or Item Number column, a Part Number or Part Name column, and a Quantity column.	Файл STEP (.step или .stp) либо CSV. В CSV нужны столбцы Level или Item Number, Part Number или Part Name, а также Quantity.	stock
+BOM Creator	Superseded	Заменена новой редакцией	stock
+BOM Creator	The BOM of the finished good gets its operations from this routing.	Операции для спецификации готового изделия берутся из этого технологического маршрута.	stock
+BOM Creator	The BOM of the finished good is made for this quantity. Part quantities are for one finished good.	Спецификация готового изделия составляется на это количество. Количество деталей указывается на одно готовое изделие.	stock
+BOM Creator Item	3D Model	3D-модель	stock
+BOM Creator Item	CAD File	Файл САПР	stock
+BOM Creator Item	Design Quantity	Количество по конструкции	stock
+BOM Creator Item	Exclude from BOM	Исключить из спецификации	stock
+BOM Creator Item	Is Assembly	Сборочная единица	stock
+BOM Creator Item	Node	Узел	stock
+BOM Creator Item	Node of the assembly this part goes into. 0 means the finished good.	Узел сборочной единицы, в которую входит деталь. Значение 0 означает готовое изделие.	stock
+BOM Creator Item	Operation of the routing that uses this material.	Операция технологического маршрута, на которой используется этот материал.	stock
+BOM Creator Item	Parent Node	Родительский узел	stock
+BOM Creator Item	Part Name	Название детали	stock
+BOM Creator Item	Part Number	Обозначение детали	stock
+BOM Creator Item	Quantity Changed	Количество изменено	stock
+BOM Creator Item	Quantity from the design file.	Количество из файла конструкции.	stock
+BOM Creator Item	STEP, STL or GLB file of a material added in ERPNext, used to place it in the 3D model.	Файл STEP, STL или GLB добавленного в ERPNext материала. Используется, чтобы разместить его на 3D-модели.	stock
+BOM Creator Item	Use the item as a raw material without its own BOM.	Использовать позицию как материал без собственной спецификации.	stock
+BOM Creator Material	BOM Node	Узел спецификации	stock
+BOM Creator Material	Node of the design part. 0 means the finished good.	Узел детали конструкции. Значение 0 означает готовое изделие.	stock
+BOM Creator Material	Output of Operation ID	Идентификатор операции, выпустившей материал	stock
+BOM Creator Material	Part Node	Узел детали	stock
+BOM Creator Operation	BOM Node	Узел спецификации	stock
+BOM Creator Operation	Node of the design part. 0 means the finished good.	Узел детали конструкции. Значение 0 означает готовое изделие.	stock
+BOM Creator Operation	Operation Time (Minutes)	Длительность операции, мин	stock
+BOM Creator Operation	Output Node	Узел выходной позиции	stock
+BOM Creator Operation	Output Quantity	Количество на выходе	stock
+BOM Operation	Last Step	Последний шаг	stock
+BOM Operation	Output Item BOM	Спецификация выходной позиции	stock
+BOM Operation	Output Qty	Количество на выходе	stock
+BOM Operation	Pick a BOM to copy its raw materials into this step. Leave it empty to add the raw materials yourself with Add Raw Materials.	Выберите спецификацию, чтобы скопировать её материалы в этот шаг. Чтобы внести материалы вручную, оставьте поле пустым и нажмите «Добавить сырьё».	stock
+BOM Operation	Tick this on the step that makes this BOM's own item. The other steps make in-between items.	Отметьте шаг, на котором выпускается изделие этой спецификации. На остальных шагах выпускаются промежуточные позиции.	stock
+Manufacturing Settings	Allows operations in a BOM. Work Orders make Job Cards for these operations.	Разрешает указывать операции в спецификациях. Для этих операций в производственном заказе создаются рабочие карты.	stock
+Manufacturing Settings	Complete Work Order Based On	Условие завершения производственного заказа	stock
+Manufacturing Settings	Enable Operations & Job Cards	Включить операции и рабочие карты	stock
+Manufacturing Settings	Manufactured Qty + Process Loss Qty	Количество выпуска с учётом технологических потерь	stock
+Production Plan	Work Orders are made larger to cover their BOM's % Process Loss	Количество в производственном заказе увеличивается на технологические потери, указанные в спецификации в процентах.	stock
+Production Plan Item	Work Orders include this loss	Эти потери учтены в производственных заказах	stock
+Production Plan Sub Assembly Item	Work Orders include this loss	Эти потери учтены в производственных заказах	stock
+Repost Item Valuation	Created by Scheduler	Создано планировщиком	stock
+Stock Closing Entry	Outdated	Данные устарели	stock
+Stock Reconciliation	Adjustment Entry	Корректировочная запись	stock
+Stock Reposting Settings	If enabled, a weekly job checks the stock ledger entries of the current fiscal year. For each item and warehouse with an incorrect entry, it creates a Repost Item Valuation from that entry.	Если включено, раз в неделю проверяются записи складского регистра за текущий финансовый год. Для каждой пары «позиция — склад» с ошибочной записью создаётся задание на перерасчёт стоимости начиная с этой записи.	stock
+Valuation Rate Breakdown	Out	Расход	stock
+Work Order	Complete Work Order Based On	Условие завершения производственного заказа	stock
+Work Order	Manufactured Qty + Process Loss Qty	Количество выпуска с учётом технологических потерь	stock
+Work Order Item	Subcontracted Qty	Количество, переданное в субподряд	stock
+Work Order Operation	Output Item BOM	Спецификация выходной позиции	stock
+Work Order Operation	Output Qty	Количество на выходе	stock
+Work Order Operation	Quantity of the output item this operation makes for the whole Work Order	Количество, которое эта операция выпускает по всему производственному заказу.	stock
+Workstation Operating Component	Component Name	Название компонента	stock

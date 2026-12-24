@@ -1,0 +1,1529 @@
+context	source	russian	batches
+	'employee_fieldname' must be one of {0}.	Параметр 'employee_fieldname' должен иметь одно из следующих значений: {0}.	C2
+	(opens in new tab)	(откроется в новой вкладке)	FE
+	(required)	(обязательно)	FE
+	1 day early	На день раньше	FE
+	1 day late	На день позже	FE
+	1 direct report	Один непосредственный подчинённый	FE
+	1 edit	Правок: 1	FE
+	1 file changed	Изменён 1 файл	FE
+	1 hit	Совпадений: 1	FE
+	1 item	1 элемент	FE
+	1 model	Моделей: 1	FE
+	1 month at {0}	Месяц работы в {0}	FE
+	1 open request	Одна открытая заявка	FE
+	1 person	Один человек	FE
+	1 record	Записей: 1	FE
+	1 result	Результатов: 1	FE
+	1 task finished late	Одна задача завершена с опозданием	FE
+	1 year at {0}	Год работы в {0}	FE
+	1 year today	Сегодня год со дня приёма на работу	FE
+	2-Step Verification	Двухэтапная аутентификация	FE
+	A Job Requisition already exists for {0} requested by {1} for the same department.<br> Do you want to continue?	Для этого подразделения уже существует заявка на подбор по должности {0} от {1}.<br> Продолжить?	C2
+	A band of scores, and what happens to suppliers in it.	Диапазон оценок поставщика и меры, которые к нему применяются.	D
+	A bank account of yours or of a customer or supplier.	Реквизиты банковского счёта организации, клиента или поставщика.	D
+	A bank you or your customers and suppliers hold accounts with.	Банк, в котором открыты счета организации, её клиентов или поставщиков.	D
+	A batch of payments to send to your bank.	Группа платежей для отправки в банк.	D
+	A bill from a supplier for what you bought.	Входящий счёт поставщика за приобретённые товары или услуги.	D
+	A bill to a customer for what you sold.	Счёт клиенту за проданные товары или оказанные услуги.	D
+	A bonus, arrear or deduction for one payroll period. See [Additional Salary](https://docs.frappe.io/hr/additional-salary).	Разовая надбавка, доплата за прошлый период или удержание за один расчётный период. См. [Дополнительное начисление или удержание](https://docs.frappe.io/hr/additional-salary).	B2
+	A branch of your company.	Филиал организации.	D
+	A brand your items are sold under.	Торговая марка, под которой продаются товары.	D
+	A cancelled cheque or a bank statement of this account	Аннулированный чек или банковская выписка по этому счёту	FE
+	A certificate that lets you withhold less tax from a supplier.	Свидетельство, позволяющее удерживать налог при расчётах с поставщиком по пониженной ставке.	D
+	A channel customers reach you on, like a phone line.	Канал связи для обращений клиентов, например телефонная линия.	D
+	A class of shares, like equity or preference.	Категория акций, например обыкновенные или привилегированные.	D
+	A code customers enter to get a discount from a pricing rule.	Код, по которому клиент получает скидку согласно правилу ценообразования.	D
+	A code from a code list and what it maps to.	Код из справочника и его соответствие в системе.	D
+	A company or person you sell goods or services to.	Организация или человек, которым вы продаёте товары или услуги.	D
+	A company you are trying to win as a customer, with its leads.	Организация, которую вы хотите привлечь как клиента, и связанные с ней потенциальные клиенты.	D
+	A course you run for employees, with its trainer and what it covers. See [Training Program](https://docs.frappe.io/hr/training-program).	Курс для сотрудников: кто его ведёт и что изучают участники. См. [Программа обучения](https://docs.frappe.io/hr/training-program).	B2
+	A customer's claim to repair or replace an item under warranty.	Обращение клиента за гарантийным ремонтом или заменой.	D
+	A customer's confirmed order.	Подтверждённый заказ клиента.	D
+	A date range you can close so no one posts into it.	Период, в котором можно запретить проведение документов выбранных типов.	A
+	A direct entry in your books, for anything without its own form.	Ручная бухгалтерская запись для операций, у которых нет отдельной формы.	D
+	A distributor, dealer or reseller who sells for you on commission.	Дистрибьютор, дилер или другой партнёр, продающий от вашего имени за комиссию.	D
+	A document can only be verified or rejected	Документ можно только подтвердить или отклонить.	C2
+	A finer grouping of bank accounts, like savings or current.	Уточняет вид банковского счёта, например сберегательный или текущий.	D
+	A group of tax withholding categories that apply together.	Категории удерживаемых налогов, которые применяются совместно.	D
+	A grouping of bank accounts, like checking or credit card.	Группа банковских счетов, например расчётные счета или кредитные карты.	D
+	A grouping of calls, like sales or support.	Категория звонков, например продажи или поддержка.	D
+	A grouping of issues, like billing or technical.	Категория обращений, например вопросы оплаты или технические неполадки.	D
+	A grouping of projects, like internal or external.	Категория проектов, например внутренние или внешние.	D
+	A grouping of tasks, like bug or feature.	Категория задач, например исправление ошибки или новая функция.	D
+	A guarantee a bank gives on your behalf, or on a customer's or supplier's.	Банковская гарантия за вашу организацию, клиента или поставщика.	D
+	A helper model handles approvals.	Запросы на подтверждение обрабатывает вспомогательная модель.	FE
+	A job title, like manager or accountant.	Должность сотрудника, например руководитель или бухгалтер.	D
+	A key is saved. Paste a new one to replace it.	Ключ сохранён. Чтобы заменить его, введите новый.	FE
+	A kind of work you track time against, like design or support.	Вид работ, по которому учитывают время, например проектирование или поддержка.	D
+	A ledger in your chart of accounts that entries are posted to.	Счёт в плане счетов, на котором учитывают операции.	D
+	A marketing campaign, to see which leads and sales it brought in.	Маркетинговая кампания для учёта привлечённых клиентов и связанных продаж.	D
+	A measurable target for an employee, tracked against a KRA. See [Goal](https://docs.frappe.io/hr/goal).	Измеримая цель сотрудника, связанная с ключевым направлением его работы. См. [Цель](https://docs.frappe.io/hr/goal).	B2
+	A meeting booked with a lead or customer.	Встреча с потенциальным или действующим клиентом.	D
+	A meeting to review quality, with its agenda and minutes.	Совещание по качеству с повесткой и протоколом.	D
+	A message can carry at most {0} attachments.	В одно сообщение можно добавить не более {0} вложений.	FE
+	A moment's thought	Минимальное обдумывание	FE
+	A one-time step. Send these to your admin, or do them yourself.	Это нужно сделать один раз. Передайте инструкцию администратору или выполните эти действия сами.	FE
+	A periodic check of how a quality goal is going.	Периодическая проверка того, как выполняется цель в области качества.	D
+	A person or company that owns shares in your company.	Человек или организация, владеющие акциями вашей компании.	D
+	A phone call made or received.	Запись о входящем или исходящем телефонном звонке.	D
+	A piece of work to be done, often part of a project.	Работа, которую нужно выполнить отдельно или в рамках проекта.	D
+	A place where your assets are kept.	Место, где находятся основные средства.	D
+	A potential sale to a lead or customer.	Возможная продажа потенциальному или действующему клиенту.	D
+	A problem or question raised by a customer.	Проблема или вопрос, с которыми обратился клиент.	D
+	A profile can have at most {0} sections	Допустимое число разделов профиля: не более {0}.	C2
+	A progress update collected from the project team.	Сведения о ходе работ, собранные у команды проекта.	D
+	A published list of codes, like units or tax categories, used in e-invoicing.	Опубликованный перечень кодов для электронных счетов, например единиц измерения или налоговых категорий.	D
+	A record of shares issued, bought back or moved between shareholders.	Запись о выпуске акций, их обратном выкупе или передаче между акционерами.	D
+	A region you sell in, to group customers and set targets.	Регион продаж для группировки клиентов и постановки целей.	D
+	A regular email summing up how the business is doing.	Регулярное письмо с основными показателями работы организации.	D
+	A reminder to a customer about an overdue invoice.	Напоминание клиенту о просроченном счёте.	D
+	A reviewer's ratings and comments on an employee for the cycle. See [Employee Performance Feedback](https://docs.frappe.io/hr/employee-performance-feedback).	Оценки и комментарии проверяющего о работе сотрудника за период. См. [Отзыв о работе сотрудника](https://docs.frappe.io/hr/employee-performance-feedback).	B2
+	A role you are hiring for, which you can publish on your job portal. See [Job Opening](https://docs.frappe.io/hr/job-opening).	Вакансия, которую можно опубликовать на портале для соискателей. См. [Вакансия](https://docs.frappe.io/hr/job-opening).	B2
+	A sale made at the point of sale.	Продажа, оформленная в торговой точке.	D
+	A saved set of accounts to start journal entries from.	Набор счетов для заполнения новых бухгалтерских операций по образцу.	D
+	A separate set of books, for example to depreciate assets under another rule.	Отдельная учётная книга, например для расчёта амортизации по другим правилам.	D
+	A series of emails sent to leads or contacts on a schedule.	Серия писем потенциальным клиентам или контактным лицам по расписанию.	D
+	A session of a training program and the employees attending it. See [Training Event](https://docs.frappe.io/hr/training-event).	Занятие по программе обучения и список участвующих сотрудников. См. [Учебное мероприятие](https://docs.frappe.io/hr/training-event).	B2
+	A set of discounts and free items, like buy two get one free.	Набор скидок и подарков, например третья единица товара бесплатно при покупке двух.	D
+	A set of payment terms to apply to invoices and orders.	Набор условий оплаты для счетов и заказов.	D
+	A set of tasks to start new projects from.	Набор типовых задач для нового проекта.	D
+	A short name with underscores, like close_overdue_orders.	Краткое имя со знаками подчёркивания, например close_overdue_orders.	FE
+	A step in your sales process, like qualification or negotiation.	Этап процесса продажи, например оценка перспектив или переговоры.	D
+	A sub-agent's thread opens here.	Здесь откроется диалог вспомогательного агента.	FE
+	A task shared by several people counts for each of them. Group tasks are left out, as their subtasks carry the work.	Если у задачи несколько исполнителей, она учитывается у каждого. Групповые задачи не учитываются: работа отражена в их подзадачах.	FE
+	A trigger runs only when these filters match.	Правило сработает только при выполнении условий фильтра.	FE
+	A unit you measure items in, like kg or box.	Единица измерения позиции, например килограмм или коробка.	D
+	A value a scorecard criterion is calculated from.	Значение для расчёта критерия оценки поставщика.	D
+	A visit to service or repair what a customer bought.	Выезд для обслуживания или ремонта приобретённого клиентом оборудования.	D
+	A way you pay or get paid, like cash, bank transfer or card.	Способ оплаты или получения денег, например наличными, картой или банковским переводом.	D
+	API key	Ключ API	FE
+	API key is required	Укажите ключ API	FE
+	API key {0}(optional){1}	Ключ API {0}(необязательно){1}	FE
+	API secret is required	Укажите секрет API	FE
+	Abort	Прервать	FE
+	About me	Обо мне	FE
+	Accepted Job Applicants	Одобренные отклики на вакансии	B2
+	Account change	Изменение банковских реквизитов	FE
+	Account name is required	Укажите имя учётной записи	FE
+	Account number	Номер счёта	FE
+	Action on {0}	Действие: {0}	FE
+	Actions agents can take.	Действия, доступные агентам.	FE
+	Add Condition	Добавить условие	FE
+	Add Condition Group	Добавить группу условий	FE
+	Add a key result area	Добавить ключевое направление работы	B2
+	Add a salary component	Добавить составляющую зарплаты	B2
+	Add a skill	Добавить навык	FE
+	Add an applicant	Добавить соискателя	B2
+	Add custom endpoint	Добавить адрес подключения	FE
+	Add income tax slabs	Добавить диапазоны налоговых ставок	B2
+	Add one in Models first, such as OpenAI's text-embedding-3-small.	Сначала добавьте модель в разделе «Модели», например text-embedding-3-small от OpenAI.	FE
+	Add one to start sending and receiving email.	Добавьте учётную запись, чтобы отправлять и получать письма.	FE
+	Add to chat	Добавить в чат	FE
+	Add your employees	Добавить сотрудников	B2
+	Advance Account Required	Необходим счёт для авансов	C2
+	Advance Account is mandatory. Please set the {0} in the Company {1} and submit this document.	Для аванса нужен счёт. Укажите {0} в карточке организации {1} и проведите документ.	C2
+	Advance Amount must be greater than zero.	Сумма аванса должна быть больше нуля.	C2
+	Afternoon	День	FE
+	Agent: shared by everyone. User: one person only.	Агент: общая память для всех пользователей. Пользователь: личная память одного человека.	FE
+	Agents this one can hand a task to.	Агенты, которым можно поручить часть задачи.	FE
+	All billable time invoiced	По учтённому времени нет сумм к выставлению клиенту	FE
+	All departments	Все подразделения	FE
+	All filters must match.	Должны выполняться все условия фильтра.	FE
+	All knowledge bases	Все базы знаний	FE
+	All milestones met	Все контрольные точки достигнуты	FE
+	All offices	Все офисы	FE
+	All tasks completed	Все задачи завершены	FE
+	All without a budget	Бюджет не задан ни для одной позиции	FE
+	Amending	Исправление документа	FE
+	Amount Exceeds Available Balance	Сумма превышает доступный остаток	C2
+	An admin needs to connect a provider first.	Сначала администратор должен подключить поставщика моделей.	FE
+	An agreement with a customer, supplier or employee.	Соглашение с клиентом, поставщиком или сотрудником.	D
+	An area an employee is measured on, such as quality or delivery. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).	Направление работы, по которому оценивают сотрудника, например качество или соблюдение сроков. См. [Шаблон оценки](https://docs.frappe.io/hr/appraisal-template).	B2
+	An earning or deduction on the salary slip, such as Basic or Provident Fund. See [Salary Component](https://docs.frappe.io/hr/salary-component).	Начисление или удержание в расчётном листке, например оклад или взнос в накопительный фонд. См. [Составляющая зарплаты](https://docs.frappe.io/hr/salary-component).	B2
+	An employee's claim for money they spent on work. The expense approver approves and submits it. See [Expense Claim](https://docs.frappe.io/hr/expense-claim).	Заявление сотрудника о возмещении рабочих расходов. Ответственный за согласование одобряет и проводит документ. См. [Возмещение расходов](https://docs.frappe.io/hr/expense-claim).	B2
+	An error occurred during marking attendance. Refer the full error log {0}	Не удалось отметить посещаемость. Подробности в журнале ошибок: {0}	C2
+	An extra way to tag entries, like branch or region, beyond cost centers.	Дополнительный признак проводки, например филиал или регион, помимо центра затрат.	D
+	An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview).	Этап собеседования с соискателем и сотрудниками, которые его проводят. См. [Собеседование](https://docs.frappe.io/hr/interview).	B2
+	An unknown error occurred while fetching your geolocation	Неизвестная ошибка при определении местоположения	C2
+	Annual CTC	Годовые затраты работодателя на сотрудника	C2
+	Answer the approval before sending another message.	Ответьте на запрос подтверждения, прежде чем отправить ещё одно сообщение.	FE
+	Any server that speaks the OpenAI API, such as vLLM, LM Studio or a LiteLLM proxy.	Любой сервер, совместимый с OpenAI API, например vLLM, LM Studio или прокси LiteLLM.	FE
+	Anyone chatting with the agent can start it by typing /skill: and its name.	Любой собеседник агента может запустить навык, введя /skill: и его название.	FE
+	App name	Название приложения	FE
+	App password	Пароль приложения	FE
+	App password is required	Укажите пароль приложения	FE
+	App passwords	Пароли приложений	FE
+	Applicant-to-Hire Percentage	Доля одобренных откликов	B2
+	Applies a tax template automatically when its conditions match.	Автоматически применяет налоговый шаблон при выполнении заданных условий.	D
+	Apply 1 edit to {0}?	Применить одну правку к {0}?	FE
+	Apply {0} edits to {1}?	Применить правки к {1}? Количество: {0}.	FE
+	Appraise an employee	Оценить работу сотрудника	B2
+	Approval and funding for a work trip before it happens. See [Travel Request](https://docs.frappe.io/hr/travel-request).	Согласование командировки и её финансирования до поездки. См. [Заявка на командировку](https://docs.frappe.io/hr/travel-request).	B2
+	Approval may take a few minutes.	Подтверждение может занять несколько минут.	FE
+	Approve an expense claim	Одобрить возмещение расходов	B2
+	Approve or reject the request before submitting it	Перед проведением одобрите или отклоните заявку.	C2
+	Approve this change?	Одобрить это изменение?	FE
+	Approve {0}?	Подтвердить {0}?	FE
+	Approved by {0}	Изменение одобрено: {0}	FE
+	Approved claims that have not been paid back yet.	Одобренные заявления, по которым сотрудникам ещё не возместили расходы.	B2
+	Are you sure you want to delete the trigger and all workflow steps?	Удалить правило запуска и все шаги процесса?	FE
+	Are you sure you want to delete this step?	Удалить этот шаг?	FE
+	Are you sure you want to expire this allocation?	Завершить действие этого начисления отпуска?	C2
+	Are you sure you want to go back? Unsaved changes will be lost.	Вернуться назад? Несохранённые изменения будут потеряны.	FE
+	Are you sure you want to leave? Unsaved changes will be lost.	Покинуть страницу? Несохранённые изменения будут потеряны.	FE
+	Ask a customer to pay, by email with a payment link.	Письмо клиенту со ссылкой для оплаты.	D
+	Ask an administrator to enable an agent.	Попросите администратора включить агента.	FE
+	Ask flow…	Спросить Flow…	FE
+	Ask for approval	Запросить подтверждение	FE
+	Ask for it again	Запросить повторно	FE
+	Ask me about	О чём меня можно спросить	FE
+	Ask the user before it runs.	Перед запуском запросить подтверждение пользователя.	FE
+	Ask {0}…	Спросить: {0}…	FE
+	Asked on {0}	Дата запроса: {0}	FE
+	Asked on {0}, needed by {1}	Дата запроса: {0}. Требуется к {1}	FE
+	Asks before changing anything.	Запрашивает подтверждение перед любыми изменениями.	FE
+	Asks before edits and commands.	Запрашивает подтверждение перед правками и командами.	FE
+	Asks for {0}	Запрошено имущество: {0}	C2
+	Asset Request	Заявка на выдачу или возврат имущества	B2
+	Asset request must be a set of fields	Заявку на имущество нужно передать в виде набора полей.	C2
+	Asset {0} already has an open return request {1}	Для имущества {0} уже есть открытая заявка на возврат: {1}.	C2
+	Assign it to an employee	Назначить схему сотруднику	B2
+	Assignment Failed	Не удалось выполнить назначение	C2
+	Assignment must start between {0} and {1}	Дата начала назначения должна быть в пределах периода с {0} по {1}.	C2
+	At most {0} pts behind, on {1}	Наибольшее отставание: {0} п. п. ({1})	FE
+	Attach files	Прикрепить файлы	FE
+	Attach images	Прикрепить изображения	FE
+	Attendance has been marked as per employee check-ins.	Посещаемость отмечена по данным регистрации прихода и ухода сотрудников.	C2
+	Attendance marked successfully.	Отметки посещаемости сохранены.	C2
+	Attendance marking has been queued. It may take a few minutes. You can monitor the job status {0}	Отметка посещаемости поставлена в очередь и может занять несколько минут. Статус задания: {0}	C2
+	Auto sync	Автосинхронизация	FE
+	Auto-approve	Автоматическое подтверждение	FE
+	Automation saved	Автоматизация сохранена	FE
+	Automations	Автоматизации	FE
+	Available to all agents	Доступно всем агентам	FE
+	Available to later steps	Доступно на следующих шагах	FE
+	BOM Browser	Просмотр спецификаций	FE
+	BOM {0} not found	Спецификация {0} не найдена	FE
+	Back {0}	Дата возвращения: {0}	FE
+	Back:	Назад:	FE
+	Balanced depth	Средняя глубина	FE
+	Bank account	Банковский счёт	FE
+	Bank details must be a set of fields	Банковские реквизиты нужно передать в виде набора полей.	C2
+	Bank/Cash Account Not Set	Не указан банковский или кассовый счёт	C2
+	Bank/Cash Account Required	Необходим банковский или кассовый счёт	C2
+	Bank/Cash Account {0} must be a {1} Bank or Cash account of company {2}	Счёт {0} должен быть банковским или кассовым счётом организации {2} в валюте {1}.	C2
+	Bases	Базы	FE
+	Bcc	Скрытая копия	FE
+	Before the first step	Перед первым шагом	FE
+	Benefit Application	Заявление на льготы	B2
+	Benefit Claim	Заявление на компенсацию по программе льгот	B2
+	Benefit Claims	Заявления на компенсацию по программе льгот	B2
+	Benefit Claims (This Month)	Заявления на компенсацию по программе льгот за этот месяц	B2
+	Benefit Ledger	Реестр льгот	B2
+	Billable time not invoiced	За учтённое время ещё не выставлен счёт клиенту	FE
+	Billed is the amount on Sales Invoices for this project. Cost is the time logged at costing rates, plus purchases and consumed material. Gross margin is Billed less Cost.	Сумма по счетам берётся из счетов клиентам по этому проекту. Затраты включают учтённое время по ставкам затрат, закупки и израсходованные материалы. Валовая прибыль равна сумме по счетам за вычетом затрат.	FE
+	Billed − cost	Сумма по счетам минус затраты	FE
+	Billed − cost incurred	Сумма по счетам минус фактические затраты	FE
+	Billed − cost · Planned: sales orders − estimated cost	Сумма по счетам минус затраты. План: заказы клиентов минус расчётные затраты	FE
+	Bills a customer or supplier for the same things on a schedule.	По расписанию создаёт счета клиентам или счета от поставщиков за одни и те же позиции.	A
+	Birthday	День рождения	FE
+	Birthday today	Сегодня день рождения	FE
+	Blood group	Группа крови	FE
+	Books deferred revenue or expense for a period.	Отражает в учёте доходы или расходы будущих периодов за выбранный период.	D
+	Bought once, on {0}	Один заказ поставщику: {0}	A
+	Bought {0} times, last on {1}	Заказов поставщику: {0}. Последний: {1}	A
+	Branch from before your last message	Создать ветку с момента перед вашим последним сообщением	FE
+	Bring in a bank statement to match its lines against your books.	Загрузка банковской выписки для сверки её строк с данными учёта.	D
+	Bring in your chart of accounts from a spreadsheet.	Загрузка плана счетов из электронной таблицы.	D
+	Browse…	Обзор…	FE
+	Budget left	Остаток бюджета	FE
+	Budget records	Записи бюджета	FE
+	Budget vs spend by account	Бюджет и расходы по счетам учёта	FE
+	Budget − spent − committed	Бюджет за вычетом расходов и обязательств	FE
+	Build a salary structure	Создать схему оплаты труда	B2
+	Build a salary structure, assign it and run payroll.	Создайте схему оплаты труда, назначьте её сотруднику и рассчитайте зарплату.	B2
+	Build an appraisal template	Создать шаблон оценки	B2
+	Bulk Assignment	Массовое назначение	C2
+	Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}	Для сотрудника {0} уже выполняется массовая отметка посещаемости. Статус задания: {1}	C2
+	Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}	Массовая отметка посещаемости поставлена в очередь. Это может занять некоторое время. Статус задания: {0}	C2
+	Bulleted list	Маркированный список	FE
+	By month	По месяцам	FE
+	CTC Missing for Employee	Не указаны полные затраты работодателя на сотрудника	C2
+	Called APIs	Вызовы API	FE
+	Calling API	Вызов API	FE
+	Cancel change	Отменить изменение	FE
+	Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry.	Отмените связанный платёжный документ, установите для счёта авансов тип «Дебиторская задолженность» и создайте новый платёжный документ.	C2
+	Cancel this change?	Отменить это изменение?	FE
+	Cancelled by user	Отменено пользователем	FE
+	Cancelling	Отмена	FE
+	Cancelling Vehicle Log {0} will delete draft Expense Claim {1} because it only contains Vehicle Expenses.<br><br>Do you want to continue?	Отмена путевого журнала {0} приведёт к удалению черновика заявления о возмещении расходов {1}: в нём только расходы на транспорт.<br><br>Продолжить?	C2
+	Cancelling Vehicle Log {0} will update draft Expense Claim {1}.<br><br>Vehicle Expenses rows will be removed. Other expenses will remain.<br><br>Do you want to continue?	При отмене путевого журнала {0} изменится черновик заявления о возмещении расходов {1}.<br><br>Строки с расходами на транспорт будут удалены. Остальные расходы сохранятся.<br><br>Продолжить?	C2
+	Cannot be 0. Using the default.	Значение не может быть нулевым. Используется значение по умолчанию.	FE
+	Cannot calculate payroll correction for salary component {0} because salary slip {1} has zero {2}.	Нельзя рассчитать корректировку по составляющей зарплаты {0}: в расчётном листке {1} равно нулю количество {2}.	C2
+	Cannot create Salary Slip: no active Salary Structure is assigned to employee {0}.	Невозможно создать расчётный листок: сотруднику {0} не назначена действующая схема оплаты труда.	C2
+	Cc	Копия	FE
+	Celebrating	Праздничные даты	FE
+	Change and re-embed	Сменить модель и повторить векторизацию	FE
+	Change key	Изменить ключ	FE
+	Change requested	Отправлена заявка на изменение	FE
+	Change the embedding model?	Сменить модель векторизации?	FE
+	Change type and delete branches	Сменить тип и удалить шаги ветвей	FE
+	Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day	По заявке на учёт посещаемости с отметкой «Половина дня» статус второй половины дня изменён с {0} на {1}.	C2
+	Changes a price or gives a discount when its conditions are met.	Изменяет цену или предоставляет скидку при выполнении заданных условий.	D
+	Changing this step type will delete all steps in both branches.	При смене типа шага будут удалены все шаги обеих ветвей.	FE
+	Chat deleted	Чат удалён	FE
+	Chat renamed	Чат переименован	FE
+	Chats	Чаты	FE
+	Check each employee's tax	Проверить налог по каждому сотруднику	B2
+	Check the month's attendance	Проверить посещаемость за месяц	B2
+	Checking {0}…	Проверка: {0}…	FE
+	Child table metadata unavailable	Не удалось получить сведения о полях дочерней таблицы	FE
+	Choose Model	Выбрать модель	FE
+	Choose a field to set	Выберите поле, которому нужно задать значение	FE
+	Choose a project folder before sending a message.	Перед отправкой сообщения выберите папку проекта.	FE
+	Choose a project folder to start	Сначала выберите папку проекта	FE
+	Choose an agent	Выберите агента	FE
+	Choose an event	Выберите событие	FE
+	Choose flexible benefits	Выбрать льготы	B2
+	Choose the agent	Выбрать агента	FE
+	Choose the model	Выбрать модель	FE
+	Choose whether to request or return an asset	Укажите действие: получить или вернуть имущество.	C2
+	Choose your email provider	Выберите почтовый сервис	FE
+	Chunk overlap	Перекрытие фрагментов	FE
+	Chunk size	Размер фрагмента	FE
+	Chunks	Фрагменты	FE
+	Close Job Opening	Закрыть вакансию	C2
+	Closes a POS shift and totals what was collected.	Закрывает кассовую смену и подводит итог принятых платежей.	D
+	Closes a fiscal year by moving its profit or loss to equity.	При закрытии периода переносит прибыль или убыток на выбранный счёт капитала или обязательств.	D
+	Closing this Job Opening for {1} may not be according to the Staffing Plan {0}.<br><br>Do you want to close this Job Opening?	Закрытие вакансии на должность {1} может не соответствовать плану подбора персонала {0}.<br><br>Закрыть вакансию?	C2
+	Cloud Settings	Настройки облачного сервиса	C2
+	Combine two or more accounts into one.	Объединяет несколько счетов в один.	D
+	Comes with an app, so greyed-out fields can't be changed.	Поставляется с приложением. Поля, выделенные серым, изменить нельзя.	FE
+	Compacting context	Сокращение контекста	FE
+	Compare scores across a cycle	Сравнить оценки за период	B2
+	Completed by Assignee	Завершённые задачи по исполнителям	FE
+	Completed by Completed On	Завершённые задачи по дате завершения	FE
+	Completed over Time	Динамика завершения задач	FE
+	Completed {0}	Завершено: {0}	FE
+	Component {0} is not a benefit in the Salary Structure Assignment {1}	В назначенной схеме оплаты {1} составляющая {0} не относится к льготам.	C2
+	Configure action	Настроить действие	FE
+	Connect a provider	Подключить поставщика моделей	FE
+	Connect a provider to get started.	Чтобы начать работу, подключите поставщика моделей.	FE
+	Connect a provider, then add the models chats can use.	Подключите поставщика, затем добавьте модели для чатов.	FE
+	Connect mailboxes to send and receive email.	Подключите почтовые ящики, чтобы отправлять и получать письма.	FE
+	Connect model providers	Подключить поставщиков моделей	FE
+	Connect {0}	Подключить {0}	FE
+	Connected	Подключено	FE
+	Connected {0}	Подключено: {0}	FE
+	Connecting…	Подключение…	FE
+	Connection OK	Соединение работает	FE
+	Contact and emergency	Контактные данные и связь в экстренной ситуации	FE
+	Content fields	Поля для извлечения содержимого	FE
+	Context compacted ({0})	Контекст сокращён ({0})	FE
+	Copied	Скопировано	FE
+	Copy	Копировать	FE
+	Copy link	Скопировать ссылку	FE
+	Cost	Затраты	A,FE
+	Cost for {0} {1}	Стоимость для {0} {1}	FE
+	Cost incurred	Фактические затраты	FE
+	Cost to date	Затраты на текущую дату	FE
+	Could not apply the template {0}	Не удалось применить шаблон «{0}»	FE
+	Could not attach {0}	Не удалось прикрепить «{0}»	FE
+	Could not delete the comment	Не удалось удалить комментарий	FE
+	Could not edit the scheduled email	Не удалось изменить запланированное письмо	FE
+	Could not load BOM {0}	Не удалось загрузить спецификацию {0}	FE
+	Could not load tasks	Не удалось загрузить задачи	FE
+	Could not load the email templates	Не удалось загрузить шаблоны писем	FE
+	Could not load the overview. Project details are still on the other tabs.	Не удалось загрузить обзор. Сведения о проекте доступны на остальных вкладках.	FE
+	Could not load the page.	Не удалось загрузить страницу.	FE
+	Could not open Cloud Settings.	Не удалось открыть настройки облачного сервиса.	C2
+	Could not prepare {0}: {1}	Не удалось подготовить {0}: {1}	FE
+	Could not save automation	Не удалось сохранить автоматизацию	FE
+	Could not save feedback.	Не удалось сохранить отзыв.	FE
+	Could not save the comment	Не удалось сохранить комментарий	FE
+	Couldn't automatically pick a Bank/Cash Account for this return. Please set one in the Accounting Entries below, or set a Default Cash Account in the {0} to avoid this next time.	Не удалось автоматически выбрать банковский или кассовый счёт для возврата. Укажите его ниже в бухгалтерских проводках. Чтобы не выбирать счёт в следующий раз, задайте счёт кассы по умолчанию в {0}.	C2
+	Couldn't change the default account	Не удалось сменить учётную запись по умолчанию	FE
+	Couldn't connect. Please try again.	Не удалось подключиться. Попробуйте ещё раз.	FE
+	Couldn't copy. Select the text and copy it yourself.	Не удалось скопировать. Выделите текст и скопируйте его вручную.	FE
+	Couldn't create the email account	Не удалось создать учётную запись почты	FE
+	Couldn't pull emails	Не удалось получить письма	FE
+	Couldn't save it. Please try again.	Не удалось сохранить. Повторите попытку.	FE
+	Couldn't save the email account	Не удалось сохранить учётную запись почты	FE
+	Couldn't update the email account	Не удалось обновить учётную запись почты	FE
+	"Create ""{0}"""	Создать «{0}»	FE
+	Create Assignments	Создать назначения	C2
+	Create Job Offer	Создать предложение о работе	C2
+	Create a key in the {0} and paste it here.	Откройте {0}, создайте ключ и вставьте его сюда.	FE
+	Create a new key	Создать новый ключ	FE
+	Create a preset	Создать набор настроек	FE
+	Created just now	Только что создано	FE
+	Created records	Создание записей	FE
+	Creates salary slips for everyone in a period and books the salary. See [Payroll Entry](https://docs.frappe.io/hr/payroll-entry).	Создаёт расчётные листки сотрудников за выбранный период и отражает начисление зарплаты в учёте. См. [Расчёт зарплаты](https://docs.frappe.io/hr/payroll-entry).	B2
+	Creating records	Создание записей	FE
+	Cron expression	Выражение cron	FE
+	Cumulative	Нарастающим итогом	FE
+	Cumulative % of task progress	Накопленный процент выполнения задач	FE
+	Cumulative % of task weight	Накопленный процент веса задач	FE
+	Cumulative % of tasks closed	Накопленная доля закрытых задач, %	FE
+	Current address	Адрес проживания	FE
+	Currently	Чем я сейчас занимаюсь	FE
+	Custom date & time…	Выбрать дату и время…	FE
+	Custom email	Почта с ручной настройкой	FE
+	Custom endpoint	Другой адрес подключения	FE
+	Custom event	Пользовательское событие	FE
+	Custom instructions, defaults and theme	Ваши инструкции, настройки по умолчанию и тема	FE
+	Custom provider	Другой поставщик моделей	FE
+	Date Range Too Long	Слишком длинный период	C2
+	Date of birth	Дата рождения	FE
+	Day Book	Хронологический журнал операций	A
+	Dear {0},	Здравствуйте, {0}!	C2
+	Declare tax exemptions	Заявить налоговые льготы	B2
+	Declined: {0}	Отклонено: {0}	FE
+	Deduct the right tax	Настроить удержание налога	B2
+	Default incoming	Для получения по умолчанию	FE
+	Default incoming account cleared	Учётная запись для получения почты по умолчанию сброшена	FE
+	Default incoming account updated	Учётная запись для получения почты по умолчанию обновлена	FE
+	Default outgoing	Для отправки по умолчанию	FE
+	Default outgoing account cleared	Учётная запись для отправки почты по умолчанию сброшена	FE
+	Default outgoing account updated	Учётная запись для отправки почты по умолчанию обновлена	FE
+	Delayed By	Длительность просрочки	FE
+	Delete chat?	Удалить чат?	FE
+	Delete scheduled email?	Удалить запланированное письмо?	FE
+	Delete step	Удалить шаг	FE
+	Delete this provider?	Удалить этого поставщика?	FE
+	Delete trigger	Удалить правило запуска	FE
+	Delete workspace?	Удалить рабочее пространство?	FE
+	Deleted records	Удаление записей	FE
+	Deletes a company's transactions, keeping its masters.	Удаляет операции организации. Основные справочники сохраняются; для отдельных данных действуют дополнительные настройки удаления.	D
+	Deleting records	Удаление записей	FE
+	Denied by user	Отклонено пользователем	FE
+	Department Wise Salary(Last Month)	Зарплата к выплате по подразделениям за прошлый месяц	B2
+	Department {0} is not in {1}	Подразделение {0} не относится к организации {1}.	C2
+	Description (for the model)	Описание для модели	FE
+	Designation Wise Openings	Открытые вакансии по должностям	B2
+	Designation Wise Salary(Last Month)	Зарплата к выплате по должностям за прошлый месяц	B2
+	Details must be a set of fields	Сведения нужно передать в виде набора полей.	C2
+	Diffs	Различия	FE
+	Discard and exit	Выйти без сохранения	FE
+	Discard changes?	Отменить изменения?	FE
+	Doc event	Событие документа	FE
+	DocType resolved at runtime	Тип документа определяется во время выполнения	FE
+	Does quick side jobs, like chat titles. A cheaper model saves credits.	Выполняет короткие вспомогательные задачи, например подбирает названия чатов. Более дешёвая модель расходует меньше кредитов.	FE
+	Drop files to attach	Перетащите сюда файлы для вложения	FE
+	Due Soon	Скоро истекает срок	FE
+	Due {0}	Срок: {0}	FE
+	Duplicate Application	Повторный отклик	C2
+	Each employee's attendance for every day of the month.	Посещаемость каждого сотрудника по дням месяца.	B2
+	Each employee's goal, feedback and self appraisal scores in a cycle.	Результаты по целям, отзывы и самооценка каждого сотрудника за период.	B2
+	Edited files	Редактирование файлов	FE
+	Editing file	Редактирование файла	FE
+	Email Accounts	Учётные записи почты	FE
+	Email account created	Учётная запись почты создана	FE
+	Email account saved	Учётная запись почты сохранена	FE
+	Email copied	Адрес почты скопирован	FE
+	Email scheduled for {0}	Отправка письма запланирована на {0}	FE
+	Email sent	Письмо отправлено	FE
+	Emails customers their statements on a schedule.	Отправляет клиентам выписки по электронной почте по расписанию.	D
+	Emails pulled	Письма получены	FE
+	Embedding dimension	Размерность векторов	FE
+	Embedding model	Модель векторизации	FE
+	Employee Advance return is scheduled via Additional Salary: {0} | <a href='{1}'> {2} </a>	Возврат аванса запланирован через дополнительное удержание из зарплаты: {0} | <a href='{1}'> {2} </a>	C2
+	Employee Advance {0} has {1} available for return. {2} has already been scheduled for deduction in {3}.	По авансу {0} можно вернуть {1}. Сумма {2} уже запланирована к удержанию в {3}.	C2
+	Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}.	Аванс {0} выдан в валюте {1}. Заявление о возмещении расходов должно быть в той же валюте. Валюта этого заявления: {2}.	C2
+	Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it.	Аванс {0} связан со счётом {1}, у которого тип отличается от «Дебиторская задолженность». Исправьте тип счёта, прежде чем оформлять платёж.	C2
+	Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}	Аванс {0} связан со счётом {1}, у которого тип отличается от «Дебиторская задолженность». {2}	C2
+	Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}	Платёж по авансу {0} не соответствует его счёту дебиторской задолженности. Такое возможно, если тип счёта изменили после платежа. {1}	C2
+	Employee CTC Break-up	Структура затрат работодателя на сотрудника	B2
+	Employee Exit	Увольнение сотрудника	C2
+	Employee must be a non-empty string.	Идентификатор сотрудника должен быть непустой строкой.	C2
+	Employee not found	Сотрудник не найден	C2
+	Employee {0} does not belong to Company {1}	Сотрудник {0} не относится к организации {1}.	C2
+	Employee {0} does not belong to company: {1}	Сотрудник {0} не относится к организации {1}.	C2
+	Employees by branch, department, designation or grade.	Распределение сотрудников по филиалам, подразделениям, должностям или категориям персонала.	B2
+	Employer Contribution	Взнос работодателя	C2
+	Employer contribution accrual for salaries from {0} to {1}	Начисление взносов работодателя за период с {0} по {1}	C2
+	Employment	Сведения о работе	FE
+	Enter a phone number of 7 to 15 digits	Введите номер телефона от 7 до 15 цифр	FE
+	Enter a valid email address	Введите действительный адрес электронной почты	FE
+	Enter a whole number	Введите целое число	FE
+	Enter callback URL	Введите адрес обратного вызова	FE
+	Error in calculating project profitability	Не удалось рассчитать рентабельность проекта.	C2
+	Estimate {0}	Оценка: {0}	FE
+	Estimated Cost field on the Details tab	Поле «Расчётные затраты» на вкладке «Подробности»	FE
+	Evening	Вечер	FE
+	Event happened	Событие произошло	FE
+	Every Flow user	Все пользователи Flow	FE
+	Every agent can use it, not only the ones it is added to.	Доступно всем агентам, а не только тем, которым назначен этот навык.	FE
+	Every field is shown	Показаны все поля	FE
+	Every model is set, but no agent is enabled.	Модели настроены, но ни один агент не включён.	FE
+	Every salary slip in a period, component by component.	Расчётные листки за период с разбивкой по составляющим зарплаты.	B2
+	Every step and what it cost in tokens	Все шаги и затраты токенов на каждый	FE
+	Every task finished on time	Все задачи завершены в срок	FE
+	Everyone at {0}	Все сотрудники: {0}	FE
+	Everyone at {0} sees this	Это видят все сотрудники организации «{0}»	FE
+	Everything from this point is removed from the conversation. Changes made by tools are not reverted.	Сообщения начиная с этой точки будут удалены из диалога. Изменения, сделанные инструментами, отменены не будут.	FE
+	Everything the model has	Максимальные возможности модели	FE
+	Exemption Declaration	Декларация налоговых льгот	B2
+	Exemption Submission Proof	Подтверждение заявленных налоговых льгот	B2
+	Expense Approver is mandatory	Укажите, кто согласует расходы.	C2
+	Expires on	Действует до	FE
+	Expires {0}	Действует до {0}	FE
+	Exploded Materials	Материалы со всех уровней спецификации	FE
+	Extension error: {0}	Ошибка расширения: {0}	FE
+	Extensions reloaded: none loaded	Расширения перезагружены; ни одно не загружено	FE
+	Extensions reloaded: {0}	Расширения перезагружены: {0}	FE
+	Extra LiteLLM params sent with every call to this model. Anyone who can use Flow can read them, so keep keys out.	Дополнительные параметры LiteLLM передаются при каждом вызове модели. Их видят все пользователи Flow: не указывайте здесь ключи доступа.	FE
+	Extra params	Дополнительные параметры	FE
+	Extra thorough	Особо глубокое рассуждение	FE
+	Failed to personalize your setup	Не удалось применить выбранные параметры настройки.	C2
+	Feedback on your quality from a customer or employee.	Отзыв клиента или сотрудника о качестве.	D
+	Field Values	Значения полей	FE
+	Field value changes	Значение поля изменяется	FE
+	Files must be uploaded from your profile	Загружайте файлы из своего профиля.	C2
+	Filter by {0}	Фильтровать по полю «{0}»	FE
+	Final cost	Итоговые затраты	FE
+	Final cost − estimated cost	Итоговые затраты минус расчётные	FE
+	Final gross margin	Итоговая валовая прибыль	FE
+	Final variance	Итоговое отклонение от оценки	FE
+	Finding APIs	Поиск методов API	FE
+	Finding DocTypes	Поиск типов документов	FE
+	Finished 1 day after plan	Завершено на день позже плана	FE
+	Finished 1 day ahead of plan	Завершено на день раньше плана	FE
+	Finished on plan	Завершено по плану	FE
+	Finished {0}	Дата завершения: {0}	FE
+	Finished {0} days after plan	Завершено позже плана на {0} дн.	FE
+	Finished {0} days ahead of plan	Завершено раньше плана на {0} дн.	FE
+	Finishing sign-in…	Завершение входа…	FE
+	Fix what HR asked for and request the change again.	Внесите исправления, которые запросила кадровая служба, и отправьте заявку повторно.	FE
+	Flow could not start	Не удалось запустить Flow	FE
+	Flow currently supports PNG, JPEG, GIF, WebP, and BMP images only.	Сейчас Flow принимает только изображения PNG, JPEG, GIF, WebP и BMP.	FE
+	Flow is in beta and can make mistakes	Flow работает в бета-версии и может ошибаться	FE
+	Flow settings	Настройки Flow	FE
+	Flow uses a third-party inference provider for its AI features. See the {0}.	Для функций ИИ Flow использует стороннего поставщика моделей. См. {0}.	FE
+	Focus hours, how you prefer feedback, the best way to reach you.	Расскажите, когда вам лучше не мешать, как вы предпочитаете получать обратную связь и как с вами связаться.	FE
+	For anything else, like Ollama, LM Studio or a gateway, pick OpenAI-compatible endpoint or LiteLLM proxy and set its Base URL.	Для других сервисов, например Ollama, LM Studio или шлюза, выберите адрес, совместимый с OpenAI, либо прокси LiteLLM и укажите базовый URL.	FE
+	Forecast: cost to date ÷ % complete, drawn to the expected end date	Прогноз: фактические затраты делятся на долю выполнения проекта. Линия продлена до плановой даты завершения.	FE
+	Formula/Amount	Формула или сумма	C2
+	Found APIs	Поиск методов API	FE
+	Found DocTypes	Поиск типов документов	FE
+	Frappe Mail site is required	Укажите сайт Frappe Mail	FE
+	Frappe wasn't allowed to read and send your email. Sign in again and allow access to your mail.	У Frappe нет разрешения читать и отправлять письма. Войдите снова и разрешите доступ к почте.	FE
+	From and to dates are mandatory for recurring type additional salaries.	Для периодического дополнительного начисления или удержания укажите даты начала и окончания.	C2
+	From the first payroll after HR approves	Начиная с первого расчёта зарплаты после одобрения кадровой службой	FE
+	From the first payroll after {0}	Начиная с первого расчёта зарплаты после {0}	FE
+	From {0}	С {0}	FE
+	Function name	Имя функции	FE
+	Gender Diversity Ratio	Распределение сотрудников по полу	B2
+	General access	Общий доступ	FE
+	Generated app password	Созданный пароль приложения	FE
+	Get a key	Получить ключ	FE
+	Get to know Frappe HR	Знакомство с Frappe HR	B2
+	Give a rejection reason, so {0} knows what to do next	Укажите причину отказа. Это поможет сотруднику {0} понять, что делать дальше.	C2
+	Give an employee an advance	Выдать аванс сотруднику	B2
+	Give feedback	Оставить отзыв	B2
+	Go to Desk	Перейти на рабочий стол	FE
+	Good afternoon	Добрый день	FE
+	Good afternoon, {0}	Добрый день, {0}	FE
+	Good evening	Добрый вечер	FE
+	Good evening, {0}	Добрый вечер, {0}	FE
+	Good morning	Доброе утро	FE
+	Good morning, {0}	Доброе утро, {0}	FE
+	Gross Margin {0}%	Валовая рентабельность: {0}%	FE
+	Gross margin	Валовая прибыль	FE
+	Group by {0}	Группировать по полю «{0}»	FE
+	Groups accounts into the lines your financial statements show.	Группирует счета по строкам финансовой отчётности.	D
+	Groups customers, for pricing and reporting.	Группирует клиентов для ценообразования и отчётности.	D
+	Groups items, for pricing, defaults and reporting.	Группирует позиции для ценообразования, настроек по умолчанию и отчётности.	D
+	Groups suppliers, for terms and reporting.	Группирует поставщиков для настройки условий и подготовки отчётов.	D
+	Guest messages per hour	Сообщений от гостей в час	FE
+	HR checks the proof before approving	До одобрения кадровая служба проверит подтверждающий документ	FE
+	HR hands it over next	Следующий шаг: кадровая служба выдаст имущество	FE
+	HR has verified {0}. Ask HR to remove it.	Документ «{0}» подтверждён кадровой службой. Для удаления обратитесь в кадровую службу.	C2
+	HR rejected the change	Кадровая служба отклонила изменение	FE
+	HR verified the new account	Кадровая служба подтвердила новый счёт	FE
+	HR verifies the new account	Кадровая служба проверяет новый счёт	FE
+	Half day	Полдня	FE
+	Hand it back to HR	Верните имущество в кадровую службу	FE
+	Handle an exit	Оформить увольнение	B2
+	Hello	Здравствуйте	C2,FE
+	Hello, {0}	Здравствуйте, {0}	FE
+	Helper model	Вспомогательная модель	FE
+	Hidden by your permissions: {0}.	Скрыто в соответствии с вашими правами доступа: {0}.	FE
+	Hide code	Скрыть код	FE
+	Hide column	Скрыть столбец	FE
+	Hide the team of {0}	Скрыть команду: {0}	FE
+	Hiring Pipeline	Этапы подбора персонала	B2
+	Holiday list	Список праздничных и выходных дней	FE
+	Hours Logged	Учтённые часы	FE
+	Hours logged	Учтённые часы	FE
+	Hours on submitted timesheets	Часы по проведённым табелям	FE
+	How I like to work	Как мне удобно работать	FE
+	How an employee splits their flexible benefit amount across components. See [Employee Benefit Application](https://docs.frappe.io/hr/employee-benefit-application).	Распределение суммы льгот между составляющими по выбору сотрудника. См. [Заявление сотрудника на льготы](https://docs.frappe.io/hr/employee-benefit-application).	B2
+	How fast issues must be answered and resolved.	Требования к срокам ответа на обращения и их решения.	D
+	How gratuity is calculated from years of service. See [Gratuity Rule](https://docs.frappe.io/hr/gratuity-rule).	Правило расчёта выплаты за выслугу лет по стажу сотрудника. См. [Правило расчёта выплаты за выслугу лет](https://docs.frappe.io/hr/gratuity-rule).	B2
+	How leads, opportunities and appointments work.	Настройки работы с потенциальными клиентами, сделками и встречами.	D
+	How many employees do you have?	Сколько сотрудников в вашей организации?	C2
+	How many of one unit make another, like 1000 g in a kg.	Соотношение единиц измерения, например 1000 г в одном килограмме.	D
+	How many steps the agent may take before giving up.	Сколько шагов агент может выполнить, прежде чем остановится.	FE
+	How much a cost center or project may spend over a fiscal year.	Сумма, которую центр затрат или проект может израсходовать за финансовый год.	D
+	How to turn it on	Как включить	FE
+	How to use it	Как использовать	FE
+	How urgent an issue is.	Срочность обращения.	D
+	IMAP and SMTP	IMAP и SMTP	FE
+	"IMAP is turned off for this mailbox. In Yandex Mail settings, under Email clients, turn on IMAP and ""App passwords and OAuth tokens""."	Для этого ящика отключён IMAP. В настройках почтовых программ Яндекс Почты включите IMAP и разрешите использование паролей приложений и OAuth-токенов.	FE
+	IMAP is turned off for this mailbox. Turn it on in Gmail settings under Forwarding and POP/IMAP, or ask your Google Workspace admin.	Для этого ящика отключён IMAP. Включите его в настройках Gmail в разделе пересылки и POP/IMAP или обратитесь к администратору Google Workspace.	FE
+	IMAP is turned off for this mailbox. Turn it on in Outlook settings or ask your admin.	Для этого ящика отключён IMAP. Включите его в настройках Outlook или обратитесь к администратору.	FE
+	IMAP is turned off for this mailbox. Turn it on in your mail settings or ask your admin.	Для этого ящика отключён IMAP. Включите его в настройках почты или обратитесь к администратору.	FE
+	Ideas for your profile	Что можно добавить в профиль	FE
+	If / Else	Если / иначе	FE
+	Images added before the first save can take {0} in all. Save, then add this one.	До первого сохранения общий размер изображений не может превышать {0}. Сохраните запись, затем добавьте это изображение.	FE
+	Import path	Путь для импорта	FE
+	In BOM	В спецификации	FE
+	In one list	Единым списком	FE
+	In review	На рассмотрении	FE
+	Include Shift Attendance Without Checkins	Включать записи посещаемости по смене без отметок прихода и ухода	C2
+	Income Tax	Подоходный налог	B2
+	Incoming Bills (Purchase Invoice)	Суммы счетов поставщиков без налогов по месяцам	D
+	Incoming server is required	Укажите сервер входящей почты	FE
+	Insert column left	Вставить столбец слева	FE
+	Insert column right	Вставить столбец справа	FE
+	Instructions agents can use for specific tasks.	Инструкции, которыми агенты могут пользоваться для отдельных задач.	FE
+	Interrupt the running turn	Прервать текущий ответ	FE
+	Interrupted by user	Прервано пользователем	FE
+	Interview Type {0} is only applicable for Designation {1}	Собеседование вида {0} предусмотрено только для должности {1}.	C2
+	Interview Type {0} is only applicable for the Designation {1}	Собеседование вида {0} предусмотрено только для должности {1}.	C2
+	Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}	Собеседование вида {0} предусмотрено только для должности {1}. Соискатель откликнулся на должность {2}.	C2
+	Interview scheduled successfully	Собеседование назначено	C2
+	Invalid GeoJSON	Некорректные данные GeoJSON	FE
+	Invalid Print Format	Некорректная печатная форма	C2
+	Invalid Shift	Некорректная смена	C2
+	Invalid employee filter: {0}	Некорректный фильтр сотрудников: {0}	C2
+	Invalid shift filter: {0}	Некорректный фильтр смен: {0}	C2
+	Invoices · {0}	Счета клиентам: {0}	FE
+	It is hidden once saved.	После сохранения значение будет скрыто.	FE
+	It will be sent right away instead of on {0}.	Письмо будет отправлено сейчас, а не в назначенное время ({0}).	FE
+	It won't be sent. This can't be undone.	Письмо не будет отправлено. Отменить это действие нельзя.	FE
+	Item-wise Annual Sales	Первые 30 позиций по сумме заказов клиентов	A
+	Job Applicants are not allowed to appear twice for the same Interview Type. Interview {0} already scheduled for Job Applicant {1}	Повторное собеседование одного вида для того же соискателя не допускается. Для соискателя {1} уже назначено собеседование {0}.	C2
+	Job Applicants by Country	Отклики на вакансии по странам	B2
+	Job Application Frequency	Число откликов на вакансии по месяцам	B2
+	Job Application Status	Отклики на вакансии по статусам	B2
+	Job Offer Acceptance Rate	Доля принятых предложений о работе	B2
+	Job Offer Status	Предложения о работе по статусам	B2
+	Job Offer Status Not Updated	Статус предложения о работе не изменён	C2
+	Job Portal	Портал вакансий	B2
+	Job details	Сведения о должности	FE
+	Joined	Дата приёма	FE
+	Joined {0} recently	Недавно в организации «{0}»	FE
+	Keep editing	Продолжить редактирование	FE
+	Keep request	Оставить заявку	FE
+	Kept by HR. To change something here, talk to your manager or HR.	Эти сведения ведёт кадровая служба. Чтобы изменить их, обратитесь к руководителю или в кадровую службу.	FE
+	Know-how the agent can use when a task calls for it.	Практические инструкции, которыми агент может воспользоваться при необходимости.	FE
+	Knowledge base	База знаний	FE
+	Knowledge bases	Базы знаний	FE
+	Knowledge settings	Настройки базы знаний	FE
+	Knowledge sources and memories will be embedded again with the new model. Knowledge search finds nothing until that finishes, and the model's provider charges for it. Files attached in earlier chats can no longer be searched.	Новая модель заново построит поисковый индекс по источникам и памяти. До завершения поиск по базе знаний не даст результатов. Поставщик модели взимает плату за эту операцию. Файлы из предыдущих чатов больше не будут доступны для поиска.	FE
+	Labour	Затраты на труд	FE
+	Last fired	Последнее срабатывание	FE
+	Last synced	Последняя синхронизация	FE
+	Last updated	Последнее обновление	FE
+	Late	С опозданием	FE
+	Launch manually	Запускать вручную	FE
+	Leave & Attendance	Отпуска и посещаемость	C2
+	Leave Approver is mandatory	Укажите, кто согласует отпуск.	C2
+	Leave empty to keep {0}	Оставьте поле пустым, чтобы сохранить значение «{0}»	FE
+	Leave empty to use the default.	Оставьте поле пустым, чтобы использовать значение по умолчанию.	FE
+	Leave policy could not be assigned to the following employees:	Не удалось назначить положение об отпусках следующим сотрудникам:	C2
+	Leave(s) Allocated	Начислено дней отпуска	C2
+	Ledger expense this fiscal year; timesheets don't post here	Расход по бухгалтерским проводкам за финансовый год. Табели не создают здесь проводок.	FE
+	Ledger expense this fiscal year; timesheets don't post here · Budget share counts the budget's whole period	Расход по бухгалтерским проводкам за финансовый год. Табели не создают здесь проводок. Доля бюджета рассчитывается за весь период бюджета.	FE
+	Ledger income this fiscal year; mostly sales invoices	Доход по бухгалтерским проводкам за финансовый год, в основном по счетам клиентам	FE
+	Left to right	Слева направо	FE
+	Let the provider decide	На усмотрение поставщика	FE
+	Levels	Уровни	FE
+	Likely to go over	Вероятно превышение оценки	FE
+	Linked Job Offer {0} was {1}. Please update the Job Offer status if this hire was intended.	Статус связанного предложения о работе {0}: {1}. Если приём на работу запланирован, обновите статус предложения.	C2
+	Links must start with http:// or https://	Адрес ссылки должен начинаться с http:// или https://	C2
+	LiteLLM proxy	Прокси LiteLLM	FE
+	Live updates are unavailable for this conversation. Reopen it to refresh.	Обновления в реальном времени недоступны. Чтобы обновить переписку, откройте её заново.	FE
+	Loaded skills	Загрузка навыков	FE
+	Loading more…	Загружаем ещё…	FE
+	Loading skill	Загрузка навыка	FE
+	Loading…	Загрузка…	FE
+	Location-wise Asset Value	Стоимость основных средств по местам нахождения	D
+	Look at your workforce	Посмотреть состав персонала	B2
+	Loose Ends	Незавершённые задачи	FE
+	Mailbox	Почтовый ящик	FE
+	Mailbox connected	Почтовый ящик подключён	FE
+	Mailbox reconnected	Подключение к почтовому ящику восстановлено	FE
+	Make an offer	Сделать предложение о работе	B2
+	Manages	Руководит	FE
+	Mandatory fields required in {0}	Заполните обязательные поля в документе «{0}».	C2
+	Marital status	Семейное положение	FE
+	Masters	Справочники	B2
+	Matches payments to invoices in the background.	Сопоставляет платежи со счетами в фоновом режиме.	D
+	Max iterations	Максимальное число итераций	FE
+	Memories	Записи памяти	FE
+	Messages one address may send to public agents in an hour. Leave empty to use the default of 30.	Сколько сообщений с одного адреса можно отправить общедоступным агентам за час. Оставьте поле пустым, чтобы использовать значение по умолчанию: 30.	FE
+	Microsoft doesn't let this mailbox send email from other apps. Replies go out from your default outgoing account.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Ответы отправляются с учётной записи для исходящей почты по умолчанию.	FE
+	Microsoft doesn't let this mailbox send email from other apps. Replies go out from {0}.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Для ответов используется {0}.	FE
+	Microsoft doesn't let this mailbox send email from other apps. To send, connect a work Microsoft 365 account.	Microsoft не разрешает другим приложениям отправлять письма из этого ящика. Для отправки подключите рабочую учётную запись Microsoft 365.	FE
+	Missing value for filters	Не заполнен фильтр	C2
+	Model	Модель	FE
+	Model ID	Идентификатор модели	FE
+	Model calls	Обращения к модели	FE
+	Models	Модели	FE
+	Money paid before the expense, settled later against the claim. See [Employee Advance](https://docs.frappe.io/hr/employee-advance).	Аванс выдают до расхода, затем засчитывают при возмещении затрат. См. [Аванс сотруднику](https://docs.frappe.io/hr/employee-advance).	B2
+	More matches than shown — keep typing to narrow.	Показаны не все совпадения. Уточните запрос.	FE
+	More providers	Другие поставщики	FE
+	Morning	Утро	FE
+	Move Down	Переместить вниз	FE
+	Move Up	Переместить вверх	FE
+	Move left	Переместить влево	FE
+	Move right	Переместить вправо	FE
+	Moved to the writer. Schedule it again when ready.	Письмо возвращено в редактор. Когда оно будет готово, запланируйте отправку снова.	FE
+	My team	Моя команда	FE
+	Needed by	Требуется к	FE
+	Needs the API key and secret of your Frappe Mail account.	Понадобятся ключ и секрет API вашей учётной записи Frappe Mail.	FE
+	Needs two-factor authentication and an app password.	Требуются двухфакторная аутентификация и пароль приложения.	FE
+	Net result	Финансовый результат	FE
+	Never behind plan	Отставания от плана не было	FE
+	New Opportunity (Last 1 Month)	Новые потенциальные сделки за прошлый месяц	D
+	New Row	Новая строка	FE
+	New bank	Новый банк	C2,FE
+	New chat	Новый чат	FE
+	New custom email account	Новая учётная запись почты с ручной настройкой	FE
+	New email account	Новая учётная запись почты	FE
+	New joiners	Новые сотрудники	FE
+	New key for {0}	Новый ключ для {0}	FE
+	New {0} account	Новая учётная запись: {0}	FE
+	Next Milestone	Ближайшая контрольная точка	FE
+	Next, you'll paste your app password.	На следующем шаге вставьте пароль приложения.	FE
+	No Due Date	Срок не указан	FE
+	No Expected End Dates to compare	Нет плановых дат завершения для сравнения	FE
+	No Expected Time to compare	Нет плановых трудозатрат для сравнения	FE
+	No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3}	Для сотрудника {0} и его организации {1} не найден календарь нерабочих дней на дату {2}. Назначьте календарь через {3}.	C2
+	No Templates Found	Шаблоны не найдены	FE
+	No active employees in {0}	В организации «{0}» нет действующих сотрудников	FE
+	No activity type	Вид деятельности не указан	FE
+	No agents found	Агенты не найдены	FE
+	No assets assigned	Имущество не закреплено	FE
+	No attendance records to create due to following reasons	Записи посещаемости не созданы по следующим причинам:	C2
+	No budget	Бюджет не задан	FE
+	No chats match	Подходящих чатов нет	FE
+	No chats yet	Чатов пока нет	FE
+	No chats yet — start one.	Чатов пока нет. Начните новый чат.	FE
+	No column shown	Ни один столбец не отображается	FE
+	No company found	Организация не найдена	FE
+	No completed tasks	Нет завершённых задач	FE
+	No costs booked yet	Затраты пока не отражены	FE
+	No costs yet	Затрат пока нет	FE
+	No department	Подразделение не указано	FE
+	No documents yet	Документов пока нет	FE
+	No email accounts yet	Учётных записей почты пока нет	FE
+	No emergency contact yet	Контакт для экстренной связи пока не указан	FE
+	No employee	Сотрудник не указан	FE
+	No estimated cost	Нет оценки затрат	FE
+	No extended thinking	Без углублённого рассуждения	FE
+	No files here	Здесь нет файлов	FE
+	No hidden field matches	Среди скрытых полей ничего не найдено	FE
+	No ledger entries for this project in {0}	В {0} нет бухгалтерских проводок по этому проекту	FE
+	No limit	Без ограничений	FE
+	No matches	Совпадений нет	FE
+	No matching agents	Подходящих агентов нет	FE
+	No matching chats	Подходящих чатов нет	FE
+	No matching files	Подходящих файлов нет	FE
+	No matching levels	Подходящих уровней нет	FE
+	No matching models	Подходящих моделей нет	FE
+	No matching presets	Подходящих наборов настроек нет	FE
+	No matching skills	Подходящих навыков нет	FE
+	No models available	Нет доступных моделей	FE
+	No models yet	Моделей пока нет	FE
+	No one found	Никого не найдено	FE
+	No open tasks	Нет открытых задач	FE
+	No operations in this BOM	В этой спецификации нет операций	FE
+	No plan: {0} of {1} tasks have no Expected End Date	План не построен: у {0} из {1} задач не указана плановая дата завершения	FE
+	No providers found	Поставщики не найдены	FE
+	No providers yet	Поставщиков пока нет	FE
+	No records	Нет записей	FE
+	No result	Нет результата	FE
+	No shown column matches	Ни один из отображаемых столбцов не соответствует запросу	FE
+	No skills	Нет навыков	FE
+	No {0} yet.	Пока нет записей: {0}.	FE
+	None assigned	Ничего не назначено	FE
+	None due in the next {0} days	На ближайшие {0} дн. нет задач со сроком завершения	FE
+	Not auto-approved: {0}	Автоматическое разрешение не выдано: {0}	FE
+	Not billed yet	Счёт ещё не выставлен	FE
+	Not bought from this supplier yet	Эту позицию у поставщика ещё не заказывали.	A
+	Not connected	Нет подключения	FE
+	Not needed for local servers such as Ollama.	Для локальных серверов, например Ollama, не требуется.	FE
+	Not ordered by this customer yet	Этот клиент ещё не заказывал эту позицию.	A
+	Not permitted to see this bank account	Нет прав для просмотра этого банковского счёта.	C2
+	Not set	Не задано	FE
+	Not something filters can express. Edit it below.	Это условие нельзя задать фильтрами. Измените его ниже.	FE
+	Not the Custodian	Имущество не закреплено за сотрудником	C2
+	Not yet	Пока нет	FE
+	Nothing billed yet	Счета пока не выставлены	FE
+	Nothing due	Нет ближайших сроков	FE
+	Nothing here yet	Здесь пока ничего нет	FE
+	Nothing in the accounts yet	По счетам учёта пока нет проводок	FE
+	Nothing in this BOM matches {0}	В этой спецификации ничего не найдено по запросу «{0}»	FE
+	Notice period	Срок предупреждения об увольнении	FE
+	Number of Employees on Leave (This Month)	Одобренные заявления на отпуск с началом в этом месяце	B2
+	Number of Employees on Leave (Today)	Одобренные заявления на отпуск, действующие сегодня	B2
+	Numbered list	Нумерованный список	FE
+	Oldest Items	Позиции с наибольшим средним возрастом запасов	A
+	Ollama, LM Studio, or any OpenAI-compatible URL	Ollama, LM Studio или любой адрес, совместимый с API OpenAI	FE
+	On Time	В срок	FE
+	On a date	По дате	FE
+	On a schedule	По расписанию	FE
+	On file	Документ принят	FE
+	On leave	В отпуске	FE
+	On plan	По плану	FE
+	On submission, attendance will be marked under this shift.	После проведения документа посещаемость будет отмечена по этой смене.	C2
+	On time	В срок	FE
+	On track	По плану	FE
+	Onboard a new hire	Организовать выход нового сотрудника	B2
+	One employee's ratings for a cycle. The cycle can create these for everyone in it. See [Appraisal](https://docs.frappe.io/hr/appraisal).	Оценки одного сотрудника за период. Оценочные листы можно создать сразу для всех участников цикла. См. [Оценка сотрудника](https://docs.frappe.io/hr/appraisal).	B2
+	One line on what this covers and when to use it.	Одной строкой укажите, для чего это нужно и когда этим пользоваться.	FE
+	One per line (or comma separated). Each id needs a prefix, e.g. {0}.	По одному в строке или через запятую. У каждого идентификатора должен быть префикс, например {0}.	FE
+	One short fact.	Один краткий факт.	FE
+	One {0} record	Одна запись типа «{0}»	FE
+	Only HR can approve or reject a Bank Details Change Request	Одобрять и отклонять заявки на изменение банковских реквизитов может только кадровая служба.	C2
+	Only HR can approve or reject an Asset Request	Одобрять и отклонять заявки на имущество может только кадровая служба.	C2
+	Only bank details and asset requests can be approved or rejected here	Здесь можно одобрить или отклонить только заявку на изменение банковских реквизитов или заявку на имущество.	C2
+	Only bank details and asset requests can be withdrawn here	Здесь можно отозвать только заявку на изменение банковских реквизитов или заявку на имущество.	C2
+	Only draft interviews can be rescheduled	Перенести можно только собеседование в статусе черновика.	C2
+	Only for a proxy or a self-hosted server.	Только для прокси или собственного сервера.	FE
+	Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again.	Подключить ящик могут только участники команды этого сайта в Frappe Cloud. Войдите в Frappe Cloud в этом браузере и попробуйте снова.	FE
+	Only people you add	Только те, кого вы добавите	FE
+	"Only run when this is true, for example doc.status == ""Open"". A multi-line condition must set result to True or False."	"Запускать, только если условие истинно, например doc.status == ""Open"". В многострочном условии переменной result нужно присвоить True или False."	FE
+	Only the owner of this chat can send messages.	В этом чате отправлять сообщения может только его владелец.	FE
+	Only you and HR	Только вы и кадровая служба	FE
+	Only you and HR see this	Это видно только вам и кадровой службе	FE
+	Only your own open requests can be changed	Изменять можно только собственные открытые заявки.	C2
+	Only {0} and HR	Только {0} и кадровая служба	FE
+	Only {0} and HR see this	Это видно только сотруднику ({0}) и кадровой службе	FE
+	Only {0} can send messages in this chat.	В этом чате отправлять сообщения может только {0}.	FE
+	Open BOM	Открыть спецификацию	FE
+	Open Employee record	Открыть карточку сотрудника	FE
+	Open Request Exists	Уже есть открытая заявка	C2
+	Open Tasks by Assignee	Открытые задачи по исполнителям	FE
+	Open a job	Открыть вакансию	B2
+	Open purchase orders + material requests	Открытые заказы поставщикам и заявки на материалы	FE
+	Open the Desk	Открыть рабочий стол	FE
+	Open the sign-in page	Открыть страницу входа	FE
+	OpenAI-compatible endpoint	Адрес API, совместимого с OpenAI	FE
+	Openings, applicants and offers for each designation in a staffing plan.	Вакансии, отклики и предложения о работе по каждой должности из плана подбора персонала.	B2
+	Opens a POS shift with the cash in the drawer.	Открывает кассовую смену с указанием начальной суммы в кассе.	D
+	Opens the setup form with this address filled in.	Открывает форму настройки, в которой уже указан этот адрес.	FE
+	Opportunities via Campaigns	Потенциальные сделки по маркетинговым кампаниям	D
+	Opportunity Trends	Новые потенциальные сделки по неделям	D
+	Optional. Leave blank to use the Mode of Payment set on this Advance, or the Company's Default Cash Account.	Необязательно. Если оставить поле пустым, будет использован способ оплаты из аванса или счёт кассы организации по умолчанию.	C2
+	Order by	Сортировать по	FE
+	Ordered once, on {0}	Один заказ от клиента: {0}	A
+	Ordered {0} times, last on {1}	Заказов от клиента: {0}. Последний: {1}	A
+	Org chart	Структура организации	FE
+	Outgoing server is required	Укажите сервер исходящей почты	FE
+	Output of {0}	Результат шага «{0}»	FE
+	Over budget	Бюджет превышен	FE
+	Over budget to date	На текущую дату бюджет превышен	FE
+	Over by	Превышение	FE
+	Over estimate	Выше расчётных затрат	FE
+	Overdue {0} · {1}% of unpaid bills	Просрочено: {0} ({1}% от общей суммы задолженности)	A
+	Overdue, blocked, unassigned, or due in the next {0} days	Просроченные, заблокированные, без исполнителя или со сроком в ближайшие {0} дн.	FE
+	Overwrite Salary Structure Amount is disabled as the Salary Component: {0} not part of the Salary Structure: {1}	Замена суммы из схемы оплаты отключена: составляющая {0} не входит в схему {1}.	C2
+	Owner (you)	Владелец (вы)	FE
+	PDF or image. A document you upload for them counts as on file at once.	PDF или изображение. Документ, загруженный вами за сотрудника, сразу считается принятым.	FE
+	PDF or image. HR checks each upload before it counts as on file.	PDF или изображение. Документ считается принятым после проверки кадровой службой.	FE
+	Password is required	Укажите пароль	FE
+	Pause the run	Приостановить выполнение	FE
+	Pause the run for a fixed amount of time.	Приостановить выполнение на заданное время.	FE
+	Pause until an event is raised for this record.	Приостановить выполнение до наступления события для этой записи.	FE
+	Pay a one-off amount	Назначить разовую доплату или удержание	B2
+	Pay the employee back	Возместить расходы сотруднику	B2
+	Payroll date is mandatory for non-recurring type additional salaries.	Для разового дополнительного начисления или удержания укажите дату расчёта зарплаты.	C2
+	Percent of CTC (%)	Доля полных затрат работодателя, %	C2
+	Performance Management	Управление результатами работы	C2
+	Permanent address	Адрес постоянного проживания	FE
+	Personal Gmail connects with an app password	Для подключения личного аккаунта Gmail используется пароль приложения	FE
+	Personal email	Личная электронная почта	FE
+	Photos	Фотографии	FE
+	Pick a model	Выберите модель	FE
+	Pick a {0} model	Выберите модель: {0}	FE
+	Pick an action	Выберите действие	FE
+	Pick an approved claim from the list this opens and use Create > Payment on it. The payment is then linked to the claim and marks it paid. See [Expense Claim](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).	В открывшемся списке выберите одобренное заявление и нажмите «Создать» → «Платёж». Платёж будет связан с заявлением, в котором появится отметка об оплате. См. [Возмещение расходов](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).	B2
+	Pick an email domain or enter the server settings	Выберите почтовый домен или введите параметры сервера	FE
+	Pick an event	Выберите событие	FE
+	Pick initial trigger	Выберите условие запуска	FE
+	Pick one of the provider's models, or type any other id. Without a provider, add its prefix: anthropic/claude-sonnet-4-6.	Выберите модель поставщика или введите другой идентификатор. Если поставщик не указан, добавьте его префикс, например anthropic/claude-sonnet-4-6.	FE
+	Pick the model chats start with.	Выберите модель для новых чатов.	FE
+	Pick {0}	Выберите: {0}	FE
+	Picks the right tax template for a customer, supplier or address.	Помогает выбрать подходящий налоговый шаблон для клиента, поставщика или адреса.	D
+	Plan a training program	Спланировать программу обучения	B2
+	Plan a work trip	Запланировать командировку	B2
+	Planned by Expected End Date	План по ожидаемой дате завершения	FE
+	Planned visits to service what a customer bought.	План выездов для обслуживания приобретённого клиентом оборудования.	D
+	Planned vs Completed	План и фактическое выполнение	FE
+	Planned {0}	По плану: {0}	FE
+	Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):	Разрешите Frappe доступ к Gmail для нашей команды. Это нужно сделать один раз и займёт около двух минут:	FE
+	Please select {0}.	Выберите {0}.	C2
+	Please set a Default Bank/Cash Account in the Company {0}	Укажите в карточке организации {0} банковский или кассовый счёт по умолчанию.	C2
+	Please set a {0} on this document, or a Default Bank/Cash Account in the Company {1}	Укажите {0} в этом документе либо назначьте в карточке организации {1} банковский или кассовый счёт по умолчанию.	C2
+	Please set cost to company(CTC) for employee {0} in the {1}	Укажите полные затраты работодателя (CTC) на сотрудника {0} в {1}.	C2
+	Please set employee's total cost to company to see CTC breakup.	Для просмотра структуры затрат укажите полные затраты работодателя на сотрудника.	C2
+	Please set expense and liability accounts in Salary Component {0}	Укажите счёт расходов и счёт обязательств в карточке составляющей зарплаты {0}.	C2
+	Please set the Advance Account {0} or in {1}	Укажите счёт для аванса: {0} или в карточке {1}.	C2
+	Please set {0} to get CTC report	Для отчёта о затратах работодателя на сотрудника укажите {0}.	C2
+	Please try again.	Попробуйте ещё раз.	FE
+	Points a customer earned or spent under a loyalty program.	Баллы, начисленные клиенту или использованные им по программе лояльности.	D
+	Prices you offer a customer or lead.	Предложение с ценами для потенциального или действующего клиента.	D
+	Profile sections must be a list	Разделы профиля нужно передать списком.	C2
+	Project cost	Затраты по проекту	FE
+	Prompt template	Шаблон запроса к модели	FE
+	Proof added	Подтверждающий документ добавлен	FE
+	Proof of what was declared, so the exemption counts in the final tax. See [Employee Tax Exemption Proof Submission](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).	Документы, подтверждающие сведения из декларации для окончательного расчёта налога. См. [Представление подтверждений налоговых льгот](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).	B2
+	Providers	Поставщики	FE
+	Public profile	Общедоступный профиль	FE
+	Puts an employee on a salary structure with their base pay from a date. See [Salary Structure Assignment](https://docs.frappe.io/hr/salary-structure-assignment).	Назначает сотруднику схему оплаты и базовую ставку с указанной даты. См. [Назначение схемы оплаты труда](https://docs.frappe.io/hr/salary-structure-assignment).	B2
+	Python, evaluated against doc, target and context.	Выражение Python с переменными doc, target и context.	FE
+	Python, with the logic in a main() function.	Код на Python. Основную логику поместите в функцию main().	FE
+	Qty in BOM	Количество в спецификации	FE
+	Quantities are in the BOM row's UOM. The stock UOM equivalent is shown below when it differs.	Количество указано в единицах измерения строки спецификации. Если складская единица отличается, ниже приведён пересчёт.	FE
+	Quick reasoning	Быстрое рассуждение	FE
+	Raise money against unpaid sales invoices.	Позволяет получить финансирование под неоплаченные счета клиентов.	D
+	Ran code	Выполнение кода	FE
+	Ran commands	Выполнение команд	FE
+	Ran document actions	Действия с документами	FE
+	Ran reports	Формирование отчётов	FE
+	Ran sub-agents	Запуск вспомогательных агентов	FE
+	Rates a supplier over time on criteria you choose.	Оценивает работу поставщика за разные периоды по выбранным критериям.	D
+	Rates and thresholds for tax withheld on payments, like TDS.	Ставки и пороговые суммы для удержания налога при выплатах, например TDS.	D
+	Re-import server extensions	Повторить импорт серверных расширений	FE
+	Read APIs	Чтение описаний методов API	FE
+	Read DocType meta	Чтение описаний типов документов	FE
+	Read files	Чтение файлов	FE
+	Read pages	Чтение страниц	FE
+	Read records	Чтение записей	FE
+	Read the screen	Чтение содержимого экрана	FE
+	Reading DocType meta	Чтение описаний типов документов	FE
+	Reading an API	Чтение описания метода API	FE
+	Reading file	Чтение файла	FE
+	Reading page	Чтение страницы	FE
+	Reading records	Чтение записей	FE
+	Reading screen	Чтение содержимого экрана	FE
+	Ready to use	Готово к использованию	FE
+	Rebuild started	Перестроение началось	FE
+	Rebuilds the ledger entries of transactions that were posted wrongly.	Заново формирует бухгалтерские записи по некорректно проведённым операциям.	D
+	Rebuilds the payment ledger so outstanding amounts are right again.	Заново формирует записи платёжного регистра для пересчёта непогашенных сумм.	D
+	Reconcile started	Сверка запущена	FE
+	Reconnected {0}	Подключение восстановлено: {0}	FE
+	Record is cancelled	Документ отменён	FE
+	Record is created	Запись создана	FE
+	Record is deleted	Запись удалена	FE
+	Record is submitted	Документ проведён	FE
+	Record is updated	Запись обновлена	FE
+	Recovered before cancelling	Сумма по счетам за вычетом возвратов	FE
+	Reject this change?	Отклонить это изменение?	FE
+	Reject to connect your own provider instead.	Отклоните предложение, если хотите подключить своего поставщика.	FE
+	Rejected Job Applicants	Отклонённые отклики на вакансии	B2
+	Rejected by {0}: {1}	Отклонено: {0}. Причина: {1}	FE
+	Rejected on {0}	Дата отказа: {0}	FE
+	Rejection Reason Missing	Не указана причина отказа	C2
+	Reload extensions	Перезагрузить расширения	FE
+	Remove branch steps?	Удалить шаги ветвей?	FE
+	Remove sort	Убрать сортировку	FE
+	Remove {0}'s access	Отозвать доступ у {0}	FE
+	Removed from agent memory.	Удалено из памяти агента.	FE
+	Rename chat	Переименовать чат	FE
+	Rename workspace	Переименовать рабочее пространство	FE
+	Renamed	Переименовано	FE
+	Renaming	Переименование	FE
+	Reopen Job Opening	Снова открыть вакансию	C2
+	Repeated Salary Component	Составляющая зарплаты указана повторно	C2
+	Replace for them	Заменить за сотрудника	FE
+	Replaces {0}	Вместо {0}	FE
+	Reply all	Ответить всем	FE
+	Reply to {0}	Ответить: {0}	FE
+	Request Closed	Заявка закрыта	C2
+	Request failed	Не удалось выполнить запрос	FE
+	Requires approval for transactions above a limit.	Требует согласования операций при превышении заданного лимита.	D
+	Requires confirmation	Требуется подтверждение	FE
+	Reset width	Сбросить ширину	FE
+	Restates foreign currency balances at today's exchange rate.	Пересчитывает остатки по валютным счетам по курсу на дату переоценки.	D
+	Resync	Синхронизировать повторно	FE
+	Resync started	Повторная синхронизация запущена	FE
+	Retrying	Повторная попытка	FE
+	Return Advance	Вернуть аванс	C2
+	Return approved	Возврат одобрен	FE
+	Return rejected	Возврат отклонён	FE
+	Return requested	Запрошен возврат	FE
+	Returns {0}	Возврат имущества: {0}	C2
+	Review the salary register	Проверить ведомость начислений	B2
+	Rewards customers with points they can spend on later purchases.	Начисляет клиентам баллы, которыми можно оплатить последующие покупки.	D
+	Rewind	Вернуться назад	FE
+	Rewind to this message?	Вернуться к этому сообщению?	FE
+	Right to left	Справа налево	FE
+	Row {0}: {1}, {2} and {3} are required against advance {4}.	Строка {0}: для аванса {4} нужно указать {1}, {2} и {3}.	C2
+	Run an agent when a document changes or on a schedule.	Запускайте агента при изменении документа или по расписанию.	FE
+	Run as	Запуск от имени	FE
+	Run before or after a date stored on the record.	Запускать до или после даты, указанной в записи.	FE
+	Run failed	Не удалось выполнить	FE
+	Run in background	Запустить в фоновом режиме	FE
+	Run it in a background job, for slow tools.	Для долгих операций запускайте инструмент в фоновом задании.	FE
+	Run on a repeating schedule you define with cron.	Запускать по повторяющемуся расписанию cron.	FE
+	Run only when someone starts it from a record.	Запускать только вручную из записи.	FE
+	Run payroll	Рассчитать зарплату	B2
+	Run this command?	Выполнить эту команду?	FE
+	Run when the app raises a named event you pick.	Запускать при выбранном именованном событии приложения.	FE
+	Run your first payroll	Рассчитать зарплату впервые	B2
+	Running code	Выполнение кода	FE
+	Running command	Выполнение команды	FE
+	Running document actions	Выполнение действий с документами	FE
+	Running report	Формирование отчёта	FE
+	Running {0}	Выполняется: {0}	FE
+	Runs everything without asking.	Выполняет все действия без подтверждения.	FE
+	SMTP AUTH is turned off for this mailbox. Ask your Microsoft 365 admin to turn on Authenticated SMTP for it.	Для этого ящика отключена аутентификация SMTP. Попросите администратора Microsoft 365 включить параметр Authenticated SMTP.	FE
+	SMTP is turned off for this mailbox. Ask your admin to turn it on.	Для этого ящика отключён SMTP. Попросите администратора включить его.	FE
+	Salary account	Счёт для выплаты зарплаты	FE
+	Salary goes to {0} from the next payroll.	Со следующего расчёта зарплата будет перечисляться на счёт {0}.	FE
+	Salary is paid into this account.	Зарплата перечисляется на этот счёт.	FE
+	Salary keeps going to {0}.	Зарплата по-прежнему перечисляется на счёт {0}.	FE
+	Salary moves to the new account	Зарплата будет перечисляться на новый счёт	FE
+	Sales Orders Count	Число проведённых заказов клиентов за этот квартал	D
+	Sales invoice	Счёт клиенту	FE
+	Sales invoices, net of returns	Счета клиентам за вычетом возвратов	FE
+	Sales order	Заказ клиента	FE
+	Sales orders · {0}	Заказы клиентов: {0}	FE
+	Same as current address	Совпадает с адресом проживания	FE
+	Saturation {0}%, brightness {1}%	Насыщенность: {0}%, яркость: {1}%	FE
+	Save the flow before testing it.	Перед проверкой сохраните процесс.	FE
+	Saved a password	Сохранение пароля	FE
+	Saved memory	Сохранение в память	FE
+	Saved to agent memory for everyone.	Сохранено в памяти агента для всех пользователей.	FE
+	Saved to your memory: the assistant uses it in your chats.	Сохранено в вашей памяти. Ассистент использует эту информацию в ваших чатах.	FE
+	Saving a password	Сохранение пароля	FE
+	Saving memory	Сохранение в память	FE
+	Say what is wrong, so they can fix it	Укажите, что именно сотруднику нужно исправить	FE
+	Say why the request is rejected, so {0} knows	Укажите причину отказа для сотрудника {0}.	C2
+	Say why, so they know what to do next	Укажите причину, чтобы сотрудник знал, что делать дальше	FE
+	Schedule Interview	Назначить собеседование	C2
+	Schedule a training	Назначить учебное занятие	B2
+	Schedule an interview	Назначить собеседование	B2
+	Scheduled email deleted	Запланированное письмо удалено	FE
+	Search API key	Ключ API для поиска	FE
+	Search chats	Поиск по чатам	FE
+	Searched attachments	Поиск во вложениях	FE
+	Searched code	Поиск по коду	FE
+	Searched knowledge	Поиск по базе знаний	FE
+	Searched the docs	Поиск в документации	FE
+	Searched the web	Поиск в интернете	FE
+	Searching attachments	Поиск во вложениях	FE
+	Searching code	Поиск по коду	FE
+	Searching knowledge	Поиск по базе знаний	FE
+	Searching the docs	Поиск в документации	FE
+	Searching the web	Поиск в интернете	FE
+	See CTC Break-up	Посмотреть структуру затрат на сотрудника	C2
+	See what is still owed	Проверить, что осталось возместить	B2
+	Select Interview Type First	Сначала выберите вид собеседования	C2
+	Select a BOM to see every level of it	Выберите спецификацию, чтобы увидеть все её уровни	FE
+	Selected employee advance is not of employee {0}	Выбранный аванс не относится к сотруднику {0}.	C2
+	Selected employee advance is not of employee {}	Выбранный аванс не относится к сотруднику {}.	C2
+	Sells several items together as one item.	Набор из нескольких позиций, который продаётся как одна позиция.	D
+	Send an appointment letter	Отправить письмо о назначении	B2
+	Send now	Отправить сейчас	FE
+	Send now?	Отправить сейчас?	FE
+	Send or discard the email you are writing first	Сначала отправьте или удалите письмо, которое сейчас редактируете	FE
+	Sending only	Только отправка	FE
+	Server scripts are off on this bench, so these can't run: {0}.	В этой установке Frappe отключены серверные скрипты. Не будут работать: {0}.	FE
+	Server scripts are off on this bench, so this tool can't run.	В этой установке Frappe отключены серверные скрипты. Этот инструмент не будет работать.	FE
+	Set a condition	Задать условие	FE
+	Set a goal	Поставить цель	B2
+	Set how long to wait	Укажите длительность ожидания	FE
+	Set location	Указать местоположение	FE
+	Set more fields at once as JSON. These are applied together with the Field and Value above, in the same save.	Дополнительные поля можно задать в формате JSON. Они будут сохранены одновременно с полем и значением, указанными выше.	FE
+	Set the payroll period and tax slabs, and record what employees declare.	Задайте расчётный период и диапазоны налоговых ставок, затем внесите сведения из деклараций сотрудников.	B2
+	Set the reasoning effort	Настроить глубину рассуждения	FE
+	Set the status to Open, or discard the request to cancel it	Верните заявку в статус «Открыта» либо откажитесь от неё, чтобы отменить.	C2
+	Set up a gratuity rule	Настроить выплату за выслугу лет	B2
+	Set your payroll period	Задать расчётный период зарплаты	B2
+	Settings for a point of sale, like its warehouse, price list and payment methods.	Настройки торговой точки: склад, прайс-лист и доступные способы оплаты.	D
+	Share chat	Поделиться чатом	FE
+	"Sharing ""{0}"""	Общий доступ: «{0}»	FE
+	Shift Not Assigned	Смена не назначена	C2
+	Shift {0} is not assigned to Employee {1} for this period.	На этот период сотруднику {1} не назначена смена {0}.	C2
+	Short for This Run	Материалов не хватает для этого выпуска	FE
+	Shortage	Нехватка	FE
+	Shortlist	Включить в список отобранных кандидатов	C2
+	Show Employer Contributions	Показывать взносы работодателя	C2
+	Show all {0} files	Показать все файлы ({0})	FE
+	Show code	Показать код	FE
+	Show less	Показать меньше	FE
+	Show more	Показать больше	FE
+	Show the team of {0}	Показать команду: {0}	FE
+	Show what your admin needs	Показать инструкцию для администратора	FE
+	Show {0} more	Показать ещё: {0}	FE
+	Show {0} more ({1} remaining)	Показать ещё: {0} (осталось: {1})	FE
+	Shown	Отображаются	FE
+	Shows which POS invoices were merged into a sales invoice.	Показывает, какие кассовые счета объединены в один счёт клиенту.	D
+	Sign in with one click	Войти в один клик	FE
+	Sign-in took too long. Please try again.	Время ожидания входа истекло. Попробуйте ещё раз.	FE
+	Sign-in was cancelled.	Вход отменён.	FE
+	Since {0}	С {0}	FE
+	Someone who applied for a job opening. Applications from the job portal arrive here. See [Job Applicant](https://docs.frappe.io/hr/job-applicant).	Отклик соискателя на конкретную вакансию. Сюда также поступают отклики с портала вакансий. См. [Соискатель](https://docs.frappe.io/hr/job-applicant).	B2
+	Someone who might buy from you.	Потенциальный клиент, который может приобрести ваши товары или услуги.	D
+	Someone who sells for you, with targets and commission.	Сотрудник или представитель, который ведёт продажи с учётом планов и комиссии.	D
+	Something a supplier is scored on, like on-time delivery.	Критерий оценки поставщика, например соблюдение сроков поставки.	D
+	Something that did not meet your quality standard.	Отклонение от установленного стандарта качества.	D
+	Something you measure and improve on a schedule, like on-time delivery.	Показатель качества, который регулярно проверяют и улучшают, например соблюдение сроков поставки.	D
+	Sort ascending	Сортировать по возрастанию	FE
+	Sort descending	Сортировать по убыванию	FE
+	Source type	Тип источника	FE
+	Sources	Источники	FE
+	Sources agents can search.	Источники, по которым агенты могут выполнять поиск.	FE
+	Spend by account	Расходы по счетам учёта	FE
+	Spending blocked	Расходы заблокированы	FE
+	Split the run into two arms on a condition.	Разделить процесс на две ветви в зависимости от условия.	FE
+	Splits one cost center's amounts across others by percentage.	Распределяет суммы одного центра затрат между другими в заданных долях.	D
+	Spreads a yearly budget or target across months for seasonal businesses.	Распределяет годовой бюджет или плановый показатель по месяцам с учётом сезонности.	D
+	Standard terms to add to quotes, orders and invoices.	Типовые условия для коммерческих предложений, заказов и счетов.	D
+	Start a fresh conversation	Начать новый чат	FE
+	Start a run just after a record is deleted.	Запускать сразу после удаления записи.	FE
+	Start a run when a submittable record is submitted.	Запускать при проведении документа, для которого предусмотрено проведение.	FE
+	Start a run when a submitted record is cancelled.	Запускать при отмене проведённого документа.	FE
+	Start a run whenever a new record is created.	Запускать при создании записи.	FE
+	Start a run whenever an existing record is saved.	Запускать при сохранении существующей записи.	FE
+	Start an appraisal cycle	Начать цикл оценки	B2
+	Start from scratch	Создать с нуля	FE
+	Starting…	Запуск…	FE
+	Still Open	Ещё открыто	FE
+	Stopped — model hit its length limit	Ответ прерван: достигнута предельная длина ответа модели	FE
+	Stopped — token budget reached	Ответ прерван: исчерпан лимит токенов	FE
+	Stopped — turn limit reached	Остановлено: достигнут лимит шагов	FE
+	Structure	Структура	FE
+	Sub-agent	Вспомогательный агент	FE
+	Sub-agent: {0}	Вспомогательный агент: {0}	FE
+	Sub-agents	Вспомогательные агенты	FE
+	Sub-assemblies	Сборочные единицы	FE
+	Sub-assembly	Сборочная единица	FE
+	Subject: {0}	Тема: {0}	FE
+	Submit proof of exemptions	Представить подтверждения налоговых льгот	B2
+	Submitting	Отправка	FE
+	Summarize and shrink context	Составить краткую сводку и сократить контекст	FE
+	Summary (for people)	Краткое описание для пользователей	FE
+	Taken	Использовано	C2
+	Target DocType	Целевой тип документа	FE
+	Tasks Delivered	Завершённые задачи	FE
+	Tasks by Status	Задачи по статусам	FE
+	Tasks still open on this cancelled project	Открытые задачи отменённого проекта	FE
+	Tasks still open on this completed project	Открытые задачи завершённого проекта	FE
+	Tax & Exemption Setup	Настройки налогов и льгот	B2
+	Tax Exemption Proofs (This Year)	Подтверждения налоговых льгот за этот год	B2
+	Tax rates for items that are taxed differently from the rest.	Налоговые ставки для позиций, налогообложение которых отличается от остальных.	D
+	Taxable income, exemptions and tax for each employee in a payroll period.	Налогооблагаемый доход, льготы и сумма налога по каждому сотруднику за расчётный период.	B2
+	Territory Wise Opportunity Count	Количество потенциальных сделок по территориям	D
+	Test Run	Пробный запуск	FE
+	Test connection	Проверить подключение	FE
+	Thank you	Спасибо	C2
+	The Assigned Salary Structure {0} for the employee {1} does not have a Salary Component configured for Salary Slip based on Timesheet.	В схеме оплаты {0}, назначенной сотруднику {1}, не настроена составляющая зарплаты для расчёта по табелю времени.	C2
+	The Assigned Salary Structure {0} for the employee {1} is not configured for Salary Slip based on Timesheet.	Назначенная сотруднику {1} схема оплаты {0} не предусматривает расчёт зарплаты по табелю времени.	C2
+	The KRAs and rating criteria for a role, with their weightage. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).	Ключевые направления работы и критерии оценки по должности с указанием их веса. См. [Шаблон оценки](https://docs.frappe.io/hr/appraisal-template).	B2
+	The VAT accounts to report in the South Africa VAT audit report.	Счета НДС для включения в отчёт по проверке НДС в ЮАР.	D
+	The agent acts as this user. Empty means whoever created the trigger.	Агент действует от имени этого пользователя. Если поле пустое, агент действует от имени создателя правила запуска.	FE
+	The agent is fixed once the conversation starts.	После начала чата сменить агента нельзя.	FE
+	The agents you can chat with.	Агенты, с которыми вы можете начать чат.	FE
+	The amount exceeds the available balance for Employee Advance {0}. Available amount for return: {1}.	Сумма превышает остаток по авансу {0}. Доступно для возврата: {1}.	C2
+	The chart could not be exported. Try again, or with fewer teams open.	Не удалось экспортировать схему. Попробуйте ещё раз или сверните часть подразделений.	FE
+	The daemon is running older code than this UI — restart it and retry.	Версия фонового сервиса старее версии интерфейса. Перезапустите сервис и попробуйте снова.	FE
+	The earnings and deductions that make up a salary, and how each is calculated. See [Salary Structure](https://docs.frappe.io/hr/salary-structure).	Состав начислений и удержаний, а также порядок их расчёта. См. [Схема оплаты труда](https://docs.frappe.io/hr/salary-structure).	B2
+	The email was not sent	Письмо не отправлено	FE
+	The employee can send their bank details again.	Сотрудник может повторно отправить банковские реквизиты.	FE
+	The file could not be uploaded	Не удалось загрузить файл	FE
+	The financial year that tax is calculated over. See [Payroll Period](https://docs.frappe.io/hr/payroll-period).	Финансовый год, за который рассчитывают налог. См. [Расчётный период зарплаты](https://docs.frappe.io/hr/payroll-period).	B2
+	The formal letter that confirms the role and its terms. See [Appointment Letter](https://docs.frappe.io/hr/appointment-letter).	Письмо, в котором подтверждают должность и условия найма. См. [Письмо о назначении](https://docs.frappe.io/hr/appointment-letter).	B2
+	The investments and expenses an employee plans to claim against tax. See [Employee Tax Exemption Declaration](https://docs.frappe.io/hr/employee-tax-exemption-declaration).	Инвестиции и расходы, по которым сотрудник планирует заявить налоговые льготы. См. [Декларация налоговых льгот сотрудника](https://docs.frappe.io/hr/employee-tax-exemption-declaration).	B2
+	The key and endpoint come from the provider.	Ключ и адрес подключения предоставляет поставщик.	FE
+	The people you manage, with their joining date, department and reporting manager. See [Employee](https://docs.frappe.io/hr/employee).	Список сотрудников: дата приёма на работу, подразделение и непосредственный руководитель. См. [Сотрудник](https://docs.frappe.io/hr/employee).	B2
+	The period from {0} to {1} cannot be longer than {2} days.	Период с {0} по {1} не может превышать указанное число дней: {2}.	C2
+	The questions to ask when collecting quality feedback.	Вопросы для сбора отзывов о качестве.	D
+	The rate to convert one currency into another.	Курс пересчёта одной валюты в другую.	D
+	The result of creating or submitting many documents at once.	Результат массового создания или проведения документов.	D
+	The review period, and the employees and templates in it. See [Appraisal Cycle](https://docs.frappe.io/hr/appraisal-cycle).	Период оценки, участвующие сотрудники и применяемые шаблоны. См. [Цикл оценки](https://docs.frappe.io/hr/appraisal-cycle).	B2
+	The rows and formulas of a custom financial statement.	Строки и формулы пользовательской финансовой отчётности.	D
+	The selected model cannot view images. Switch to a vision-capable model before sending.	Выбранная модель не распознаёт изображения. Перед отправкой переключитесь на модель с поддержкой изображений.	FE
+	The service agents use to search the web.	Сервис, который агенты используют для поиска в интернете.	FE
+	The steps of a process you follow to keep quality in check.	Последовательность действий для контроля качества процесса.	D
+	The steps to follow.	Какие шаги следует выполнить.	FE
+	The tasks to finish when someone joins, reused for every new hire. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).	Список задач при выходе сотрудника на работу. Его можно использовать для каждого нового сотрудника. См. [Адаптация сотрудника](https://docs.frappe.io/hr/employee-onboarding).	B2
+	The tax rate for each range of income. See [Income Tax Slab](https://docs.frappe.io/hr/income-tax-slab).	Ставка налога для каждого диапазона доходов. См. [Диапазон ставки подоходного налога](https://docs.frappe.io/hr/income-tax-slab).	B2
+	The taxes and charges, like shipping or insurance, to add to purchases.	Налоги и дополнительные расходы при закупках, например доставка или страхование.	D
+	The taxes and charges, like shipping or insurance, to add to sales.	Налоги и дополнительные сборы при продаже, например за доставку или страхование.	D
+	The terms you offer the applicant. Submit it once they accept. See [Job Offer](https://docs.frappe.io/hr/job-offer).	Условия, которые вы предлагаете соискателю. Проведите документ после его согласия. См. [Предложение о работе](https://docs.frappe.io/hr/job-offer).	B2
+	The wording and fee for a kind of payment reminder.	Текст напоминания о просроченном платеже и связанный с ним сбор.	D
+	The year your books are kept and closed for.	Год, за который ведут и закрывают бухгалтерский учёт.	D
+	There are multiple shifts assigned to the employee for the same period. Please mention the shift	Сотруднику назначено несколько смен на один период. Укажите нужную смену.	C2
+	Things I wrote	Мои публикации	FE
+	Thinking	Обдумывание	FE
+	This alias is not available at this step	Этот псевдоним недоступен на данном шаге	FE
+	This comment will be deleted for everyone. This can't be undone.	Комментарий будет удалён у всех пользователей. Отменить это действие нельзя.	FE
+	This email is no longer scheduled	Отправка этого письма больше не запланирована	FE
+	This image is empty.	Файл изображения пуст.	FE
+	This image is {0}; the limit is {1}.	Размер изображения: {0}. Допустимый размер: {1}.	FE
+	This job opening is not accepting applications	Приём откликов на эту вакансию закрыт.	C2
+	This mailbox can't send email from other apps. Please use a work mailbox.	Из этого ящика нельзя отправлять письма через другие приложения. Используйте рабочий почтовый ящик.	FE
+	This mailbox is already connected.	Этот ящик уже подключён.	FE
+	This person is not in this chart	Этого сотрудника нет на схеме	FE
+	Thorough reasoning	Подробное рассуждение	FE
+	Time spent on tasks and activities, to bill or cost.	Время, затраченное на задачи и виды работ, для расчёта стоимости или выставления счёта.	D
+	Timed out	Время ожидания истекло	FE
+	Timeline data is only available for Employee	История событий доступна только для карточки сотрудника.	C2
+	Timesheets + purchases + materials	Табели, закупки и материалы	FE
+	Timesheets + purchases + materials + expense claims	Табели, закупки, материалы и возмещение расходов	FE
+	To Make	К изготовлению	FE
+	To create a new app specific password, type a name for it below...	Чтобы создать пароль приложения, введите ниже его название…	FE
+	Token budget	Лимит токенов	FE
+	Tokens	Токены	FE
+	Tokens a single run may spend, shared with its sub-agents. Cached reads are not counted.	Сколько токенов агент и его вспомогательные агенты могут израсходовать за один запуск. Чтение из кэша не учитывается.	FE
+	Too Many Employees	Слишком много сотрудников	C2
+	Too Many Salary Slips	Слишком много расчётных листков	C2
+	Too Many Withholding Cycles	Слишком много периодов приостановки выплаты зарплаты	C2
+	Too large to show here	Слишком большой объём для отображения	FE
+	Tool	Инструмент	FE
+	Top to bottom	Сверху вниз	FE
+	Total Applicants (This Month)	Отклики на вакансии за этот месяц	B2
+	Total Applicants (This month)	Отклики на вакансии за этот месяц	B2
+	Total Cost to Company (CTC)	Полные затраты работодателя на сотрудника (CTC)	C2
+	Total Cost to Company (CTC)* (Includes Statutory Contributions)	Полные затраты работодателя на сотрудника (CTC)*, включая обязательные взносы	C2
+	Total Declaration Submitted	Проведённые декларации, созданные в прошлом году	B2
+	Total Employer Contribution	Всего взносов работодателя	C2
+	Total Outgoing Salary(Last month)	Зарплата к выплате за прошлый месяц	B2
+	Total Salary Structure	Количество проведённых схем оплаты труда	B2
+	Total Working Days must be greater than zero. Please review Salary Slip {0}.	Количество рабочих дней должно быть больше нуля. Проверьте расчётный листок {0}.	C2
+	Total cost	Общие затраты	FE
+	Total expense	Общие расходы	FE
+	Total {0}	Итого: {0}	FE
+	Track hiring against your plan	Сверить подбор персонала с планом	B2
+	Tracks the exit tasks when an employee leaves. Submit it once they are done. See [Employee Separation](https://docs.frappe.io/hr/employee-separation).	Задачи при увольнении сотрудника. Проведите документ после их выполнения. См. [Увольнение сотрудника](https://docs.frappe.io/hr/employee-separation).	B2
+	Tracks the joining tasks for one new employee. Submit it once they are done. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).	Задачи по оформлению нового сотрудника. Проведите документ, когда все задачи выполнены. См. [Адаптация сотрудника](https://docs.frappe.io/hr/employee-onboarding).	B2
+	Training Result {0} already exists for Training Event {1}	Для учебного мероприятия {1} уже зарегистрирован результат обучения {0}.	C2
+	Training Type	Вид обучения	B2
+	Transcript	Текст беседы	FE
+	Trigger record	Запись, вызвавшая запуск	FE
+	Triggers	Правила запуска	FE
+	Try again	Попробовать снова	C2
+	Turn off	Выключить	FE
+	Turn off the default account?	Отключить учётную запись по умолчанию?	FE
+	Turn on	Включить	FE
+	Turn on {0}, create an {1} in your Google Account, then paste it on the next screen.	Включите {0}, затем создайте {1} в своём аккаунте Google и вставьте на следующем экране.	FE
+	Turns text into vectors for Knowledge's search. Not offered in chats.	Преобразует текст в векторы для поиска по базе знаний. В чатах не используется.	FE
+	Unbilled	Не выставлено по счетам	FE
+	Undo a payment's match against invoices.	Отменяет сопоставление платежа со счетами.	D
+	Ungrouped	Без группы	FE
+	Unknown profile section	Неизвестный раздел профиля	C2
+	Unmarked days must be a list of dates.	Дни без отметки нужно передать списком дат.	C2
+	Unspent	Не израсходовано	FE
+	Until {0}	До {0}	FE
+	Untitled automation	Автоматизация без названия	FE
+	Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}	В записи посещаемости {3} за {2} статус второй половины дня изменён с {0} на {1}.	C2
+	Updated once a day.	Обновляется раз в день.	FE
+	Updated records	Обновление записей	FE
+	Updated the status of Job Offer {0} for {1} to {2}	Статус предложения о работе {0} для {1} изменён на {2}.	C2
+	Updating records	Обновление записей	FE
+	Upload failed	Не удалось загрузить файл	FE
+	Upload for them	Загрузить за сотрудника	FE
+	"Use ""{0}"""	Использовать «{0}»	FE
+	Use the app password you created, not your Gmail one.	Используйте созданный пароль приложения, а не пароль от аккаунта Gmail.	FE
+	Use the typed id	Использовать введённый идентификатор	FE
+	Use “{0}”	Использовать «{0}»	FE
+	Used In	Где используется	FE
+	User asked for changes	Пользователь запросил изменения	FE
+	User denied location prompt. Please allow access to your location in your browser settings and try again.	Браузер не получил разрешения на определение местоположения. Разрешите доступ в настройках браузера и повторите попытку.	C2
+	User invocable	Пользователь может запускать самостоятельно	FE
+	Value cannot be more than {0} for {1}	Для поля «{1}» значение не должно превышать {0}.	C2
+	Value is too large	Значение слишком велико	C2
+	View Additional Salary entries	Посмотреть дополнительные начисления и удержания	C2
+	View Job Offer	Открыть предложение о работе	C2
+	View Leave Balance	Посмотреть остаток отпуска	C2
+	View all {0} sales invoices	Показать все счета клиентам ({0})	FE
+	View all {0} sales orders	Показать все заказы клиентов ({0})	FE
+	View only	Только просмотр	FE
+	Wait	Ожидание	FE
+	Wait for	Длительность ожидания	FE
+	Wait for event	Дождаться события	FE
+	Wait {0} {1}	Подождать: {0} {1}	FE
+	Waiting for sign-in…	Ожидание входа…	FE
+	Watch one field and run when it moves to a new value.	Отслеживать одно поле и запускать процесс, когда его значение изменится.	FE
+	Web search	Поиск в интернете	FE
+	What a subscription bills for, and at what price.	Позиции подписки и цены, по которым формируются счета.	D
+	What agents have remembered.	Что агенты сохранили в памяти.	FE
+	What an employee costs and bills per hour for an activity.	Затраты на час работы сотрудника и ставка, выставляемая клиенту за этот вид работ.	D
+	What do you use for HR today?	Как вы сейчас ведёте кадровый учёт?	C2
+	What is in here, in one line.	Одной строкой опишите содержимое.	FE
+	What the agent can search. Anyone who can use the agent can read them, whatever their own access.	По каким источникам агент может выполнять поиск. Все, кому доступен агент, смогут читать эти источники независимо от своих прав.	FE
+	What the agent does, and the rules it follows. {{ user }}, {{ full_name }} and {{ today }} are filled in when a chat starts.	Что делает агент и какими правилами руководствуется. При запуске чата вместо {{ user }}, {{ full_name }} и {{ today }} подставляются соответствующие значения.	FE
+	What this agent is for, read by an agent that has it as a sub-agent.	Для чего нужен этот агент. Описание читает агент, который использует его в качестве вспомогательного.	FE
+	What to ask the agent. {{ doc.name }} inserts the record's name.	Что поручить агенту. Вместо {{ doc.name }} подставляется имя записи.	FE
+	What went wrong?	Что пошло не так?	FE
+	What went wrong? How should it respond instead?	Что пошло не так? Как следовало ответить?	FE
+	What would you like to build?	Что вы хотите создать?	FE
+	What would you like to do?	Что вы хотите сделать?	FE
+	What you are working on, reading or learning.	Над чем вы работаете, что читаете или изучаете.	FE
+	What you did to fix or prevent a quality problem.	Меры по устранению проблемы с качеством или предотвращению её повторения.	D
+	When part of an invoice is due, like 50% in 30 days.	Срок оплаты части счёта, например 50% в течение 30 дней.	D
+	Where each detail goes when you print on your bank's cheque.	Расположение реквизитов при печати на бланке банковского чека.	D
+	Where you worked before, what you care about, life outside work.	Где вы работали раньше, что для вас важно и чем вы занимаетесь вне работы.	FE
+	Who answers incoming calls, and when.	Правила приёма входящих звонков: кто отвечает и в какое время.	D
+	Who can use this agent directly; empty means every Flow user. As a sub-agent it works for anyone using an agent that has it. Disabling a role also drops it here, which can leave the agent open to every Flow user.	Кто может пользоваться агентом напрямую. Если список пуст, доступ есть у всех пользователей Flow. Вспомогательный агент доступен всем, кто пользуется вызывающим его агентом. При отключении роль удаляется из этого списка. Если список опустеет, агент станет доступен всем пользователям Flow.	FE
+	Who can use this model; empty means every Flow user. A sub-agent on it still works for anyone using its agent.	Кому доступна эта модель. Если список пуст, модель доступна всем пользователям Flow. Вспомогательным агентом на этой модели по-прежнему могут пользоваться все, кому доступен вызывающий его агент.	FE
+	Within estimate	В пределах оценки	FE
+	Worked for {0}	Время работы: {0}	FE
+	Working	В работе	D,FE
+	Works out the shipping charge on a sale or purchase.	Рассчитывает стоимость доставки при продаже или закупке.	D
+	Workspace deleted	Рабочее пространство удалено	FE
+	Workspace renamed	Рабочее пространство переименовано	FE
+	Write an onboarding checklist	Подготовить список задач для нового сотрудника	B2
+	Write {0}?	Записать {0}?	FE
+	Writing file	Запись файла	FE
+	Wrote files	Запись файлов	FE
+	Y-O-Y Promotions	Повышения сотрудников по годам	B2
+	Y-O-Y Transfers	Кадровые переводы по годам	B2
+	You	Вы	FE
+	You are not allowed to create or modify an Expense Claim for Employee {0}	Нет прав на создание или изменение заявления о возмещении расходов для сотрудника {0}.	C2
+	You are not permitted to access the CTC report of another employee.	Нет прав для просмотра отчёта о затратах работодателя на другого сотрудника.	C2
+	You are not permitted to update another employee's goal.	Нельзя изменить цель другого сотрудника.	C2
+	You can add your bank details again later.	Вы можете снова указать банковские реквизиты позднее.	FE
+	You can email at most 2500 salary slips at a time.	За одну отправку можно разослать по электронной почте не более 2500 расчётных листков.	C2
+	You cannot approve or reject your own request	Нельзя одобрить или отклонить собственную заявку.	C2
+	You cannot change this employee's details	Нельзя изменить сведения об этом сотруднике.	C2
+	You cannot change {0} here	Здесь нельзя изменить поле «{0}».	C2
+	You cannot change {0} in your own employee record	Нельзя изменить поле «{0}» в собственной карточке сотрудника.	C2
+	You cannot verify your own documents	Нельзя подтверждать собственные документы.	C2
+	You declined this action	Вы отклонили это действие	FE
+	You do not have access to Employee {0}	Нет доступа к карточке сотрудника {0}.	C2
+	You do not have access to employee profiles	Нет доступа к профилям сотрудников.	C2
+	You do not have access to the Organizational Chart	Нет доступа к организационной структуре.	C2
+	You do not have access to the Organizational Chart of {0}	Нет доступа к организационной структуре: {0}.	C2
+	You do not have access to this profile	Нет доступа к этому профилю	C2,FE
+	You do not have an employee record	С вашей учётной записью не связана карточка сотрудника.	C2
+	You do not have permission to read BOM {0}	У вас нет прав на просмотр спецификации {0}	FE
+	You don't have access to the entries behind {0}	У вас нет доступа к исходным записям показателя «{0}»	FE
+	You don't have any app passwords.	У вас нет паролей приложений.	FE
+	You have already applied for this position.	Вы уже откликались на эту вакансию.	C2
+	You have unsaved changes. Do you wish to exit?	У вас есть несохранённые изменения. Выйти?	FE
+	You signed in to a different mailbox. Sign in to this account's mailbox.	Вы вошли в другой почтовый ящик. Войдите в ящик этой учётной записи.	FE
+	You stopped after {0}	Вы остановили выполнение через {0}	FE
+	You stopped this response	Вы остановили этот ответ	FE
+	Your Google Workspace admin hasn't allowed Frappe yet.	Администратор Google Workspace ещё не разрешил доступ для Frappe.	FE
+	Your Google Workspace admin must allow Frappe first	Сначала администратор Google Workspace должен разрешить доступ для Frappe	FE
+	Your HR team has not shared the Organizational Chart with employees	Кадровая служба не открыла сотрудникам доступ к структуре организации	FE
+	Your Microsoft 365 admin must approve Frappe first.	Сначала требуется разрешение администратора Microsoft 365 для Frappe.	FE
+	Your admin must approve Frappe first.	Сначала требуется разрешение администратора для Frappe.	FE
+	Your app password for your device	Пароль приложения для устройства	FE
+	Your app passwords	Ваши пароли приложений	FE
+	Your calling preferences, like when you take calls.	Настройки телефонии, в том числе время приёма звонков.	D
+	Your free AI credits are used up. Grove is coming soon. Until then, connect another provider.	Бесплатный лимит ИИ исчерпан. Скоро появится Grove, а пока подключите другого поставщика.	FE
+	Your free AI credits have expired. Grove is coming soon. Until then, connect another provider.	Срок действия бесплатного лимита ИИ истёк. Скоро появится Grove, а пока подключите другого поставщика.	FE
+	Your salary is paid into this account. A change needs HR's approval.	Зарплата перечисляется на этот счёт. Для изменения реквизитов требуется одобрение кадровой службы.	FE
+	Your salary keeps going to {0}. You can request a change again later.	Зарплата продолжит поступать на счёт {0}. Вы можете снова запросить изменение позднее.	FE
+	a date field	поле даты	FE
+	a field to watch	поле для отслеживания	FE
+	a schedule	расписание	FE
+	aborted	прервано	FE
+	after {0} committed	с учётом обязательств на сумму {0}	FE
+	an event	событие	FE
+	app password	пароль приложения	FE
+	by week	по неделям	FE
+	change requested	запрошено изменение	FE
+	cost by item	затраты по номенклатуре	FE
+	cost by supplier	затраты по поставщикам	FE
+	denied	отклонено	FE
+	e.g. payroll, Figma, chess	Например: расчёт зарплаты, Figma, шахматы	FE
+	every {0} weeks	интервал в неделях: {0}	FE
+	exit {0}	код выхода: {0}	FE
+	expense claims	возмещение расходов	FE
+	file	файл	FE
+	full output: {0}	полный вывод: {0}	FE
+	knowledge base	база знаний	FE
+	labour cost by person and activity	затраты на труд по исполнителям и видам деятельности	FE
+	level {0}	уровень {0}	FE
+	list of data processors	список обработчиков данных	FE
+	makes {0} {1}	выпуск: {0} {1}	FE
+	on this server	на этом сервере	FE
+	payment days	оплачиваемых дней	C2
+	per {0} {1}	на {0} {1}	FE
+	planned {0}	по плану: {0}	FE
+	purchase invoices	счета поставщиков	FE
+	renamed	Переименовано	FE
+	sales invoices	счета клиентам	FE
+	sales orders	заказы клиентов	FE
+	stock consumption	расход запасов	FE
+	then by	затем по	FE
+	top level	верхний уровень	FE
+	truncated	сокращено	FE
+	working days	рабочих дней	C2
+	{0} Rows {1}: Salary Component {2} is added more than once. Set a condition on each row, or combine them into one row.	{0}, строки {1}: составляющая зарплаты {2} указана несколько раз. Задайте условие в каждой строке или объедините их в одну.	C2
+	{0} already has an open request {1}	У сотрудника {0} уже есть открытая заявка {1}.	C2
+	{0} applicable after {1} calendar days	Вид отпуска «{0}» доступен по истечении указанного числа календарных дней: {1}.	C2
+	{0} asked to change their salary account	Заявка на смену зарплатного счёта от сотрудника: {0}	C2
+	{0} assigned	назначено: {0}	FE
+	{0} attachment(s)	Вложений: {0}	FE
+	{0} billed	выставлено по счетам: {0}	FE
+	{0} billed of {1} · {2}	выставлено по счетам: {0} из {1} · {2}	FE
+	{0} cached	из кэша: {0}	FE
+	{0} cancelled	отменено: {0}	FE
+	{0} cannot be more than 366.	Значение поля «{0}» не должно превышать 366.	C2
+	{0} chars	символов: {0}	FE
+	{0} completed	завершено: {0}	FE
+	{0} components	компонентов: {0}	FE
+	{0} console	консоль: {0}	FE
+	{0} days	{0} дн.	C2,FE
+	{0} days early	раньше срока на {0} дн.	FE
+	{0} days late	позже срока на {0} дн.	FE
+	{0} deleted	удалено: {0}	FE
+	{0} didn't accept this password.	Сервис «{0}» не принял этот пароль.	FE
+	{0} direct reports	непосредственных подчинённых: {0}	FE
+	{0} does not hold asset {1}	Имущество {1} не закреплено за сотрудником {0}.	C2
+	{0} done	завершено: {0}	FE
+	{0} done of {1} planned	завершено: {0}, по плану: {1}	FE
+	{0} due in the next {1} days	Со сроком в ближайшие {1} дн.: {0}	FE
+	{0} edits	изменений: {0}	FE
+	{0} failed	ошибок: {0}	FE
+	{0} files changed	изменено файлов: {0}	FE
+	{0} h have no costing rate	Для {0} ч не задана ставка затрат	FE
+	{0} has more than {1} active employees, too many to open at once. Find a person, or open teams one at a time.	В организации {0} больше {1} действующих сотрудников. Схему целиком открыть нельзя. Найдите сотрудника через поиск или открывайте подразделения по одному.	C2
+	{0} has not uploaded {1}	Сотрудник {0} не загрузил документ «{1}».	C2
+	{0} has not written anything here yet.	Здесь пока нет записей от {0}.	FE
+	{0} hits	найдено: {0}	FE
+	{0} in	на входе: {0}	FE
+	{0} in context	в контексте: {0}	FE
+	{0} is connected	Подключение установлено: {0}	FE
+	{0} is connected for everyone	Подключение для всех пользователей установлено: {0}	FE
+	{0} is empty	В поле «{0}» нет значения	FE
+	{0} is no longer open	Заявка {0} больше не открыта.	C2
+	{0} is none of {1}	Значение поля «{0}» не входит в список: {1}	FE
+	{0} is not a request of {1}	Заявка {0} не принадлежит сотруднику {1}.	C2
+	{0} is not a valid {1}	Значение {0} недопустимо для поля «{1}».	C2
+	{0} is not on the record	В карточке нет документа «{0}».	C2
+	{0} is not {1}	Значение поля «{0}» не равно {1}	FE
+	{0} is required for a half day request	Для заявки на половину дня нужно заполнить поле «{0}».	C2
+	{0} is the default incoming account. Turn this off and you won't be able to receive email.	«{0}» используется по умолчанию для входящих писем. Если отключить эту настройку, вы не сможете получать почту.	FE
+	{0} is the default incoming and outgoing account. Turn these off and you won't be able to receive or send email.	«{0}» используется по умолчанию для входящих и исходящих писем. Если отключить обе настройки, вы не сможете ни получать, ни отправлять почту.	FE
+	{0} is the default outgoing account. Turn this off and you won't be able to send email.	«{0}» используется по умолчанию для исходящих писем. Если отключить эту настройку, вы не сможете отправлять почту.	FE
+	{0} isn't available to you. Pick a different model.	Вам недоступна модель {0}. Выберите другую.	FE
+	{0} items	элементов: {0}	FE
+	{0} key saved	Ключ сохранён: {0}	FE
+	{0} late	с опозданием: {0}	FE
+	{0} lines	строк: {0}	FE
+	{0} matches	совпадений: {0}	FE
+	{0} materials	материалов: {0}	FE
+	{0} min	{0} мин	FE
+	{0} models	моделей: {0}	FE
+	{0} months at {1}	Стаж в организации «{1}»: {0} мес.	FE
+	{0} must be a whole number	В поле «{0}» нужно ввести целое число.	C2
+	{0} must be your own Employee record	Укажите собственную карточку сотрудника в поле «{0}».	C2
+	{0} must have 7 to 15 digits	Поле «{0}» должно содержать от 7 до 15 цифр.	C2
+	{0} of 1 record	{0} из 1 записи	FE
+	{0} of 1 row	{0} из 1 строки	FE
+	{0} of billable time not invoiced	Ещё не включено в счета клиенту: {0}	FE
+	{0} of billed	{0} от суммы по счетам	FE
+	{0} of budget	{0} бюджета	FE
+	{0} of estimate	{0} от расчётных затрат	FE
+	{0} of sales orders	{0} от суммы заказов клиентов	FE
+	{0} of {1} records	записей: {0} из {1}	FE
+	{0} of {1} rows	строк: {0} из {1}	FE
+	{0} of {1} steps ran	Выполнено шагов: {0} из {1}	FE
+	{0} of {1} tasks need a due date	Срок требуется указать для {0} из {1} задач	FE
+	{0} open	открыто: {0}	FE
+	{0} operations	операций: {0}	FE
+	{0} out	на выходе: {0}	FE
+	{0} over the estimate	выше оценки на {0}	FE
+	{0} over {1} expected	Сверх плана: {0} (план: {1})	FE
+	{0} people	человек: {0}	FE
+	{0} pts ahead	опережение на {0} п. п.	FE
+	{0} pts behind	отставание на {0} п. п.	FE
+	{0} raised an asset request	Новая заявка на имущество от сотрудника: {0}	C2
+	{0} records	записей: {0}	FE
+	{0} replaces {1}	{0} вместо {1}	FE
+	{0} results	результатов: {0}	FE
+	{0} still open	ещё открыто: {0}	FE
+	{0} successful	Выполнено: {0}	C2
+	{0} tasks finished late	задач завершено с опозданием: {0}	FE
+	{0} to go	Остаток: {0}	FE
+	{0} under the estimate	ниже оценки на {0}	FE
+	{0} unsubscribed from emails for this record, so these addresses won't receive this email.	Для этой записи адреса {0} отписаны от рассылки. Письмо не будет на них отправлено.	FE
+	{0} unsubscribed from emails for this record, so this address won't receive this email.	Для этой записи адрес {0} отписан от рассылки. Письмо не будет на него отправлено.	FE
+	{0} used	использовано: {0}	FE
+	{0} was assigned {1}	{0}: выполнено назначение {1}	C2
+	{0} without Completed On use their last change	У {0} задач нет даты завершения. Для них взята дата последнего изменения.	FE
+	{0} without a budget	без бюджета: {0}	FE
+	{0} wrote:	Сообщение от {0}:	FE
+	{0} years at {1}	Стаж в организации «{1}»: {0} г.	FE
+	{0} years today	Сегодня годовщина работы. Стаж в годах: {0}	FE
+	{0} · about {1} of labour not counted	{0} · не учтены затраты на труд примерно на {1}	FE
+	{0}% cached	из кэша: {0}%	FE
+	{0}% complete	выполнено на {0}%	FE
+	{0}% of {1} expected	{0}% от ожидаемого значения {1}	FE
+	{0}/h average	в среднем {0}/ч	FE
+	“{0}” and its 1 model will be permanently removed.	«{0}» и одна связанная модель будут удалены без возможности восстановления.	FE
+	“{0}” and its full history will be permanently removed.	«{0}» и вся история будут удалены без возможности восстановления.	FE
+	“{0}” and its {1} models will be permanently removed.	«{0}» и связанные модели ({1}) будут удалены без возможности восстановления.	FE
+	“{0}” has unsaved changes.	В «{0}» есть несохранённые изменения.	FE
+	“{0}” leaves the sidebar. Its folder and chats are kept, and the chats move to Ungrouped.	«{0}» исчезнет с боковой панели. Папка и чаты сохранятся, а чаты перейдут в раздел «Без группы».	FE
+	“{0}” will be permanently removed.	«{0}» будет удалено без возможности восстановления.	FE
+	⏎ send · esc cancel	Enter — отправить, Esc — отменить	FE
+Asset Request	Rejection Reason	Причина отказа	B2
+Attendance Request	Select if any of the days selected for request are holidays	Отметьте, если среди выбранных дат есть нерабочие дни.	B2
+BOM Secondary Item	Cost	Стоимость	A
+Email Digest	Financial digests are sent only to enabled System Users with read access to the company and all records behind the enabled financial sections.	Финансовые сводки отправляются только активным пользователям типа «Системный пользователь», у которых есть право чтения данных организации и всех записей, использованных во включённых финансовых разделах.	D
+Full and Final Asset	Cost	Стоимость	A
+Interview Type	Interview Type Name	Название вида собеседования	B2
+Job Applicant	Shortlisted	В списке отобранных кандидатов	B2
+Job Offer Component	Fixed Components	Постоянные составляющие оплаты	B2
+Job Offer Component	Per Cycle	За расчётный период	B2
+Job Opening	Application Web Form Route	Путь к веб-форме отклика	B2
+Job Opening	If enabled, candidates who have already applied with the same email address will not be allowed to apply again	Если включено, повторный отклик на эту вакансию с того же адреса электронной почты не допускается.	B2
+Job Opening	Pay Details	Условия оплаты труда	B2
+Job Opening	Prevent Duplicate Applications	Не допускать повторные отклики	B2
+Job Opening Template	Pay Details	Условия оплаты труда	B2
+Leave Encashment	Pay via Payment Entry	Выплатить отдельным платёжным документом	B2
+Leave Policy	Leave Policy Name	Название положения об отпусках	B2
+Leave Type	Fraction of one day's salary that is paid for each day of this leave. For example, 0.60 pays 60% of the daily salary for a leave day, and the remaining 40% is deducted as Leave Without Pay. Enter 1 for fully paid and 0 for fully unpaid.	Доля дневного заработка, выплачиваемая за каждый день такого отпуска. Например, при значении 0,60 выплачивают 60% дневного заработка, а оставшиеся 40% учитывают как отпуск без сохранения оплаты. Укажите 1 для полной оплаты или 0 для неоплачиваемого отпуска.	B2
+Opening Invoice Creation Tool Item	Currency of the outstanding amount. Defaults to the Company currency.	Валюта непогашенного остатка. По умолчанию используется валюта организации.	D
+Opening Invoice Creation Tool Item	Must be positive. If the unit rate would change the opening amount through rounding, the invoice uses quantity 1 and records this quantity in the description.	Количество должно быть положительным. Если округление цены за единицу изменит сумму начального остатка, в счёте будет указано количество 1, а исходное количество будет сохранено в описании.	D
+Overtime Type	"Choose how the hourly overtime amount is calculated:
+<ol style=""padding-left:15px""><li>Fixed Hourly Rate: A fixed, manually entered hourly rate.</li>
+<li>Salary Component-Based:
+
+(Sum of selected component amounts) ÷ (Payment Days) ÷ (Standard Daily Hours)</li></ol>"	"Выберите способ расчёта оплаты сверхурочного часа:
+<ol style=""padding-left:15px""><li>Фиксированная часовая ставка: ставку указывают вручную.</li>
+<li>По составляющим зарплаты:
+
+(сумма выбранных составляющих) ÷ (оплачиваемые дни) ÷ (нормативная продолжительность рабочего дня в часах)</li></ol>"	B2
+Period Closing Voucher	Accepted Stock Value Difference	Принятая разница в стоимости запасов	A
+Period Closing Voucher	Difference between the Stock Asset accounts balance and the Stock Balance value accepted while submitting	При проведении документа подтверждается разница между остатком на счетах учёта запасов и стоимостью запасов по складскому отчёту.	A
+Process Payment Reconciliation	Paused	Приостановлено	D
+Process Payment Reconciliation Log	Paused	Приостановлено	D
+Process Period Closing Voucher	Paused	Приостановлено	D
+Process Period Closing Voucher Detail	Paused	Приостановлено	D
+Quality Meeting	Minutes	Протокол	D
+Salary Component	Employer Contribution	Взнос работодателя	B2
+Salary Component Account	Liability Account	Счёт обязательств	B2
+Salary Component Account	Liability account credited for employer contributions. Applicable only for Employer Contribution components, where Account is debited as the expense.	Счёт обязательств, по кредиту которого отражают взносы работодателя. Используется только для составляющих типа «Взнос работодателя»: по дебету основного счёта отражают расход.	B2
+Salary Slip	Employer Contributions	Взносы работодателя	B2
+Salary Structure	Employer Contributions	Взносы работодателя	B2
+Salary Structure Assignment	Annual Gross Earning	Годовой заработок до удержаний	B2
+Salary Structure Assignment	Base, Variable & Leave Encashment	Постоянная и переменная части оплаты, компенсация за отпуск	B2
+Salary Structure Assignment	Total Cost To Company (CTC)	Полные затраты работодателя на сотрудника (CTC)	B2
+Subscription Plan	Cost	Стоимость	A
+Subscription Settings	Number of days after the invoice due date before canceling the subscription or marking it as unpaid	Количество дней после срока оплаты счёта, по истечении которых подписка отменяется или отмечается как неоплаченная.	D
+Supplier Scorecard Period	Variables	Переменные	D
+Supplier Scorecard Scoring Variable	Variable Name	Название переменной	D
+Supplier Scorecard Variable	Variable Name	Название переменной	D
+Support Search Source	Source Type	Тип источника	D
+Task	Working	В работе	D
+Transaction Deletion Record	Delete Leads, Addresses and Contacts	Удаление потенциальных клиентов и связанных с ними адресов и контактов	D
+Transaction Deletion Record	Rebuild Bins	Пересчёт складских остатков по позициям и складам	D
+Travel Request	Costing Details	Расчёт расходов на поездку	B2
+Vehicle	Model	Модель автомобиля	D
+Vehicle Log	Model	Модель автомобиля	B2

@@ -63,9 +63,17 @@ class SchoolOperationsLocaleTests(unittest.TestCase):
         sample = ("Provide a list of allowed Doctypes for file uploads. Each line should contain one allowed "
                   "Doctype. If unset, uploads to all doctypes are allowed. Example: <br>User<br>Item<br>Quotation")
         self.assertTrue(self.ru.pgettext("System Settings", sample).endswith("<br>User<br>Item<br>Quotation"))
-        for raw in ("PlutoPrint", "wkhtmltopdf", "Insights", "Typst", "Document Naming Settings", "INV-.YYYY.-",
-                    "Number of Employees on Leave (Today)", "Number of Employees on Leave (This Month)"):
+        for raw in ("PlutoPrint", "wkhtmltopdf", "Insights", "Typst", "Document Naming Settings", "INV-.YYYY.-"):
             self.assertIsNone(self.catalog.get(raw))
+        # These two Number Card names also have genuine display labels in HRMS.
+        # Their raw names and filters are checked against the installed source in
+        # the cross-app verifier, never rewritten through the translated labels.
+        for raw,ru in {
+            "Number of Employees on Leave (Today)":"Одобренные заявления на отпуск, действующие сегодня",
+            "Number of Employees on Leave (This Month)":"Одобренные заявления на отпуск с началом в этом месяце"
+        }.items():
+            self.assertEqual(self.ru.gettext(raw),ru)
+            self.assertEqual(gettext.NullTranslations().gettext(raw),raw)
 
     def test_missing_delta_for_same_sources_and_separate_dynamic_gates(self):
         path = ROOT / "docs" / "localization"

@@ -1,0 +1,41 @@
+{
+  "groups": [
+    {
+      "group": "FE1011v2",
+      "archive": "otkrytie-frontend-1011-reconstructed-verified-v2.zip",
+      "archive_sha256": "cfe790fd4558f61bc5ed59aef2ab219e3b4923692d7fc86690908e1cf8bf6dbe",
+      "pair_stream_sha256": "6b384cb92df8fa0b569fa17806f9e72845ca328f2184f2dfdc21e2a7116225b3",
+      "key_contributions": 1011,
+      "source_witnesses": 1160
+    },
+    {
+      "group": "ERP-HR-1245",
+      "archive": "Otkrytie-ERP-HR-research-combined-erp-hr-final.zip",
+      "archive_sha256": "16942cd645dceafd9606031e171a30a8e82fd80da82b857cc9d4b2918433fad5",
+      "pair_stream_sha256": "e36353c356cc109afa42bb8a17d13ccdc465027f6a9de8fd852b7e0b879cf250",
+      "key_contributions": 1245,
+      "source_witnesses": 1394
+    },
+    {
+      "group": "HR-mobile24v2",
+      "archive": "otkrytie-mobile-HR-24-app-only-v2.zip",
+      "archive_sha256": "64d5fbe33af9299bcf70a54dcf106519ca6e4db2654345b497a08fb51df5dad1",
+      "pair_stream_sha256": "97def86f59ac9a727762b4b6e80a080eed92358f0f1b813947e156b6eacdf8fb",
+      "key_contributions": 24,
+      "source_witnesses": 25
+    },
+    {
+      "group": "Desk-nav",
+      "source": "frappe@ecba56a120e6b251d74146d4f7727887222973db",
+      "key_contributions": 169,
+      "source_witnesses": 197
+    }
+  ],
+  "new_unique_pairs": 910,
+  "present_in_previous": 1526,
+  "unique_in_projection": 2436,
+  "unchanged_source_addresses_on_skip": [
+    "frappe/desk/doctype/workspace/workspace.py:227 Shortcut",
+    "erpnext/banking/src/components/features/Settings/KeyboardShortcuts.tsx:85 Shortcut"
+  ]
+}

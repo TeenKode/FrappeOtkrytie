@@ -1,0 +1,112 @@
+source	reference	reason
+Rich rows: avatar, description, badge, disabled	line:96	defer-group-label-is-dom-testid
+Custom rows (footer) and empty state	line:181	defer-group-label-is-dom-testid
+Applied filters — every operator, many at once, long values	line:200	defer-group-label-is-dom-testid
+No search row (short lists)	line:239	defer-group-label-is-dom-testid
+Load more on scroll (page_size)	line:250	defer-group-label-is-dom-testid
+Async options (server search)	line:275	defer-group-label-is-dom-testid
+One line: extra values show as +N	line:346	defer-group-label-is-dom-testid
+Basic actions	line:366	defer-group-label-is-dom-testid
+Groups, shortcuts and disabled rows	line:393	defer-group-label-is-dom-testid
+Submenus	line:441	defer-group-label-is-dom-testid
+Async items (loading state)	line:491	defer-group-label-is-dom-testid
+Selected row, descriptions and links	line:561	defer-group-label-is-dom-testid
+Placement and empty state	line:586	defer-group-label-is-dom-testid
+Groups and submenus	line:657	defer-group-label-is-dom-testid
+@jane	line:721	preserve-synthetic-identity
+A user preview on a link (rest the pointer on it)	line:728	defer-group-label-is-dom-testid
+Product engineer. Writes the release notes nobody reads.	line:745	preserve-synthetic-profile
+Timing (quick preview: shorter delays)	line:755	defer-group-label-is-dom-testid
+Basic (hover, or focus with Tab)	line:779	defer-group-label-is-dom-testid
+Sides	line:788	defer-group-label-is-dom-testid
+Delay	line:813	defer-group-label-is-dom-testid
+Long text (wraps)	line:828	defer-group-label-is-dom-testid
+Interactive content (a filters panel)	line:842	defer-group-label-is-dom-testid
+Filters applied	line:866	defer-simulated-operation
+Plain text (strings render as text, never HTML)	line:875	defer-group-label-is-dom-testid
+Placement	line:885	defer-group-label-is-dom-testid
+Action menu (a divider between groups, red for destructive)	line:902	defer-group-label-is-dom-testid
+Picker (the current choice is checked; a tap applies and closes)	line:954	defer-group-label-is-dom-testid
+Confirmation (your own buttons in the footer, side by side)	line:986	defer-group-label-is-dom-testid
+Quick entry form (close button, full height, sticky Save)	line:1014	defer-group-label-is-dom-testid
+Searchable multi-select (search in the header, a count in the footer)	line:1079	defer-group-label-is-dom-testid
+Peek with snap points (drag the handle between half and full)	line:1160	defer-group-label-is-dom-testid
+Steps inside one sheet (push shows Back; Escape goes back first)	line:1195	defer-group-label-is-dom-testid
+Your own header and footer (a title with a button, a tab bar)	line:1212	defer-group-label-is-dom-testid
+Not dismissible (only its action closes it)	line:1247	defer-group-label-is-dom-testid
+Basic (add a section, Remove puts its button back)	line:1275	defer-group-label-is-dom-testid
+A section added from the start	line:1293	defer-group-label-is-dom-testid
+Fields in a section, cleared on Remove	line:1305	defer-group-label-is-dom-testid
+Horizontal (arrows move between tabs, Home/End jump)	line:1349	defer-group-label-is-dom-testid
+Horizontal, with icons	line:1374	defer-group-label-is-dom-testid
+Vertical, with icons	line:1403	defer-group-label-is-dom-testid
+Types (same options, four looks)	line:1429	defer-group-label-is-dom-testid
+Sizes, with icons (sm is the default)	line:1466	defer-group-label-is-dom-testid
+Icon-only pills (label becomes the accessible name)	line:1489	defer-group-label-is-dom-testid
+Disabled options (a page-size picker)	line:1509	defer-group-label-is-dom-testid
+Vertical (subtle, underline, and right-attached browser-tab)	line:1525	defer-group-label-is-dom-testid
+Prefix and suffix (rich content per option)	line:1557	defer-group-label-is-dom-testid
+Basic (active + completed states)	line:1588	defer-group-label-is-dom-testid
+Locked steps	line:1602	defer-group-label-is-dom-testid
+Click to navigate	line:1616	defer-group-label-is-dom-testid
+Revisiting a finished flow (factual completion)	line:1628	defer-group-label-is-dom-testid
+Label position	line:1642	defer-group-label-is-dom-testid
+Compact (narrow layouts)	line:1658	defer-group-label-is-dom-testid
+Live (next / previous on the first stepper above)	line:1673	defer-group-label-is-dom-testid
+Basic (label + hint)	line:1705	defer-group-label-is-dom-testid
+Sizes	line:1709	defer-group-label-is-dom-testid
+Intervals	line:1724	defer-group-label-is-dom-testid
+Custom hint text	line:1737	defer-group-label-is-dom-testid
+Live (updates via set_value)	line:1747	defer-group-label-is-dom-testid
+Value + caption	line:1773	defer-group-label-is-dom-testid
+Trend delta	line:1780	defer-group-label-is-dom-testid
+No reading vs zero	line:1800	defer-group-label-is-dom-testid
+Series dot + clickable	line:1811	defer-group-label-is-dom-testid
+Basic (icon + title + description)	line:1828	defer-group-label-is-dom-testid
+With a create action	line:1838	defer-group-label-is-dom-testid
+Multiple actions (create button + docs link)	line:1856	defer-group-label-is-dom-testid
+Types	line:1887	defer-group-label-is-dom-testid
+With description	line:1924	defer-group-label-is-dom-testid
+With action	line:1939	defer-group-label-is-dom-testid
+Same id updates in place	line:1957	defer-group-label-is-dom-testid
+Custom icon	line:1979	defer-group-label-is-dom-testid
+Legacy html content (frappe.show_alert)	line:1994	defer-group-label-is-dom-testid
+Follows a promise	line:2023	defer-group-label-is-dom-testid
+Themes	line:2070	defer-group-label-is-dom-testid
+With description	line:2081	defer-group-label-is-dom-testid
+Updating...	line:2111	defer-simulated-operation
+Dismissible	line:2140	defer-group-label-is-dom-testid
+Custom icon + footer	line:2151	defer-group-label-is-dom-testid
+Opening settings...	line:2161	defer-simulated-operation
+Icons	line:2184	defer-group-label-is-dom-testid
+Sizes	line:2193	defer-group-label-is-dom-testid
+Main action with more ways to do it	line:2215	defer-group-label-is-dom-testid
+Sizes	line:2268	defer-group-label-is-dom-testid
+With image	line:2283	defer-group-label-is-dom-testid
+Fallback themes	line:2303	defer-group-label-is-dom-testid
+Auto theme (picked from the name, same name same color)	line:2320	defer-group-label-is-dom-testid
+Sizes	line:2330	defer-group-label-is-dom-testid
+Shapes	line:2343	defer-group-label-is-dom-testid
+With indicator	line:2352	defer-group-label-is-dom-testid
+Overflow (hover +4 to see everyone)	line:2379	defer-group-label-is-dom-testid
+With add button	line:2389	defer-group-label-is-dom-testid
+Empty (only the add button)	line:2402	defer-group-label-is-dom-testid
+Clickable avatars (click +4: the list rows click too)	line:2412	defer-group-label-is-dom-testid
+Hover card (rest the pointer on an avatar)	line:2423	defer-group-label-is-dom-testid
+Sizes	line:2433	defer-group-label-is-dom-testid
+Colors (auto by default; a group or avatar theme overrides it)	line:2443	defer-group-label-is-dom-testid
+Square	line:2461	defer-group-label-is-dom-testid
+Sizes	line:2481	defer-group-label-is-dom-testid
+Shapes	line:2490	defer-group-label-is-dom-testid
+Plain	line:2517	defer-group-label-is-dom-testid
+With action	line:2521	defer-group-label-is-dom-testid
+Vertical (in a flex row)	line:2528	defer-group-label-is-dom-testid
+With click handlers	line:2551	defer-group-label-is-dom-testid
+Going to Projects	line:2557	defer-simulated-operation
+Prefix, suffix and icon-only crumbs	line:2565	defer-group-label-is-dom-testid
+Long current page (truncates)	line:2577	defer-group-label-is-dom-testid
+Themes	line:2597	defer-group-label-is-dom-testid
+Sizes	line:2619	defer-group-label-is-dom-testid
+With icon	line:2628	defer-group-label-is-dom-testid
+1 variant	line:2798	unreached-singular
+1 component	line:2829	unreached-singular

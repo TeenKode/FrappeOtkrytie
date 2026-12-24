@@ -89,12 +89,86 @@ class EducationLocaleTests(unittest.TestCase):
         self.assertFalse(operations & (represented | scoped | business))
         self.assertFalse(scoped & represented)
         self.assertEqual(business & represented, {(None, "Company")})
+        # These new plain keys have independent pinned source witnesses; only the
+        # explicit overlap below is also covered by the older bounded Education slice.
+        with (ROOT / "docs/localization/next/education-core.tsv").open(newline="",encoding="utf8") as f:
+            next_keys = {(None, r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(next_keys), 41)
+        self.assertEqual(next_keys & represented, {(None,k) for k in ['Compare List function takes on list arguments', 'Newsletter', 'Programs', 'Topics']})
+        self.assertFalse(next_keys & (ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages))
+        with (ROOT / "docs/localization/next/core-metadata.tsv").open(newline="",encoding="utf8") as f:
+            core_keys = {(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(core_keys),61)
+        self.assertFalse(core_keys & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys))
+        with (ROOT / "docs/localization/next/optional-metadata.tsv").open(newline="",encoding="utf8") as f:
+            optional={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(optional),366)
+        self.assertFalse(optional & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys))
+        with (ROOT / "docs/localization/next/accepted-layers.tsv").open(newline="",encoding="utf8") as f:
+            accepted={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(accepted),1520)
+        self.assertFalse(accepted & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional))
+        with (ROOT / "docs/localization/next/desk-primary.tsv").open(newline="",encoding="utf8") as f:
+            desk={(None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(desk),66)
+        self.assertFalse(desk & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted))
+        with (ROOT / "docs/localization/next/expansion-new.tsv").open(newline="",encoding="utf8") as f:
+            expansion={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(expansion),910)
+        self.assertFalse(expansion & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk))
+        with (ROOT / "docs/localization/next/print-stock.tsv").open(newline="",encoding="utf8") as f:
+            printstock={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(printstock),1034)
+        self.assertFalse(printstock & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion))
+        with (ROOT / "docs/localization/next/core-import-rights.tsv").open(newline="",encoding="utf8") as f:
+            newcore={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(newcore),201)
+        self.assertFalse(newcore & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock))
+        with (ROOT / "docs/localization/next/flow-navigation.tsv").open(newline="",encoding="utf8") as f:
+            navflow={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(navflow),421)
+        self.assertFalse(navflow & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore))
+        with (ROOT / "docs/localization/next/lists-kanban.tsv").open(newline="",encoding="utf8") as f:
+            viewkeys={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(viewkeys),217)
+        self.assertFalse(viewkeys & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow))
+        with (ROOT / "docs/localization/next/native-studio.tsv").open(newline="",encoding="utf8") as f:
+            studiokeys={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(studiokeys),223)
+        self.assertFalse(studiokeys & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys))
+        with (ROOT / "docs/localization/next/desk-editor-tail.tsv").open(newline="",encoding="utf8") as f:
+            tailkeys={(r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(tailkeys),302)
+        self.assertFalse(tailkeys & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys | studiokeys))
+        portalkeys=set()
+        for filename in ("portal-auth-print.tsv","explorer-and-webform.tsv","hr-telemetry-display.tsv"):
+            with (ROOT / "docs/localization/next" /filename).open(newline="",encoding="utf8") as f:
+                portalkeys.update((r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t"))
+        self.assertEqual(len(portalkeys),268)
+        self.assertFalse(portalkeys & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys | studiokeys | tailkeys))
         self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
-                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages)
+                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys | studiokeys | tailkeys | portalkeys | {(None, "day")})
         for ctx, source in ADMIN_CONTEXT_KEYS:
             self.assertIsNotNone(self.catalog.get(source, context=ctx))
             if source == "Company":
                 self.assertEqual(self.ru.gettext(source), "Организация")
+            elif (ctx, source) == ("User", "Dock"):
+                # The User preference remains independently scoped. A verified Desk
+                # DocType now has the same display label; neither raw value changes.
+                self.assertIn((None,"Dock"),core_keys)
+                self.assertEqual(self.ru.gettext("Dock"), "Панель навигации")
+                self.assertEqual(self.ru.pgettext("User","Dock"), "Панель навигации")
+            elif ctx=="User" and source in {"Floating","Show My Space","Add a link to your own private workspaces in the user menu."}:
+                # The actual Desk settings renderer calls plain __(), but native DocField
+                # labels still use the original context and retain all saved wire values.
+                expected={
+                    "Floating":("Выдвижная","Выдвижная"),
+                    "Show My Space":("Показывать «Моё пространство»","Показывать «Моё пространство»"),
+                    "Add a link to your own private workspaces in the user menu.":("Добавляет в меню пользователя ссылку на его личные рабочие пространства.","Добавить в меню пользователя ссылку на ваши личные рабочие области."),
+                }
+                self.assertIn((None,source),navflow)
+                self.assertEqual(self.ru.pgettext(ctx,source),expected[source][0])
+                self.assertEqual(self.ru.gettext(source),expected[source][1])
             else:
                 self.assertIsNone(self.catalog.get(source))
 
@@ -186,8 +260,14 @@ class EducationLocaleTests(unittest.TestCase):
 
     def test_classroom_terms_do_not_override_hr_grades_or_business_labels(self):
         for source in ("Maximum Score", "Grade", "Score", "Result", "Threshold",
-                       "Total Students", "Components", "Correct", "Wrong", "Term"):
+                       "Total Students", "Correct", "Wrong", "Term"):
             self.assertIsNone(self.catalog.get(source))
+        # The component explorer asks for the technical caption without a context.
+        # Education's fee tables must still choose their original accounting caption.
+        self.assertEqual(self.ru.gettext("Components"), "Компоненты")
+        self.assertEqual(self.ru.pgettext("BOM", "Components"), "Компоненты")
+        for context in ("Fee Schedule", "Fee Structure", "Fees"):
+            self.assertEqual(self.ru.pgettext(context, "Components"), "Позиции начисления")
         for context, text, translate in (
             ("Assessment Result", "Grade", "Оценка"),
             ("Assessment Result Detail", "Score", "Балл"),

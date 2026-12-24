@@ -1,0 +1,19 @@
+{
+  "erp_hr_archive": "e976af08172d6dfcfdc5a2ff0a83298cfbf88c4ed6e0eafe610d3db4a55939e2",
+  "erp_hr_pairs": "4cdabe51218abd744db65c586dc9c9a91dcd3da41fe999764409754a6acf64e4",
+  "erp_hr_new": 70,
+  "erp_hr_normalized_source_rows": 70,
+  "desk_new": 232,
+  "desk_source_rows": 251,
+  "desk_exclusions": [
+    "100, 200, 300",
+    "Applied",
+    "Chromium",
+    "Compact",
+    "Flow",
+    "MCP",
+    "found",
+    "frappectl"
+  ],
+  "total": 302
+}

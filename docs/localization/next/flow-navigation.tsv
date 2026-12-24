@@ -1,0 +1,430 @@
+context	source	russian	group
+	<code>main</code> must not accept <code>*args</code> or <code>**kwargs</code>.	Функция <code>main</code> не должна принимать <code>*args</code> или <code>**kwargs</code>.	flow
+	A chat can be shared only with someone who uses Flow.	Открыть доступ к чату можно только пользователю Flow.	flow
+	A chat can only be shared to view.	Чатом можно поделиться только для просмотра.	flow
+	A run belongs to its chat. Delete the chat to remove it.	Запуск связан с чатом. Чтобы удалить запуск, удалите чат.	flow
+	A screen or an error is required.	Передайте данные экрана или сообщение об ошибке.	flow
+	A sidebar needs at least one entry that leads somewhere. Put one back, or use Reset to drop this arrangement.	На боковой панели должен быть хотя бы один пункт для перехода. Верните такой пункт или сбросьте настройки панели.	desk
+	A user-invocable skill needs a letter or digit in its title.	Чтобы навык можно было вызвать командой, в его названии должна быть хотя бы одна латинская буква или цифра.	flow
+	Add a link to your own private workspaces in the user menu.	Добавить в меню пользователя ссылку на ваши личные рабочие области.	desk
+	Add new attachments	Добавить вложения	desk
+	Add this URL as a remote MCP server in your AI client:	Добавьте этот адрес в вашем ИИ-клиенте как удалённый сервер MCP:	desk
+	Add to the Sidebar	Добавить на боковую панель	desk
+	Add to the dock	Добавить на панель приложений	desk
+	Agent Conflict	Конфликт агентов	flow
+	Agent Locked	Агента нельзя сменить	flow
+	Agent Mismatch	Несовпадение агентов	flow
+	Allow switching between list, kanban, report, and other views from the toolbar	Разрешить переключение между списком, канбан-доской, отчётом и другими представлениями с панели инструментов	desk
+	An agent can bind at most {0} skills.	Одному агенту можно назначить не более {0} навыков.	flow
+	An agent cannot be its own sub-agent.	Агент не может быть собственным подагентом.	flow
+	An error occurred while updating your session defaults.	Не удалось обновить значения по умолчанию для вашего сеанса.	desk
+	Answers must be a JSON object.	Ответы должны быть объектом JSON.	flow
+	Appearance	Оформление	desk
+	Approval mode must be Ask, Auto or Auto-approve.	Допустимые режимы подтверждения: Ask, Auto и Auto-approve.	flow
+	At most {0} skills can be available to all agents.	Число включённых навыков, общих для всех агентов, не может превышать {0}.	flow
+	Attach at most {0} files per message.	К одному сообщению можно прикрепить не более {0} файлов.	flow
+	Attach document print	Приложить печатную форму документа	desk
+	Attachment Indexing Failed	Не удалось проиндексировать вложение	flow
+	Attachment Search Failed	Не удалось выполнить поиск по вложениям	flow
+	Attachments must be a list of File names.	Передайте вложения списком идентификаторов записей File.	flow
+	Base URL must be an absolute http(s) URL.	Укажите полный базовый URL с протоколом http или https.	flow
+	Blocked URL	Адрес заблокирован	flow
+	Bring every entry back onto the dock.	Вернуть все пункты на панель приложений.	desk
+	Cannot Delete	Удаление невозможно	flow
+	Cannot Read PDF	Не удалось прочитать PDF	flow
+	Cannot change the agent on an existing session.	В уже созданном сеансе нельзя сменить агента.	flow
+	Cannot change {0} of system-generated {1} {2}.	Нельзя изменить поле «{0}» в системной записи «{1}»: {2}.	flow
+	Cannot delete system-generated {0} {1}.	Нельзя удалить системную запись «{0}»: {1}.	flow
+	Cannot remove the system-generated flag from {0} {1}.	Нельзя снять признак «Создано системой» у записи «{0}»: {1}.	flow
+	Cannot rename system-generated {0} {1}.	Нельзя переименовать системную запись «{0}»: {1}.	flow
+	Change Language	Изменить язык	desk
+	Change Time Zone	Изменить часовой пояс	desk
+	Change print settings	Изменить параметры печати	desk
+	Child table fields are not supported as content fields: {0}	Поля дочерних таблиц нельзя использовать как источник текста: {0}.	flow
+	Choose whether forms should be displayed in compact or full width.	Выберите компактную или полную ширину форм.	desk
+	Chunk Overlap must be smaller than Chunk Size.	Перекрытие фрагментов должно быть меньше размера фрагмента.	flow
+	Chunk Size must be at least 1.	Размер фрагмента должен быть не меньше 1.	flow
+	Chunk settings changed. The {0} existing chunks for this source will be deleted and rebuilt with the new settings. Re-process now?	Настройки разбиения изменились. Прежние фрагменты этого источника ({0}) будут удалены и сформированы заново. Обработать источник сейчас?	flow
+	Clear Customizations	Сбросить пользовательские настройки	desk
+	Code has invalid Python syntax: {0}	Синтаксическая ошибка в коде Python: {0}	flow
+	Code is required for Script tools.	Для инструмента типа Script укажите код.	flow
+	Code must define a top-level <code>main</code> function.	Определите функцию <code>main</code> на верхнем уровне программы.	flow
+	Code must not call <code>main()</code> directly (line {0}).	Не вызывайте <code>main()</code> напрямую (строка {0}).	flow
+	Collapse sidebar	Свернуть боковую панель	desk
+	Condition must be a single Python expression: {0}	Условие должно состоять из одного выражения Python: {0}	flow
+	Configure	Настроить	desk
+	Configure form view behaviour.	Настроить отображение форм.	desk
+	Configure list view behaviour.	Настроить отображение списков.	desk
+	Configure report view behaviour.	Настроить отображение отчётов.	desk
+	Configure your email settings.	Настроить параметры электронной почты.	desk
+	Connect AI	Подключить ИИ	desk
+	Connect AI clients that support MCP. For more information, see the {0}.	Подключите ИИ-клиенты с поддержкой MCP. Подробнее: {0}.	desk
+	Connection Failed	Не удалось подключиться	flow
+	Content Fields is required for a DocType source.	Для источника типа DocType укажите поля с содержимым.	flow
+	Could not fill in the instructions: {0}. To keep Jinja as plain text, wrap it in {1}.	Не удалось подставить значения в инструкции: {0}. Чтобы сохранить синтаксис Jinja как обычный текст, заключите его в {1}.	flow
+	Could not import tool from {0}: {1}	Не удалось импортировать инструмент из {0}: {1}	flow
+	Could not index the attached file. Please retry.	Не удалось проиндексировать вложение. Повторите попытку.	flow
+	Could not load the dock. Please try again.	Не удалось загрузить панель приложений. Попробуйте ещё раз.	desk
+	Could not load the sidebar. Please try again.	Не удалось загрузить боковую панель. Попробуйте ещё раз.	desk
+	Could not open My Settings. Please refresh the page.	Не удалось открыть мои настройки. Обновите страницу.	desk
+	Could not open the dock manager. Please refresh the page.	Не удалось открыть настройки панели приложений. Обновите страницу.	desk
+	Could not resolve URL host.	Не удалось определить IP-адрес узла по указанному URL.	flow
+	Could not search the attached files. Please retry.	Не удалось выполнить поиск по вложениям. Повторите попытку.	flow
+	Couldn't reach {0} from this server.	С этого сервера не удалось подключиться к {0}.	flow
+	"Create {0} {1} record(s):
+
+{2}"	"Создать записи типа «{1}»: {0}. Данные:
+
+{2}"	flow
+	Cron Expression is required for Scheduled triggers.	Для запуска по расписанию укажите выражение cron.	flow
+	Default template: {0}	Шаблон по умолчанию: {0}	desk
+	Delete {0} {1}: {2}	Удалить записи типа «{1}»: {0}. Список: {2}	flow
+	Description Too Long	Слишком длинное описание	flow
+	Description must be at most {0} characters.	Максимальная длина описания: {0} символов.	flow
+	Disable all notification and alert sounds across the application.	Отключить звуки уведомлений и предупреждений во всём приложении.	desk
+	Disabled Agent	Агент отключён	flow
+	Disabled Model	Модель отключена	flow
+	Display a sidebar in forms with attachments, preview image, tags, and other details.	Показывать в формах боковую панель с вложениями, изображением для предпросмотра, тегами и другими сведениями.	desk
+	Display exact timestamps instead of relative time in the activity timeline.	В истории действий показывать точную дату и время, а не время, прошедшее с события.	desk
+	Display the search bar in the navigation area for quick access.	Показывать строку поиска в области навигации.	desk
+	Doc Event is required for DocType Event triggers.	Для запуска по событию документа укажите событие.	flow
+	Dock updated	Панель приложений обновлена	desk
+	Dock updated for everyone	Панель приложений обновлена для всех	desk
+	Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames it.	Перетащите пункты, чтобы изменить порядок. Чтобы поместить пункт в раздел, перетащите его под раздел. Значок глаза скрывает пункт, карандаш меняет название.	desk
+	Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames one and says how a section draws.	Перетащите пункты, чтобы изменить порядок. Чтобы поместить пункт в раздел, перетащите его под раздел. Значок глаза скрывает пункт, карандаш меняет название и вид раздела.	desk
+	Drag to reorder. The eye takes an entry off the dock.	Перетащите пункты, чтобы изменить порядок. Нажмите на значок глаза, чтобы скрыть пункт.	desk
+	Draw it as a row with its entries nested under it, rather than as a heading over them.	Показывать раздел как строку с вложенными пунктами, а не как заголовок над ними.	desk
+	Drop the site's arrangement of this sidebar and every person's own, so what you save here is what shows.	Сбросить настройки этой панели на сайте и у каждого пользователя, чтобы для всех применялся вариант, сохранённый здесь.	desk
+	Drop this arrangement and go back to {0}.	Сбросить эти настройки и восстановить {0}.	desk
+	Drops every person's own arrangement of this rail as well as the site's, so everybody is back on what the app ships.	Сбросить настройки панели на сайте и у каждого пользователя. Для всех будет восстановлен вариант из приложения.	desk
+	Duplicate Skill Command	Команда навыка уже занята	flow
+	Embedding Dimension Mismatch	Несовпадение размерности векторов	flow
+	Embedding Failed	Не удалось получить векторные представления	flow
+	Embedding Model In Use	Модель векторных представлений используется	flow
+	Embedding provider returned {0} vectors for {1} inputs.	Сервис вернул векторов: {0}; входных значений: {1}.	flow
+	Empty File	Пустой файл	flow
+	Empty Memory	Пустая запись памяти	flow
+	Enable checkboxes to select multiple records and perform bulk operations.	Показывать флажки для выбора нескольких записей и выполнения массовых действий.	desk
+	Enter a value.	Введите значение.	flow
+	Enter the server's address, starting with http:// or https://.	Введите адрес сервера, начиная с http:// или https://.	flow
+	Enter {0} for {1} {2}	Введите значение поля «{0}» для записи «{1}»: {2}	flow
+	Entries	Пункты	desk
+	Everyone is back on the dock this app ships	Для всех пользователей восстановлена панель из приложения	desk
+	Existing chats call {0} by this name, so renaming it would break them.	В существующих чатах «{0}» вызывается по этому имени. После переименования такие вызовы перестанут работать.	flow
+	Existing sessions keep the tools they started with. This applies to new sessions.	В уже начатых сеансах набор инструментов останется прежним. Изменение касается только новых сеансов.	flow
+	Exit full screen	Выйти из полноэкранного режима	desk
+	Expand sidebar	Развернуть боковую панель	desk
+	Export to app	Экспортировать в приложение	desk
+	Exported to the app	Экспортировано в приложение	desk
+	Extra Params must be a JSON object.	Дополнительные параметры должны быть объектом JSON.	flow
+	Extra Params must be valid JSON.	Дополнительные параметры должны быть в формате JSON.	flow
+	Failed runs must include an error message.	Для неудавшегося запуска укажите сообщение об ошибке.	flow
+	Failed to load settings	Не удалось загрузить настройки	desk
+	Failed to save	Не удалось сохранить	desk
+	Feedback Too Long	Слишком длинный отзыв	flow
+	Feedback applies to finished runs only (this run is {0}).	Оценить можно только завершённый запуск. Текущий статус: {0}.	flow
+	File Too Large	Файл слишком большой	flow
+	File is required.	Укажите файл.	flow
+	Filters must be a JSON object.	Фильтры должны быть объектом JSON.	flow
+	Filters must be valid JSON.	Укажите фильтры в формате JSON.	flow
+	Floating	Выдвижная	desk
+	Flow Agent {0} already exists and is not owned by code.	Агент Flow «{0}» уже существует и не управляется кодом приложения.	flow
+	Flow Agent {0} is declared more than once.	Агент Flow «{0}» объявлен несколько раз.	flow
+	Flow Agent {0} is disabled.	Агент Flow «{0}» отключён.	flow
+	Flow Knowledge Settings Required	Требуется настроить работу со знаниями в Flow	flow
+	Flow Model {0} is disabled.	Модель Flow «{0}» отключена.	flow
+	Flow Server	Сервер Flow	flow
+	Flow Trigger {0} is declared more than once.	Триггер Flow «{0}» объявлен несколько раз.	flow
+	Flow Trigger {0} needs a doctype or a cron, not both.	Для триггера Flow «{0}» укажите либо тип документа, либо расписание cron, но не оба сразу.	flow
+	Flow can't connect {0} here. Add it in Settings.	Здесь нельзя подключить «{0}». Добавьте подключение в настройках Flow.	flow
+	For everyone	Для всех	desk
+	Formatting options	Параметры форматирования	desk
+	Forms	Формы	desk
+	Full screen	На весь экран	desk
+	Function Name must be snake_case: start with a lowercase letter, then lowercase letters, digits or underscores.	Имя функции должно начинаться со строчной латинской буквы. Далее допускаются только строчные латинские буквы, цифры и знак подчёркивания (snake_case).	flow
+	Function Name {0} is reserved for Flow's own tools and app tools.	Имя функции «{0}» зарезервировано для инструментов Flow и установленных приложений.	flow
+	"General access must be ""Restricted"" (only the people added) or ""Everyone"" (every Flow user)."	Выберите режим доступа: Restricted (только добавленные пользователи) или Everyone (все пользователи Flow).	flow
+	Get around the system quickly with keyboard shortcuts.	Используйте сочетания клавиш для быстрого перехода между разделами.	desk
+	Get notified when a recipient opens an email you send.	При отправке письма запрашивать у получателя уведомление о прочтении.	desk
+	Get notified when there's a new reply in an email thread you're part of.	Получать уведомления о новых ответах в переписках, в которых вы участвуете.	desk
+	Grove Turned Off	Grove отключён	flow
+	Grove is turned off. Turn it on, or pick another model, in Settings → Models.	Grove отключён. В разделе «Настройки → Модели» включите его или выберите другую модель.	flow
+	How it reads on the rail.	Подпись пункта на панели.	desk
+	Import Path is required for Imported tools.	Для импортируемого инструмента укажите путь импорта.	flow
+	Import Path must be a dotted Python path (e.g. <code>frappe.flow.tools.builtins.search</code>).	Укажите путь импорта Python через точки, например <code>frappe.flow.tools.builtins.search</code>.	flow
+	Import path {0} is not a Tool or callable.	По пути «{0}» не найден инструмент или объект, который можно вызвать.	flow
+	Imported tools must not define inline code.	В импортируемом инструменте нельзя задавать встроенный код.	flow
+	Invalid Access	Неверный режим доступа	flow
+	Invalid Answers	Некорректные ответы	flow
+	Invalid Approval Mode	Неверный режим подтверждения	flow
+	Invalid Attachment	Некорректное вложение	flow
+	Invalid Attachments	Некорректный список вложений	flow
+	Invalid Base URL	Неверный базовый URL	flow
+	Invalid Chunking	Неверные настройки разбиения на фрагменты	flow
+	Invalid Code	Некорректный код	flow
+	Invalid Content Fields	Некорректные поля содержимого	flow
+	Invalid Cron	Неверное расписание cron	flow
+	Invalid Doc Event: {0}	Неверное событие документа: {0}	flow
+	Invalid Extra Params	Некорректные дополнительные параметры	flow
+	Invalid Filters	Некорректные фильтры	flow
+	Invalid Function Name	Некорректное имя функции	flow
+	Invalid Import Path	Неверный путь импорта	flow
+	Invalid Instructions	Некорректные инструкции	flow
+	Invalid JSON	Некорректный JSON	flow
+	Invalid Jinja template: {0}	Ошибка в шаблоне Jinja: {0}	flow
+	Invalid Knowledge Base	Некорректная база знаний	flow
+	Invalid Max Iterations	Неверное ограничение числа итераций	flow
+	Invalid Message	Некорректное сообщение	flow
+	Invalid Model	Некорректная модель	flow
+	Invalid Model ID	Неверный идентификатор модели	flow
+	Invalid Name	Некорректное имя	flow
+	Invalid Path	Неверный путь	flow
+	Invalid Preference	Неверная настройка	flow
+	Invalid Provider	Неверный поставщик	flow
+	Invalid Rating	Некорректная оценка	flow
+	Invalid Run	Некорректный запуск	flow
+	Invalid Run As	Неверно указан пользователь для запуска	flow
+	Invalid Screen	Некорректные данные экрана	flow
+	Invalid Session	Некорректный сеанс	flow
+	Invalid Session Retention Days	Неверный срок хранения сеанса	flow
+	Invalid Signature	Некорректные параметры функции	flow
+	Invalid Source	Некорректный источник	flow
+	Invalid Sub-agent	Некорректный подагент	flow
+	Invalid Target	Неверная точка возврата	flow
+	Invalid Template	Некорректный шаблон	flow
+	Invalid Title	Некорректный заголовок	flow
+	Invalid Token	Неверный токен	flow
+	Invalid Token Budget	Неверный лимит токенов	flow
+	Invalid Tool	Некорректный инструмент	flow
+	Invalid Trigger	Некорректный триггер	flow
+	Invalid Type	Неверный тип	flow
+	Invalid User	Некорректный пользователь	flow
+	Invalid cron expression: {0}	Некорректное выражение cron: {0}	flow
+	Invalid preference: {0}	Недопустимая настройка или её значение: {0}	flow
+	Invalid skill {0}: {1}	Ошибка в навыке {0}: {1}	flow
+	Its sidebar is derived from the module that owns it.	Используется боковая панель модуля, которому принадлежит этот пункт.	desk
+	Just for me	Только для меня	desk
+	Keep each memory under {0} characters — split or shorten it.	Максимальная длина одной записи памяти: {0} символов. Сократите её или разделите на несколько записей.	flow
+	Keep feedback under {0} characters.	Максимальная длина отзыва: {0} символов.	flow
+	Keep the app dock beside the sidebar, or let it slide in from the left edge.	Закрепите панель приложений рядом с боковой панелью или разрешите ей выдвигаться с левого края.	desk
+	Kind	Вид пункта	desk
+	Knowledge Not Configured	Работа со знаниями не настроена	flow
+	Knowledge Store Not Ready	Хранилище знаний не готово	flow
+	Knowledge base title is required.	Укажите название базы знаний.	flow
+	Knowledge store has dimension {0} but {1} was requested. Rebuild the knowledge store.	Размерность векторов в хранилище: {0}, запрошенная размерность: {1}. Перестройте хранилище знаний.	flow
+	Knowledge store is not initialized. Configure Flow Knowledge Settings and ingest a source.	Хранилище знаний ещё не создано. Задайте настройки знаний Flow и запустите обработку источника.	flow
+	Language, timezone and notification preferences.	Язык, часовой пояс и уведомления.	desk
+	Leave it empty to keep the one it inherits.	Оставьте поле пустым, чтобы сохранить унаследованное значение.	desk
+	Leaves the desk. It has no sidebar.	Открывает страницу вне рабочего стола, без боковой панели.	desk
+	Let AI agents such as Claude or ChatGPT work on this site for you.	Разрешите ИИ-агентам, например Claude или ChatGPT, выполнять действия на этом сайте от вашего имени.	desk
+	Links To	Куда ведёт ссылка	desk
+	LiteLLM is not installed. Run <code>bench setup requirements</code>.	LiteLLM не установлен. Выполните <code>bench setup requirements</code>.	flow
+	Locale	Язык и регион	desk
+	Manage Dock	Настроить панель приложений	desk
+	Manage your profile information and display picture.	Изменить данные и фотографию профиля.	desk
+	Manage {0} Dock	Настроить панель приложения «{0}»	desk
+	Manage {0} Sidebar	Настроить боковую панель «{0}»	desk
+	Max Iterations must be at least 1.	Максимальное число итераций должно быть не меньше 1.	flow
+	Memory Too Long	Слишком длинная запись памяти	flow
+	Memory content is required.	Введите текст записи памяти.	flow
+	Message is required.	Введите сообщение.	flow
+	Missing API Key	Не указан ключ API	flow
+	Missing Code	Не указан код	flow
+	Missing Default Agent	Не найден агент по умолчанию	flow
+	Missing Import Path	Не указан путь импорта	flow
+	Missing User	Не указан пользователь	flow
+	Missing main()	Не найдена функция main()	flow
+	Model Deleted	Модель удалена	flow
+	Model Disabled	Модель отключена	flow
+	Model ID must be in <code>provider/model</code> form (e.g. <code>anthropic/claude-sonnet-4-6</code>). Only lowercase provider names and alphanumerics, dashes, dots, colons or slashes in the model part are allowed. The model part may start with ~.	Укажите идентификатор в формате <code>provider/model</code>, например <code>anthropic/claude-sonnet-4-6</code>. В имени поставщика допустимы строчные латинские буквы, цифры, дефис и подчёркивание; первый символ не может быть дефисом или подчёркиванием. Имя модели начинается с латинской буквы или цифры, перед которой может стоять ~. Далее допустимы также дефис, подчёркивание, точка, двоеточие и косая черта.	flow
+	Model Not Permitted	Нет доступа к модели	flow
+	Model is required.	Укажите модель.	flow
+	More options	Дополнительные параметры	desk
+	More send options	Дополнительные параметры отправки	desk
+	Mute sounds	Отключить звук	desk
+	My Settings	Мои настройки	desk
+	My Space	Моё пространство	desk
+	No Grove Key	Нет ключа Grove	flow
+	No content fields configured.	Не указаны поля с содержимым.	flow
+	No readable text found in this file.	В файле не найден текст, который можно прочитать.	flow
+	No readable text found in {0}.	В файле «{0}» не найден текст, который можно прочитать.	flow
+	No session defaults configured.	Для этого сеанса значения по умолчанию не заданы.	desk
+	No skill named {0}. Available: {1}	Навык «{0}» не найден. Доступные навыки: {1}	flow
+	No templates	Нет шаблонов	desk
+	Not permitted to use this file.	Нет прав на использование этого файла.	flow
+	Nothing left to navigate to	На панели не осталось ссылок для перехода	desk
+	Nothing on the dock	На панели приложений нет пунктов	desk
+	Nothing on the sidebar	На боковой панели нет пунктов	desk
+	Nothing to Resume	Нечего возобновлять	flow
+	Ollama isn't answering on this server any more.	Ollama больше не отвечает на этом сервере.	flow
+	Only an app can create a system-generated {0}.	Только приложение может создать системную запись типа «{0}».	flow
+	Open a linked document in a side panel instead of navigating away from the report. Not available on mobile.	Открывать связанный документ в боковой панели, не уходя из отчёта. На мобильных устройствах недоступно.	desk
+	Opens the module's home and shows its sidebar.	Открывает главную страницу модуля и показывает его боковую панель.	desk
+	PDF is password protected and cannot be read.	PDF защищён паролем. Прочитать его не удалось.	flow
+	Paste the key first.	Сначала вставьте ключ.	flow
+	Path must be active or all.	Значение параметра path должно быть active или all.	flow
+	Paused runs must have at least one pending question.	У приостановленного запуска должен быть хотя бы один вопрос, ожидающий ответа.	flow
+	Pick something for it to open.	Выберите, что будет открывать этот пункт.	desk
+	Print format	Печатная форма	desk
+	Protected	Запись защищена	flow
+	Put <b>{0}</b> back to the sidebar its app ships? This removes the site's arrangement and every person's own, so nobody keeps a customization of this module.	Вернуть для <b>{0}</b> боковую панель из приложения? Будут удалены настройки этой панели на сайте и у всех пользователей.	desk
+	Put this sidebar back to the site's arrangement? Everything you have arranged here is dropped.	Вернуть боковую панель к настройкам сайта? Все ваши изменения этой панели будут сброшены.	desk
+	Put this sidebar back to what the apps ship? Everything the site has arranged here is dropped, for everyone.	Вернуть боковую панель к варианту из приложений? Настройки этой панели на сайте будут сброшены для всех пользователей.	desk
+	Rating must be Up, Down, or None.	Допустимые значения оценки: Up (положительная), Down (отрицательная) или None (снять оценку).	flow
+	Re-ingestion started	Повторная обработка источника началась	flow
+	Receive a copy of every email you send in your inbox.	Получать в свой почтовый ящик копию каждого отправленного вами письма.	desk
+	Refresh to see changes	Обновите страницу, чтобы увидеть изменения	desk
+	Remote file exceeds the size limit.	Скачиваемый файл превышает допустимый размер.	flow
+	Rename Entry	Переименовать пункт	desk
+	Request read receipts for outgoing emails	Запрашивать уведомления о прочтении исходящих писем	desk
+	Reserved Function Name	Имя функции зарезервировано	flow
+	Reset for everyone	Сбросить для всех	desk
+	Rewind target must be a whole number.	Номер записи, к которой нужно вернуться, должен быть целым неотрицательным числом.	flow
+	"Run ""{0}"" on {1}"	Выполнить «{0}». Объекты: {1}	flow
+	Run '{0}' on {1} {2}: {3}	Выполнить «{0}» для записей типа «{2}» (количество: {1}): {3}	flow
+	Run As must be an enabled user.	Для запуска выберите активную учётную запись пользователя.	flow
+	Run Not Finished	Запуск ещё не завершён	flow
+	Run Python code	Выполнить код Python	flow
+	Run is required.	Укажите запуск.	flow
+	Save the document before testing the connection.	Сохраните документ перед проверкой соединения.	flow
+	Schedule Send	Запланировать отправку	desk
+	Schedule email	Запланировать отправку письма	desk
+	Script tools must not specify an Import Path.	Для инструмента типа Script путь импорта указывать нельзя.	flow
+	Select attachments	Выбрать вложения	desk
+	Send me a copy of outgoing emails	Отправлять мне копии исходящих писем	desk
+	Send notifications for email threads	Уведомлять об ответах в почтовых переписках	desk
+	Send read receipt	Запросить уведомление о прочтении	desk
+	Server Scripts Disabled	Серверные скрипты отключены	flow
+	Server Scripts are disabled, so this tool won't run until they are enabled.	Серверные скрипты отключены. Инструмент сможет работать только после их включения.	flow
+	Server Tool	Серверный инструмент	flow
+	Server tools come from the flow server's extensions; add an extension instead.	Серверные инструменты предоставляют расширения сервера Flow. Добавьте соответствующее расширение.	flow
+	Server tools have no code here; the flow server provides them.	Для серверного инструмента здесь не задают код: его предоставляет сервер Flow.	flow
+	Session Retention Days can be at most {0}.	Максимальный срок хранения сеанса в днях: {0}.	flow
+	Session is required.	Укажите сеанс.	flow
+	Session or agent is required.	Укажите сеанс или агента.	flow
+	Set an embedding model in Flow Knowledge Settings before adding knowledge bases or sources.	Прежде чем добавлять базы знаний или источники, выберите модель векторных представлений в настройках знаний Flow.	flow
+	Set an embedding model in Flow Knowledge Settings first.	Сначала выберите модель векторных представлений в настройках знаний Flow.	flow
+	Set default values for the current session. Values set here will be autofilled in forms and reports.	Задайте значения для текущего сеанса. Они будут автоматически подставляться в формы и отчёты.	desk
+	Ship this off by default	Скрывать по умолчанию в приложении	desk
+	Ship with the app	Включить в поставку приложения	desk
+	Show My Space	Показывать «Моё пространство»	desk
+	Show a summary dashboard with charts and statistics, where available, at the top of forms.	Показывать вверху формы сводку с диаграммами и показателями, если она доступна.	desk
+	Show desktop and in-app notifications for activity on your account.	Показывать уведомления о действиях в вашей учётной записи на рабочем столе компьютера и в приложении.	desk
+	Show navigation buttons to view the previous and next record in the form toolbar.	Показывать на панели формы кнопки перехода к предыдущей и следующей записям.	desk
+	Show the activity timeline with comments, emails, and version history.	Показывать историю действий: комментарии, письма и изменения версий.	desk
+	Sidebar is no longer shipped with {0}	Боковая панель больше не входит в поставку «{0}»	desk
+	Sidebar reset for everyone	Боковая панель сброшена для всех пользователей	desk
+	Sidebar reset to the site's	Для боковой панели восстановлены настройки сайта	desk
+	Sidebar saved to its app	Боковая панель сохранена в приложении	desk
+	Sidebar updated	Боковая панель обновлена	desk
+	Sidebar updated for everyone	Боковая панель обновлена для всех пользователей	desk
+	Skills folder {0} has more than {1} entries.	В папке навыков «{0}» больше {1} элементов.	flow
+	Source Processing	Источник обрабатывается	flow
+	Sources Processing	Источники обрабатываются	flow
+	Split view	Разделённый экран	desk
+	Start Closed	Изначально свёрнуто	desk
+	Stop shipping this sidebar with {0}? Its document and its exported file are both removed, and the module goes back to the sidebar generated from its contents.	Убрать боковую панель из поставки «{0}»? Документ панели и экспортированный файл будут удалены. Панель снова будет строиться из содержимого модуля.	desk
+	Sub-agent {0} runs on Flow Model {1}, which is disabled.	Подагент «{0}» использует отключённую модель Flow «{1}».	flow
+	Switch between light, dark, or system theme.	Выберите светлую, тёмную или системную тему.	desk
+	Target DocType is required for DocType Event triggers.	Для запуска по событию документа укажите тип документа.	flow
+	Test Connection	Проверить соединение	flow
+	Testing connection…	Проверка соединения…	flow
+	The URL redirects; enter the address it leads to.	URL ведёт на другой адрес. Укажите конечный адрес.	flow
+	The client opens the login page of this site and asks you to allow access.	Клиент откроет страницу входа этого сайта и запросит ваше разрешение на доступ.	desk
+	The dock as this arrangement leaves it.	Так будет выглядеть панель приложений с этими настройками.	desk
+	The flow server is running a turn this site has no record of.	Сервер Flow выполняет запрос, о котором на этом сайте нет записи.	flow
+	The sidebar as this arrangement leaves it.	Так будет выглядеть боковая панель с этими настройками.	desk
+	The {0} agent is missing. Create a Flow Model first to auto-provision it.	Агент «{0}» не найден. Создайте модель Flow, чтобы агент появился автоматически.	flow
+	Theme and layout preferences.	Параметры темы и расположения элементов.	desk
+	There is already a section called {0}.	Раздел с названием «{0}» уже есть.	desk
+	There is no DocType {0}.	Тип документа «{0}» не найден.	flow
+	This app has nothing to arrange	В этом приложении нет пунктов для настройки	desk
+	This chat is not available.	Этот чат недоступен.	flow
+	This chat's model was deleted. Pick another model.	Модель этого чата удалена. Выберите другую модель.	flow
+	This drops the dock arrangement of every person on this site for {0}, and the site's own, back to what the app ships. It cannot be undone.	Сбросить настройки панели «{0}» для сайта и всех его пользователей до варианта из приложения? Отменить этот сброс нельзя.	desk
+	This module has nothing to arrange	В этом модуле нет пунктов для настройки	desk
+	This password box is no longer waiting.	Запрос ввода пароля больше не активен.	flow
+	This session has no paused run.	В этом сеансе нет приостановленного запуска.	flow
+	This session is bound to agent {0} and cannot be switched.	Сеанс привязан к агенту «{0}». Выбрать другого агента нельзя.	flow
+	This sidebar is customized on this site, and that arrangement is applied on top of what you save here.	Для этой панели на сайте заданы свои настройки. Они применяются поверх того, что вы сохраните здесь.	desk
+	This site no longer has a Grove key. Connect another provider in Settings → Models.	На этом сайте больше нет ключа Grove. Подключите другого поставщика в разделе «Настройки → Модели».	flow
+	This {0} account is out of credit.	На счёте в {0} закончились средства.	flow
+	Title is required.	Укажите заголовок.	flow
+	To share a chat with everyone, use General access in its Share dialog.	Чтобы открыть чат всем пользователям Flow, измените общий доступ в окне «Поделиться».	flow
+	Token Budget cannot be negative.	Лимит токенов не может быть отрицательным.	flow
+	Token is required.	Укажите токен.	flow
+	Too Many Files	Слишком много файлов	flow
+	Too Many Global Skills	Слишком много общих навыков	flow
+	Too Many Skills	Слишком много навыков	flow
+	Tool Conflict	Конфликт инструментов	flow
+	Tool Import Failed	Не удалось импортировать инструмент	flow
+	Tool {0} must be exported as a module-level attribute by an installed app.	Установленное приложение должно экспортировать инструмент «{0}» как атрибут верхнего уровня модуля.	flow
+	Tools {0} and {1} are both named {2}. Name one differently with @tool(name=...).	Инструменты «{0}» и «{1}» используют одно имя: {2}. Переименуйте один из них с помощью @tool(name=...).	flow
+	Trigger sessions always auto-approve tool calls.	В сеансах, запущенных триггером, вызовы инструментов всегда подтверждаются автоматически.	flow
+	Type must be Imported, Script or Server.	Допустимые типы инструментов: Imported, Script и Server.	flow
+	URL has no host.	В URL не указан узел.	flow
+	URL must use http or https.	URL должен начинаться с http:// или https://.	flow
+	URL resolves to a non-public address.	URL указывает на непубличный сетевой адрес.	flow
+	Unavailable	Недоступно	flow
+	Unexpected Code	Код здесь не допускается	flow
+	Unexpected Import Path	Путь импорта здесь не допускается	flow
+	Unknown Skill	Неизвестный навык	flow
+	Unknown fields for {0}: {1}	Неизвестные поля типа «{0}»: {1}	flow
+	Unknown provider {0}. It must be a LiteLLM provider name (e.g. openai, anthropic, openrouter, gemini).	Неизвестный поставщик «{0}». Укажите имя поставщика LiteLLM, например openai, anthropic, openrouter или gemini.	flow
+	Unsaved Changes	Есть несохранённые изменения	flow
+	Unsupported Format	Неподдерживаемый формат	flow
+	Unsupported file format: .{0}	Формат файла .{0} не поддерживается.	flow
+	Unsupported file type: .{0}	Тип файла .{0} не поддерживается.	flow
+	Unsupported source type: {0}	Тип источника «{0}» не поддерживается.	flow
+	Untitled chat	Чат без названия	flow
+	"Update {0} {1} ({2}):
+
+{3}"	"Обновить записи типа «{1}»: {0} ({2}). Изменения:
+
+{3}"	flow
+	Upload Photo	Загрузить фотографию	desk
+	Use HTML editor	Использовать HTML-редактор	desk
+	Use template	Использовать шаблон	desk
+	User is required.	Укажите пользователя.	flow
+	User-scoped memories must have a user.	Для личной записи памяти укажите пользователя.	flow
+	View Full Profile	Открыть полный профиль	desk
+	View Only	Только просмотр	flow
+	View in Flow	Открыть в Flow	flow
+	Web address	Веб-адрес	desk
+	What it opens	Что открывает этот пункт	desk
+	You can only attach files you uploaded.	Можно прикреплять только те файлы, которые загрузили вы.	flow
+	You can only run a trigger as yourself.	Вы можете запускать триггер только от своего имени.	flow
+	You don't have permission to change {0} on {1} {2}.	У вас нет прав на изменение поля «{0}» в записи «{1}»: {2}.	flow
+	You don't have permission to use {0}. Use a different model instead.	У вас нет прав на использование модели «{0}». Выберите другую модель.	flow
+	You will receive a copy of this email	Вам будет отправлена копия письма	desk
+	You will receive a copy of this email and a read receipt	Вам будет отправлена копия письма, а у получателя будет запрошено уведомление о прочтении	desk
+	You will receive a read receipt	У получателя будет запрошено уведомление о прочтении	desk
+	app ships this off	скрыто в приложении по умолчанию	desk
+	doctype, name and fieldname are required.	Укажите параметры doctype, name и fieldname.	flow
+	records	записи	flow
+	the app	приложение	desk
+	the sidebar generated from this module's contents	панель, собранную из содержимого модуля	desk
+	the site's	вариант сайта	desk
+	what the apps ship	вариант из приложений	desk
+	{0} already answers to /skill:{1}. Choose a different name.	Команда /skill:{1} уже вызывает навык «{0}». Выберите другое имя.	flow
+	{0} cannot be 0. Using the default.	Значение поля «{0}» не может быть нулевым. Используется значение по умолчанию.	flow
+	{0} cannot read {1}.	У пользователя «{0}» нет прав на чтение «{1}».	flow
+	{0} cannot use agent {1}.	У пользователя «{0}» нет доступа к агенту «{1}».	flow
+	{0} didn't accept this key.	Сервис «{0}» не принял этот ключ.	flow
+	{0} doesn't offer this model to your key.	С этим ключом модель недоступна в сервисе «{0}».	flow
+	{0} has no Password field {1}.	В типе документа «{0}» нет поля пароля «{1}».	flow
+	{0} has no model called {1}.	В сервисе «{0}» нет модели «{1}».	flow
+	{0} has sources still processing. Rename it once they finish.	Источники в базе «{0}» ещё обрабатываются. Дождитесь окончания обработки, прежде чем переименовывать базу.	flow
+	{0} is a child table; ask for a Password field on its parent record.	«{0}» — дочерняя таблица. Укажите поле пароля в родительской записи.	flow
+	{0} is already on the sidebar	«{0}» уже есть на боковой панели	desk
+	{0} is back to standard	Для «{0}» восстановлен стандартный вид	desk
+	{0} is required for a {1} source.	Для источника типа «{1}» заполните поле «{0}».	flow
+	{0} is still processing. Move it once it finishes.	Источник «{0}» ещё обрабатывается. Переместить его можно после окончания обработки.	flow
+	{0} knowledge chunks were embedded with the current model. Delete all knowledge sources before removing the embedding model.	Число фрагментов, для которых текущая модель сформировала векторы: {0}. Прежде чем убрать модель векторных представлений, удалите все источники знаний.	flow
+	{0} must be valid JSON.	Укажите значение поля «{0}» в формате JSON.	flow
+	{0} names cannot contain /.	Имя записи типа «{0}» не должно содержать символ /.	flow
+	{0} needs a Search API Key.	Для «{0}» нужен ключ поискового API.	flow
+	{0} of this app's modules are on no tier at all	Модулей приложения, не включённых ни в один уровень панели: {0}	desk
+	{0} shared the chat {1} with you	Пользователь {0} открыл вам доступ к чату {1}	flow
+	{0} was hidden, and is back on the sidebar	Ранее скрытый пункт «{0}» снова виден на боковой панели	desk
+	{0} {1} does not exist; create it first.	Запись «{1}» типа «{0}» не найдена. Сначала создайте её.	flow

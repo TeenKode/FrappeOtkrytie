@@ -1,0 +1,367 @@
+context	source	russian
+	"<span class=""h4""><b>Manage</b></span>"	"<span class=""h4""><b>Управление</b></span>"
+	Access	Доступ
+	Agents	Агенты
+	Automation Event Subscription	Подписка на событие автоматизации
+	Automation Flow	Процесс автоматизации
+	Automation Run	Выполнение автоматизации
+	Automation Settings	Настройки автоматизации
+	Automation Trigger Queue	Очередь запуска автоматизаций
+	Conversations	Чаты
+	Editor	Редактор
+	Flow Agent	Агент Flow
+	Flow Agent Memory	Память агента Flow
+	Flow Knowledge Base	База знаний Flow
+	Flow Knowledge Chunk	Фрагмент базы знаний Flow
+	Flow Knowledge Settings	Настройки базы знаний Flow
+	Flow Knowledge Source	Источник базы знаний Flow
+	Flow Model	Модель Flow
+	Flow Provider	Поставщик моделей Flow
+	Flow Run	Выполнение Flow
+	Flow Session	Сеанс Flow
+	Flow Settings	Настройки Flow
+	Flow Skill	Навык Flow
+	Flow Tool	Инструмент Flow
+	Flow Trigger	Триггер Flow
+	Knowledge	Знания
+	Runs	Выполнения
+	Studio App	Приложение Studio
+	Studio App File	Файл приложения Studio
+	Studio Component	Компонент Studio
+	Studio Page	Страница Studio
+	Tuning for the automation engine: dispatch limits, drain behaviour, retention and payload limits.	Настройки механизма автоматизации: ограничения запуска, обработка очереди, сроки хранения и объём данных.
+Appointment Booking Settings	Agents	Сотрудники, ведущие приём
+Automation Action	Else	Иначе
+Automation Action	If	Если
+Automation Action	Named record alias this action operates on.	Псевдоним записи, с которой работает это действие.
+Automation Action	Optional alias for the destination reference returned by this action.	Необязательный псевдоним ссылки на запись, которую возвращает это действие.
+Automation Action	Optional. Checked against a related record.	Необязательно. Условие проверяется для связанной записи.
+Automation Action	Optional. The step runs only if this expression is true.	Необязательно. Шаг выполняется, только если выражение истинно.
+Automation Action	Output Alias	Псевдоним результата
+Automation Action	Parent Step	Родительский шаг
+Automation Action	Parent Step Branch	Ветвь родительского шага
+Automation Action	Related Record Condition	Условие для связанной записи
+Automation Action	Step Condition	Условие выполнения шага
+Automation Action	Step Key	Ключ шага
+Automation Action	Step Type	Тип шага
+Automation Event Subscription	Correlation Key	Ключ сопоставления
+Automation Event Subscription	Event Payload	Данные события
+Automation Event Subscription	Expires At	Срок действия истекает
+Automation Event Subscription	Matched	Совпадение найдено
+Automation Event Subscription	Resume Queue	Запись очереди возобновления
+Automation Event Subscription	Step Key	Ключ шага
+Automation Event Subscription	Waiting	Ожидание
+Automation Flow	Advanced Condition	Расширенное условие
+Automation Flow	Advanced Expression using Python	Расширенное выражение на Python
+Automation Flow	Automation User	Пользователь автоматизации
+Automation Flow	Blocked for child tables (istable). Required for document and date-based triggers.	Для дочерних таблиц (istable) недоступно. Обязательно для запуска по событию документа или по дате.
+Automation Flow	Cron Expression	Выражение cron
+Automation Flow	Custom Event	Пользовательское событие
+Automation Flow	Date Based	По дате
+Automation Flow	Date Direction	До или после даты
+Automation Flow	Date Field	Поле даты
+Automation Flow	Date Offset (Days)	Смещение в днях
+Automation Flow	Disabled Reason	Причина отключения
+Automation Flow	Doc Cancelled	Документ отменён
+Automation Flow	Doc Created	Документ создан
+Automation Flow	Doc Deleted	Документ удалён
+Automation Flow	Doc Submitted	Документ проведён
+Automation Flow	Doc Updated	Документ изменён
+Automation Flow	Document Owner	Владелец документа
+Automation Flow	Empty = any value.	Оставьте пустым, чтобы подходило любое значение.
+Automation Flow	Enabling requires at least one action and a valid trigger.	Для включения нужны хотя бы одно действие и корректное условие запуска.
+Automation Flow	Field Value Changed	Значение поля изменилось
+Automation Flow	Matches the event name passed to emit().	Должно совпадать с именем события, переданным в emit().
+Automation Flow	Next Run	Следующий запуск
+Automation Flow	Optional. For logic the match fields cannot express, such as OR groups. The document is available as <code>doc</code>; the match fields and this expression must all be true.	Необязательно. Используйте для условий, которые нельзя задать полями отбора, например для групп с оператором ИЛИ. Документ доступен как <code>doc</code>. Должны выполняться и условия отбора по полям, и это выражение.
+Automation Flow	Re-check filters and condition in the worker before executing.	Перед выполнением фоновый обработчик повторно проверяет фильтры и условие.
+Automation Flow	Relationships	Связи
+Automation Flow	Revalidate on Run	Повторная проверка при запуске
+Automation Flow	Run As	Выполнять от имени
+Automation Flow	Standard 5-field cron, for example <code>0 9 * * 1</code>.	Стандартное расписание cron из пяти полей, например <code>0 9 * * 1</code>.
+Automation Flow	Stop on Error	Остановить при ошибке
+Automation Flow	Trigger	Условие запуска
+Automation Flow	Trigger Field	Поле, изменение которого запускает процесс
+Automation Flow	Trigger Type	Способ запуска
+Automation Flow	Triggering User	Пользователь, вызвавший событие
+Automation Run	Actions Snapshot	Снимок действий
+Automation Run	Automation Flow Title	Название процесса автоматизации
+Automation Run	Denormalized so the run survives deletion of its Automation Flow.	Название сохранено отдельно и останется в записи выполнения, даже если процесс автоматизации удалят.
+Automation Run	Error Summary	Сводка ошибок
+Automation Run	Partially Failed	Частичный сбой
+Automation Run	Recursion Depth	Глубина рекурсии
+Automation Run	Relationships Snapshot	Снимок связей
+Automation Run	Run As	Выполнять от имени
+Automation Run	Run State	Состояние выполнения
+Automation Run	Snapshot	Снимок
+Automation Run	Step outputs, record aliases and branch choices a resumed run picks up.	Результаты шагов, псевдонимы записей и выбранные ветви, с которыми продолжится выполнение.
+Automation Run	The flow's steps as they were when the run started. A resumed run executes these, not the current flow.	Шаги процесса на момент запуска. После возобновления выполняются именно эти шаги, даже если процесс изменился.
+Automation Run	Trigger Queue Row	Запись очереди запуска
+Automation Run	Waiting	Ожидание
+Automation Run Step	Condition Values	Значения условия
+Automation Run Step	Detail	Подробности
+Automation Run Step	Small structured result returned by the action.	Небольшой структурированный результат действия.
+Automation Run Step	Step Key	Ключ шага
+Automation Run Step	The step condition that skipped this step.	Условие, из-за которого этот шаг был пропущен.
+Automation Run Step	Truncated to 5k characters.	Сохраняются только первые 5000 символов.
+Automation Run Step	Waiting	Ожидание
+Automation Run Step	What the action threw as a message, if it failed.	Сообщение об ошибке, полученное при выполнении действия.
+Automation Settings	Accept emit() calls for events no app registered through the automation_events hook.	Принимать вызовы emit() для событий, которые ни одно приложение не зарегистрировало через automation_events.
+Automation Settings	Allow Unregistered Events	Разрешать незарегистрированные события
+Automation Settings	Bytes an emitted event payload may carry.	Максимальный объём данных одного события в байтах.
+Automation Settings	Bytes of output a step may publish to later steps. Larger output is dropped, not failed.	Максимальный объём результата шага в байтах для передачи следующим шагам. Слишком большой результат отбрасывается, но шаг не считается неудачным.
+Automation Settings	Commit Every	Записей между фиксациями
+Automation Settings	Consecutive failures after which a flow is auto-disabled and its owner notified.	После такого числа последовательных сбоев процесс отключится автоматически, а его владелец получит уведомление.
+Automation Settings	Days a Failed or Skipped queue row is kept before the nightly sweep removes it.	Сколько дней хранить завершившиеся ошибкой или пропущенные записи очереди до удаления при ночной очистке.
+Automation Settings	Disable Automations	Отключить автоматизации
+Automation Settings	Drain Seconds	Время обработки очереди в секундах
+Automation Settings	Event Payload Limit	Ограничение размера данных события
+Automation Settings	Failure Threshold	Порог отключения после сбоев
+Automation Settings	How long a claimed row may stay Running before it is assumed crashed and requeued.	Сколько минут запись может оставаться в работе, прежде чем обработка будет признана прерванной, а запись возвращена в очередь.
+Automation Settings	How many times a claimed row is retried when its run fails outside the flow's own steps, before the row is marked Failed.	Сколько раз повторить попытку, если выполнение прервалось вне шагов процесса. После исчерпания попыток запись очереди получит статус ошибки.
+Automation Settings	How many times an automation may trigger another before the chain is refused.	Сколько раз одна автоматизация может запускать другую, прежде чем продолжение цепочки будет отклонено.
+Automation Settings	Maximum Recursion Depth	Максимальная глубина рекурсии
+Automation Settings	Queue Retention Days	Срок хранения очереди в днях
+Automation Settings	Reliability	Надёжность
+Automation Settings	Retention	Хранение данных
+Automation Settings	Rows a drain runs between commits.	Сколько записей очереди обрабатывать между фиксациями изменений.
+Automation Settings	Seconds a drain may keep claiming batches. 0 derives it from the queue's own timeout.	Сколько секунд обработчик может брать из очереди новые группы записей. При значении 0 используется время, рассчитанное из тайм-аута очереди.
+Automation Settings	Stale Running Minutes	Порог зависания в минутах
+Automation Settings	Step Output Limit	Ограничение размера результата шага
+Automation Settings	Stop dispatching automations site-wide. Queued rows are left untouched.	Приостановить запуск автоматизаций на всём сайте. Записи в очереди сохраняются.
+Automation Trigger Queue	Attempt	Попытка
+Automation Trigger Queue	Event Payload	Данные события
+Automation Trigger Queue	Null = run as soon as possible. Used by waits and date/cron triggers.	Пустое значение означает запуск при первой возможности. Используется при ожидании и при запуске по дате или расписанию cron.
+Automation Trigger Queue	Payload for custom emit() events.	Данные пользовательского события, отправленного через emit().
+Automation Trigger Queue	Recursion Depth	Глубина рекурсии
+Automation Trigger Queue	Resume From Step	Продолжить с шага
+Automation Trigger Queue	Resume Run	Возобновляемое выполнение
+Automation Trigger Queue	Run After	Выполнить не раньше
+Automation Trigger Queue	Triggered At	Время срабатывания
+Automation Trigger Queue	Triggered By	Инициатор запуска
+Automation Trigger Queue	Wait Resume	Возобновление после ожидания
+Flow Agent	Agents this one can hand a task to. Binding one attaches the subagent tool.	Агенты, которым можно поручать задачи. При привязке появляется инструмент для вызова агента-помощника.
+Flow Agent	Defined in code and owned by it: the Desk can enable or disable the agent and switch its model, nothing else.	Агент определён в коде приложения. На рабочем столе можно только включить или отключить его и выбрать другую модель.
+Flow Agent	Delete each chat with this agent once it has been idle this many days, a person's own chats included. 0 keeps them as Log Settings does. Deleting the agent drops this, so disable it instead.	Удалять чаты с агентом после указанного числа дней без активности, в том числе личные чаты пользователей. При значении 0 действуют общие настройки хранения журналов. При удалении агента это правило перестанет действовать; чтобы его сохранить, отключите агента вместо удаления.
+Flow Agent	Flow Model used to drive this agent.	Модель Flow, которую использует этот агент.
+Flow Agent	Flow Skills this agent can load. Their names and descriptions are listed in its prompt; the agent loads one when a task matches.	Навыки Flow, которые агент может загрузить. В инструкции агента перечислены их названия и описания. Агент загружает подходящий навык для конкретной задачи.
+Flow Agent	Flow Tools this agent can call.	Инструменты Flow, которые может вызвать агент.
+Flow Agent	Knowledge Bases	Базы знаний
+Flow Agent	Knowledge bases this agent can search. Anyone who can use the agent can read them, whatever their own access.	Базы знаний, в которых агент может искать. Их содержимое доступно всем пользователям агента, даже если у них нет прямого доступа к этим базам.
+Flow Agent	Let people who are not signed in chat with this agent through Flow's guest API. Its tools run as Guest and without asking for approval, as in a trigger's chat, so give it only tools that are safe for anyone to use. Global skills and memory are left out.	Разрешает посетителям без входа общаться с агентом через гостевой API Flow. Как и в чате, запущенном по событию, инструменты работают от имени гостя без подтверждения. Оставляйте только инструменты, безопасные для любого посетителя. Глобальные навыки и память не используются.
+Flow Agent	Max Iterations	Максимальное число итераций
+Flow Agent	Maximum number of think → tool → think loops before the run gives up.	Максимальное число циклов, в которых агент анализирует запрос, вызывает инструмент и рассматривает результат. Затем выполнение прекращается.
+Flow Agent	Model	Модель
+Flow Agent	Session Retention Days	Хранить неактивные чаты, дней
+Flow Agent	Sub-agents	Агенты-помощники
+Flow Agent	System Generated	Задано приложением
+Flow Agent	System message shown to the LLM. Describe the agent's role, scope, and rules. Jinja tags {{ user }}, {{ full_name }} and {{ today }} are filled in when a session starts.	Системное сообщение для языковой модели. Опишите роль агента, его задачи и правила. При открытии сеанса вместо тегов Jinja {{ user }}, {{ full_name }} и {{ today }} подставляются текущие значения.
+Flow Agent	The app that defines this agent in code.	Приложение, в коде которого определён агент.
+Flow Agent	Token Budget	Лимит токенов
+Flow Agent	Tokens a single run may spend, shared with its sub-agents. Cached reads are not counted. 0 means no limit.	Сколько токенов можно израсходовать за одно выполнение вместе с агентами-помощниками. Чтение из кеша не учитывается. При значении 0 ограничений нет.
+Flow Agent	What this agent is for, shown to an agent that has it as a sub-agent.	Назначение агента. Это описание видит другой агент, которому он помогает.
+Flow Agent	Who can use this agent directly; empty means every Flow User. As a sub-agent it works for anyone using an agent that has it. Disabling a role also drops it here, which can leave the agent open to every Flow User.	Кто может обращаться к агенту напрямую. Пустой список означает всех пользователей Flow. Как помощник другого агента он доступен всем, кто может использовать того агента. Отключённая роль удаляется из списка; если список опустеет, доступ получат все пользователи Flow.
+Flow Agent Memory	<code>Agent</code> memories are shared with everyone who uses the agent. <code>User</code> memories are visible only to their user.	Записи уровня <code>Agent</code> доступны всем пользователям агента. Записи уровня <code>User</code> видны только соответствующему пользователю.
+Flow Agent Memory	Agent	Агент
+Flow Agent Memory	One short, self-contained fact.	Один короткий факт, понятный без дополнительного контекста.
+Flow Agent Memory	Source Run	Исходное выполнение
+Flow Agent Sub Agent	Agent	Агент
+Flow Agent Tool	Tool	Инструмент
+Flow Knowledge Base	Shown to the agent: what this knowledge base contains and when to search it. Helps the agent decide whether to use it.	Описание для агента: что есть в этой базе знаний и когда стоит в ней искать.
+Flow Knowledge Base	System Generated	Задано приложением
+Flow Knowledge Chunk	Chunk Index	Номер фрагмента
+Flow Knowledge Chunk	Hash of the source document's indexed text; lets re-sync skip unchanged rows.	Контрольная сумма проиндексированного текста. При повторной синхронизации записи с неизменившимся текстом пропускаются.
+Flow Knowledge Chunk	Position of this chunk within its source, starting at 0.	Номер фрагмента в источнике. Нумерация начинается с 0.
+Flow Knowledge Settings	Characters shared between consecutive chunks to preserve context across boundaries.	Число общих символов у соседних фрагментов. Перекрытие помогает сохранить смысл на их границах.
+Flow Knowledge Settings	Chunk Overlap	Перекрытие фрагментов
+Flow Knowledge Settings	Chunk Size	Размер фрагмента
+Flow Knowledge Settings	Chunking	Разбиение на фрагменты
+Flow Knowledge Settings	Embedding Dimension	Размерность вектора
+Flow Knowledge Settings	Embedding Model	Модель векторизации
+Flow Knowledge Settings	Flow Model used to embed chunks and queries. Its Model ID must be an embedding model, e.g. <code>openai/text-embedding-3-small</code>.	Модель Flow для преобразования запросов и фрагментов текста в векторы. Её идентификатор должен соответствовать модели векторизации, например <code>openai/text-embedding-3-small</code>.
+Flow Knowledge Settings	Hybrid	Гибридный
+Flow Knowledge Settings	Hybrid fuses vector similarity with keyword matching. Vector uses similarity alone.	Гибридный поиск сочетает сходство векторов с совпадением ключевых слов. Векторный поиск использует только сходство векторов.
+Flow Knowledge Settings	Maximum characters per chunk.	Максимальное число символов во фрагменте.
+Flow Knowledge Settings	Search Type	Способ поиска
+Flow Knowledge Settings	Vector	Векторный
+Flow Knowledge Settings	Vector width of the embedding model. Detected automatically when the embedding model is saved.	Число координат вектора. Определяется автоматически при сохранении модели векторизации.
+Flow Knowledge Source	Auto Sync	Автоматическая синхронизация
+Flow Knowledge Source	Characters per chunk for this source. Leave empty to use the default from Flow Knowledge Settings.	Число символов во фрагменте для этого источника. Если оставить поле пустым, используется значение из настроек базы знаний Flow.
+Flow Knowledge Source	Characters shared between consecutive chunks. Leave empty to use the default.	Число общих символов у соседних фрагментов. Оставьте пустым, чтобы использовать значение по умолчанию.
+Flow Knowledge Source	Chunk Count	Число фрагментов
+Flow Knowledge Source	Chunk Overlap	Перекрытие фрагментов
+Flow Knowledge Source	Chunk Size	Размер фрагмента
+Flow Knowledge Source	Chunking	Разбиение на фрагменты
+Flow Knowledge Source	Comma-separated fieldnames whose values are indexed, e.g. <code>subject, description, resolution</code>	Имена индексируемых полей через запятую, например <code>subject, description, resolution</code>.
+Flow Knowledge Source	Content Fields	Индексируемые поля
+Flow Knowledge Source	Indexing	Индексирование
+Flow Knowledge Source	Keep this source in sync with a daily incremental sweep.	Ежедневно проверять изменения в источнике и синхронизировать изменённые записи.
+Flow Knowledge Source	Last Synced At	Последняя синхронизация
+Flow Knowledge Source	"Optional JSON filters selecting which documents to index, e.g. <code>{""status"": ""Resolved""}</code>"	"Необязательные фильтры в формате JSON для отбора документов, например <code>{""status"": ""Resolved""}</code>."
+Flow Knowledge Source	Source Type	Тип источника
+Flow Knowledge Source	System Generated	Задано приложением
+Flow Knowledge Source	Watermark for incremental DocType sync: rows modified after this are re-checked.	При синхронизации типа документа повторно проверяются записи, изменённые после этого времени.
+Flow Model	API key to authenticate with this model's endpoint. Needed when no Provider is linked.	Ключ API для доступа к этой модели. Нужен, если поставщик не указан.
+Flow Model	Context Window	Размер контекста
+Flow Model	Embedding model	Модель векторизации
+Flow Model	Endpoint for this model, e.g. a self-hosted Ollama (<code>http://localhost:11434</code>) or a proxy. Needed when no Provider is linked.	Адрес сервиса модели, например локального Ollama (<code>http://localhost:11434</code>) или прокси. Нужен, если поставщик не указан.
+Flow Model	"Extra LiteLLM params sent with every call to this model, e.g. <code>{""provider"": {""zdr"": true}}</code> for OpenRouter's zero data retention. Flow Users can read them, so keep keys out."	"Дополнительные параметры LiteLLM для каждого вызова модели, например <code>{""provider"": {""zdr"": true}}</code> для режима без хранения данных в OpenRouter. Пользователи Flow могут читать эти параметры. Не указывайте здесь ключи доступа."
+Flow Model	Extra Params	Дополнительные параметры
+Flow Model	LiteLLM model identifier. With a Provider linked, pick or type just the model (e.g. <code>claude-sonnet-4-6</code>); otherwise use <code>provider/model</code> form, e.g. <code>anthropic/claude-sonnet-4-6</code>, <code>openai/gpt-4.1</code>, <code>ollama/llama3.1</code>	Идентификатор модели LiteLLM. Если указан поставщик, выберите или введите только имя модели, например <code>claude-sonnet-4-6</code>. Иначе используйте формат <code>provider/model</code>, например <code>anthropic/claude-sonnet-4-6</code>, <code>openai/gpt-4.1</code> или <code>ollama/llama3.1</code>.
+Flow Model	Max input tokens. Auto-detected from the model on save; managed by Flow, not user-editable. 0 = unknown.	Максимальное число входных токенов. Flow определяет значение по модели при сохранении; изменить его вручную нельзя. 0 означает, что значение неизвестно.
+Flow Model	Model ID	Идентификатор модели
+Flow Model	Turns text into vectors for Knowledge's search. Not offered in chats.	Преобразует текст в векторы для поиска по базе знаний. Такая модель не предлагается в чатах.
+Flow Model	Who can use this model; empty means every Flow User. Others pick another model for agents that run on it, but a sub-agent on it works for anyone using its agent. Disabling a role also drops it here, which can leave the model open to every Flow User.	Кто может использовать модель. Пустой список означает всех пользователей Flow. Остальные могут выбрать другую модель для агента, но если на этой модели работает агент-помощник, он доступен всем пользователям основного агента. Отключённая роль удаляется из списка; если список опустеет, доступ получат все пользователи Flow.
+Flow Provider	API key for this provider. Leave empty for local servers (Ollama, LM Studio) that don't require authentication.	Ключ API поставщика. Для локального сервера, которому не нужна аутентификация (например, Ollama или LM Studio), оставьте поле пустым.
+Flow Provider	Any Flow Model whose Model ID starts with this provider uses these credentials unless it sets its own. For anything else, like Ollama, LM Studio or a gateway, pick OpenAI-compatible endpoint or LiteLLM proxy and set its Base URL.	Модели Flow, идентификаторы которых начинаются с имени этого поставщика, используют эти данные, если для модели не заданы свои. Для других сервисов, например Ollama, LM Studio или шлюза, выберите совместимый с OpenAI адрес или прокси LiteLLM и укажите базовый URL.
+Flow Provider	Optional. Override the provider's default endpoint, e.g. a proxy or self-hosted gateway.	Необязательно. Вместо стандартного адреса поставщика можно указать прокси или собственный шлюз.
+Flow Run	Conversation this run belongs to.	Чат, к которому относится это выполнение.
+Flow Run	Denied	Отклонено
+Flow Run	Detail	Подробности
+Flow Run	DocType of the document that fired the trigger.	Тип документа, событие которого запустило выполнение.
+Flow Run	Document that fired the trigger.	Документ, событие которого запустило выполнение.
+Flow Run	Down	Не понравилось
+Flow Run	Feedback Comment	Комментарий к оценке
+Flow Run	Feedback Rating	Оценка ответа
+Flow Run	Flow Trigger that started this run, when source is Trigger.	Триггер Flow, запустивший выполнение, если источником указан триггер.
+Flow Run	How this run was started.	Способ запуска этого выполнения.
+Flow Run	Input → Output	Входные и выходные данные
+Flow Run	Iterations	Итерации
+Flow Run	Paused	Приостановлено
+Flow Run	Session	Сеанс
+Flow Run	Thumbs rating the user gave this response.	Как пользователь оценил ответ: положительно или отрицательно.
+Flow Run	Trigger	Триггер
+Flow Run	Up	Понравилось
+Flow Session	Agent	Агент
+Flow Session	Approval Mode	Режим подтверждения
+Flow Session	Ask stops at every confirmation-gated tool call. Auto lets the helper model approve the calls the user asked for and asks about the rest. Auto-approve runs everything; always so for Trigger sessions, and guest chats start in it.	В режиме запроса подтверждения пользователь подтверждает каждый вызов, для которого оно требуется. В автоматическом режиме вспомогательная модель может подтвердить явно запрошенные пользователем действия, а об остальных спросит. При автоматическом подтверждении выполняются все вызовы. Для сеансов по триггеру этот режим обязателен, для гостевых чатов он включён изначально.
+Flow Session	Auto-approve	Подтверждать автоматически
+Flow Session	Files attached across all runs in this conversation.	Файлы, приложенные к сообщениям этого чата.
+Flow Session	General Access	Доступ к чату
+Flow Session	How this conversation was started. Trigger sessions are hidden from the chat panel's recent list.	Как начался чат. Сеансы по триггеру не отображаются в списке недавних чатов.
+Flow Session	Model	Модель
+Flow Session	Override the agent's default model for this conversation. Empty falls back to the agent's model.	Другая модель для этого чата. Оставьте поле пустым, чтобы использовать модель агента.
+Flow Session	Restricted	Доступ ограничен
+Flow Session	Saved Flow Agent driving this conversation.	Сохранённый агент Flow, который ведёт этот чат.
+Flow Session	Short label for this conversation. The flow server titles it from the first message if left blank.	Краткое название чата. Если оставить поле пустым, сервер Flow создаст название по первому сообщению.
+Flow Session	Transcript	История сообщений
+Flow Session	Trigger	Триггер
+Flow Session	Who else may view this conversation: only the people it is shared with, or every Flow user. Set from its Share dialog.	Кто ещё может читать чат: только те, с кем им поделились, или все пользователи Flow. Задаётся в окне общего доступа.
+Flow Session Attachment	Extracted Text	Извлечённый текст
+Flow Session Attachment	Inline	Встроенный текст
+Flow Session Attachment	Inline: the text went into its turn's message. Retrieval: chunked and embedded (oversized files); the best matches are appended to each later turn. Image: sent to the model as an image.	Встроенный текст добавляется в сообщение. Большие файлы разбиваются на фрагменты и индексируются для поиска; подходящие фрагменты добавляются к каждому следующему сообщению. Изображение передаётся модели как изображение.
+Flow Session Attachment	Mode	Способ передачи
+Flow Session Attachment	Retrieval	Поиск фрагментов
+Flow Session Attachment	Size in bytes.	Размер в байтах.
+Flow Session Attachment	The run (turn) this file was sent with.	Выполнение, вместе с сообщением которого отправили файл.
+Flow Session Message	Message body. Null for assistant turns that only call tools.	Текст сообщения. Отсутствует у ответов помощника, содержащих только вызовы инструментов.
+Flow Session Message	Seq	Порядковый номер в журнале
+Flow Session Message	The Flow Run that produced this message.	Выполнение Flow, в котором создано это сообщение.
+Flow Session Message	The flow server log row this message was recorded from.	Запись журнала сервера Flow, из которой получено сообщение.
+Flow Session Message	Tool Call ID	Идентификатор вызова инструмента
+Flow Session Message	Tool Calls	Вызовы инструментов
+Flow Session Message	When role is 'assistant', the list of tool calls the model requested.	Если роль сообщения — 'assistant', это список вызовов инструментов, которые запросила модель.
+Flow Session Message	When role is 'tool', the assistant tool_call.id this result answers.	Если роль сообщения — 'tool', это идентификатор tool_call.id вызова помощника, к которому относится результат.
+Flow Settings	Does quick side jobs, like chat titles. A cheaper model saves credits.	Выполняет небольшие задачи, например подбирает названия чатов. Выбор недорогой модели снижает расходы.
+Flow Settings	Guest Chats	Гостевые чаты
+Flow Settings	Guest Messages per Hour	Гостевых сообщений в час
+Flow Settings	Helper Model	Вспомогательная модель
+Flow Settings	How many messages one address may send to public agents in an hour. Leave empty to use the default of 30.	Сколько сообщений в час можно отправить публичным агентам с одного адреса. По умолчанию 30; оставьте поле пустым, чтобы использовать это значение.
+Flow Settings	Search API Key	Ключ API поиска
+Flow Settings	Search Provider	Поисковый сервис
+Flow Settings	The service agents use to search the web.	Сервис, с помощью которого агенты ищут в интернете.
+Flow Settings	Web Search	Поиск в интернете
+Flow Skill	Anyone chatting with an agent that has this skill can start it by typing /skill: and its name. Agents can load it either way.	Пользователь может вызвать навык привязанного агента, набрав /skill: и имя навыка. Агент может загружать навык и самостоятельно.
+Flow Skill	Available to All Agents	Доступен всем агентам
+Flow Skill	Every agent gets this skill without binding it. Use it for site-wide conventions, and to give the built-in assistant skills.	Навык доступен всем агентам без привязки. Так можно задать общие правила сайта и добавить навыки встроенному помощнику.
+Flow Skill	Markdown instructions the agent receives when it loads this skill.	Инструкции в формате Markdown, которые агент получает при загрузке навыка.
+Flow Skill	Shown to the agent in its skill index: what this skill covers and when to load it. Keep it to one line.	Описание для списка навыков агента: что делает навык и когда его загружать. Напишите в одну строку.
+Flow Skill	System Generated	Задано приложением
+Flow Skill	The app that ships this skill in its skills folder.	Приложение, которое поставляет этот навык в своей папке skills.
+Flow Skill	User Invocable	Пользователь может вызывать навык
+Flow Tool	<code>Imported</code> tools are loaded from a Python module by path. <code>Script</code> tools store code in the database and run it in a <code>safe_exec</code> sandbox. <code>Server</code> tools are extension tools the flow server loaded, mirrored here by the app.	Инструменты типа <code>Imported</code> загружаются из модуля Python по указанному пути. Инструменты типа <code>Script</code> хранят код в базе и выполняют его в изолированной среде <code>safe_exec</code>. Инструменты типа <code>Server</code> загружаются сервером Flow из расширений и отображаются в приложении.
+Flow Tool	Defined in code and owned by it: the Desk can only enable or disable the tool.	Инструмент определён в коде приложения. На рабочем столе его можно только включить или отключить.
+Flow Tool	Definition	Определение
+Flow Tool	Description (LLM-facing)	Описание для языковой модели
+Flow Tool	Dotted Python path to the <code>Tool</code> object, e.g. <code>frappe.flow.tools.builtins.search_doctypes</code>.	Путь к объекту <code>Tool</code> в модуле Python через точки, например <code>frappe.flow.tools.builtins.search_doctypes</code>.
+Flow Tool	Function Name	Имя функции
+Flow Tool	Import Path	Путь импорта
+Flow Tool	Optional plain-English summary for human reviewers.	Необязательное краткое описание на английском языке для проверяющих.
+Flow Tool	Pause the run and ask the user to approve each call before this tool executes.	Приостанавливать выполнение и запрашивать подтверждение пользователя перед каждым вызовом инструмента.
+Flow Tool	Python source. Must define a top-level <code>main</code> function. Executed in a server-script sandbox. Requires server scripts to be enabled in the bench configuration.	Код на Python. Нужна функция верхнего уровня <code>main</code>. Код выполняется в изолированной среде серверных скриптов. Серверные скрипты должны быть разрешены в настройках bench.
+Flow Tool	Requires Confirmation	Требуется подтверждение
+Flow Tool	Run each call in a background job, so a slow tool doesn't hold a web worker.	Выполнять вызовы в фоновых заданиях, чтобы долгий вызов не задерживал веб-обработчик.
+Flow Tool	Run in Background	Выполнять в фоне
+Flow Tool	Server	Серверный
+Flow Tool	Shown to the LLM. Should state what the tool does and how to interpret the return value.	Описание для языковой модели: что делает инструмент и как понимать результат.
+Flow Tool	Snake-cased name the LLM sees. Used as the unique identifier.	Имя в формате snake_case, которое видит языковая модель. Используется как уникальный идентификатор.
+Flow Tool	Summary (human-facing)	Описание для проверяющего
+Flow Tool	System Generated	Задано приложением
+Flow Trigger	Agent	Агент
+Flow Trigger	Cron Expression	Выражение cron
+Flow Trigger	DocType whose events fire this trigger.	Тип документа, события которого запускают триггер.
+Flow Trigger	Flow Agent to run when this trigger fires.	Агент Flow, который будет запущен при срабатывании триггера.
+Flow Trigger	Jinja template rendered into the agent input. Only <code>doc</code> (its fields) and <code>now</code> are in scope, e.g. <code>Summarize {{ doc.doctype }} {{ doc.name }} and suggest next steps: {{ doc.description }}</code>	Шаблон Jinja для входного сообщения агенту. Доступны только <code>doc</code> с полями документа и <code>now</code>. Пример: <code>Summarize {{ doc.doctype }} {{ doc.name }} and suggest next steps: {{ doc.description }}</code>.
+Flow Trigger	Last Fired At	Последнее срабатывание
+Flow Trigger	Last time this scheduled trigger fired. Set by the system.	Время последнего срабатывания запланированного триггера. Устанавливается системой.
+Flow Trigger	"Optional Python expression; the trigger fires only if it is truthy, e.g. <code>doc.status == ""Open""</code>. Only <code>doc</code> (its fields), <code>utils</code> and <code>len</code> are in scope."	"Необязательное выражение на Python. Триггер срабатывает, только если выражение истинно, например <code>doc.status == ""Open""</code>. Доступны только <code>doc</code> с полями документа, <code>utils</code> и <code>len</code>."
+Flow Trigger	Prompt	Запрос агенту
+Flow Trigger	Prompt Template	Шаблон запроса
+Flow Trigger	Run As	Выполнять от имени
+Flow Trigger	Run the agent as this user, so its tools act with a defined, least-privilege permission scope. Defaults to the trigger's owner when empty; only System Managers can pick another user. Prefer a purpose-scoped service user over a full administrator.	Выполнять от имени пользователя с правами, достаточными для задачи. Если поле пусто, используется владелец триггера. Только системные администраторы могут указать другого пользователя. Лучше использовать отдельную служебную учётную запись с ограниченными правами, а не администратора с полным доступом.
+Flow Trigger	Shipped by an app: the Desk can switch it on or off, nothing else.	Триггер поставляется с приложением. На рабочем столе его можно только включить или отключить.
+Flow Trigger	Standard 5-field cron, e.g. '0 9 * * 5' for every Friday 09:00.	Стандартное расписание cron из пяти полей. Например, '0 9 * * 5' означает каждую пятницу в 09:00.
+Flow Trigger	System Generated	Задано приложением
+Flow Trigger	Target DocType	Целевой тип документа
+Flow Trigger	The app that ships this trigger.	Приложение, которое поставляет этот триггер.
+Flow Trigger	What kind of event fires this trigger.	Тип события, при котором срабатывает триггер.
+Flow Trigger	When	Условия срабатывания
+Flow Trigger	Which lifecycle event of the target DocType fires this trigger.	Событие жизненного цикла документа, при котором срабатывает триггер.
+Studio App	App Home	Начальная страница приложения
+Studio App	App Title	Название приложения
+Studio App	Favicon	Значок сайта
+Studio App	Frappe App (for export)	Приложение Frappe для экспорта
+Studio App	Show on Desktop	Показывать на рабочем столе
+Studio App	Show this app on the desktop and in the app switcher	Показывать приложение на рабочем столе и в меню переключения приложений.
+Studio App	Shown in the browser tab and as the app's icon on the desktop. Use a square PNG or SVG	Значок отображается на вкладке браузера и на рабочем столе. Используйте квадратное изображение PNG или SVG.
+Studio App File	File Path	Путь к файлу
+Studio Component	Block	Блок
+Studio Component	Component ID	Идентификатор компонента
+Studio Component	Component Name	Название компонента
+Studio Component	Exported to the app's files	Экспортировано в файлы приложения
+Studio Component	Inputs	Входные параметры
+Studio Component	Interface	Интерфейс
+Studio Component	Is Disabled	Отключён
+Studio Component	Legacy input rows are kept for compatibility. Define new props in the component script.	Прежние строки входных параметров сохранены для совместимости. Новые параметры props задавайте в скрипте компонента.
+Studio Component	The app that owns the component. A component without an app is available in every app.	Приложение, которому принадлежит компонент. Если приложение не указано, компонент доступен во всех приложениях.
+Studio Component	The script of the component. Its default export declares the props, the emits and the setup function, as in a Vue component.	Скрипт компонента. Экспорт по умолчанию объявляет props, emits и функцию setup, как в компоненте Vue.
+Studio Component Input	Input Name	Имя входного параметра
+Studio Component Input	Required	Обязательный параметр
+Studio Page	Allow Guest Access	Разрешить гостевой доступ
+Studio Page	Blocks	Блоки
+Studio Page	Defaults to the page title. Use {{ }} for dynamic data	По умолчанию используется название страницы. Для динамических данных используйте {{ }}.
+Studio Page	Draft Blocks	Черновик блоков
+Studio Page	Frappe App (for export)	Приложение Frappe для экспорта
+Studio Page	Page Script	Скрипт страницы
+Studio Page	Render this page for logged-out visitors. Its layout and script become publicly readable; data it fetches depends on the data source permissions	Показывать страницу посетителям без входа. Её макет и скрипт станут общедоступными; доступ к загружаемым данным по-прежнему зависит от прав на источник.
+Studio Page	Resources	Ресурсы
+Studio Page	Tab Title	Заголовок вкладки
+Studio Page	Variables	Переменные
+Studio Page Resource	API Parameters	Параметры API
+Studio Page Resource	API Resource	Ресурс API
+Studio Page Resource	API URL	Адрес API
+Studio Page Resource	Auto fetch data on load	Автоматически запрашивать данные при загрузке
+Studio Page Resource	Document List	Список документов
+Studio Page Resource	Document Resource	Ресурс документа
+Studio Page Resource	Dynamically fetch document using filters	Находить документ по фильтрам при выполнении
+Studio Page Resource	On Error	При ошибке
+Studio Page Resource	On Success	При успешном выполнении
+Studio Page Resource	Resource Type	Тип ресурса
+Studio Page Resource	Transform	Преобразование
+Studio Page Resource	Whitelisted Methods	Разрешённые методы
+Studio Page Variable	Boolean	Логическое значение
+Studio Page Variable	Initial Value	Начальное значение
+Studio Page Variable	Object	Объект
+Studio Page Variable	String	Строка
+Studio Page Variable	Variable Name	Имя переменной
+Studio Page Variable	Variable Type	Тип переменной

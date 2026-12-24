@@ -1,0 +1,208 @@
+app	path	reference	context	source
+frappe	frappe/core/doctype/attachment_queue/attachment_queue.py	line:107		The file for {0} is no longer available.
+frappe	frappe/core/doctype/attachment_queue/attachment_queue.py	line:46		{0} does not allow document creation from an uploaded file.
+frappe	frappe/core/doctype/attachment_queue/attachment_queue.py	line:49		Not Enabled
+frappe	frappe/core/doctype/attachment_queue/attachment_queue.py	line:55		Attach a PDF or an image. Other file types cannot be previewed.
+frappe	frappe/core/doctype/attachment_queue/attachment_queue.py	line:56		Unsupported File
+frappe	frappe/core/doctype/attachment_queue/attachment_queue.py	line:74		{0} has already produced {1} {2}.
+frappe	frappe/core/doctype/attachment_queue/attachment_queue.py	line:83		{0} {1} does not exist.
+frappe	frappe/core/doctype/background_task/background_task.js	line:13		Retry Task
+frappe	frappe/core/doctype/background_task/background_task.js	line:36		Waiting for a worker to pick up this task...
+frappe	frappe/core/doctype/background_task/background_task.js	line:52		Cancel Task
+frappe	frappe/core/doctype/communication/communication.js	line:164		Are you sure you want to relink this communication?
+frappe	frappe/core/doctype/communication/email.py	line:224		At least one recipient is required
+frappe	frappe/core/doctype/communication/mixins.py	line:380		{0} sent an email on {1} {2}
+frappe	frappe/core/doctype/communication/mixins.py	line:391		New Email on {0}
+frappe	frappe/core/doctype/communication/scheduled_email.py	line:51		You can only change emails you scheduled
+frappe	frappe/core/doctype/communication/scheduled_email.py	line:65		This email is already being sent
+frappe	frappe/core/doctype/custom_icon/custom_icon.js	line:28		An icon named {0} already ships with the desk, and it takes precedence.
+frappe	frappe/core/doctype/custom_icon/custom_icon.py	line:33		Icon Name can only contain letters, numbers, hyphens and underscores
+frappe	frappe/core/doctype/custom_icon/custom_icon.py	line:37		Content must be a single <svg> element
+frappe	frappe/core/doctype/data_import/data_import.js	line:1149		Failed to load the import wizard bundle.
+frappe	frappe/core/doctype/data_import/data_import.json	fields/import_log_heading/html_options		"<div class=""section-head import-log-title"">Import Log</div>"
+frappe	frappe/core/doctype/deleted_document/deleted_document.py	line:52		You do not have permission to create or restore documents of type {0}.
+frappe	frappe/core/doctype/deleted_document/deleted_document.py	line:57		You do not have permission to restore this document.
+frappe	frappe/core/doctype/doctype/doctype.js	line:54		Only Administrator can change this, in developer mode
+frappe	frappe/core/doctype/doctype/doctype.py	line:1166		DocType files can only be written in developer mode.
+frappe	frappe/core/doctype/doctype/doctype.py	line:1367		Length of {0} must be between {1} and {2}
+frappe	frappe/core/doctype/doctype/doctype.py	line:1370		Invalid Length
+frappe	frappe/core/doctype/doctype/doctype.py	line:1521		The default value for the Check field {0} must be either '0' or '1'
+frappe	frappe/core/doctype/doctype/doctype.py	line:1781		Child Table {0} cannot have a Table field {1}
+frappe	frappe/core/doctype/doctype/doctype.py	line:1784		Invalid Field Type
+frappe	frappe/core/doctype/doctype/doctype.py	line:1835		Options required for Vue Component field {0}
+frappe	frappe/core/doctype/doctype/doctype.py	line:1838		Missing Island
+frappe	frappe/core/doctype/doctype/doctype.py	line:1842		"Island ""{0}"" is not on this site."
+frappe	frappe/core/doctype/doctype/doctype.py	line:1843		Missing Island
+frappe	frappe/core/doctype/doctype/doctype.py	line:1872		Invalid Filters for field {0}. Filters must be valid JSON.
+frappe	frappe/core/doctype/doctype/doctype.py	line:1881		Invalid Filters for field {0}. Filters must be a list of filters, where each filter is a list with four values: doctype, fieldname, operator, and value.
+frappe	frappe/core/doctype/doctype/doctype.py	line:929		Module changed to {0}. Files in the previous module were not moved and remain at {1}, remove or relocate them manually.
+frappe	frappe/core/doctype/doctype_settings_map/doctype_settings_map.py	line:116		Standard DocType Settings Map can only be changed in Developer Mode.
+frappe	frappe/core/doctype/doctype_settings_map/doctype_settings_map.py	line:133		A standard settings map already exists for {0} in {1}.
+frappe	frappe/core/doctype/doctype_settings_map/doctype_settings_map.py	line:137		A custom settings map already exists for {0}.
+frappe	frappe/core/doctype/document_naming_rule/document_naming_rule.py	line:85		Document Naming Rule {0} already has the same priority and conditions
+frappe	frappe/core/doctype/document_naming_rule/document_naming_rule.py	line:88		Duplicate Naming Rule
+frappe	frappe/core/doctype/duckdb_sync/duckdb_sync.js	line:24		Sync Data
+frappe	frappe/core/doctype/error_log/error_log.js	line:26		Loading error stats...
+frappe	frappe/core/doctype/error_log/error_log.js	line:69		First Seen
+frappe	frappe/core/doctype/error_log/error_log.js	line:70		Last Seen
+frappe	frappe/core/doctype/error_log/error_log.js	line:73		Occurrences (last 30 days)
+frappe	frappe/core/doctype/error_log/error_log.js	line:9		Show Similar Errors
+frappe	frappe/core/doctype/file/file.py	line:1056		The File URL does not belong to this File record
+frappe	frappe/core/doctype/file/file.py	line:123		A folder cannot have a File URL
+frappe	frappe/core/doctype/file/file.py	line:182		A folder cannot have a File URL
+frappe	frappe/core/doctype/file/file.py	line:311		You do not have permission to access this file
+frappe	frappe/core/doctype/file/file.py	line:705		This file is attached to a protected document and cannot be changed or deleted.
+frappe	frappe/core/doctype/file/file.py	line:751		Zip file contains more than the maximum allowed {0} files
+frappe	frappe/core/doctype/file/utils.py	line:149		Too many redirects while fetching {0}
+frappe	frappe/core/doctype/installed_applications/installed_applications.js	line:9		Generate SBOM
+frappe	frappe/core/doctype/package_import/package_import.py	line:49		Invalid Package Name
+frappe	frappe/core/doctype/package_import/package_import.py	line:65		Package contains disallowed path entry
+frappe	frappe/core/doctype/page/page.py	line:100		A Frappe UI page has to be Standard. Its Vue source lives in the app's page folder.
+frappe	frappe/core/doctype/page/page.py	line:108		{0}.js will no longer run. A Frappe UI page is drawn by its island.
+frappe	frappe/core/doctype/page/page.py	line:77		A page is either a System Page, which opens in no sidebar, or a Shared Page, which opens in any. It cannot be both.
+frappe	frappe/core/doctype/page/page.py	line:94		"Island ""{0}"" is not on this site. Build the app that ships it."
+frappe	frappe/core/doctype/prepared_report/prepared_report.py	line:155		Report {0} is ready.
+frappe	frappe/core/doctype/prepared_report/prepared_report.py	line:157		Report {0} failed to generate.
+frappe	frappe/core/doctype/prepared_report/prepared_report.py	line:159	Prepared Report Notification	{0} Error: {1}
+frappe	frappe/core/doctype/report/report.js	line:35		Set Print Defaults
+frappe	frappe/core/doctype/report/report.js	line:74		Set Print Defaults
+frappe	frappe/core/doctype/report/report.py	line:464		Standard reports can only be created in developer mode.
+frappe	frappe/core/doctype/report/report.py	line:478		Selected Print Format is invalid for this Report.
+frappe	frappe/core/doctype/sms_settings/sms_settings.py	line:146		SMS could not be sent to {0}
+frappe	frappe/core/doctype/sms_settings/sms_settings.py	line:191		SMS gateway request failed
+frappe	frappe/core/doctype/sms_settings/sms_settings.py	line:80		You are not permitted to send SMS
+frappe	frappe/core/doctype/system_settings/system_settings.js	line:105		Connect MCP clients to {0}.
+frappe	frappe/core/doctype/system_settings/system_settings.js	line:109		Clients sign in with OAuth: they open this site's login and ask you to allow access. Configure this in {0}.
+frappe	frappe/core/doctype/system_settings/system_settings.js	line:117		For more information, see the {0}.
+frappe	frappe/core/doctype/user/user.py	line:1401		{0} size exceeded the maximum allowed size.
+frappe	frappe/core/doctype/user/user.py	line:1863		Users must be a list of string identifiers.
+frappe	frappe/core/doctype/user/user.py	line:1866		Roles must be a list of string identifiers.
+frappe	frappe/core/doctype/user_invitation/user_invitation.js	line:17		Resend
+frappe	frappe/core/doctype/user_invitation/user_invitation.js	line:18		Are you sure you want to resend the invitation?
+frappe	frappe/core/doctype/user_invitation/user_invitation.js	line:25		Invitation resent
+frappe	frappe/core/doctype/user_social_login/user_social_login.py	line:44		Cannot change the provider of this sign-in identifier.
+frappe	frappe/core/doctype/user_social_login/user_social_login.py	line:48		Cannot change the sign-in identifier for the frappe provider.
+frappe	frappe/public/js/frappe/data_import/data_exporter.js	line:381		Autoname: {0}
+frappe	frappe/public/js/frappe/data_import/data_import_dialog.js	line:15		Pass either an existing {0} name or a {1} to import into.
+frappe	frappe/public/js/frappe/data_import/data_import_dialog.js	line:33		Import {0}
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:127		No valid tree nodes found in the import file.
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:138		1 warning found.
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:139		{0} warnings found.
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:143		See warning icons on nodes below or check the Warnings section.
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:296		Edited
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:46		1 node
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:46		Tree preview of {0} nodes
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:497		Move to…
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:504		Mark as group
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:511		Mark as leaf
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:518		Reset node
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:524		No actions available
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:548		Top level
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:55		Filter nodes
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:554		No available parents
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:63		Reset all
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:71		Expand all
+frappe	frappe/public/js/frappe/data_import/import_tree_preview.js	line:76		Collapse all
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1030		Edit the highlighted cells to fix them, or select rows to skip them during import.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1081		"""{0}"" does not match a field and will be ignored."
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1086		Column {0} has no header and will be ignored.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1106		Columns {0} map to {1}. Only one column can fill a field.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1120		ID is mandatory to update records.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1137		ID {0} appears in rows {1}. Only the last one will apply.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1153		In {0}, {1} is required in every row.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1164		In {0}, {1} is required in row {2}.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1188		"No row in this table has the ID ""{0}""."
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1189		This field is mandatory and is blank.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1204		This field is mandatory and is blank.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1209		"""{0}"" is not a valid time. Use {1}"
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1214		"""{0}"" is not a valid number."
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1221		"""{0}"" is not valid. Use {1}"
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1225		"""{0}"" is not a valid rating. Use a number between 0 and 1."
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1230		"""{0}"" is not a valid {1}."
+frappe	frappe/public/js/frappe/form/grid_import.js	line:131		Fix Issues
+frappe	frappe/public/js/frappe/form/grid_import.js	line:133		Upload {0}
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1334		{0} added, {1} skipped, save to apply
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1337		{0} updated, {1} skipped, save to apply
+frappe	frappe/public/js/frappe/form/grid_import.js	line:1339		{0} added, {1} updated, {2} skipped, save to apply
+frappe	frappe/public/js/frappe/form/grid_import.js	line:303		File Changed
+frappe	frappe/public/js/frappe/form/grid_import.js	line:304		The file changed after you selected it. Select it again to load the latest version.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:679		Too Many Errors
+frappe	frappe/public/js/frappe/form/grid_import.js	line:682		{0} of {1} uploaded rows need fixing. Correct the file and upload it again, or skip the invalid rows to continue.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:693		Two columns map to the same field. Fix the mapping to continue.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:706		{0} of {1} imported rows have issues · {2} skipped.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:707		{0} of {1} imported rows have issues.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:715		1 row will be inserted.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:716		{0} rows will be inserted.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:720		1 row will be updated.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:721		{0} rows will be updated.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:724		1 row will be inserted and {0} updated.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:725		{0} rows will be inserted and {1} updated.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:773		There are no rows to import in this file.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:774		Nothing to Import
+frappe	frappe/public/js/frappe/form/grid_import.js	line:824		Skip Invalid and Continue
+frappe	frappe/public/js/frappe/form/grid_import.js	line:896		Cannot download more than {0} rows. Export a blank template instead.
+frappe	frappe/public/js/frappe/form/grid_import.js	line:935		Reading {0}
+frappe	frappe/public/js/frappe/form/grid_import.js	line:952		Reading Google Sheet
+frappe	frappe/public/js/frappe/form/grid_import.js	line:979		Skip row {0}
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:100		You can also use variables in the series name by putting them between (.) dots
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:104		Supported Variables:
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:106		Year in 4 digits
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:107		Year in 2 digits
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:109		Day of month
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:110		Week of the year
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:112		fieldname on the document e.g.
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:115		Fiscal Year (requires ERPNext to be installed)
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:116		Company Abbreviation (requires ERPNext to be installed)
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:120		Examples:
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:183		Please select a transaction.
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:188		Please add at least one naming series.
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:224		Naming Series updated
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:256		Current Series
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:26		Add Series Prefix
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:299		{0} Naming Series
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:366		Not configured
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:425		No naming series defined
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:443		{0} Naming Series
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:57		Rules for configuring series
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:94		Allowed special characters are '/' and '-'
+frappe	frappe/public/js/frappe/ui/naming_series.js	line:96		Optionally, set the number of digits in the series using dot (.) followed by hashes (#). For example, '.####' means that the series will have four digits. Default is five digits.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:168		{0} Permission for {1}
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:171		Add Permission for {0}
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:187		Creator's Access
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:26		Allows the user to submit documents.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:28		Allows the user to cancel submitted documents.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:31		Allows the user to amend a cancelled document into a new copy.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:35		Allows the user to search and select records in other forms. This does not allow the user to view the record itself.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:356		Remove Permission
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:365		Permission added.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:365		Permission updated.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:373		Failed to save permission.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:380		Remove this role's permission on {0}?
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:385		Permission removed.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:391		Failed to remove permission.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:41		Allows the user to view the value of a masked field in the document.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:48		Reporting & Sharing
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:56		Allows the user to export document data from the system.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:60		Allows the user to use import documents into the system.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:64		Allows the user to share document access with other users who may not have access to the document themselves.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:70		Allows the user to print or download the document as a PDF.
+frappe	frappe/public/js/frappe/ui/permission_dialog.js	line:74		Allows the user to send emails linked to the document.
+frappe	frappe/core/api/user_invitation.py	line:124		Only pending invitations can be resent
+frappe	frappe/core/api/user_invitation.py	line:154		Invalid or expired key
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:104		No dashboard named {0}
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:105		Check the link, or open one from the dashboard list.
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:108		Dashboard List
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:127		ERPNext and Frappe HR dashboards have new versions built with Insights.
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:135		Update Insights to v3.50 or later to use them.
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:140		Switch to Insights dashboards
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:144		The ERPNext and Frappe HR dashboards will open their Insights version for all users on this site. You can switch back anytime in System Settings → Dashboards.
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:149		Switch for everyone
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:151		Switch dashboards for everyone?
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:156		Install Insights
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:166		Keep classic dashboards. You can switch later in System Settings.
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:167		Hide until Insights dashboards can be switched on
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:309		You don't have access to anything on this dashboard
+frappe	frappe/core/page/dashboard_view/dashboard_view.js	line:310		Ask your administrator for access to its reports or document types.
+frappe	frappe/core/report/user_doctype_permissions/user_doctype_permissions.js	line:25		Please set at least one filter: User or DocType
+frappe	frappe/core/report/user_doctype_permissions/user_doctype_permissions.py	line:33		Please set at least one filter: User or DocType
+frappe	frappe/templates/emails/new_email_notification.html	line:7		Replies to this email do not reach {0}. To reply, open the document.

@@ -1,0 +1,62 @@
+context	source	russian
+	Attachment Queue	Очередь вложений
+Custom Icon	Icon Name	Имя значка
+Custom Icon	SVG	Код SVG
+	Custom Icon	Пользовательский значок
+	Settings from Single doctypes applied to a doctype, with one standard and one custom record shown in DocType Settings → General.	Определяет, какие поля настроек из типов документов с единственной записью показывать для этого типа документа. В общих настройках типа документа доступны стандартное и пользовательское сопоставления.
+DocType Settings Map	The DocType these settings apply to.	Тип документа, для которого действуют эти настройки.
+DocType Settings Map	Applies to DocType	Для типа документа
+DocType Settings Map	When active, this map is used for its doctype. An active custom map overrides the standard one.	Активное сопоставление применяется к указанному типу документа. Если включено пользовательское сопоставление, оно заменяет стандартное.
+DocType Settings Map	Standard maps are shipped with an app and can only be changed in Developer Mode. Leave unchecked for user-created (custom) maps.	Стандартные сопоставления поставляются с приложением. Изменять их можно только в режиме разработчика. Для сопоставления, созданного пользователем, оставьте флажок снятым.
+DocType Settings Map	Each row maps a field on a Single (Settings) doctype to surface for this doctype.	Каждая строка указывает, какое поле из единственной записи настроек показывать для этого типа документа.
+DocType Settings Map	Mappings	Сопоставления полей
+	DocType Settings Map	Сопоставление настроек типа документа
+DocType Settings Map Item	Fieldname on the Settings DocType to surface for this doctype.	Системное имя поля в типе документа настроек, которое нужно показывать для этого типа документа.
+DocType Settings Map Item	Setting Field	Поле настроек
+DocType Settings Map Item	A Single (Settings) doctype.	Тип документа с единственной записью настроек.
+DocType Settings Map Item	Settings DocType	Тип документа настроек
+DuckDB Sync	DB Tables	Таблицы базы данных
+DuckDB Sync	Filename	Имя файла
+	DuckDB Sync	Синхронизация с DuckDB
+Module Def	The app whose dock lists this module. A custom module may leave it empty and stand on its own.	Приложение, на панели которого отображается этот модуль. Для самостоятельного пользовательского модуля поле можно оставить пустым.
+Page	An island the app builds, by the name its build registers. Leave it empty and the island is built from this page's folder.	Имя компонента интерфейса, зарегистрированное при сборке приложения. Если поле оставить пустым, компонент будет собран из папки этой страницы.
+Page	Island	Компонент интерфейса
+Page	Opens in whichever sidebar is on screen instead of switching to its module's. For pages that act on a document from anywhere, such as Print.	Открывать в текущей боковой панели, не переключаясь на панель модуля. Подходит для страниц вроде печати, на которые переходят из разных документов.
+Page	Shared Page	Общая страница
+Recorder Event	Queries	Количество запросов
+Report	Snapshot Report	Отчёт по снимку данных
+Security Settings	Security.txt	Файл security.txt
+SMS Settings	Only users with one of these roles can send SMS. Leave empty to allow only System Manager.	Отправлять SMS могут только пользователи с одной из указанных ролей. Если список пуст, отправка доступна только менеджеру системы.
+	Email Activity	Активность электронной почты
+	"Sidebar intent for a module, at either of the two layers a site has. `user` is what tells them apart: blank is the site layer, curated by a Workspace Manager and applying to everyone; a user's name is that person's own arrangement, which is applied on top and wins. The `Custom *` prefix elsewhere in this repo means site-owned override of app-shipped content, and this doctype knowingly overloads it: with the layers structurally identical there is nothing to gain from a second doctype, and `user` makes the layer unambiguous at a glance. Do not ""fix"" this by splitting it."	Настройка боковой панели модуля может действовать для всего сайта или для одного пользователя. Если поле `user` пусто, настройку задаёт менеджер рабочих областей и она применяется ко всем. Если пользователь указан, его настройки применяются поверх общих и имеют приоритет. Обычно префикс `Custom *` обозначает настройку сайта, которая заменяет поставляемую с приложением. Здесь он охватывает оба уровня: их структура одинакова, а поле `user` позволяет различить их без второго типа документа.
+	"A site's overrides on a standard (app-shipped) workspace. Site-owned and standard-only: there is no user layer, deliberately -- a private workspace is already yours to edit directly, and a public one is the site's. The merge is split on purpose. Roles, icon, visibility and sequence are a true diff, so an app's later changes to them keep flowing through. Content is a snapshot, so customizing the layout freezes it against app updates: workspace content is nested editor blocks where headings, paragraphs and spacers carry no key at all, and a delta cannot be written against unkeyed prose. Do not ""fix"" this into one or the other; `reset_workspace_customization` is the escape hatch."	Изменения, внесённые на сайте в стандартную рабочую область приложения. Индивидуального уровня нет: личную рабочую область пользователь редактирует напрямую, а общедоступная принадлежит сайту. Для ролей, значка, видимости и порядка хранятся только отличия, поэтому остальные изменения из обновлений приложения сохраняются. Содержимое хранится целиком: после изменения макета обновления приложения не меняют его. У заголовков, абзацев и разделителей внутри блоков редактора нет устойчивых ключей для сопоставления. Это различие намеренное; исходную конфигурацию можно вернуть с помощью `reset_workspace_customization`.
+	Custom Workspace	Настройка рабочей области
+	One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging ERPNext's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own.	Настройки панели одного приложения хранятся в общей таблице на трёх уровнях, которые различаются по полям `app`, `user` и `standard`. Разработчик поставляет исходную панель в составе приложения. Менеджер рабочих областей может изменить её для всего сайта. Личные изменения пользователя применяются последними и имеют приоритет. Панели принадлежат приложениям: изменения панели ERPNext не затрагивают Frappe. Персональные настройки различаются по приложению и пользователю, а не только по пользователю. Строки на всех уровнях имеют одинаковую структуру; их принадлежность задаёт родительская запись. Так же устроен тип документа `Custom Sidebar`, использующий отдельную таблицу.
+	Dock	Панель навигации
+	One entry on the dock. `link_type` says what kind of thing it opens, and each kind answers the two questions a click asks -- which page comes up and which shell comes up beside it -- in its own way. A `Sidebar` row *is* the shell: it selects that sidebar and opens its landing route. A `Workspace` row opens a page and derives its shell from the module that owns it. A `URL` row leaves the desk and has no shell at all. Every row also carries its own `icon` and `title`, so the rail reads the way its author wrote it -- blank at an upper layer means inherit. What a row points at *is* its identity, and none of it is stored: re-labelling cannot detach a row from itself, and re-pointing is not an edit but a different row. The same rows at all three layers -- the app's own dock, the site's arrangement and one person's -- told apart by the parent `Dock`, never by the row.	Элемент панели навигации. Поле `link_type` определяет, что откроется и какая боковая панель будет показана. Элемент `Sidebar` выбирает боковую панель и открывает её начальную страницу. Элемент `Workspace` открывает рабочую область с боковой панелью её модуля. Элемент `URL` ведёт за пределы рабочего стола, без боковой панели. В полях `icon` и `title` можно задать значок и подпись; пустое значение наследуется с предыдущего уровня. Элемент определяется ссылкой, а не подписью: переименование не меняет его, а выбор другой цели создаёт другой элемент. Принадлежность к панели приложения, сайта или пользователя определяется родительской записью `Dock`, а не самой строкой.
+	Archive of the previous navigation. Nothing reads it at runtime; it is kept as the migration's source so the conversion to module sidebars can be run again.	Архив прежней навигации. При обычной работе сайт его не использует. Архив сохраняется, чтобы при необходимости повторить преобразование боковых панелей модулей.
+	Total Website Users	Активные пользователи сайта
+	Total System Users	Активные системные пользователи
+Auto Email Report	No of Rows	Количество строк
+Email Queue	Email Read Tracker URL	URL для отслеживания прочтения письма
+	Geo	Страны, валюты и языки
+Print Format Field Template	Leave blank to make this template available in all print formats	Оставьте пустым, чтобы шаблон был доступен во всех форматах печати.
+Print Format Field Template	Load the template from a file in a module instead of the Template field. Requires developer mode.	Загружать шаблон из файла модуля, а не из поля «Шаблон». Требуется режим разработчика.
+Print Format Field Template	Path to the template file inside the app, e.g. templates/print_formats/my_template.html	Путь к файлу шаблона внутри приложения, например templates/print_formats/my_template.html.
+Print Format Snippet	Leave blank to make this snippet available for all document types	Оставьте пустым, чтобы фрагмент был доступен для всех типов документов.
+Print Format Snippet	Snippet Type	Тип фрагмента
+Print Format Snippet	Export this snippet to its module so it ships with the app. Requires developer mode.	Экспортировать фрагмент в его модуль, чтобы он поставлялся с приложением. Требуется режим разработчика.
+	Print Format Snippet	Фрагмент формата печати
+	Print Format Editor	Редактор форматов печати
+	Background Task	Фоновая задача
+	Profiles	Профили
+	Webpage Views	Просмотры веб-страниц
+Web Form Field	Show all records, not only the ones the user created.	Показывать все записи, а не только созданные пользователем.
+Web Form Field	Only show and accept records allowed by the user's User Permissions.	Показывать и принимать только записи, разрешённые персональными ограничениями доступа пользователя.
+Web Form Field	Apply User Permissions	Применять ограничения доступа пользователя
+Web Form Request	"JSON object of values set on the document on submission, keyed by fieldname. Not prefilled in the form. Returned with the saved document. Example: <code>{""status"": ""Open""}</code>"	"JSON-объект со значениями, которые устанавливаются в документе при отправке формы. Ключи — системные имена полей. Форма не заполняется этими значениями заранее. Они возвращаются вместе с сохранённым документом. Пример: <code>{""status"": ""Open""}</code>"
+Web Form Request	Doc Values	Значения полей документа
+Web Form Request	First Used On	Дата первого использования
+Web Form Request	"JSON object of values prefilled in the form, keyed by fieldname. The respondent can edit them. Example: <code>{""first_name"": ""Jane""}</code>"	"JSON-объект с начальными значениями полей формы. Ключи — системные имена полей. Пользователь может изменить значения. Пример: <code>{""first_name"": ""Jane""}</code>"
+Web Form Request	Web Form Values	Значения полей веб-формы
+	Web Form Request	Запрос веб-формы

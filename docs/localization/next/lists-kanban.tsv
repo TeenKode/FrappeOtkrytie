@@ -1,0 +1,218 @@
+context	source	russian
+	1 filter applied	Применён 1 фильтр
+	1 uploaded file is waiting for review.	Проверки ожидает один загруженный файл.
+	A layout with this name already exists	Макет с таким названием уже есть
+	Add Series	Добавить серию
+	Add card	Добавить карточку
+	Add filter	Добавить фильтр
+	Add many from a spreadsheet	Добавить несколько записей из электронной таблицы
+	Add role	Добавить роль
+	Added to global search	Добавлено в глобальный поиск
+	And	И
+	Ascending	По возрастанию
+	Attach Image field for card thumbnail.	Поле вложенного изображения для миниатюры карточки.
+	Available to all users	Доступно всем пользователям
+	Board Name	Название доски
+	Board Settings	Настройки доски
+	Board settings saved	Настройки доски сохранены
+	Card Fields	Поля карточки
+	Card title…	Заголовок карточки…
+	Choose date	Выберите дату
+	Choose date and time	Выберите дату и время
+	Choose dates	Выберите даты
+	Choose field	Выберите поле
+	Choose time	Выберите время
+	Clear all	Очистить всё
+	Clear selection	Снять выделение
+	Clear the filters to see all records.	Сбросьте фильтры, чтобы увидеть все записи.
+	Click Customize to add your first widget.	Добавьте первый виджет с помощью кнопки настройки.
+	Column width cannot be saved because Disable Scrolling is enabled in List Settings	Нельзя сохранить ширину столбца: в настройках списка отключена прокрутка
+	Configure conditional naming rules for {0}. Rules are applied in priority order.	Настройте для «{0}» правила присвоения имён по условиям. Правила применяются в порядке приоритета.
+	Configure fields	Настроить поля
+	Configure fields to show when searching for {0} globally. Open global search via {1}.	Выберите поля, которые будут показаны при поиске документов «{0}». Глобальный поиск открывается сочетанием клавиш {1}.
+	Configure naming series options for {0}. You can choose a series when creating a document.	Настройте серии нумерации для «{0}». Серию можно выбрать при создании документа.
+	Configure print formats for {0}. You can choose a format when printing or emailing a document.	Настройте печатные формы для «{0}». Форму можно выбрать при печати документа или отправке по почте.
+	Control who can access {0}, by role.	Настройте доступ к «{0}» по ролям.
+	Copy this board to change its setup	Чтобы изменить настройки, создайте копию этой доски
+	Could not load groups.	Не удалось загрузить группы.
+	Could not load this list. Please refresh the page.	Не удалось загрузить список. Обновите страницу.
+	Could not load this tab.	Не удалось загрузить эту вкладку.
+	Could not move {0}	Не удалось переместить «{0}»
+	Could not move {0} cards	Не удалось переместить карточки: {0}
+	Could not update	Не удалось обновить
+	Create Board	Создать доску
+	Create Layout	Создать макет
+	Create a new document	Создать документ
+	Create a notification to alert users about {0} events.	Создайте уведомление о событиях в документах типа «{0}».
+	Create a print format to customize how {0} prints.	Создайте печатную форму, чтобы настроить вид документа «{0}» при печати.
+	Create a template to reuse when emailing {0}.	Создайте шаблон для писем по документам «{0}».
+	Create a workflow to control the states {0} moves through.	Создайте рабочий процесс, чтобы задать переходы между состояниями «{0}».
+	Create a {0} document first to preview this print format.	Чтобы посмотреть эту печатную форму, сначала создайте документ типа «{0}».
+	Create from PDFs or images	Создать из PDF или изображений
+	Create layout	Создать макет
+	Create your first {0} to get started.	Создайте первый документ типа «{0}».
+	Created {0}	Создано: {0}
+	Current value	Текущее значение
+	Default Layout	Стандартный макет
+	Default removed	Значение по умолчанию снято
+	Default updated	Значение по умолчанию изменено
+	Delete layout <strong>{0}</strong>?	Удалить макет <strong>{0}</strong>?
+	Delete naming rule {0}?	Удалить правило присвоения имён «{0}»?
+	Delete series {0}?	Удалить серию «{0}»?
+	Deprecated	Устаревший
+	Descending	По убыванию
+	Document Settings	Настройки документа
+	Documents for Review	Документы на проверку
+	Duplicate Kanban Board	Создать копию канбан-доски
+	Edit Series	Изменить серию
+	Edit filter	Изменить фильтр
+	Edit layout	Изменить макет
+	Expand/Collapse	Развернуть или свернуть
+	Exported to the module and shipped with its app	Экспортируется в модуль и поставляется вместе с приложением
+	Failed to load Kanban board	Не удалось загрузить канбан-доску
+	Fields shown on cards and in the hover preview.	Поля на карточках и в предпросмотре при наведении.
+	Fields the board can group cards into swimlanes by.	Поля, по которым карточки можно объединять в горизонтальные дорожки доски.
+	Filters & Sorting	Фильтры и сортировка
+	Footer Date	Дата внизу карточки
+	Gantt View Mode	Режим отображения диаграммы Ганта
+	Global Layouts	Общие макеты
+	Global Search	Глобальный поиск
+	Global search updated	Глобальный поиск обновлён
+	Granted	Предоставлено
+	How cards look in the new Kanban experience.	Настройте вид карточек в новой версии канбан-доски.
+	ID or a text field.	Идентификатор или текстовое поле.
+	Include {0} in global search	Включить «{0}» в глобальный поиск
+	Its assets are missing. Build the app that ships this page.	Нет файлов интерфейса этой страницы. Соберите приложение, в которое она входит.
+	Kanban Board {0} not found.	Канбан-доска «{0}» не найдена.
+	Layout <b>{0}</b> created	Макет <b>{0}</b> создан
+	Layout <b>{0}</b> deleted	Макет <b>{0}</b> удалён
+	Layout <b>{0}</b> updated	Макет <b>{0}</b> обновлён
+	Layout name	Название макета
+	Layout name is required	Укажите название макета
+	Layouts you create will show up here.	Здесь появятся созданные вами макеты.
+	List virtualization failed to load. Rendering full list.	Не удалось включить виртуальную прокрутку. Список показан целиком.
+	Loading full tree...	Загрузка всего дерева…
+	Loading groups…	Загрузка групп…
+	Manage Layouts	Управление макетами
+	Manage priority	Настроить приоритет
+	Minutes	Минуты
+	Module is required for a standard layout	Для стандартного макета укажите модуль
+	More actions	Другие действия
+	Move to...	Переместить в…
+	Move {0}	Переместить «{0}»
+	Moving {0}	Перемещение «{0}»
+	Naming Rules	Правила присвоения имён
+	New Parent	Новый родительский узел
+	New Template	Новый шаблон
+	New Workflow	Новый рабочий процесс
+	New filter	Новый фильтр
+	Next: {0}	Следующий номер: {0}
+	No Email Templates found	Нет шаблонов писем
+	No Kanban Board specified.	Канбан-доска не указана.
+	No Print Formats found	Печатные формы не найдены
+	No Workflows found	Рабочие процессы не найдены
+	No access	Нет доступа
+	No cards to group.	Нет карточек для группировки.
+	No charts or cards yet	Пока нет диаграмм или карточек показателей
+	No document to preview	Нет документа для предпросмотра
+	No email account associated with the User. Please add an account under User > Settings > User Emails.	К пользователю не привязана почтовая учётная запись. Добавьте её в настройках пользователя, в разделе почты.
+	No files are waiting for review.	Нет файлов, ожидающих проверки.
+	No filters applied	Фильтры не применены
+	No matching records	Подходящих записей нет
+	No notifications configured	Уведомления не настроены
+	No related settings	Нет связанных настроек
+	No roles have access yet.	Пока ни одной роли не предоставлен доступ.
+	No rules found.	Правила не найдены.
+	No saved layouts yet	Сохранённых макетов пока нет
+	No settings from other areas are linked to {0}.	С «{0}» не связаны настройки из других разделов.
+	No value	Нет значения
+	No {0} created	Документы типа «{0}» пока не созданы
+	No {0} records yet	Записей типа «{0}» пока нет
+	Nothing has been added yet.	Пока ничего не добавлено.
+	Only own	Только свои записи
+	Open Role Permissions Manager	Открыть управление правами ролей
+	Open file in new tab	Открыть файл в новой вкладке
+	Permission row not found after add. Please refresh.	Не удалось найти добавленную строку прав. Обновите страницу.
+	Permissions for this document have been customized.	Права доступа для этого типа документа изменены относительно стандартных.
+	Permissions reset	Права сброшены
+	Preview Fields	Поля предпросмотра
+	Preview: {0}	Предпросмотр: {0}
+	Print Format {0} not available; using default	Печатная форма «{0}» недоступна. Используется форма по умолчанию
+	Print Formats	Печатные формы
+	Process	Обработать
+	Records you add will appear here.	Здесь появятся добавленные вами записи.
+	Related Reports	Связанные отчёты
+	Reload Tree	Перезагрузить дерево
+	Remove Default	Снять выбор по умолчанию
+	Remove filter	Убрать фильтр
+	Remove this file from review?	Убрать этот файл из очереди проверки?
+	Removed from global search	Исключено из глобального поиска
+	Report generation failed	Не удалось сформировать отчёт
+	Report generation failed {0}	Не удалось сформировать отчёт. Время ошибки: {0}
+	Reset {0} permissions to their default? This removes all customizations.	Восстановить стандартные права для «{0}»? Все изменения этих прав будут сброшены.
+	Reuse email templates when emailing {0}.	Используйте шаблоны при отправке писем по документам «{0}».
+	Root records can't be deleted	Нельзя удалять корневые записи
+	Root records can't be renamed	Нельзя переименовывать корневые записи
+	Save Filters	Сохранить фильтры
+	Saved Reports	Сохранённые отчёты
+	Search by label or field name	Поиск по подписи или имени поля
+	Search fields...	Поиск полей…
+	Seconds	Секунды
+	Select a file to preview it	Выберите файл для предпросмотра
+	Select at least one field	Выберите хотя бы одно поле
+	Select date	Выбрать дату
+	Select date range	Выбрать диапазон дат
+	Select field	Выбрать поле
+	Select field whose options become the board columns.	Выберите поле, значения которого станут столбцами доски.
+	Select period	Выбрать период
+	Select time	Выбрать время
+	Send automatic notifications for events on any {0}.	Автоматически отправлять уведомления о событиях в документах типа «{0}».
+	Series added	Серия добавлена
+	Series already exists	Такая серия уже существует
+	Series removed	Серия удалена
+	Series updated	Серия обновлена
+	Set the filters and generate a new one.	Задайте фильтры и сформируйте новый отчёт.
+	Set {0} to search	Для поиска укажите «{0}»
+	Set {0}…	Задать «{0}»…
+	Settings - {0}	Настройки: {0}
+	Settings from across the system that apply to {0}.	Настройки из разных разделов системы, относящиеся к «{0}».
+	Setup a multi-step workflow for {0}.	Настройте многоэтапный процесс для «{0}».
+	Show Assigned To	Показывать исполнителей
+	Show Tags on Cards	Показывать теги на карточках
+	Show all (including disabled)	Показать все записи, включая отключённые
+	Some cards were saved in another column	Некоторые карточки сохранены в другом столбце
+	Some settings tabs may not load. Please refresh the page.	Некоторые вкладки настроек могут не загрузиться. Обновите страницу.
+	Something went wrong. Contact your System Manager.	Произошла ошибка. Обратитесь к администратору системы.
+	Standard Report	Стандартный отчёт
+	Swimlanes	Дорожки
+	Swimlanes (Group By)	Дорожки (группировка)
+	Text to match, % as wildcard	Текст для поиска. Символ % заменяет любую последовательность символов
+	The card was saved in another column	Карточка сохранена в другом столбце
+	The field cards are grouped into columns by, and the column list.	Поле, по которому карточки распределяются по столбцам, и список столбцов.
+	The next generated name continues after this number.	Следующему документу будет присвоен номер после указанного.
+	This DocType is deprecated and may be removed in a future release	Этот тип документа устарел и может быть удалён в одном из следующих выпусков
+	This doctype isn't named by a series.	Имя документа этого типа не задаётся серией.
+	This file cannot be previewed	Предпросмотр этого файла недоступен
+	This is a background report	Этот отчёт формируется в фоне
+	This is a snapshot report generated {0}.	Это сохранённый снимок отчёта. Время формирования: {0}.
+	This page has not been built	Страница ещё не собрана
+	Try a different search.	Попробуйте другой поисковый запрос.
+	Updated {0}	Обновлено: {0}
+	Updating global search	Обновление глобального поиска
+	Uploaded	Загружено
+	Uploaded By	Кто загрузил
+	Values, comma separated	Значения через запятую
+	Where	Где
+	Which timestamp to show in the card footer.	Какую дату и время показывать внизу карточки.
+	Width (px)	Ширина (пикс.)
+	You can also drag column borders directly in the list view to resize	Ширину столбцов можно изменить и в самом списке: перетащите границу столбца.
+	You don't have permission to view this.	У вас нет прав на просмотр.
+	Your Layouts	Мои макеты
+	e.g. {0}	например, {0}
+	{0} (Copy)	{0} (копия)
+	{0} documents become searchable for everyone in this site	Пользователи сайта смогут находить в поиске доступные им документы типа «{0}»
+	{0} filters applied	Применено фильтров: {0}
+	{0} moved under {1}	«{0}» перемещено в узел «{1}»
+	{0} of {1} cards could not be moved	Не удалось переместить карточки: {0} из {1}
+	{0} selected	Выбрано: {0}
+	{0} uploaded files are waiting for review.	Загруженных файлов, ожидающих проверки: {0}.

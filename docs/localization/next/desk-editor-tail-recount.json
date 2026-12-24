@@ -1,0 +1,514 @@
+{
+  "apps": {
+    "education": {
+      "by_disposition": {
+        "code_candidate": 362,
+        "conditional_hidden": 55,
+        "dynamic": 28,
+        "internal_id": 280,
+        "unwrapped_candidate": 19,
+        "visible_metadata": 931
+      },
+      "code_candidates": {
+        "app_local": 263,
+        "inherited": 97,
+        "missing": 2
+      },
+      "scan_errors": {},
+      "visible_by_surface": {
+        "form": 747,
+        "navigation": 149,
+        "portal_form": 26,
+        "report": 9
+      },
+      "visible_measured_modules": {
+        "Education": {
+          "app_local": 650,
+          "inherited": 277,
+          "missing": 3
+        },
+        "desktop_icon": {
+          "inherited": 1
+        }
+      },
+      "visible_metadata": {
+        "app_local": 650,
+        "inherited": 278,
+        "missing": 3
+      }
+    },
+    "erpnext": {
+      "by_disposition": {
+        "account_chart_id": 98,
+        "catalog_candidate": 12724,
+        "code_candidate": 12250,
+        "conditional_hidden": 962,
+        "dynamic": 818,
+        "internal_id": 3032,
+        "observability": 26,
+        "source_data": 107,
+        "unwrapped_candidate": 82,
+        "visible_metadata": 12409
+      },
+      "code_candidates": {
+        "app_local": 1881,
+        "inherited": 1699,
+        "missing": 12,
+        "no_cyrillic_review": 30,
+        "same_app": 8628
+      },
+      "scan_errors": {},
+      "visible_by_surface": {
+        "form": 10644,
+        "navigation": 1518,
+        "portal_form": 52,
+        "report": 195
+      },
+      "visible_measured_modules": {
+        "Accounts": {
+          "app_local": 158,
+          "inherited": 636,
+          "no_cyrillic_review": 13,
+          "same_app": 3054
+        },
+        "Assets": {
+          "app_local": 31,
+          "inherited": 79,
+          "same_app": 382
+        },
+        "Bulk Transaction": {
+          "app_local": 1,
+          "inherited": 5,
+          "same_app": 9
+        },
+        "Buying": {
+          "app_local": 26,
+          "inherited": 156,
+          "no_cyrillic_review": 2,
+          "same_app": 656
+        },
+        "CRM": {
+          "app_local": 17,
+          "inherited": 142,
+          "no_cyrillic_review": 10,
+          "same_app": 328
+        },
+        "Communication": {
+          "app_local": 1,
+          "inherited": 11,
+          "no_cyrillic_review": 1,
+          "same_app": 11
+        },
+        "EDI": {
+          "app_local": 2,
+          "inherited": 5,
+          "no_cyrillic_review": 1,
+          "same_app": 12
+        },
+        "ERPNext Integrations": {
+          "inherited": 1,
+          "same_app": 9
+        },
+        "Maintenance": {
+          "app_local": 4,
+          "inherited": 28,
+          "same_app": 53
+        },
+        "Manufacturing": {
+          "app_local": 100,
+          "inherited": 192,
+          "no_cyrillic_review": 1,
+          "same_app": 915
+        },
+        "Portal": {
+          "inherited": 2,
+          "same_app": 1
+        },
+        "Projects": {
+          "app_local": 35,
+          "inherited": 126,
+          "no_cyrillic_review": 1,
+          "same_app": 195
+        },
+        "Quality Management": {
+          "app_local": 9,
+          "inherited": 63,
+          "same_app": 125
+        },
+        "Regional": {
+          "app_local": 6,
+          "inherited": 2,
+          "no_cyrillic_review": 2,
+          "same_app": 30
+        },
+        "Selling": {
+          "app_local": 20,
+          "inherited": 153,
+          "missing": 1,
+          "same_app": 759
+        },
+        "Setup": {
+          "app_local": 49,
+          "inherited": 175,
+          "no_cyrillic_review": 5,
+          "same_app": 536
+        },
+        "Stock": {
+          "app_local": 80,
+          "inherited": 321,
+          "no_cyrillic_review": 15,
+          "same_app": 1891
+        },
+        "Subcontracting": {
+          "app_local": 10,
+          "inherited": 75,
+          "same_app": 292
+        },
+        "Support": {
+          "app_local": 8,
+          "inherited": 65,
+          "no_cyrillic_review": 2,
+          "same_app": 164
+        },
+        "Telephony": {
+          "app_local": 4,
+          "inherited": 27,
+          "no_cyrillic_review": 1,
+          "same_app": 31
+        },
+        "Utilities": {
+          "inherited": 35,
+          "no_cyrillic_review": 3,
+          "same_app": 13
+        },
+        "core": {
+          "same_app": 1
+        },
+        "desktop_icon": {
+          "inherited": 1,
+          "no_cyrillic_review": 2,
+          "same_app": 21
+        }
+      },
+      "visible_metadata": {
+        "app_local": 561,
+        "inherited": 2300,
+        "missing": 1,
+        "no_cyrillic_review": 59,
+        "same_app": 9488
+      }
+    },
+    "frappe": {
+      "by_disposition": {
+        "catalog_candidate": 9925,
+        "code_candidate": 8133,
+        "conditional_hidden": 367,
+        "dynamic": 1124,
+        "internal_id": 728,
+        "neutral_product_name": 5,
+        "observability": 6,
+        "raw_ratio_id": 3,
+        "source_data": 16,
+        "standard_timezone_id": 598,
+        "unwrapped_candidate": 43,
+        "visible_metadata": 5431
+      },
+      "code_candidates": {
+        "app_local": 2324,
+        "inherited": 29,
+        "missing": 484,
+        "no_cyrillic_review": 111,
+        "same_app": 5185
+      },
+      "scan_errors": {},
+      "visible_by_surface": {
+        "form": 5153,
+        "navigation": 248,
+        "portal_form": 21,
+        "report": 9
+      },
+      "visible_measured_modules": {
+        "Automation": {
+          "app_local": 122,
+          "inherited": 2,
+          "same_app": 160
+        },
+        "Contacts": {
+          "no_cyrillic_review": 1,
+          "same_app": 86
+        },
+        "Core": {
+          "app_local": 94,
+          "missing": 1,
+          "no_cyrillic_review": 53,
+          "same_app": 1442
+        },
+        "Custom": {
+          "app_local": 17,
+          "no_cyrillic_review": 13,
+          "same_app": 326
+        },
+        "Data": {
+          "app_local": 1,
+          "same_app": 10
+        },
+        "Desk": {
+          "app_local": 127,
+          "no_cyrillic_review": 33,
+          "same_app": 802
+        },
+        "Email": {
+          "app_local": 5,
+          "no_cyrillic_review": 24,
+          "same_app": 318
+        },
+        "Flow": {
+          "app_local": 234,
+          "inherited": 3,
+          "missing": 9,
+          "no_cyrillic_review": 7,
+          "same_app": 107
+        },
+        "Geo": {
+          "app_local": 1,
+          "same_app": 26
+        },
+        "Integrations": {
+          "no_cyrillic_review": 31,
+          "same_app": 351
+        },
+        "Printing": {
+          "app_local": 28,
+          "no_cyrillic_review": 44,
+          "same_app": 141
+        },
+        "Studio": {
+          "app_local": 60,
+          "missing": 1,
+          "no_cyrillic_review": 2,
+          "same_app": 34
+        },
+        "System": {
+          "app_local": 4,
+          "inherited": 1,
+          "same_app": 22
+        },
+        "Users": {
+          "app_local": 1,
+          "same_app": 34
+        },
+        "Website": {
+          "app_local": 25,
+          "no_cyrillic_review": 24,
+          "same_app": 504
+        },
+        "Workflow": {
+          "same_app": 90
+        },
+        "desktop_icon": {
+          "no_cyrillic_review": 2,
+          "same_app": 8
+        }
+      },
+      "visible_metadata": {
+        "app_local": 719,
+        "inherited": 6,
+        "missing": 11,
+        "no_cyrillic_review": 234,
+        "same_app": 4461
+      }
+    },
+    "hrms": {
+      "by_disposition": {
+        "catalog_candidate": 2229,
+        "code_candidate": 2439,
+        "conditional_hidden": 110,
+        "dynamic": 252,
+        "internal_id": 754,
+        "observability": 3,
+        "unwrapped_candidate": 13,
+        "visible_metadata": 2965
+      },
+      "code_candidates": {
+        "app_local": 401,
+        "inherited": 678,
+        "missing": 14,
+        "no_cyrillic_review": 21,
+        "same_app": 1325
+      },
+      "scan_errors": {},
+      "visible_by_surface": {
+        "form": 2314,
+        "navigation": 611,
+        "portal_form": 15,
+        "report": 25
+      },
+      "visible_measured_modules": {
+        "Expenses": {
+          "app_local": 16,
+          "inherited": 31,
+          "same_app": 16
+        },
+        "HR": {
+          "app_local": 179,
+          "inherited": 757,
+          "missing": 2,
+          "no_cyrillic_review": 8,
+          "same_app": 814
+        },
+        "HR Setup": {
+          "app_local": 30,
+          "inherited": 17,
+          "same_app": 4
+        },
+        "Leaves": {
+          "app_local": 22,
+          "inherited": 10,
+          "same_app": 27
+        },
+        "Payroll": {
+          "app_local": 55,
+          "inherited": 266,
+          "missing": 2,
+          "no_cyrillic_review": 1,
+          "same_app": 396
+        },
+        "Performance": {
+          "app_local": 18,
+          "inherited": 8,
+          "no_cyrillic_review": 2,
+          "same_app": 19
+        },
+        "Recruitment": {
+          "app_local": 20,
+          "inherited": 13,
+          "same_app": 33
+        },
+        "Shift and Attendance": {
+          "app_local": 20,
+          "inherited": 14,
+          "same_app": 38
+        },
+        "Tax and Benefits": {
+          "app_local": 30,
+          "inherited": 5,
+          "same_app": 18
+        },
+        "Tenure": {
+          "app_local": 17,
+          "inherited": 10,
+          "same_app": 37
+        },
+        "desktop_icon": {
+          "app_local": 1,
+          "inherited": 1,
+          "no_cyrillic_review": 1,
+          "same_app": 7
+        }
+      },
+      "visible_metadata": {
+        "app_local": 408,
+        "inherited": 1132,
+        "missing": 4,
+        "no_cyrillic_review": 12,
+        "same_app": 1409
+      }
+    }
+  },
+  "catalog_counts": {
+    "education": {
+      "csv_keys": null,
+      "po_fuzzy": 0,
+      "po_keys": null,
+      "po_plural_not_modeled": 0,
+      "po_populated": 0,
+      "pot_keys": null
+    },
+    "erpnext": {
+      "csv_keys": null,
+      "po_fuzzy": 0,
+      "po_keys": 12724,
+      "po_plural_not_modeled": 0,
+      "po_populated": 10687,
+      "po_sha256": "b27deb2c6b8ebc20cc2e95db58ab103ce21a799ae002a0b3212ea24ea1b80230",
+      "pot_keys": 12724
+    },
+    "frappe": {
+      "csv_keys": null,
+      "po_fuzzy": 0,
+      "po_keys": 8021,
+      "po_plural_not_modeled": 0,
+      "po_populated": 6113,
+      "po_sha256": "27924be5bd86b758194504991343ed03bac6dffa3e24fd47ef3ce8b70db80e7d",
+      "pot_keys": 9925
+    },
+    "hrms": {
+      "csv_keys": null,
+      "po_fuzzy": 0,
+      "po_keys": 2172,
+      "po_plural_not_modeled": 0,
+      "po_populated": 2172,
+      "po_sha256": "28101ae5d55d69e4607e23a69c8036213db130ba9022c1d92ef8d792c28faccd",
+      "pot_keys": 2229
+    },
+    "otkrytie": {
+      "csv_keys": null,
+      "po_fuzzy": 0,
+      "po_keys": 6743,
+      "po_plural_not_modeled": 0,
+      "po_populated": 6743,
+      "po_sha256": "b7e27e7be331c0df46cdee3ea2ff41f2abe4e64ec8cc7722aa485b291cfea05e",
+      "pot_keys": null
+    }
+  },
+  "catalog_layer_order": [
+    "frappe",
+    "erpnext",
+    "education",
+    "hrms",
+    "otkrytie"
+  ],
+  "reviewed_non_prose": {
+    "by_app": {
+      "education": {},
+      "erpnext": {
+        "account_chart_id": 98
+      },
+      "frappe": {
+        "neutral_product_name": 5,
+        "raw_ratio_id": 3,
+        "standard_timezone_id": 598
+      },
+      "hrms": {}
+    },
+    "by_kind": {
+      "account_chart_id": 98,
+      "neutral_product_name": 5,
+      "raw_ratio_id": 3,
+      "standard_timezone_id": 598
+    },
+    "inputs_unchanged": true
+  },
+  "revisions": {
+    "education": "ab3794da21dfd145825293319f89c746811a15cd",
+    "erpnext": "d22758970c61af330a666f1e2720eb8ed78750c4",
+    "frappe": "ecba56a120e6b251d74146d4f7727887222973db",
+    "hrms": "89e50d1d9ab6c6e9cc843f38d47b910baf6e88ba"
+  },
+  "runtime_coverage_known": false,
+  "schema": 2,
+  "static_gates": {
+    "dynamic_candidates": 2222,
+    "flat_key_collisions": 0,
+    "scan_errors": 0,
+    "unmodeled_plural": 0,
+    "unwrapped_candidates": 157,
+    "visible_effective_catalog_conflict": 5,
+    "visible_missing": 19,
+    "visible_no_cyrillic_review": 305,
+    "visible_placeholder_mismatch": 0
+  },
+  "static_gates_green": false,
+  "visible_distinct_app_source_context_keys": 19334,
+  "visible_metadata_rows": 21736
+}

@@ -71,12 +71,12 @@ def verify_native_admin(page, language):
     open_current("Employee Onboarding")
     label("boarding_status", "Boarding Status", "Статус адаптации сотрудника")
 
-    # The separately reviewed shared Company display term is intentional; the
-    # personal settings patches still do not leak into unselected contexts.
+    # Check the intentionally shared dev8 display labels independently of the
+    # contextual User labels and unchanged Select values already verified above.
     label("company", "Company", "Организация")
     assert page.evaluate("() => cur_frm.fields_dict.company.df.options") == "Company"
-    for raw in ("Dock", "Floating"):
-        assert page.evaluate("key => __(key)", raw) == raw
+    assert page.evaluate("() => __('Dock')") == term("Dock", "Панель навигации")
+    assert page.evaluate("() => __('Floating')") == term("Floating", "Выдвижная")
     assert page.evaluate("() => __('Company')") == term("Company", "Организация")
     print(f"{language}: native User preferences, ERPNext Department, HRMS Shift Assignment and Employee Onboarding verified; IDs unchanged.", flush=True)
 

@@ -35,12 +35,18 @@ PREVIOUS = {
         "ab863d0ce4c2c0e5cbf36ef9173bed1a0a6ca2ac",
         "eab2f139f4144cb987cfcb2bac980ed3d223fba0166cc3d552479fc494c3e3c6",
     ),
+    "0.1.0.dev8": (
+        "0.1.0.dev7",
+        "9d009bce31208b969a937208d8e5215c71687940",
+        "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd",
+    ),
 }
 SOURCE_ARCHIVES = {
     "0.1.0.dev3": "41f7d65222083095d5d7e02cd7e6b4c44bdc0a3a6915db084ff1cc038e3d8fee",
     "0.1.0.dev4": "814c7505bf3006dae3a6c838504f7a20b09c14b2475b60e76329044a0ccaa1fe",
     "0.1.0.dev5": "f87857c0cbb90b6fab3e14af3a16c22df57a31f5a278de91ed0e2324aad5868c",
     "0.1.0.dev6": "0fcc25e33f8c5a4e2ad33a8b1419da83ba8974a1bb69e5edd60a32b13945495c",
+    "0.1.0.dev7": "a45d1df997121030e835e9be8cc7dcec5de36c291a0be71d01704806b9bf63f8",
 }
 
 

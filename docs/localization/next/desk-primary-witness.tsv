@@ -1,0 +1,85 @@
+app	path	reference	category	source	russian
+frappe	frappe/desk/page/notifications/notifications.vue	line:207	code_candidate	Notifications are turned off for you	Уведомления для вас отключены
+frappe	frappe/desk/page/notifications/notifications.vue	line:209	code_candidate	You're caught up	Нет непрочитанных уведомлений
+frappe	frappe/desk/page/notifications/notifications.vue	line:210	code_candidate	No read notifications	Нет прочитанных уведомлений
+frappe	frappe/desk/page/notifications/notifications.vue	line:216	code_candidate	New notifications will show up here.	Здесь появятся новые уведомления.
+frappe	frappe/desk/page/notifications/notifications.vue	line:217	code_candidate	Notifications you have read collect here.	Здесь будут уведомления, которые вы прочитали.
+frappe	frappe/desk/page/notifications/notifications.vue	line:68	code_candidate	Mark every notification as read?	Отметить все уведомления как прочитанные?
+frappe	frappe/desk/page/search/search.vue	line:121	code_candidate	Recent	Недавние
+frappe	frappe/desk/page/search/search.vue	line:121	code_candidate	Results	Результаты
+frappe	frappe/desk/page/search/search.vue	line:157	code_candidate	Search is turned off for you	Поиск для вас отключён
+frappe	frappe/desk/page/search/search.vue	line:162	code_candidate	Nothing matches {0}	По запросу «{0}» ничего не найдено
+frappe	frappe/desk/page/search/search.vue	line:163	code_candidate	Nothing recent yet	Недавних записей пока нет
+frappe	frappe/public/js/frappe/form/grid.js	line:1328	code_candidate	No editable fields available for bulk edit.	Нет полей, доступных для массового изменения.
+frappe	frappe/public/js/frappe/form/grid.js	line:1392	code_candidate	Updated {0} selected {1}. Save the form to keep changes.	Данные в таблице изменены ({1}: {0}). Сохраните форму.
+frappe	frappe/public/js/frappe/form/grid.js	line:1399	code_candidate	Update {0} rows	Изменить строки ({0})
+frappe	frappe/public/js/frappe/form/grid.js	line:317	code_candidate	Edit {0} rows	Редактировать строки ({0})
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:1023	code_candidate	Show more	Показать больше
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:148	code_candidate	Use ampersand to match multiple terms	Для поиска по нескольким словам соедините их знаком &.
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:149	code_candidate	Start with # to search by tag	Для поиска по метке начните запрос со знака #.
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:152	code_candidate	to open Awesome Bar	для открытия строки быстрого поиска
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:438	code_candidate	All Results	Все результаты
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:62	code_candidate	Configure search settings	Настроить поиск
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:703	code_candidate	Unpin	Открепить
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:705	code_candidate	Unpin	Открепить
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:707	code_candidate	Pin	Закрепить
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:709	code_candidate	Pin	Закрепить
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:725	code_candidate	No pinned document types.	Нет закреплённых типов документов.
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:737	code_candidate	No other document types.	Других типов документов нет.
+frappe	frappe/public/js/frappe/ui/toolbar/search.js	line:904	code_candidate	and {0} more	и ещё {0}
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:1000	code_candidate	Workspace reset to standard	Стандартный макет рабочей области восстановлен
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:1091	code_candidate	<b>{0}</b> is shipped by its app. Saving this layout keeps your arrangement, and the app's later changes to this page's layout will stop showing up here. Its roles, icon and visibility keep following the app either way, and <b>Reset to Standard</b> undoes this.	Рабочую область <b>{0}</b> поставляет приложение. Если сохранить свой макет, последующие изменения макета из приложения здесь не появятся. Роли, значок и видимость по-прежнему будут определяться приложением. Чтобы вернуть его макет, выберите <b>Восстановить стандартный макет</b>.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:1097	code_candidate	Save Layout	Сохранить макет
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:1179	code_candidate	Who can see this workspace	Кто видит эту рабочую область
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:1201	code_candidate	Which module's sidebar this workspace appears in	В боковой панели какого модуля показывать рабочую область
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:1213	code_candidate	Users with any of these roles can see this workspace	Рабочую область видят пользователи хотя бы с одной из этих ролей
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:1255	code_candidate	Click on the {0} menu to edit	Для редактирования откройте меню {0}
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:18	code_candidate	Only to you	Только вам
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:19	code_candidate	To a group of users	Группе пользователей
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:20	code_candidate	To everyone	Всем
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:252	code_candidate	No private workspaces yet	Личных рабочих областей пока нет
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:253	code_candidate	A private workspace is yours alone. Only you can see it.	Личная рабочая область видна только вам.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:333	code_candidate	Reset to Standard	Восстановить стандартный макет
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:465	code_candidate	This workspace is hidden from other users. You can see it because you're a Workspace Manager.	Эта рабочая область скрыта от других пользователей. Вы видите её как управляющий рабочими областями.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:496	code_candidate	Not in any app	Не входит ни в одно приложение
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:498	code_candidate	This workspace isn't in any app's sidebar, so it can only be found through search. Ask a Workspace Manager to add it to an app.	Рабочая область не указана ни в одной боковой панели приложений. Сейчас её можно найти только через поиск. Попросите управляющего рабочими областями добавить её в приложение.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:514	code_candidate	Add {0} to a module	Добавить {0} в модуль
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:519	code_candidate	This workspace isn't in any module's sidebar yet, so there's no way to navigate to it. Pick the module it belongs to.	Этой рабочей области пока нет в боковой панели ни одного модуля. Чтобы к ней можно было перейти из меню, выберите её модуль.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:530	code_candidate	Which module's sidebar this workspace appears in	В боковой панели какого модуля показывать рабочую область
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:545	code_candidate	Added {0} to {1}	«{0}» теперь в «{1}»
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:593	code_candidate	The workspace list may not load. Please refresh the page.	Список рабочих областей может не загрузиться. Обновите страницу.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:604	code_candidate	Manage Workspaces	Управление рабочими областями
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:658	code_candidate	No module	Без модуля
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:699	code_candidate	{0} workspace(s) name the module {1}, which doesn't exist on this site — nothing can navigate to them. Give each one a module below.	У рабочих областей (всего: {0}) указан модуль «{1}», которого нет на сайте. Перейти к ним из меню нельзя. Выберите ниже модуль для каждой области.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:704	code_candidate	{0} workspace(s) have no module, so nothing can navigate to them. Give each one a module below.	У рабочих областей (всего: {0}) не указан модуль. Перейти к ним из меню нельзя. Выберите ниже модуль для каждой области.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:709	code_candidate	{0} workspace(s) in this module, which {1} ships.	Рабочих областей в модуле: {0}. Модуль поставляется приложением «{1}».
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:713	code_candidate	{0} workspace(s) in this module, which this site owns.	Рабочих областей в модуле: {0}. Модуль принадлежит сайту.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:716	code_candidate	No workspaces in this module.	В этом модуле нет рабочих областей.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:785	code_candidate	A standard workspace is shipped by the app; changes are saved as customizations.	Стандартную рабочую область поставляет приложение. Ваши изменения сохраняются как настройки сайта.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:788	code_candidate	Control who can see this workspace and how it appears.	Здесь можно выбрать, кто видит рабочую область и как она отображается.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:851	code_candidate	The title of a standard workspace is managed by the app.	Название стандартной рабочей области задаётся в приложении.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:864	code_candidate	A standard workspace stays in the module that ships it.	Стандартная рабочая область остаётся в модуле, который её поставляет.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:865	code_candidate	Which module's sidebar this workspace appears in	В боковой панели какого модуля показывать рабочую область
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:880	code_candidate	Who can see this workspace	Кто видит эту рабочую область
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:887	code_candidate	Users with any of these roles can see this workspace	Рабочую область видят пользователи хотя бы с одной из этих ролей
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:932	code_candidate	Workspace updated	Рабочая область обновлена
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:943	code_candidate	Delete the <b>{0}</b> workspace? This cannot be undone.	Удалить рабочую область <b>{0}</b>? Отменить удаление нельзя.
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:953	code_candidate	Workspace {0} deleted	Рабочая область «{0}» удалена
+frappe	frappe/public/js/frappe/views/workspace/workspace.js	line:986	code_candidate	Reset <b>{0}</b> to the standard, app-shipped version? This removes all site customizations.	Восстановить версию <b>{0}</b>, поставляемую приложением? Все настройки этой рабочей области, внесённые на сайте, будут удалены.
+frappe	frappe/desk/doctype/workspace/workspace.js	line:26	nested_code	Please {0}, click on the three dots (⋯) and select Manage to configure it.	Чтобы изменить настройки, {0}, нажмите на три точки (⋯) и выберите «Управление».
+frappe	frappe/desk/doctype/workspace/workspace.js	line:27	nested_code	visit the workspace	откройте рабочую область
+erpnext	erpnext/accounts/doctype/journal_entry_account/journal_entry_account.json	fields/reference_type/option	visible_metadata	Employee Advance	Аванс сотруднику на расходы
+erpnext	erpnext/controllers/accounts_controller.py	line:2578	code_candidate	Overbilling of {} ignored because you have {} role.	Превышение суммы счёта на {} разрешено вашей ролью «{}».
+erpnext	erpnext/accounts/doctype/journal_entry_account/journal_entry_account.json	line:192	catalog_candidate	Employee Advance	Аванс сотруднику на расходы
+erpnext	erpnext/controllers/accounts_controller.py	line:2577	catalog_candidate	Overbilling of {} ignored because you have {} role.	Превышение суммы счёта на {} разрешено вашей ролью «{}».
+frappe	frappe/public/js/frappe/logtypes.js	line:28	code_candidate	{0} records are retained for {1} days.	Срок хранения записей «{0}»: {1} дн.
+frappe	frappe/public/js/frappe/logtypes.js	line:28	catalog_candidate	{0} records are retained for {1} days.	Срок хранения записей «{0}»: {1} дн.
+hrms	hrms/expenses/sidebar/expenses/expenses.json	items/4/label	visible_metadata	Employee Advance	Аванс сотруднику на расходы
+hrms	hrms/workspace_sidebar/expenses.json	items/2/label	visible_metadata	Employee Advance	Аванс сотруднику на расходы
+hrms	hrms/hr/dashboard_chart/employee_advance_status/employee_advance_status.json	document_type	internal_id	Employee Advance	Аванс сотруднику на расходы
+hrms	hrms/hr/doctype/employee_advance/employee_advance.json	fields/amended_from/linked_id	internal_id	Employee Advance	Аванс сотруднику на расходы
+hrms	hrms/hr/doctype/employee_advance/employee_advance.json	name	visible_metadata	Employee Advance	Аванс сотруднику на расходы
+hrms	hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json	fields/employee_advance/label	visible_metadata	Employee Advance	Аванс сотруднику на расходы
+hrms	hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json	fields/employee_advance/linked_id	internal_id	Employee Advance	Аванс сотруднику на расходы
+hrms	hrms/public/js/utils/index.js	line:143	code_candidate	Failed to {0} {1} for employees:	Ошибка для следующих сотрудников (операция: {0}; документ: {1}):
+hrms	hrms/public/js/utils/index.js	line:143	catalog_candidate	Failed to {0} {1} for employees:	Ошибка для следующих сотрудников (операция: {0}; документ: {1}):

@@ -29,7 +29,8 @@ class FoundationTests(unittest.TestCase):
         from otkrytie import __version__
         self.assertIn(("Project-Id-Version", f"Otkrytie {__version__}"), catalog.mime_headers)
         self.assertEqual(str(catalog.locale), "ru")
-        self.assertEqual(list(catalog.check()), [])
+        from scripts.locale_acceptance.literal_percent import errors
+        self.assertEqual(list(errors(catalog)), [])
         self.assertFalse(any(m.fuzzy for m in catalog if m.id))
         self.assertGreaterEqual(len(catalog), 4)
         mo = io.BytesIO()

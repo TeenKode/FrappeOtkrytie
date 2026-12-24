@@ -75,6 +75,9 @@ class UpdateTests(unittest.TestCase):
             ("0.1.0.dev6", "0.1.0.dev7", "2ea408fee24eaa0898cb18ec4586b4628952ab84",
              "ab863d0ce4c2c0e5cbf36ef9173bed1a0a6ca2ac", "eab2f139f4144cb987cfcb2bac980ed3d223fba0166cc3d552479fc494c3e3c6",
              "88b4751f971a54f05df65158870024cea18631da4bed1aa8bfd002fd1f30a243"),
+            ("0.1.0.dev7", "0.1.0.dev8", "0cbce52a5b084acb0b57f36895ccc63bfb3925fc",
+             "9d009bce31208b969a937208d8e5215c71687940", "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd",
+             "d317e0e69acfa7810e3c37d3d1f966cd2d71364473dc00b92c055d79285ee3a2"),
         )
 
         class TagFetch(Exception):
@@ -138,6 +141,8 @@ class UpdateTests(unittest.TestCase):
              "c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3"),
             ("0.1.0.dev6", "0.1.0.dev7", "0.1.0.dev8", "ab863d0ce4c2c0e5cbf36ef9173bed1a0a6ca2ac",
              "eab2f139f4144cb987cfcb2bac980ed3d223fba0166cc3d552479fc494c3e3c6"),
+            ("0.1.0.dev7", "0.1.0.dev8", "0.1.0.dev9", "9d009bce31208b969a937208d8e5215c71687940",
+             "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd"),
         )
         upstream = {"frappe":"16"}
         with tempfile.TemporaryDirectory() as t, patch.object(cli, "STATE", Path(t)), \

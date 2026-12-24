@@ -140,7 +140,7 @@ Course	course.js	message	Add	frappe	Добавить
 Course	course.js	message	Add Course to Programs	otkrytie	Добавление курса в образовательные программы
 Course	course.js	message	Add to Programs	otkrytie	Добавить в образовательные программы
 Course	course.js	message	Is Mandatory	erpnext	Является обязательным
-Course	course.js	message	Programs	missing	—
+Course	course.js	message	Programs	otkrytie	Образовательные программы
 Course	course.js	message	This course is already added to the existing programs	otkrytie	Этот курс уже добавлен во все доступные программы.
 Course	course.py	message	Course {0} has been added to all the selected programs successfully.	otkrytie	Курс {0} добавлен во все выбранные образовательные программы.
 Course	course.py	message	Programs updated	otkrytie	Образовательные программы обновлены
@@ -778,8 +778,8 @@ Quiz	quiz.js	message	Add Quiz to Topics	otkrytie	Добавление теста
 Quiz	quiz.js	message	Add to Topics	otkrytie	Добавить в темы
 Quiz	quiz.js	message	The question cannot be duplicate	otkrytie	Вопросы в тесте не должны повторяться.
 Quiz	quiz.js	message	This quiz is already added to the existing topics	otkrytie	Этот тест уже добавлен во все доступные темы.
-Quiz	quiz.js	message	Topics	missing	—
-Quiz	quiz.py	message	Compare List function takes on list arguments	missing	—
+Quiz	quiz.js	message	Topics	otkrytie	Темы
+Quiz	quiz.py	message	Compare List function takes on list arguments	otkrytie	Для поэлементного сравнения передайте списки.
 Quiz	quiz.py	message	Maximum attempts for this quiz reached!	otkrytie	Достигнуто максимальное число попыток прохождения теста.
 Quiz	quiz.py	message	Passing Score value should be between 0 and 100	otkrytie	Проходной балл должен быть от 0 до 100.
 Quiz	quiz_configuration_section	label	Quiz Configuration	otkrytie	Настройки теста
@@ -1055,7 +1055,7 @@ Student Group	student_category	label	Student Category	otkrytie	Категори�
 Student Group	student_group.js	message	Actions	frappe	Действия
 Student Group	student_group.js	message	Add Guardians to Email Group	otkrytie	Добавить законных представителей в группу рассылки
 Student Group	student_group.js	message	Course Scheduling Tool	otkrytie	Составление расписания занятий
-Student Group	student_group.js	message	Newsletter	missing	—
+Student Group	student_group.js	message	Newsletter	otkrytie	Рассылка
 Student Group	student_group.js	message	Select students manually for the Activity based Group	otkrytie	Для группы по занятию выберите обучающихся вручную.
 Student Group	student_group.js	message	Student Attendance Tool	otkrytie	Отметка посещаемости обучающихся
 Student Group	student_group.js	message	Student Group is already updated.	otkrytie	Учебная группа уже обновлена.

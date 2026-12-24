@@ -1,0 +1,303 @@
+context	source	russian	group
+	"""{0}"" is not available on this site."	«{0}» недоступно на этом сайте.	desk
+	Accounts Payable Standard	Кредиторская задолженность — стандартная форма	erp-hr
+	Accounts Payable Summary Standard	Сводка по кредиторской задолженности — стандартная форма	erp-hr
+	Accounts Receivable Standard	Дебиторская задолженность — стандартная форма	erp-hr
+	Accounts Receivable Summary Standard	Сводка по дебиторской задолженности — стандартная форма	erp-hr
+	Action failed.	Не удалось выполнить действие.	desk
+	Add More	Добавить ещё	desk
+	Add attachment	Добавить вложение	desk
+	Add new page	Добавить новую страницу	desk
+	Add page	Добавить страницу	desk
+	All apps	Все приложения	desk
+	An expert will reach out to you shortly.	Запрос принят. Ожидайте ответа специалиста.	desk
+	Another {0} in this workspace is already labelled {1}. Labels are used to tell widgets apart when the workspace is saved, so the two would overwrite each other. Please pick a different label.	На этой рабочей области уже есть элемент типа «{0}» с подписью {1}. При сохранении система различает такие элементы по подписям: один заменит другой. Укажите другую подпись.	desk
+	Anything our consultant should know to help you better?	Что консультанту стоит знать заранее?	desk
+	Apply template <strong>{0}</strong>? This will modify the current document.	Применить шаблон <strong>{0}</strong>? Текущий документ будет изменён.	desk
+	Appointment Letter Classic	Письмо о назначении — классическая форма	erp-hr
+	Arrange	Изменить порядок	desk
+	Arranging	Настройка порядка	desk
+	Assignment Date:	Действует с: 	erp-hr
+	Back to top	В начало страницы	desk
+	Background Tasks	Фоновые задачи	desk
+	Background color	Цвет фона	desk
+	Balance Sheet Standard	Бухгалтерский баланс — стандартная форма	erp-hr
+	Bank and Cash Payment Voucher	Платёжный документ для банковских и кассовых операций	erp-hr
+	Blockquote	Цитата	desk
+	Breadcrumb	Навигационная цепочка	desk
+	Bullet list	Маркированный список	desk
+	Camera access needs a secure (HTTPS) connection and a browser with camera support.	Для доступа к камере нужны защищённое соединение (HTTPS) и браузер с поддержкой камеры.	desk
+	Camera permission was denied. Allow camera access in your browser settings and try again.	Браузер не разрешил доступ к камере. Измените разрешение в настройках браузера и попробуйте снова.	desk
+	Cash Flow Statement Standard	Отчёт о движении денежных средств — стандартная форма	erp-hr
+	Cheque Printing Format	Форма для печати чека	erp-hr
+	Clear cache and reload	Очистить кеш и перезагрузить страницу	desk
+	Code block	Блок кода	desk
+	Condition based field	Поле с условием	desk
+	Copy file URL to clipboard	Скопировать адрес файла	desk
+	Could not load options	Не удалось загрузить варианты	desk
+	Could not load this document	Не удалось загрузить документ	desk
+	Could not open the sidebar editor. Please refresh the page.	Не удалось открыть редактор боковой панели. Обновите страницу.	desk
+	Could not reach the server. Please try again.	Не удалось связаться с сервером. Попробуйте ещё раз.	desk
+	Could not start the camera.	Не удалось включить камеру.	desk
+	Couldn't load options	Не удалось загрузить варианты	desk
+	Customer Balance Confirmation	Подтверждение сальдо расчётов с клиентом	erp-hr
+	Customer Bill-wise Pending	Остатки расчётов с клиентами по документам	erp-hr
+	Decrease indent	Уменьшить отступ	desk
+	Delete All Documents	Удалить все документы	desk
+	Delete Gravatar URLs	Удалить ссылки на Gravatar	desk
+	Delete template	Удалить шаблон	desk
+	Delete template <strong>{0}</strong>?	Удалить шаблон <strong>{0}</strong>?	desk
+	Deleting documents...	Удаление документов…	desk
+	Delivery Note Bordered	Отгрузочная накладная — с рамкой	erp-hr
+	Delivery Note Classic	Отгрузочная накладная — классическая форма	erp-hr
+	Delivery Note Modern	Отгрузочная накладная — современная форма	erp-hr
+	Delivery Note Modern with Images	Отгрузочная накладная — современная форма с изображениями	erp-hr
+	Desktop Icons	Значки рабочего стола	desk
+	Detailed Tax Invoice	Подробный налоговый счёт	erp-hr
+	Do you want to delete {0} along with all linked documents?	Удалить «{0}» вместе со всеми связанными документами?	desk
+	Done: {0}	Готово: {0}	desk
+	Drag & Drop a section here from another page	Перетащите сюда раздел с другой страницы	desk
+	Drop Shipping Format	Форма заказа для прямой поставки	erp-hr
+	Earlier Requests	Предыдущие запросы	desk
+	Email Link	Отправить ссылку по почте	desk
+	Existing Gravatar URLs may still be stored on User and Contact records. Do you want to delete these URLs now?	Ссылки на Gravatar могли сохраниться в карточках пользователей и контактов. Удалить эти ссылки сейчас?	desk
+	Existing Gravatar URLs may still be stored on User, Contact, and Lead records. Do you want to delete these URLs now?	Ссылки на Gravatar могли сохраниться в карточках пользователей, контактов и потенциальных клиентов. Удалить эти ссылки сейчас?	desk
+	Failed to load data.	Не удалось загрузить данные.	desk
+	Filtered by	Применённые фильтры	desk
+	For more information, see {0}.	Подробнее: {0}.	desk
+	Form Builder could not apply the layout: {0}. The save was cancelled, so your changes are not lost. See the browser console for details.	Конструктору форм не удалось применить макет: {0}. Сохранение отменено, ваши изменения не потеряны. Подробности в консоли браузера.	desk
+	Forum	Форум	desk
+	Frappe Framework Version	Версия Frappe Framework	desk
+	Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted.	Frappe больше не использует Gravatar: при загрузке изображений сторонний сервис может получить хеши адресов электронной почты. Чтобы прекратить такие обращения, удалите сохранённые ссылки на изображения Gravatar.	desk
+	General Ledger Standard	Главная книга — стандартная форма	erp-hr
+	Gravatar URL deletion has been queued.	Удаление ссылок на Gravatar добавлено в очередь.	desk
+	Gravatar URLs will not be deleted.	Ссылки на Gravatar не будут удалены.	desk
+	Heading {0}	Заголовок {0}	desk
+	Help us prepare	Помогите подготовиться к разговору	desk
+	IRS 1099 Form	Форма IRS 1099	erp-hr
+	In {0}, {1} is required in rows {2}.	В таблице «{0}» поле «{1}» обязательно в строках {2}.	desk
+	In {0}, {1} is required in {2} rows.	В таблице «{0}» поле «{1}» обязательно. Строк, где его нужно заполнить: {2}.	desk
+	Income Tax Slab:	Шкала подоходного налога: 	erp-hr
+	Increase indent	Увеличить отступ	desk
+	Insert image	Вставить изображение	desk
+	Insert link	Вставить ссылку	desk
+	Insert video	Вставить видео	desk
+	Install it:	Установка:	desk
+	Invalid YouTube video ID	Недопустимый идентификатор видео на YouTube	desk
+	Italic	Курсив	desk
+	Its assets are missing. Build the app that ships it.	Нет файлов этой диаграммы. Соберите приложение, в которое она входит.	desk
+	Job Offer Classic	Предложение о работе — классическая форма	erp-hr
+	Job Offer Minimal	Предложение о работе — краткая форма	erp-hr
+	Job Offer with Salary Breakup	Предложение о работе — с расшифровкой оплаты труда	erp-hr
+	Journal Auditing Voucher	Бухгалтерская операция — форма для аудита	erp-hr
+	Keep Gravatar URLs	Оставить ссылки на Gravatar	desk
+	Keep scanner open after scan	Не закрывать сканер после считывания	desk
+	Last Edited By You	Последние изменения внесли вы	desk
+	Last Edited By {0}	Кто внёс последние изменения: {0}	desk
+	Loading more...	Загрузка следующих результатов…	desk
+	Looks like there are no background tasks running or completed recently.	Нет выполняющихся или недавно завершённых фоновых задач.	desk
+	MCP guide	Руководство по MCP	desk
+	More Options	Дополнительные параметры	desk
+	Move current and all subsequent sections to a new page	Перенести текущий раздел и все последующие на новую страницу	desk
+	Move sections to new page	Перенести разделы на новую страницу	desk
+	Next page	Следующая страница	desk
+	No New Notifications	Нет новых уведомлений	desk
+	No attachments	Нет вложений	desk
+	No background tasks	Нет фоновых задач	desk
+	No data	Нет данных	desk
+	No data to save. Change at least one field before saving.	Нет данных для сохранения. Перед сохранением измените хотя бы одно поле.	desk
+	No data to save. Change at least one field first.	Нет данных для сохранения. Сначала измените хотя бы одно поле.	desk
+	No data yet	Данных пока нет	desk
+	No matching records.	Подходящих записей нет.	desk
+	No options	Нет вариантов	desk
+	No records found.	Записей не найдено.	desk
+	No results	Нет результатов	desk
+	No results for {0}	Результатов для «{0}» нет	desk
+	No results for {0} within the current filters	Для «{0}» с текущими фильтрами результатов нет	desk
+	No saved templates. Try saving the current form as a template.	Сохранённых шаблонов нет. Можно сохранить текущую форму как шаблон.	desk
+	Nothing selected	Ничего не выбрано	desk
+	Notification categories	Категории уведомлений	desk
+	Only files up to {0} MB are supported for preview.	Для предпросмотра доступны файлы размером не более {0} МБ.	desk
+	Open Global Search	Открыть глобальный поиск	desk
+	Open Link ({0})	Открыть ссылку ({0})	desk
+	Open Source applications for the web.	Веб-приложения с открытым исходным кодом.	desk
+	Open file	Открыть файл	desk
+	Open in full page	Открыть на отдельной странице	desk
+	Open template	Открыть шаблон	desk
+	Open the app dock	Открыть панель приложений	desk
+	Open {0} Workspace	Открыть рабочую область «{0}»	desk
+	Optional	Необязательно	desk
+	P&L Statement Standard	Отчёт о прибылях и убытках — стандартная форма	erp-hr
+	PDFs and images only.	Только файлы PDF и изображения.	desk
+	POS Invoice Bordered	Розничный счёт — с рамкой	erp-hr
+	POS Invoice Classic	Розничный счёт — классическая форма	erp-hr
+	POS Invoice Modern	Розничный счёт — современная форма	erp-hr
+	POS Invoice Modern with Images	Розничный счёт — современная форма с изображениями	erp-hr
+	Paragraph	Абзац	desk
+	Password changed	Пароль изменён	desk
+	Payment Receipt Voucher	Подтверждение получения платежа	erp-hr
+	Play video	Воспроизвести видео	desk
+	Please enter a template name	Введите название шаблона	desk
+	Please fill in {0}	Заполните «{0}»	desk
+	Please fill the following mandatory fields before saving:	Перед сохранением заполните обязательные поля:	desk
+	Please upgrade for uninterrupted services. Take help from our {0} to get started.	Чтобы пользоваться сервисом без перерыва, перейдите на платный тариф. С выбором помогут наши {0}.	desk
+	Please upgrade for uninterrupted services. {0} to get started.	Чтобы пользоваться сервисом без перерыва, перейдите на платный тариф. Нужна помощь? {0}.	desk
+	Preview not available for this file type.	Предпросмотр файлов этого типа недоступен.	desk
+	Previous page	Предыдущая страница	desk
+	Purchase Auditing Voucher	Счёт поставщика — форма для аудита	erp-hr
+	Purchase Invoice Bordered	Счёт поставщика — с рамкой	erp-hr
+	Purchase Invoice Classic	Счёт поставщика — классическая форма	erp-hr
+	Purchase Invoice Modern	Счёт поставщика — современная форма	erp-hr
+	Purchase Invoice Modern with Images	Счёт поставщика — современная форма с изображениями	erp-hr
+	Purchase Order Bordered	Заказ поставщику — с рамкой	erp-hr
+	Purchase Order Classic	Заказ поставщику — классическая форма	erp-hr
+	Purchase Order Modern	Заказ поставщику — современная форма	erp-hr
+	Purchase Order Modern with Images	Заказ поставщику — современная форма с изображениями	erp-hr
+	Purchase Receipt Serial and Batch Bundle Print	Приёмка закупки — серийные номера и партии	erp-hr
+	Queueing Failed	Не удалось добавить в очередь	desk
+	Quotation Bordered	Коммерческое предложение — с рамкой	erp-hr
+	Quotation Classic	Коммерческое предложение — классическая форма	erp-hr
+	Quotation Modern	Коммерческое предложение — современная форма	erp-hr
+	Quotation Modern with Images	Коммерческое предложение — современная форма с изображениями	erp-hr
+	Remove formatting	Очистить форматирование	desk
+	Remove page	Убрать страницу	desk
+	Remove {0}	Убрать «{0}»	desk
+	Replace template <strong>{0}</strong> with the current form values? This cannot be undone.	Заменить содержимое шаблона <strong>{0}</strong> текущими значениями полей формы? Это действие нельзя отменить.	desk
+	Replace with current form values	Заменить текущими значениями формы	desk
+	Request a call	Заказать звонок	desk
+	Request for Quotation Bordered	Запрос ценового предложения — с рамкой	erp-hr
+	Request for Quotation Classic	Запрос ценового предложения — классическая форма	erp-hr
+	Request for Quotation Modern	Запрос ценового предложения — современная форма	erp-hr
+	Request for Quotation Modern with Images	Запрос ценового предложения — современная форма с изображениями	erp-hr
+	Request via Web Form	Запросить через веб-форму	desk
+	Resizing preview...	Изменение размера предпросмотра…	desk
+	Return POS Invoice	Возврат по розничному счёту	erp-hr
+	Salary Slip Classic	Расчётный листок — классическая форма	erp-hr
+	Salary Slip Compact	Расчётный листок — компактная форма	erp-hr
+	Salary Slip Detailed	Расчётный листок — подробная форма	erp-hr
+	Salary Structure:	Структура заработной платы: 	erp-hr
+	Sales Auditing Voucher	Счёт клиенту — форма для аудита	erp-hr
+	Sales Invoice Bordered	Счёт клиенту — с рамкой	erp-hr
+	Sales Invoice Classic	Счёт клиенту — классическая форма	erp-hr
+	Sales Invoice Modern	Счёт клиенту — современная форма	erp-hr
+	Sales Invoice Modern with Images	Счёт клиенту — современная форма с изображениями	erp-hr
+	Sales Invoice Return	Возврат по счёту клиенту	erp-hr
+	Sales Order Bordered	Заказ клиента — с рамкой	erp-hr
+	Sales Order Classic	Заказ клиента — классическая форма	erp-hr
+	Sales Order Modern	Заказ клиента — современная форма	erp-hr
+	Sales Order Modern with Images	Заказ клиента — современная форма с изображениями	erp-hr
+	Save as Template	Сохранить как шаблон	desk
+	Save the document to attach files.	Чтобы прикрепить файлы, сначала сохраните документ.	desk
+	Search {0}...	Поиск: {0}…	desk
+	Selected	Выбрано	desk
+	Set as Primary	Сделать основным	desk
+	Shared with everyone	Доступно всем	desk
+	Show all filters	Показать все фильтры	desk
+	Showing {0}	Показано: {0}	desk
+	Showing {0} of {1}	Показано: {0} из {1}	desk
+	Showing {0} of {1} columns.	Показаны столбцы: {0} из {1}.	desk
+	Showing {0} of {1} rows and {2} of {3} columns.	Показаны строки: {0} из {1}, столбцы: {2} из {3}.	desk
+	Showing {0} of {1} rows.	Показаны строки: {0} из {1}.	desk
+	Sign in to this site:	Вход на этот сайт:	desk
+	Simplified Tax Invoice	Упрощённый налоговый счёт	erp-hr
+	Sort	Сортировка	desk
+	Sort by	Сортировать по	desk
+	Step {0} of {1}	Шаг {0} из {1}	desk
+	Strikethrough	Зачёркивание	desk
+	Submit it to finish this step.	Проведите документ, чтобы завершить этот шаг.	desk
+	Subscript	Нижний индекс	desk
+	Superscript	Верхний индекс	desk
+	Supplier Balance Confirmation	Подтверждение сальдо расчётов с поставщиком	erp-hr
+	Supplier Bill-wise Pending	Остатки расчётов с поставщиками по документам	erp-hr
+	Switch theme	Сменить тему	desk
+	Take Home* (Income Tax applicable as per IT Act)	К выплате* (подоходный налог — в соответствии с IT Act)	erp-hr
+	Talk to us	Связаться с нами	desk
+	Task list	Список задач	desk
+	Tax Invoice	Налоговый счёт	erp-hr
+	Team size	Численность команды	desk
+	Template <strong>{0}</strong> applied	Шаблон <strong>{0}</strong> применён	desk
+	Template <strong>{0}</strong> deleted	Шаблон <strong>{0}</strong> удалён	desk
+	Template <strong>{0}</strong> saved	Шаблон <strong>{0}</strong> сохранён	desk
+	Template <strong>{0}</strong> updated	Шаблон <strong>{0}</strong> обновлён	desk
+	Template applied	Шаблон применён	desk
+	Template not found	Шаблон не найден	desk
+	Text color	Цвет текста	desk
+	Text direction	Направление текста	desk
+	Text style	Стиль текста	desk
+	Thank you for taking time to contact us	Спасибо за обращение	desk
+	Thanks, we have added this for your consultant. An expert will reach out to you shortly.	Спасибо, сведения добавлены к вашему запросу для консультанта. Ожидайте ответа специалиста.	desk
+	The file {0} was uploaded but could not be added to the queue. Please try again.	Файл «{0}» загружен, но не добавлен в очередь. Попробуйте ещё раз.	desk
+	The linked documents will be cancelled in the background along with {0}. You will be notified when it completes.	Связанные документы будут отменены в фоне вместе с «{0}». О завершении придёт уведомление.	desk
+	The linked documents will be deleted in the background along with {0}. You will be notified when it completes.	Связанные документы будут удалены в фоне вместе с «{0}». О завершении придёт уведомление.	desk
+	Then use it:	Пример использования:	desk
+	This card has not been built	Карточка ещё не собрана	desk
+	This chart couldn't load	Не удалось загрузить диаграмму	desk
+	This chart has not been built	Диаграмма ещё не собрана	desk
+	This label is already used by another {0} in this workspace.	Подпись уже используется в этой рабочей области у другого элемента типа «{0}».	desk
+	This site is in read-only mode - it is undergoing maintenance or being updated.	Сайт работает в режиме только для чтения: идёт техническое обслуживание или обновление.	desk
+	Toggle Flash	Включить или выключить подсветку	desk
+	Trial Balance Standard	Оборотно-сальдовая ведомость — стандартная форма	erp-hr
+	Trial ends in 1 day	Пробный период заканчивается через день	desk
+	Trial ends in {0} days	До конца пробного периода осталось дней: {0}	desk
+	Trial ends today	Пробный период заканчивается сегодня	desk
+	Trigger primary action	Выполнить основное действие	desk
+	Try it	Попробовать	desk
+	Try the new navigation	Попробовать новую навигацию	desk
+	Type something...	Введите текст…	desk
+	Unable to load attachments.	Не удалось загрузить вложения.	desk
+	Underline	Подчёркивание	desk
+	Unknown chart type {0}	Неизвестный тип диаграммы: {0}	desk
+	Unlink {0}	Отвязать «{0}»	desk
+	Unlink {0} {1} from {2}?	Отвязать {0} «{1}» от «{2}»?	desk
+	Unset as Primary	Снять отметку «Основной»	desk
+	Upcoming events	Предстоящие события	desk
+	Update Available	Доступно обновление	desk
+	Upgrade	Перейти на платный тариф	desk
+	Upgrade to continue.	Чтобы продолжить, перейдите на платный тариф.	desk
+	Upload files for {0}	Загрузить файлы для «{0}»	desk
+	View All Tasks	Все фоновые задачи	desk
+	View Documentation	Открыть документацию	desk
+	Visit Frappe Support Portal	Открыть портал поддержки Frappe	desk
+	Web Form Request link copied	Ссылка на запрос веб-формы скопирована	desk
+	What do you run your business on today?	Какими системами вы сейчас пользуетесь в работе?	desk
+	Width in pixels	Ширина в пикселях	desk
+	Working...	Выполняется…	desk
+	You are impersonating {0}.	Вы работаете от имени пользователя {0}.	desk
+	You have no new notifications	У вас нет новых уведомлений	desk
+	You're all set.	Настройка завершена.	desk
+	YouTube video player	Видеоплеер YouTube	desk
+	Your details	Ваши контактные данные	desk
+	Your session has expired due to inactivity. Please log in again to continue.	Сеанс завершён из-за отсутствия активности. Чтобы продолжить, войдите снова.	desk
+	Your trial ends in 1 day	Ваш пробный период заканчивается через день	desk
+	Your trial ends in {0} days	До конца вашего пробного периода осталось дней: {0}	desk
+	Your trial ends today	Ваш пробный период заканчивается сегодня	desk
+	Zoom	Масштаб	desk
+	Zoom in	Увеличить	desk
+	Zoom out	Уменьшить	desk
+	custom block	пользовательский блок	desk
+	e.g. what your business does, what you use today, what you want sorted before your trial ends	Например, чем занимается ваша организация, какие системы вы уже используете и что хотите решить до конца пробного периода	desk
+	frappectl is a command-line client for Frappe sites, built for people and AI agents.	frappectl — клиент командной строки для сайтов Frappe. Им могут пользоваться люди и ИИ-агенты.	desk
+	number card	числовая карточка	desk
+	partners	партнёры	desk
+	quick list	быстрый список	desk
+	shortcut	ярлык	desk
+	to open Global Search	чтобы открыть глобальный поиск	desk
+	widget	виджет	desk
+	{0} has no page to open.	Для «{0}» не задана страница для открытия.	desk
+	{0} is viewing	{0} просматривает документ	desk
+	{0} linked to {1}	Файл «{0}» привязан к документу «{1}»	desk
+	{0} more: {1}	Ещё {0}: {1}	desk
+	{0} of {1} done · {2} skipped	Выполнено: {0} из {1}. Пропущено: {2}	desk
+	{0} of {1} steps done	Выполнено шагов: {0} из {1}	desk
+	{0} queued	В очереди: {0}	desk
+	{0} queued for {1}	Файл «{0}» добавлен в очередь для «{1}»	desk
+	{0} started	Запущено: {0}	desk
+	{0} unlinked	Связь с «{0}» удалена	desk
+	{0} {1} is linked with the following documents: {2}	С документом {0} «{1}» связаны следующие документы: {2}	desk
+	{0} {1} is linked with too many documents to list. Delete all of them in the background along with {1}? You will be notified when it completes.	С документом {0} «{1}» связано слишком много документов, чтобы перечислить их здесь. Удалить их все в фоне вместе с «{1}»? О завершении придёт уведомление.	desk
+	{0} {1} is linked with too many submitted documents to list. Cancel all of them in the background along with {1}? You will be notified when it completes.	С документом {0} «{1}» связано слишком много проведённых документов, чтобы перечислить их здесь. Отменить их все в фоне вместе с «{1}»? О завершении придёт уведомление.	desk
+Button text	Delete entire page with fields	Удалить всю страницу вместе с полями	desk
+Button text	Delete page	Удалить страницу	desk
+Confirmation dialog message	Are you sure you want to delete the page? All the sections along with fields in the page will be moved to the next page.	Удалить страницу? Все её разделы вместе с полями перейдут на следующую страницу.	desk
+Confirmation dialog message	Are you sure you want to delete the page? All the sections along with fields in the page will be moved to the previous page.	Удалить страницу? Все её разделы вместе с полями перейдут на предыдущую страницу.	desk
+Title of confirmation dialog	Delete Page	Удалить страницу	desk

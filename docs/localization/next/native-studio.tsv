@@ -1,0 +1,224 @@
+context	source	russian	kind
+	A component cannot move to another app.	Компонент нельзя перенести в другое приложение.	native
+	A component script is named after its component.	Имя скрипта компонента совпадает с именем компонента.	native
+	A database app cannot hold Vue components. Export the app to a repository to add one.	Приложение, хранящееся в базе данных, не поддерживает Vue-компоненты. Чтобы добавить такой компонент, экспортируйте приложение в репозиторий.	native
+	A database app has no TypeScript compiler. Write JavaScript, or export the app to a repository.	В приложении, хранящемся в базе данных, нет компилятора TypeScript. Используйте JavaScript или экспортируйте приложение в репозиторий.	native
+	A folder appears when you create a file in it.	Папка появится после того, как вы создадите в ней файл.	native
+	"A global component cannot import a file of one app: {0}. Import only libraries such as ""vue"", or edit the component and uncheck ""Global Component""."	"Общий компонент не может импортировать файл отдельного приложения: {0}. Импортируйте только библиотеки, например ""vue"". Чтобы оставить компонент в этом приложении, в его настройках снимите флажок «Global Component» (глобальный компонент)."	native
+	A global component with the ID {0} already exists.	Общий компонент с идентификатором «{0}» уже существует.	native
+	A page script is named after its page. Rename the page instead.	Имя скрипта страницы совпадает с именем страницы. Переименуйте саму страницу.	native
+	Action Type is required for action steps	Для шагов с действием укажите тип действия	native
+	Action completed	Действие завершено	native
+	Add field rules below, every rule must match before the flow can run	Добавьте условия по полям. Для запуска процесса должны выполняться все условия.	native
+	Ambiguous Script	Найдено несколько скриптов	native
+	App Name must be lowercase, with hyphens instead of spaces or punctuation.	Пишите буквы в имени приложения в нижнем регистре. Вместо пробелов и знаков препинания используйте дефисы.	native
+	App {0} is not installed on this site.	Приложение «{0}» не установлено на этом сайте.	native
+	Assign to User	Назначить пользователю	action
+	Assigned to {0}	Назначено: {0}	native
+	At least one assignee is required	Укажите хотя бы одного исполнителя	native
+	Auto-disabled after {0} consecutive failures	Автоматически отключено после последовательных сбоев: {0}	native
+	Automation Flow cannot target a child table: {0}	Нельзя выбрать дочернюю таблицу в качестве цели автоматизации: {0}	native
+	Automation Flow {0} was auto-disabled	Автоматизация «{0}» отключена автоматически	native
+	Automation User {0} is disabled or missing	Учётная запись пользователя автоматизации «{0}» отключена или не найдена	native
+	Automation event payload is too large	Данные события автоматизации превышают допустимый размер	native
+	Automation paused	Автоматизация приостановлена	native
+	Branch for step {0} must be If or Else	Для шага «{0}» укажите ветвь If («Если») или Else («Иначе»)	native
+	Call Webhook	Вызвать вебхук	action
+	Changed {0} by {1}	Значение поля «{0}» изменено на величину {1}	native
+	Choose a numeric field	Выберите числовое поле	native
+	Client-supplied resolver methods are not allowed	Клиенту нельзя задавать метод поиска записей	native
+	Component ID cannot be empty or contain slashes.	Идентификатор компонента не может быть пустым или содержать косые черты.	native
+	Component not deleted	Компонент не удалён	native
+	Component {0} not found	Компонент «{0}» не найден	native
+	Components cannot be merged.	Компоненты нельзя объединять.	native
+	Condition took the {0} branch	По условию выбрана ветвь «{0}»	native
+	Conflicting Page Titles	Конфликт названий страниц	native
+	"Could not keep option ""{0}"" of variants block {1}. Reload the page and try again."	Не удалось сохранить вариант «{0}» в блоке вариантов «{1}». Обновите страницу и попробуйте снова.	native
+	Could not load the saved field rules	Не удалось загрузить сохранённые условия по полям	native
+	Could not resolve host: {0}	Не удалось определить адрес узла: {0}	native
+	Create Document	Создать документ	action
+	Created {0} {1}	Создана запись: {0} {1}	native
+	Custom Event trigger requires an event name	Для запуска по пользовательскому событию укажите его имя	native
+	Custom component {0} is ambiguous: {1}	Название «{0}» соответствует нескольким пользовательским компонентам: {1}	native
+	Data source {0} already exists on this page.	На этой странице уже есть источник данных «{0}».	native
+	Date Based trigger requires a Date Field and a Date Direction	Для запуска по дате укажите поле даты и выберите, запускать до или после этой даты	native
+	Document owner	Владелец документа	native
+	Document-less automations do not accept a document name	Для автоматизации без привязки к документу имя документа не указывается	native
+	Duplicate automation action_type: {0}	Тип действия автоматизации action_type уже зарегистрирован: {0}	native
+	Duplicate automation relationship name on {0}	У «{0}» повторяется имя связи автоматизации	native
+	Duplicate component name	Название компонента повторяется	native
+	Duplicate record alias: {0}	Псевдоним записи повторяется: {0}	native
+	Duplicate variable name: {0}	Имя переменной повторяется: {0}	native
+	Each relationship needs an alias and relationship name	Для каждой связи нужны псевдоним и имя связи	native
+	Editing Studio code files is only allowed in developer mode.	Редактировать файлы с кодом Studio можно только в режиме разработчика.	native
+	Editing {0} files is not allowed.	Редактировать файлы «{0}» нельзя.	native
+	Emailed {0}	Письмо для отправки: {0}	native
+	Enable an Automation Flow only after adding at least one action	Прежде чем включить автоматизацию, добавьте хотя бы одно действие	native
+	Exported apps can only be renamed in developer mode.	Переименовывать экспортированные приложения можно только в режиме разработчика.	native
+	Field Value Changed trigger requires a Trigger Field	Для запуска при изменении значения выберите отслеживаемое поле	native
+	Field is required	Укажите поле	native
+	Field {0} is not editable outside the Studio editor	Поле «{0}» можно изменять только в редакторе Studio	native
+	File conflict	Конфликт файлов	native
+	File not found: {0}	Файл не найден: {0}	native
+	Filtered relationship queries require one target DocType	Для запросов по связи с фильтрами нужен один целевой тип документа	native
+	Folder {0} already exists.	Папка «{0}» уже существует.	native
+	Folder {0} exists and is not a Studio app.	Папка «{0}» уже существует и не является приложением Studio.	native
+	Forced the {0} branch	Принудительно выбрана ветвь «{0}»	native
+	Frappe App must be set to export the Studio App.	Для экспорта приложения Studio укажите приложение Frappe.	native
+	Global component uses an app's Vue component	Общий компонент использует Vue-компонент отдельного приложения	native
+	Increment Field Value	Изменить числовое поле на заданную величину	action
+	Input rows are deprecated	Строки входных параметров устарели	native
+	Invalid App	Недопустимое приложение	native
+	Invalid Component ID	Недопустимый идентификатор компонента	native
+	Invalid Page Title	Недопустимое название страницы	native
+	Invalid Studio App.	Некорректное приложение Studio.	native
+	Invalid Studio Page.	Некорректная страница Studio.	native
+	Invalid app name.	Недопустимое имя приложения.	native
+	Invalid automation relationship definition	Некорректное описание связи автоматизации	native
+	Invalid component ID in copied content.	В скопированных данных указан недопустимый идентификатор компонента.	native
+	Invalid component definition in copied content.	Некорректное описание компонента в скопированных данных.	native
+	Invalid component in copied content.	Некорректный компонент в скопированных данных.	native
+	Invalid component inputs in copied content.	Некорректные входные параметры компонента в скопированных данных.	native
+	Invalid component script in copied content.	Некорректный скрипт компонента в скопированных данных.	native
+	Invalid copied file.	Некорректная копия файла.	native
+	Invalid data source copy.	Некорректная копия источника данных.	native
+	Invalid data source name in copied content.	В скопированных данных указано недопустимое имя источника данных.	native
+	Invalid export path: {0}	Недопустимый путь экспорта: {0}	native
+	Invalid file content.	Некорректное содержимое файла.	native
+	Invalid guest access setting in copied content.	Некорректная настройка гостевого доступа в скопированных данных.	native
+	Invalid page copy.	Некорректная копия страницы.	native
+	Invalid page title in copied content.	В скопированных данных указано недопустимое название страницы.	native
+	Invalid script in copied content.	Некорректный скрипт в скопированных данных.	native
+	Invalid tab title in copied content.	В скопированных данных указан недопустимый заголовок вкладки.	native
+	Invalid variable name '{0}' — use letters, digits and underscores, starting with a letter.	Недопустимое имя переменной «{0}». Начните с латинской буквы, знака _ или $. Далее допустимы те же символы и цифры.	native
+	Invalid {0} in copied content.	В скопированных данных недопустимое значение: {0}.	native
+	Match Fields	Условия по полям	native
+	No definition	Нет описания	native
+	No recipients to notify	Нет получателей для уведомления	native
+	Not found: {0}	Не найдено: {0}	native
+	Notified {0}	Созданы уведомления для: {0}	native
+	Only a System Manager can write a script step	Создавать шаг со скриптом может только пользователь с ролью System Manager («Системный менеджер»)	native
+	Only an {0} Server Script can be run from a flow	В процессе можно использовать только серверный скрипт типа «{0}»	native
+	Page Title cannot be empty or contain slashes.	Название страницы не может быть пустым или содержать косые черты.	native
+	Page changed	Страница изменилась	native
+	"Page titles ""{0}"" and ""{1}"" both become ""{2}"". Rename one of the pages."	Названия страниц «{0}» и «{1}» преобразуются в одно имя «{2}». Переименуйте одну из страниц.	native
+	Pick a Server Script or write one here, not both	Выберите готовый серверный скрипт или напишите скрипт здесь, но не используйте оба варианта одновременно	native
+	Pick a Server Script, or write one here	Выберите готовый серверный скрипт или напишите скрипт здесь	native
+	Please set API URL for Data Source {0}	Укажите адрес API для источника данных «{0}»	native
+	Please set Document Type for Data Source {0}	Укажите тип документа для источника данных «{0}»	native
+	Please set fields to fetch for Data Source {0}	Укажите поля, которые нужно получить из источника данных «{0}»	native
+	Please set filters to fetch the Data Source {0}	Укажите фильтры для выборки из источника данных «{0}»	native
+	Please set the document name to fetch the Data Source {0}	Укажите имя документа для выборки из источника данных «{0}»	native
+	Ran script	Скрипт выполнен	native
+	Record alias could not be resolved	Не удалось определить запись по псевдониму	native
+	Related record condition must be a JSON object	Условие для связанной записи должно быть объектом JSON	native
+	Related record condition needs a relationship	Укажите связь в условии для связанной записи	native
+	Related record does not exist: {0} {1}	Связанная запись не существует: {0} {1}	native
+	Relationship provider returned an invalid record reference	Поставщик связей вернул некорректную ссылку на запись	native
+	Relationship source DocType does not match	Тип документа-источника не соответствует описанию связи	native
+	Relationship target DocType is not allowed	Целевой тип документа этой связи не разрешён	native
+	Relationship {0} cannot be used as a single record alias	Связь «{0}» нельзя использовать как псевдоним одной записи	native
+	Relationship {0} did not resolve to one record	Не удалось однозначно определить одну запись по связи «{0}»	native
+	Relationship {0} returns multiple records	Связь «{0}» возвращает несколько записей	native
+	Relationships must be a JSON list	Список связей должен быть массивом JSON	native
+	Requests to internal network addresses are not permitted	Запросы к адресам внутренней сети запрещены	native
+	Route {0} is already used by: {1}	Маршрут «{0}» уже используется: {1}	native
+	Row {0}: Branch is only meaningful inside an If step	Строка {0}: ветвь можно указать только внутри шага «Если»	native
+	Row {0}: Parent Step must be an earlier row	Строка {0}: родительский шаг должен находиться выше	native
+	Row {0}: Parent Step {1} is not an If step	Строка {0}: родительский шаг «{1}» не является условием «Если»	native
+	Row {0}: Step Key must be unique	Строка {0}: ключ шага должен быть уникальным	native
+	Row {0}: Wait unit must be one of {1}	Строка {0}: допустимые единицы времени ожидания: {1}	native
+	Row {0}: an If step needs a Step Condition	Строка {0}: для шага «Если» укажите условие	native
+	Row {0}: choose the If or Else branch	Строка {0}: выберите ветвь If («Если») или Else («Иначе»)	native
+	Row {0}: duplicate output alias {1}	Строка {0}: псевдоним результата «{1}» повторяется	native
+	Row {0}: unknown target alias {1}	Строка {0}: неизвестный псевдоним цели «{1}»	native
+	Row {0}: unsupported Step Type {1}	Строка {0}: тип шага «{1}» не поддерживается	native
+	Run Script	Выполнить скрипт	action
+	Run against	Документ для пробного запуска	native
+	Running…	Выполняется…	native
+	Scheduled for {0}	Запланировано на {0}	native
+	Scheduled trigger requires a Cron Expression	Для запуска по расписанию задайте выражение cron	native
+	Script not saved	Скрипт не сохранён	native
+	Select a Document Type to add field rules.	Чтобы задать условия по полям, выберите тип документа.	native
+	Send Notification	Отправить уведомление	action
+	Server Scripts are disabled. Enable them from the bench configuration.	Серверные скрипты отключены. Их можно включить в конфигурации bench.	native
+	Set Field Value	Задать значение поля	action
+	Set at least one field	Задайте значение хотя бы одного поля	native
+	Set {0}	Обновлены поля: {0}	native
+	Standard apps can only be edited in developer mode.	Редактировать стандартные приложения можно только в режиме разработчика.	native
+	Step condition did not match	Условие шага не выполнено	native
+	Step {0} is not an If step	Шаг «{0}» не является условием «Если»	native
+	Studio App {0} is not exported to {1}.	Приложение Studio «{0}» не экспортировано в «{1}».	native
+	Studio has no prop definition for {0}. Component names are case sensitive. Some components that work only inside another one, such as SidebarItem, have no definition.	В Studio нет описания параметров для компонента «{0}». Регистр букв в названии имеет значение. У некоторых вложенных компонентов, например SidebarItem, отдельного описания нет.	native
+	Studio is not built yet. Run {0} and reload.	Редактор Studio ещё не собран. Выполните {0} и обновите страницу.	native
+	Target Document Type is required	Укажите целевой тип документа	native
+	Test Run: {0}	Пробный запуск: {0}	native
+	That Server Script is disabled	Этот серверный скрипт отключён	native
+	The copy contains conflicting versions of {0}.	В скопированных данных есть разные версии «{0}».	native
+	The database cannot store these files, so they would be deleted with {0}: {1}	Экспорт не отключён. Если подтвердить отключение, вместе с папкой «{0}» будут удалены файлы, которые нельзя сохранить в базе данных: {1}	native
+	The flow runs for real against this document, then everything it did is rolled back.	Процесс будет выполнен на выбранном документе. Изменения в базе данных после проверки будут отменены.	native
+	The target page does not belong to the selected app.	Целевая страница не принадлежит выбранному приложению.	native
+	This action does not support the selected trigger	Это действие не поддерживает выбранное условие запуска	native
+	This action requires a Document Type	Для этого действия требуется тип документа	native
+	This flow has no steps to run.	В этом процессе нет шагов для выполнения.	native
+	"This global component will not work in other apps. It uses {0} from this app. To keep it local to this app, edit the component and uncheck ""Global Component""."	Этот общий компонент не будет работать в других приложениях: он использует «{0}» из данного приложения. Чтобы оставить его только здесь, в настройках компонента снимите флажок «Global Component» (глобальный компонент).	native
+	This page was changed outside the editor. Refresh to load the latest version before editing.	Страница была изменена вне редактора. Перед редактированием обновите её, чтобы загрузить последнюю версию.	native
+	Timeout must be between 1 and {0} seconds	Время ожидания должно быть от 1 до {0} с	native
+	Too many redirects	Слишком много перенаправлений	native
+	URL has no host	В URL не указано имя узла	native
+	URL is required	Укажите URL	native
+	URL must be http or https	В URL должна использоваться схема http или https	native
+	Unknown DocType	Неизвестный тип документа	native
+	Unknown Email Template	Неизвестный шаблон письма	native
+	Unknown Server Script	Неизвестный серверный скрипт	native
+	Unknown automation action: {0}	Неизвестное действие автоматизации: {0}	native
+	Unknown automation relationship: {0}	Неизвестная связь автоматизации: {0}	native
+	Unknown derived relationship: {0}	Неизвестная производная связь: {0}	native
+	Unknown derived relationship: {0} on {1}	Неизвестная производная связь «{0}» у «{1}»	native
+	Unknown parameter: {0}	Неизвестный параметр: {0}	native
+	Unknown related-condition source alias: {0}	Неизвестный псевдоним источника для условия связи: {0}	native
+	Unknown relationship source alias: {0}	Неизвестный псевдоним источника связи: {0}	native
+	Unregistered automation event: {0}	Событие автоматизации не зарегистрировано: {0}	native
+	Unsupported HTTP method	Метод HTTP не поддерживается	native
+	Unsupported copied file: {0}	Копирование файла «{0}» не поддерживается.	native
+	Unsupported count comparison: {0}	Такое сравнение количества не поддерживается: {0}	native
+	Unsupported related condition: {0}	Такое условие для связанной записи не поддерживается: {0}	native
+	Wait for Event correlation key rendered empty	После подстановки ключ сопоставления для ожидания события оказался пустым	native
+	Wait for Event requires a correlation key	Для ожидания события укажите ключ сопоставления	native
+	Wait for Event requires a timeout	Для ожидания события укажите предельное время ожидания	native
+	Wait for Event timeout unit must be one of {0}	Допустимые единицы времени для ожидания события: {0}	native
+	Wait steps require a duration value and unit	Для шага ожидания задайте длительность и единицу времени	native
+	Waited for {0} (simulated)	Ожидание события «{0}» (имитация)	native
+	Waited {0} {1} (simulated)	Ожидание: {0} {1} (имитация)	native
+	Waiting for {0}	Ожидание события «{0}»	native
+	Waiting {0} seconds	Ожидание: {0} с	native
+	Would {0} {1} (not sent)	Пробный запрос: {0} {1} (не отправлен)	native
+	You cannot add or edit input rows. Define props in the component's script instead.	Добавлять и изменять строки входных параметров нельзя. Задавайте параметры props в скрипте компонента.	native
+	You do not have permission to generate the app build	У вас нет прав на сборку приложения	native
+	You do not have permission to modify pages	У вас нет прав на изменение страниц	native
+	You do not have permission to preview this page	У вас нет прав на предпросмотр этой страницы	native
+	and {0} more that you cannot access	и ещё в местах, к которым у вас нет доступа: {0}	native
+	{0} (by {1})	{0} (по полю {1})	native
+	{0} (component)	{0} (компонент)	native
+	{0} (page)	{0} (страница)	native
+	{0} already exists in app {1}.	«{0}» уже есть в приложении «{1}».	native
+	{0} already exists with different content. Rename it before pasting.	«{0}» уже существует и имеет другое содержимое. Переименуйте его перед вставкой.	native
+	{0} already exists.	«{0}» уже существует.	native
+	{0} already has a {1} file. Keep only one script file.	У «{0}» уже есть файл «{1}». Оставьте только один файл скрипта.	native
+	{0} changed on disk since you opened it.	Файл «{0}» изменился на диске после открытия.	native
+	{0} changed since you opened it.	«{0}» изменено после открытия.	native
+	{0} does not support {1} triggers	«{0}» не поддерживает запуск по событию «{1}»	native
+	{0} has no field {1}	У типа документа «{0}» нет поля «{1}»	native
+	{0} is a folder, so its name cannot end with {1}.	«{0}» — папка. Её имя не может оканчиваться на «{1}».	native
+	{0} is generated by Studio and is read-only.	Файл «{0}» создаётся Studio и доступен только для чтения.	native
+	{0} is managed by Studio and can't be removed or renamed.	«{0}» управляется Studio. Удалить или переименовать его нельзя.	native
+	{0} is used in: {1}. Remove it from there first.	«{0}» используется в следующих местах: {1}. Сначала уберите его оттуда.	native
+	{0} must be a JSON object	«{0}» должно быть объектом JSON	native
+	{0} place that you cannot access	Недоступных вам мест: {0}	native
+	{0} places that you cannot access	Недоступных вам мест: {0}	native
+	{0} requires a Document Type	Для «{0}» требуется тип документа	native
+	{0} requires a target document	Для действия «{0}» требуется целевой документ	native
+	{0} runs at build time; edit it in the repository.	«{0}» запускается при сборке. Редактируйте этот файл в репозитории.	native
+	{0} trigger requires a Document Type	Для запуска по условию «{0}» укажите тип документа	native
+	{0} {1} returned {2}	Запрос {0} {1} вернул ответ {2}	native
+	{0} {1} returned {2}: {3}	Запрос {0} {1} вернул ответ {2}: {3}	native

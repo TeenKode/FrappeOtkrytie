@@ -1,0 +1,3 @@
+context	source	russian	groups
+	BOM {0} not found	Спецификация {0} не найдена	stock
+	{0} used	использовано: {0}	stock

@@ -37,7 +37,11 @@ class StaffNavigationLocaleTests(unittest.TestCase):
         mofile.write_mo(out, c)
         ru = gettext.GNUTranslations(io.BytesIO(out.getvalue()))
         self.assertEqual(ru.pgettext("Payment Entry", "Receive"), "Получение")
-        self.assertEqual(ru.gettext("Receive"), "Receive")
+        # Subcontracting uses this as a button *group*, and the mail UI as an
+        # incoming-mail status column. Neither is a one-shot "get" action.
+        self.assertEqual(ru.gettext("Receive"), "Приём")
+        self.assertNotEqual(ru.gettext("Receive"),ru.pgettext("Payment Entry","Receive"))
+        self.assertEqual(gettext.NullTranslations().gettext("Receive"),"Receive")
         self.assertEqual(ru.pgettext("Sidebar Item Type", "Always Visible"), "Всегда виден")
         self.assertEqual(ru.gettext("Always Visible"), "Always Visible")
         self.assertEqual(ru.pgettext("Program Enrollment", "School House"), "Школьный дом")

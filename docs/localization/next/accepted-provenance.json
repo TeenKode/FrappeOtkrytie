@@ -1,0 +1,54 @@
+{
+  "sources": [
+    {
+      "batch": "FE",
+      "zip": "otkrytie-frontend-1011-reconstructed-verified-v1.zip",
+      "archive_sha256": "b4b8f38e558640df2315a8f1a435499002354c5de3acd9d1c5d0d02ab4e7ce37",
+      "pairs_sha256": "5661c5816805d8407a837cf5a809ebaa02130f2b0baf946d4a237a277d7a82a9",
+      "witnesses_sha256": "56dc05a7421b27622d0fcfb2e20dc1f05c63e03249bd187ba6da4ff65208e51a",
+      "contributions": 1011,
+      "source_locations": 1160
+    },
+    {
+      "batch": "A",
+      "zip": "Otkrytie-ERP-HR-research-targeted-a.zip",
+      "archive_sha256": "d0402627ad8b535e64d6a4ece046501b19aeae80b298296e975e8ae0ad247bf2",
+      "pairs_sha256": "e8e23a9fb126c5237461e6406e60d7b2912eae5acabc5935873516fb4c3d4032",
+      "witnesses_sha256": "edd1d40da8b41e0bde28a867f4b395d771d07aa08dcdf2b5ed2473a9ffe35572",
+      "contributions": 19,
+      "source_locations": 21
+    },
+    {
+      "batch": "B2",
+      "zip": "Otkrytie-ERP-HR-research-hr-metadata-b2.zip",
+      "archive_sha256": "0016f7357b6c419a4517fa3448bcb43ed0b06e32584dd9cae8269ceb2c6ed764",
+      "pairs_sha256": "8997a41a36b46c05d3eaf9d600bd14ee97da05e516add6826c428a723a25a37d",
+      "witnesses_sha256": "5fdcf5c07d1c77da3513183076a8956242a235ee04b819a16bc47ab9cc82b232",
+      "contributions": 145,
+      "source_locations": 163
+    },
+    {
+      "batch": "C2",
+      "zip": "Otkrytie-ERP-HR-research-hr-code-c2.zip",
+      "archive_sha256": "09c9390ab44135f4fde96d0fc603c23afec301a2761fe5f3654ee628f220208f",
+      "pairs_sha256": "f7c9f3ea288f0c17719412d7bc201f4685a04f7ecac83a1c0b869461d6256f5b",
+      "witnesses_sha256": "4ef378370e41a0e8fa0c9761a6e5ce93a94b0cbe006b966eec1fd4648588accd",
+      "contributions": 203,
+      "source_locations": 220
+    },
+    {
+      "batch": "D",
+      "zip": "Otkrytie-ERP-HR-research-erp-metadata-d.zip",
+      "archive_sha256": "44fcc1c7cef054c08b25c9edd24ef4a08b6dcaf17b5ecb00fb37b4306b54c541",
+      "pairs_sha256": "4c44fb0a02e3ee947810ec6b2dd6f643c64be09b4cf643ca7b6d43d36ff2f79b",
+      "witnesses_sha256": "17897c27106001a205473573a09bcf64b956b960f711f1a479b8dbb2a667df44",
+      "contributions": 152,
+      "source_locations": 152
+    }
+  ],
+  "total_contributions": 1530,
+  "distinct_from_packets": 1524,
+  "already_in_R03": 4,
+  "added": 1520,
+  "witnesses": 1716
+}

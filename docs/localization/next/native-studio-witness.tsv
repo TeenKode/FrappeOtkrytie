@@ -1,0 +1,252 @@
+source	path	line	kind
+A component cannot move to another app.	frappe/studio/doctype/studio_component/studio_component.py	191	native
+A component script is named after its component.	frappe/studio/files.py	253	native
+A database app cannot hold Vue components. Export the app to a repository to add one.	frappe/studio/files.py	435	native
+A database app has no TypeScript compiler. Write JavaScript, or export the app to a repository.	frappe/studio/files.py	439	native
+A folder appears when you create a file in it.	frappe/studio/api.py	362	native
+"A global component cannot import a file of one app: {0}. Import only libraries such as ""vue"", or edit the component and uncheck ""Global Component""."	frappe/studio/doctype/studio_component/studio_component.py	101	native
+A global component with the ID {0} already exists.	frappe/studio/doctype/studio_component/studio_component.py	129	native
+A page script is named after its page. Rename the page instead.	frappe/studio/files.py	251	native
+Action Type is required for action steps	frappe/automation/doctype/automation_flow/automation_flow.py	163	native
+Action completed	frappe/automation_engine/runner.py	499	native
+Add field rules below, every rule must match before the flow can run	frappe/automation/doctype/automation_flow/automation_flow.js	23	native
+Ambiguous Script	frappe/studio/utils.py	119	native
+App Name must be lowercase, with hyphens instead of spaces or punctuation.	frappe/studio/doctype/studio_app/studio_app.py	618	native
+App {0} is not installed on this site.	frappe/studio/utils.py	153	native
+Assigned to {0}	frappe/automation_engine/actions/core.py	331	native
+At least one assignee is required	frappe/automation_engine/actions/core.py	316	native
+At least one recipient is required	frappe/automation_engine/actions/core.py	247	native
+Auto-disabled after {0} consecutive failures	frappe/automation_engine/runner.py	611	native
+Automation Flow cannot target a child table: {0}	frappe/automation/doctype/automation_flow/automation_flow.py	185	native
+Automation Flow {0} was auto-disabled	frappe/automation_engine/runner.py	637	native
+Automation User {0} is disabled or missing	frappe/automation/doctype/automation_flow/automation_flow.py	134	native
+Automation event payload is too large	frappe/automation_engine/events.py	251	native
+Automation paused	frappe/automation_engine/runner.py	392	native
+Branch for step {0} must be If or Else	frappe/automation_engine/api.py	260	native
+Changed {0} by {1}	frappe/automation_engine/actions/core.py	173	native
+Choose a numeric field	frappe/automation_engine/actions/core.py	159	native
+Client-supplied resolver methods are not allowed	frappe/automation_engine/api.py	165	native
+Component ID cannot be empty or contain slashes.	frappe/studio/doctype/studio_component/studio_component.py	339	native
+Component not deleted	frappe/studio/doctype/studio_component/studio_component.py	180	native
+Component {0} not found	frappe/studio/api.py	247	native
+Components cannot be merged.	frappe/studio/doctype/studio_component/studio_component.py	187	native
+Condition took the {0} branch	frappe/automation_engine/runner.py	282	native
+Conflicting Page Titles	frappe/studio/doctype/studio_page/studio_page.py	420	native
+"Could not keep option ""{0}"" of variants block {1}. Reload the page and try again."	frappe/studio/doctype/studio_page/studio_page.py	502	native
+Could not load the saved field rules	frappe/automation/doctype/automation_flow/automation_flow.js	52	native
+Could not resolve host: {0}	frappe/automation_engine/actions/core.py	519	native
+Created {0} {1}	frappe/automation_engine/actions/core.py	131	native
+Custom Event trigger requires an event name	frappe/automation/doctype/automation_flow/automation_flow.py	196	native
+Custom component {0} is ambiguous: {1}	frappe/studio/doctype/studio_app/studio_app.py	599	native
+Data source {0} already exists on this page.	frappe/studio/doctype/studio_page/copy_paste_handler.py	110	native
+Date Based trigger requires a Date Field and a Date Direction	frappe/automation/doctype/automation_flow/automation_flow.py	194	native
+Document owner	frappe/automation_engine/actions/core.py	191	native
+Document-less automations do not accept a document name	frappe/automation_engine/api.py	99	native
+Document-less automations do not accept a document name	frappe/automation_engine/api.py	273	native
+Duplicate automation action_type: {0}	frappe/automation_engine/actions/base.py	130	native
+Duplicate automation relationship name on {0}	frappe/automation_engine/relationships.py	119	native
+Duplicate component name	frappe/studio/doctype/studio_app/studio_app.py	600	native
+Duplicate record alias: {0}	frappe/automation_engine/relationships.py	206	native
+Duplicate variable name: {0}	frappe/studio/doctype/studio_page/studio_page.py	266	native
+Each relationship needs an alias and relationship name	frappe/automation_engine/relationships.py	204	native
+Editing Studio code files is only allowed in developer mode.	frappe/studio/api.py	457	native
+Editing {0} files is not allowed.	frappe/studio/files.py	443	native
+Emailed {0}	frappe/automation_engine/actions/core.py	265	native
+Enable an Automation Flow only after adding at least one action	frappe/automation/doctype/automation_flow/automation_flow.py	77	native
+Exported apps can only be renamed in developer mode.	frappe/studio/doctype/studio_app/studio_app.py	292	native
+Field Value Changed trigger requires a Trigger Field	frappe/automation/doctype/automation_flow/automation_flow.py	192	native
+Field is required	frappe/automation_engine/actions/core.py	154	native
+Field {0} is not editable outside the Studio editor	frappe/studio/doctype/studio_page/studio_page.py	351	native
+File conflict	frappe/studio/doctype/studio_app/studio_app.py	581	native
+File conflict	frappe/studio/files.py	172	native
+File not found: {0}	frappe/studio/api.py	297	native
+Filtered relationship queries require one target DocType	frappe/automation_engine/relationships.py	238	native
+Folder {0} already exists.	frappe/studio/doctype/studio_app/studio_app.py	295	native
+Folder {0} already exists.	frappe/studio/doctype/studio_app/studio_app.py	328	native
+Folder {0} exists and is not a Studio app.	frappe/studio/doctype/studio_app/studio_app.py	482	native
+Forced the {0} branch	frappe/automation_engine/runner.py	281	native
+Frappe App must be set to export the Studio App.	frappe/studio/doctype/studio_app/studio_app.py	474	native
+Global component uses an app's Vue component	frappe/studio/doctype/studio_component/studio_component.py	112	native
+Input rows are deprecated	frappe/studio/doctype/studio_component/studio_component.py	93	native
+Invalid App	frappe/studio/utils.py	154	native
+Invalid Component ID	frappe/studio/doctype/studio_component/studio_component.py	340	native
+Invalid Page Title	frappe/studio/doctype/studio_page/studio_page.py	128	native
+Invalid Studio App.	frappe/studio/doctype/studio_page/copy_paste_handler.py	119	native
+Invalid Studio Page.	frappe/studio/doctype/studio_page/copy_paste_handler.py	127	native
+Invalid app name.	frappe/studio/api.py	441	native
+Invalid automation relationship definition	frappe/automation_engine/relationships.py	134	native
+Invalid component ID in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	309	native
+Invalid component definition in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	313	native
+Invalid component in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	308	native
+Invalid component inputs in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	319	native
+Invalid component script in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	315	native
+Invalid copied file.	frappe/studio/doctype/studio_app/studio_app.py	563	native
+Invalid copied file.	frappe/studio/files.py	161	native
+Invalid cron expression: {0}	frappe/automation/doctype/automation_flow/automation_flow.py	234	native
+Invalid data source copy.	frappe/studio/doctype/studio_page/copy_paste_handler.py	104	native
+Invalid data source name in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	108	native
+Invalid export path: {0}	frappe/studio/export.py	31	native
+Invalid export path: {0}	frappe/studio/export.py	48	native
+Invalid file content.	frappe/studio/files.py	203	native
+Invalid guest access setting in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	168	native
+Invalid page copy.	frappe/studio/doctype/studio_page/copy_paste_handler.py	51	native
+Invalid page title in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	162	native
+Invalid script in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	166	native
+Invalid tab title in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	164	native
+Invalid variable name '{0}' — use letters, digits and underscores, starting with a letter.	frappe/studio/doctype/studio_page/studio_page.py	271	native
+Invalid {0} in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	149	native
+Invalid {0} in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	156	native
+Invalid {0} in copied content.	frappe/studio/doctype/studio_page/copy_paste_handler.py	213	native
+Match Fields	frappe/automation/doctype/automation_flow/automation_flow.js	26	native
+No definition	frappe/studio/components.py	18	native
+No recipients to notify	frappe/automation_engine/actions/core.py	255	native
+Not found: {0}	frappe/studio/api.py	385	native
+Not found: {0}	frappe/studio/api.py	426	native
+Not found: {0}	frappe/studio/files.py	257	native
+Not found: {0}	frappe/studio/files.py	288	native
+Notified {0}	frappe/automation_engine/actions/core.py	295	native
+Only a System Manager can write a script step	frappe/automation_engine/actions/core.py	467	native
+Only an {0} Server Script can be run from a flow	frappe/automation_engine/actions/core.py	452	native
+Page Title cannot be empty or contain slashes.	frappe/studio/doctype/studio_page/studio_page.py	127	native
+Page changed	frappe/studio/doctype/studio_page/studio_page.py	368	native
+"Page titles ""{0}"" and ""{1}"" both become ""{2}"". Rename one of the pages."	frappe/studio/doctype/studio_page/studio_page.py	417	native
+Pick a Server Script or write one here, not both	frappe/automation_engine/actions/core.py	429	native
+Pick a Server Script, or write one here	frappe/automation_engine/actions/core.py	461	native
+Please set API URL for Data Source {0}	frappe/studio/doctype/studio_page/studio_page.py	283	native
+Please set Document Type for Data Source {0}	frappe/studio/doctype/studio_page/studio_page.py	287	native
+Please set fields to fetch for Data Source {0}	frappe/studio/doctype/studio_page/studio_page.py	290	native
+Please set filters to fetch the Data Source {0}	frappe/studio/doctype/studio_page/studio_page.py	296	native
+Please set the document name to fetch the Data Source {0}	frappe/studio/doctype/studio_page/studio_page.py	302	native
+Ran script	frappe/automation_engine/actions/core.py	487	native
+Record alias could not be resolved	frappe/automation_engine/relationships.py	83	native
+Related record condition must be a JSON object	frappe/automation_engine/conditions.py	112	native
+Related record condition needs a relationship	frappe/automation_engine/conditions.py	117	native
+Related record does not exist: {0} {1}	frappe/automation_engine/relationships.py	227	native
+Relationship provider returned an invalid record reference	frappe/automation_engine/relationships.py	225	native
+Relationship source DocType does not match	frappe/automation_engine/relationships.py	136	native
+Relationship target DocType is not allowed	frappe/automation_engine/relationships.py	189	native
+Relationship {0} cannot be used as a single record alias	frappe/automation_engine/relationships.py	47	native
+Relationship {0} did not resolve to one record	frappe/automation_engine/relationships.py	69	native
+Relationship {0} returns multiple records	frappe/automation_engine/relationships.py	65	native
+Relationships must be a JSON list	frappe/automation_engine/relationships.py	198	native
+Requests to internal network addresses are not permitted	frappe/automation_engine/actions/core.py	528	native
+Route {0} is already used by: {1}	frappe/studio/doctype/studio_page/studio_page.py	431	native
+Row {0}: Branch is only meaningful inside an If step	frappe/automation/doctype/automation_flow/automation_flow.py	140	native
+Row {0}: Parent Step must be an earlier row	frappe/automation/doctype/automation_flow/automation_flow.py	143	native
+Row {0}: Parent Step {1} is not an If step	frappe/automation/doctype/automation_flow/automation_flow.py	145	native
+Row {0}: Step Key must be unique	frappe/automation/doctype/automation_flow/automation_flow.py	125	native
+Row {0}: Wait unit must be one of {1}	frappe/automation/doctype/automation_flow/automation_flow.py	176	native
+Row {0}: an If step needs a Step Condition	frappe/automation/doctype/automation_flow/automation_flow.py	165	native
+Row {0}: choose the If or Else branch	frappe/automation/doctype/automation_flow/automation_flow.py	147	native
+Row {0}: duplicate output alias {1}	frappe/automation/doctype/automation_flow/automation_flow.py	120	native
+Row {0}: unknown target alias {1}	frappe/automation/doctype/automation_flow/automation_flow.py	117	native
+Row {0}: unsupported Step Type {1}	frappe/automation/doctype/automation_flow/automation_flow.py	161	native
+Run against	frappe/automation/doctype/automation_flow/automation_flow.js	151	native
+Running…	frappe/automation/doctype/automation_flow/automation_flow.js	174	native
+Scheduled for {0}	frappe/automation/doctype/automation_trigger_queue/automation_trigger_queue_list.js	14	native
+Scheduled trigger requires a Cron Expression	frappe/automation/doctype/automation_flow/automation_flow.py	232	native
+Script not saved	frappe/studio/doctype/studio_component/studio_component.py	104	native
+Select a Document Type to add field rules.	frappe/automation/doctype/automation_flow/automation_flow.js	24	native
+Server Scripts are disabled. Enable them from the bench configuration.	frappe/automation_engine/actions/core.py	433	native
+Set at least one field	frappe/automation_engine/actions/core.py	63	native
+Set {0}	frappe/automation_engine/actions/core.py	79	native
+Standard apps can only be edited in developer mode.	frappe/studio/export.py	91	native
+Step condition did not match	frappe/automation_engine/runner.py	407	native
+Step {0} is not an If step	frappe/automation_engine/api.py	262	native
+Studio App {0} is not exported to {1}.	frappe/studio/api.py	465	native
+Studio has no prop definition for {0}. Component names are case sensitive. Some components that work only inside another one, such as SidebarItem, have no definition.	frappe/studio/components.py	15	native
+Studio is not built yet. Run {0} and reload.	frappe/www/studio.html	34	native
+Target Document Type is required	frappe/automation_engine/actions/core.py	115	native
+Test Run: {0}	frappe/automation/doctype/automation_flow/automation_flow.js	182	native
+That Server Script is disabled	frappe/automation_engine/actions/core.py	456	native
+The copy contains conflicting versions of {0}.	frappe/studio/doctype/studio_app/studio_app.py	569	native
+The copy contains conflicting versions of {0}.	frappe/studio/files.py	168	native
+The database cannot store these files, so they would be deleted with {0}: {1}	frappe/studio/doctype/studio_app/studio_app.py	454	native
+The flow runs for real against this document, then everything it did is rolled back.	frappe/automation/doctype/automation_flow/automation_flow.js	155	native
+The target page does not belong to the selected app.	frappe/studio/doctype/studio_page/copy_paste_handler.py	132	native
+This action does not support the selected trigger	frappe/automation_engine/api.py	159	native
+This action requires a Document Type	frappe/automation_engine/api.py	157	native
+This flow has no steps to run.	frappe/automation/doctype/automation_flow/automation_flow.js	184	native
+"This global component will not work in other apps. It uses {0} from this app. To keep it local to this app, edit the component and uncheck ""Global Component""."	frappe/studio/doctype/studio_component/studio_component.py	109	native
+This page was changed outside the editor. Refresh to load the latest version before editing.	frappe/studio/doctype/studio_page/studio_page.py	364	native
+Timeout must be between 1 and {0} seconds	frappe/automation_engine/actions/core.py	365	native
+Too many redirects	frappe/automation_engine/actions/core.py	555	native
+URL has no host	frappe/automation_engine/actions/core.py	505	native
+URL is required	frappe/automation_engine/actions/core.py	357	native
+URL must be http or https	frappe/automation_engine/actions/core.py	503	native
+Unknown DocType	frappe/automation_engine/actions/core.py	117	native
+Unknown Email Template	frappe/automation_engine/actions/core.py	249	native
+Unknown Server Script	frappe/automation_engine/actions/core.py	445	native
+Unknown automation action: {0}	frappe/automation_engine/actions/base.py	140	native
+Unknown automation relationship: {0}	frappe/automation_engine/relationships.py	128	native
+Unknown derived relationship: {0}	frappe/automation_engine/schema_relationships.py	259	native
+Unknown derived relationship: {0} on {1}	frappe/automation_engine/relationships.py	162	native
+Unknown parameter: {0}	frappe/automation_engine/api.py	84	native
+Unknown related-condition source alias: {0}	frappe/automation_engine/conditions.py	91	native
+Unknown relationship source alias: {0}	frappe/automation_engine/relationships.py	208	native
+Unregistered automation event: {0}	frappe/automation_engine/events.py	135	native
+Unsupported HTTP method	frappe/automation_engine/actions/core.py	362	native
+Unsupported copied file: {0}	frappe/studio/doctype/studio_app/studio_app.py	567	native
+Unsupported copied file: {0}	frappe/studio/files.py	166	native
+Unsupported count comparison: {0}	frappe/automation_engine/conditions.py	135	native
+Unsupported related condition: {0}	frappe/automation_engine/conditions.py	115	native
+Wait for Event correlation key rendered empty	frappe/automation_engine/events.py	37	native
+Wait for Event requires a correlation key	frappe/automation_engine/events.py	141	native
+Wait for Event requires a timeout	frappe/automation_engine/events.py	143	native
+Wait for Event timeout unit must be one of {0}	frappe/automation_engine/events.py	145	native
+Wait steps require a duration value and unit	frappe/automation/doctype/automation_flow/automation_flow.py	174	native
+Waited for {0} (simulated)	frappe/automation_engine/runner.py	324	native
+Waited {0} {1} (simulated)	frappe/automation_engine/runner.py	309	native
+Waiting for {0}	frappe/automation_engine/runner.py	320	native
+Waiting {0} seconds	frappe/automation_engine/runner.py	305	native
+Would {0} {1} (not sent)	frappe/automation_engine/actions/core.py	381	native
+You cannot add or edit input rows. Define props in the component's script instead.	frappe/studio/doctype/studio_component/studio_component.py	92	native
+You do not have permission to generate the app build	frappe/studio/doctype/studio_app/studio_app.py	336	native
+You do not have permission to modify pages	frappe/studio/utils.py	54	native
+You do not have permission to preview this page	frappe/studio/doctype/studio_page/studio_page.py	589	native
+and {0} more that you cannot access	frappe/studio/doctype/studio_component/studio_component.py	169	native
+{0} (by {1})	frappe/automation_engine/schema_relationships.py	220	native
+{0} (component)	frappe/studio/doctype/studio_component/studio_component.py	152	native
+{0} (page)	frappe/studio/doctype/studio_component/studio_component.py	153	native
+{0} already exists in app {1}.	frappe/studio/doctype/studio_app_file/studio_app_file.py	43	native
+{0} already exists with different content. Rename it before pasting.	frappe/studio/doctype/studio_app/studio_app.py	578	native
+{0} already exists with different content. Rename it before pasting.	frappe/studio/files.py	171	native
+{0} already exists.	frappe/studio/api.py	349	native
+{0} already exists.	frappe/studio/api.py	367	native
+{0} already exists.	frappe/studio/api.py	387	native
+{0} already exists.	frappe/studio/files.py	242	native
+{0} already exists.	frappe/studio/files.py	259	native
+{0} already has a {1} file. Keep only one script file.	frappe/studio/utils.py	118	native
+{0} changed on disk since you opened it.	frappe/studio/api.py	325	native
+{0} changed since you opened it.	frappe/studio/files.py	216	native
+{0} changed since you opened it.	frappe/studio/files.py	226	native
+{0} changed since you opened it.	frappe/studio/files.py	235	native
+{0} does not support {1} triggers	frappe/automation/doctype/automation_flow/automation_flow.py	156	native
+{0} has no field {1}	frappe/automation_engine/actions/core.py	70	native
+{0} is a folder, so its name cannot end with {1}.	frappe/studio/files.py	451	native
+{0} is generated by Studio and is read-only.	frappe/studio/files.py	474	native
+{0} is managed by Studio and can't be removed or renamed.	frappe/studio/files.py	482	native
+{0} is used in: {1}. Remove it from there first.	frappe/studio/doctype/studio_component/studio_component.py	177	native
+{0} must be a JSON object	frappe/automation_engine/actions/core.py	566	native
+{0} place that you cannot access	frappe/studio/doctype/studio_component/studio_component.py	171	native
+{0} places that you cannot access	frappe/studio/doctype/studio_component/studio_component.py	173	native
+{0} requires a Document Type	frappe/automation/doctype/automation_flow/automation_flow.py	154	native
+{0} requires a target document	frappe/automation_engine/actions/core.py	32	native
+{0} runs at build time; edit it in the repository.	frappe/studio/files.py	477	native
+{0} trigger requires a Document Type	frappe/automation/doctype/automation_flow/automation_flow.py	190	native
+{0} {1} returned {2}	frappe/automation_engine/actions/core.py	389	native
+{0} {1} returned {2}: {3}	frappe/automation_engine/actions/core.py	386	native
+Set Field Value	frappe/automation_engine/actions/core.py	51	action
+Increment Field Value	frappe/automation_engine/actions/core.py	138	action
+Create Document	frappe/automation_engine/actions/core.py	98	action
+Send Notification	frappe/automation_engine/actions/core.py	217	action
+Assign to User	frappe/automation_engine/actions/core.py	300	action
+Call Webhook	frappe/automation_engine/actions/core.py	336	action
+Run Script	frappe/automation_engine/actions/core.py	397	action
+Assign to User	frappe/automation/doctype/automation_flow/automation_flow.js	120	action_lookup
+Call Webhook	frappe/automation/doctype/automation_flow/automation_flow.js	120	action_lookup
+Create Document	frappe/automation/doctype/automation_flow/automation_flow.js	120	action_lookup
+Increment Field Value	frappe/automation/doctype/automation_flow/automation_flow.js	120	action_lookup
+Run Script	frappe/automation/doctype/automation_flow/automation_flow.js	120	action_lookup
+Send Notification	frappe/automation/doctype/automation_flow/automation_flow.js	120	action_lookup
+Set Field Value	frappe/automation/doctype/automation_flow/automation_flow.js	120	action_lookup

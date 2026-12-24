@@ -1,0 +1,322 @@
+app	path	reference	context	source	kind
+frappe	frappe/public/js/billing.bundle.js	line:102		Upgrade to continue.	desk
+frappe	frappe/public/js/billing.bundle.js	line:128		partners	desk
+frappe	frappe/public/js/billing.bundle.js	line:133		Please upgrade for uninterrupted services. Take help from our {0} to get started.	desk
+frappe	frappe/public/js/billing.bundle.js	line:143		Upgrade	desk
+frappe	frappe/public/js/billing.bundle.js	line:179		Trial ends today	desk
+frappe	frappe/public/js/billing.bundle.js	line:180		Trial ends in 1 day	desk
+frappe	frappe/public/js/billing.bundle.js	line:181		Trial ends in {0} days	desk
+frappe	frappe/public/js/billing.bundle.js	line:185		Your trial ends today	desk
+frappe	frappe/public/js/billing.bundle.js	line:186		Your trial ends in 1 day	desk
+frappe	frappe/public/js/billing.bundle.js	line:187		Your trial ends in {0} days	desk
+frappe	frappe/public/js/billing.bundle.js	line:23		Talk to us	desk
+frappe	frappe/public/js/billing.bundle.js	line:26		Please upgrade for uninterrupted services. {0} to get started.	desk
+frappe	frappe/public/js/desktop_icons.bundle.js	line:756		{0} has no page to open.	desk
+frappe	frappe/public/js/form_builder/components/Tabs.vue	line:124	Confirmation dialog message	Are you sure you want to delete the page? All the sections along with fields in the page will be moved to the next page.	desk
+frappe	frappe/public/js/form_builder/store.js	line:234		Add page	desk
+frappe	frappe/public/js/form_builder/store.js	line:235		Add new page	desk
+frappe	frappe/public/js/form_builder/store.js	line:236		Remove page	desk
+frappe	frappe/public/js/form_builder/store.js	line:237	Title of confirmation dialog	Delete Page	desk
+frappe	frappe/public/js/form_builder/store.js	line:238	Button text	Delete page	desk
+frappe	frappe/public/js/form_builder/store.js	line:239	Button text	Delete entire page with fields	desk
+frappe	frappe/public/js/form_builder/store.js	line:240	Confirmation dialog message	Are you sure you want to delete the page? All the sections along with fields in the page will be moved to the previous page.	desk
+frappe	frappe/public/js/form_builder/store.js	line:245		Drag & Drop a section here from another page	desk
+frappe	frappe/public/js/form_builder/store.js	line:246		Move sections to new page	desk
+frappe	frappe/public/js/form_builder/store.js	line:247		Move current and all subsequent sections to a new page	desk
+frappe	frappe/public/js/form_builder/store.js	line:442		Form Builder could not apply the layout: {0}. The save was cancelled, so your changes are not lost. See the browser console for details.	desk
+frappe	frappe/public/js/frappe/desk.js	line:468		Your session has expired due to inactivity. Please log in again to continue.	desk
+frappe	frappe/public/js/frappe/desk.js	line:97		Switch theme	desk
+frappe	frappe/public/js/frappe/form/controls/attachment_gallery.js	line:206		Add attachment	desk
+frappe	frappe/public/js/frappe/form/controls/attachment_gallery.js	line:30		Save the document to attach files.	desk
+frappe	frappe/public/js/frappe/form/controls/attachment_gallery.js	line:43		Unable to load attachments.	desk
+frappe	frappe/public/js/frappe/form/controls/attachment_gallery.js	line:55		No attachments	desk
+frappe	frappe/public/js/frappe/form/controls/link_combobox.js	line:283		Search {0}...	desk
+frappe	frappe/public/js/frappe/form/controls/link_combobox.js	line:93		Open Link ({0})	desk
+frappe	frappe/public/js/frappe/form/controls/multicheck.js	line:169		Condition based field	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:244		Heading {0}	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:244		Paragraph	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:311		Italic	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:312		Underline	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:313		Strikethrough	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:314		Remove formatting	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:315		Blockquote	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:316		Code block	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:317		Insert link	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:318		Insert image	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:319		Insert video	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:321		Bullet list	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:322		Task list	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:323		Increase indent	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:324		Decrease indent	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:325		Subscript	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:326		Superscript	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:327		Text direction	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:328		Text style	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:330		Text color	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:331		Background color	desk
+frappe	frappe/public/js/frappe/form/controls/text_editor.js	line:450		Type something...	desk
+frappe	frappe/public/js/frappe/form/controls/vue_component.js	line:71		"""{0}"" is not available on this site."	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1086		{0} {1} is linked with too many submitted documents to list. Cancel all of them in the background along with {1}? You will be notified when it completes.	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1175		The linked documents will be cancelled in the background along with {0}. You will be notified when it completes.	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1323		{0} {1} is linked with too many documents to list. Delete all of them in the background along with {1}? You will be notified when it completes.	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1341		Deleting documents...	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1350		The linked documents will be deleted in the background along with {0}. You will be notified when it completes.	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1370		{0} {1} is linked with the following documents: {2}	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1373		Do you want to delete {0} along with all linked documents?	desk
+frappe	frappe/public/js/frappe/form/form.js	line:1377		Delete All Documents	desk
+frappe	frappe/public/js/frappe/form/form_viewers.js	line:40		{0} is viewing	desk
+frappe	frappe/public/js/frappe/form/grid_pagination.js	line:129		Previous page	desk
+frappe	frappe/public/js/frappe/form/grid_pagination.js	line:136		Next page	desk
+frappe	frappe/public/js/frappe/form/grid_row.js	line:584		Width in pixels	desk
+frappe	frappe/public/js/frappe/form/info_card.js	line:50		View Documentation	desk
+frappe	frappe/public/js/frappe/form/save.js	line:242		In {0}, {1} is required in rows {2}.	desk
+frappe	frappe/public/js/frappe/form/save.js	line:249		In {0}, {1} is required in {2} rows.	desk
+frappe	frappe/public/js/frappe/form/save.js	line:260		Please fill the following mandatory fields before saving:	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:256		Copy file URL to clipboard	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:335		Preview not available for this file type.	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:340		Open file	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:398		Only files up to {0} MB are supported for preview.	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:400		Preview not available for this file type.	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:463		Showing {0} of {1} rows and {2} of {3} columns.	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:468		Showing {0} of {1} rows.	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:473		Showing {0} of {1} columns.	desk
+frappe	frappe/public/js/frappe/form/sidebar/attachments.js	line:512		Resizing preview...	desk
+frappe	frappe/public/js/frappe/form/sidebar/form_sidebar.js	line:150		Last Edited By You	desk
+frappe	frappe/public/js/frappe/form/sidebar/form_sidebar.js	line:151		Last Edited By {0}	desk
+frappe	frappe/public/js/frappe/form/sidebar/share.js	line:49		Shared with everyone	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:178		Apply template <strong>{0}</strong>? This will modify the current document.	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:191		Replace template <strong>{0}</strong> with the current form values? This cannot be undone.	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:201		No data to save. Change at least one field first.	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:209		Template <strong>{0}</strong> updated	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:223		Delete template <strong>{0}</strong>?	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:229		Template <strong>{0}</strong> deleted	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:253		Please enter a template name	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:263		No data to save. Change at least one field before saving.	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:282		Template <strong>{0}</strong> saved	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:330		No saved templates. Try saving the current form as a template.	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:388		Replace with current form values	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:391		Open template	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:399		Delete template	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:418		Template not found	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:448		Template <strong>{0}</strong> applied	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:449		Template applied	desk
+frappe	frappe/public/js/frappe/form/template_manager.js	line:63		Save as Template	desk
+frappe	frappe/public/js/frappe/form/toolbar.js	line:431		Request via Web Form	desk
+frappe	frappe/public/js/frappe/form/upload_first.js	line:12		Upload files for {0}	desk
+frappe	frappe/public/js/frappe/form/upload_first.js	line:13		PDFs and images only.	desk
+frappe	frappe/public/js/frappe/form/upload_first.js	line:28		{0} queued for {1}	desk
+frappe	frappe/public/js/frappe/form/upload_first.js	line:36		Queueing Failed	desk
+frappe	frappe/public/js/frappe/form/upload_first.js	line:37		The file {0} was uploaded but could not be added to the queue. Please try again.	desk
+frappe	frappe/public/js/frappe/form/upload_first_review.js	line:176		{0} linked to {1}	desk
+frappe	frappe/public/js/frappe/form/web_form_request.js	line:107		Web Form Request link copied	desk
+frappe	frappe/public/js/frappe/form/web_form_request.js	line:13		Request via Web Form	desk
+frappe	frappe/public/js/frappe/form/web_form_request.js	line:35		Earlier Requests	desk
+frappe	frappe/public/js/frappe/form/web_form_request.js	line:43		Web Form Request link copied	desk
+frappe	frappe/public/js/frappe/form/web_form_request.js	line:48		Email Link	desk
+frappe	frappe/public/js/frappe/form/web_form_request.js	line:72		Please fill in {0}	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:13		Delete Gravatar URLs	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:18		Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted.	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:25		Existing Gravatar URLs may still be stored on User, Contact, and Lead records. Do you want to delete these URLs now?	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:28		Existing Gravatar URLs may still be stored on User and Contact records. Do you want to delete these URLs now?	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:39		Delete Gravatar URLs	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:40		Keep Gravatar URLs	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:54		Gravatar URL deletion has been queued.	desk
+frappe	frappe/public/js/frappe/legacy_gravatar_cleanup.js	line:59		Gravatar URLs will not be deleted.	desk
+frappe	frappe/public/js/frappe/new_navigation_nudge.js	line:39		Try the new navigation	desk
+frappe	frappe/public/js/frappe/new_navigation_nudge.js	line:47		Desktop Icons	desk
+frappe	frappe/public/js/frappe/new_navigation_nudge.js	line:61		Try it	desk
+frappe	frappe/public/js/frappe/request.js	line:336		Could not reach the server. Please try again.	desk
+frappe	frappe/public/js/frappe/scanner/index.js	line:155		Zoom	desk
+frappe	frappe/public/js/frappe/scanner/index.js	line:178		Toggle Flash	desk
+frappe	frappe/public/js/frappe/scanner/index.js	line:197		Keep scanner open after scan	desk
+frappe	frappe/public/js/frappe/scanner/index.js	line:48		Camera access needs a secure (HTTPS) connection and a browser with camera support.	desk
+frappe	frappe/public/js/frappe/scanner/index.js	line:87		Camera permission was denied. Allow camera access in your browser settings and try again.	desk
+frappe	frappe/public/js/frappe/scanner/index.js	line:94		Could not start the camera.	desk
+frappe	frappe/public/js/frappe/ui/ai_agent_help.js	line:13		MCP guide	desk
+frappe	frappe/public/js/frappe/ui/ai_agent_help.js	line:21		frappectl is a command-line client for Frappe sites, built for people and AI agents.	desk
+frappe	frappe/public/js/frappe/ui/ai_agent_help.js	line:24		Install it:	desk
+frappe	frappe/public/js/frappe/ui/ai_agent_help.js	line:26		Sign in to this site:	desk
+frappe	frappe/public/js/frappe/ui/ai_agent_help.js	line:28		Then use it:	desk
+frappe	frappe/public/js/frappe/ui/ai_agent_help.js	line:32		For more information, see {0}.	desk
+frappe	frappe/public/js/frappe/ui/background_tasks/background_tasks.js	line:11		Background Tasks	desk
+frappe	frappe/public/js/frappe/ui/background_tasks/background_tasks.js	line:144		{0} queued	desk
+frappe	frappe/public/js/frappe/ui/background_tasks/background_tasks.js	line:145		{0} started	desk
+frappe	frappe/public/js/frappe/ui/background_tasks/background_tasks.js	line:179		No background tasks	desk
+frappe	frappe/public/js/frappe/ui/background_tasks/background_tasks.js	line:180		Looks like there are no background tasks running or completed recently.	desk
+frappe	frappe/public/js/frappe/ui/background_tasks/background_tasks.js	line:194		View All Tasks	desk
+frappe	frappe/public/js/frappe/ui/chart.js	line:85		This chart has not been built	desk
+frappe	frappe/public/js/frappe/ui/chart.js	line:88		Its assets are missing. Build the app that ships it.	desk
+frappe	frappe/public/js/frappe/ui/components/avatar_group.js	line:156		{0} more: {1}	desk
+frappe	frappe/public/js/frappe/ui/components/bottom_sheet.js	line:478		Couldn't load options	desk
+frappe	frappe/public/js/frappe/ui/components/breadcrumbs.js	line:85		Breadcrumb	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:1057		Loading more...	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:1116		Show all filters	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:1123		Filtered by	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:1187		No results for {0} within the current filters	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:1189		No results for {0}	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:1190		No results	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:682		Show all filters	desk
+frappe	frappe/public/js/frappe/ui/components/combobox.js	line:919		Could not load options	desk
+frappe	frappe/public/js/frappe/ui/components/menu.js	line:263		No options	desk
+frappe	frappe/public/js/frappe/ui/components/menu.js	line:638		Couldn't load options	desk
+frappe	frappe/public/js/frappe/ui/components/multi_combobox.js	line:167		Remove {0}	desk
+frappe	frappe/public/js/frappe/ui/components/multi_combobox.js	line:309		Nothing selected	desk
+frappe	frappe/public/js/frappe/ui/components/multi_combobox.js	line:344		Selected	desk
+frappe	frappe/public/js/frappe/ui/components/segmented_button.js	line:46		More Options	desk
+frappe	frappe/public/js/frappe/ui/components/stat_card.js	line:70		No data	desk
+frappe	frappe/public/js/frappe/ui/components/stepper.js	line:41		Step {0} of {1}	desk
+frappe	frappe/public/js/frappe/ui/components/toast.js	line:153		Working...	desk
+frappe	frappe/public/js/frappe/ui/embedded_list.js	line:12		No records found.	desk
+frappe	frappe/public/js/frappe/ui/embedded_list.js	line:15		No matching records.	desk
+frappe	frappe/public/js/frappe/ui/embedded_list.js	line:18		Failed to load data.	desk
+frappe	frappe/public/js/frappe/ui/embedded_list.js	line:229		Showing {0}	desk
+frappe	frappe/public/js/frappe/ui/embedded_list.js	line:230		Showing {0} of {1}	desk
+frappe	frappe/public/js/frappe/ui/embedded_list.js	line:431		Action failed.	desk
+frappe	frappe/public/js/frappe/ui/island/chart/chart.vue	line:60		Unknown chart type {0}	desk
+frappe	frappe/public/js/frappe/ui/keyboard.js	line:234		Trigger primary action	desk
+frappe	frappe/public/js/frappe/ui/keyboard.js	line:252		Open Global Search	desk
+frappe	frappe/public/js/frappe/ui/keyboard.js	line:305		Clear cache and reload	desk
+frappe	frappe/public/js/frappe/ui/mobile_nav.js	line:67		Back to top	desk
+frappe	frappe/public/js/frappe/ui/notifications/notifications.js	line:169		Notification categories	desk
+frappe	frappe/public/js/frappe/ui/notifications/notifications.js	line:408		No New Notifications	desk
+frappe	frappe/public/js/frappe/ui/notifications/notifications.js	line:409		You have no new notifications	desk
+frappe	frappe/public/js/frappe/ui/notifications/notifications.js	line:602		Upcoming events	desk
+frappe	frappe/public/js/frappe/ui/print_preview_bar.js	line:35		Previous page	desk
+frappe	frappe/public/js/frappe/ui/print_preview_bar.js	line:37		Next page	desk
+frappe	frappe/public/js/frappe/ui/print_preview_bar.js	line:39		Zoom out	desk
+frappe	frappe/public/js/frappe/ui/print_preview_bar.js	line:41		Zoom in	desk
+frappe	frappe/public/js/frappe/ui/side_panel.js	line:454		Open in full page	desk
+frappe	frappe/public/js/frappe/ui/side_panel.js	line:768		Could not load this document	desk
+frappe	frappe/public/js/frappe/ui/sidebar/arrangement_editor.js	line:190		Arranging	desk
+frappe	frappe/public/js/frappe/ui/sidebar/arrangement_editor.js	line:52		Arrange	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock.js	line:214		Open the app dock	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock.js	line:306		All apps	desk
+frappe	frappe/public/js/frappe/ui/sidebar/dock.js	line:309		All apps	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_header.js	line:236		All apps	desk
+frappe	frappe/public/js/frappe/ui/sidebar/sidebar_header.js	line:76		Could not open the sidebar editor. Please refresh the page.	desk
+frappe	frappe/public/js/frappe/ui/site_banners.js	line:20		This site is in read-only mode - it is undergoing maintenance or being updated.	desk
+frappe	frappe/public/js/frappe/ui/site_banners.js	line:29		You are impersonating {0}.	desk
+frappe	frappe/public/js/frappe/ui/slides.js	line:350		Step {0} of {1}	desk
+frappe	frappe/public/js/frappe/ui/slides.js	line:37		Add More	desk
+frappe	frappe/public/js/frappe/ui/sort_selector.js	line:50		Sort	desk
+frappe	frappe/public/js/frappe/ui/sort_selector.js	line:72		Sort by	desk
+frappe	frappe/public/js/frappe/ui/toolbar/about.js	line:134		Update Available	desk
+frappe	frappe/public/js/frappe/ui/toolbar/about.js	line:16		Open Source applications for the web.	desk
+frappe	frappe/public/js/frappe/ui/toolbar/about.js	line:30		Forum	desk
+frappe	frappe/public/js/frappe/ui/toolbar/about.js	line:39		Frappe Framework Version	desk
+frappe	frappe/public/js/frappe/ui/toolbar/about.js	line:56		Visit Frappe Support Portal	desk
+frappe	frappe/public/js/frappe/ui/toolbar/awesome_bar.js	line:61		to open Global Search	desk
+frappe	frappe/public/js/frappe/ui/toolbar/search_utils.js	line:355		Open {0} Workspace	desk
+frappe	frappe/public/js/frappe/ui/toolbar/search_utils.js	line:356		Open {0} Workspace	desk
+frappe	frappe/public/js/frappe/utils/address_and_contact.js	line:193		Set as Primary	desk
+frappe	frappe/public/js/frappe/utils/address_and_contact.js	line:199		Unset as Primary	desk
+frappe	frappe/public/js/frappe/utils/address_and_contact.js	line:205		Unlink {0}	desk
+frappe	frappe/public/js/frappe/utils/address_and_contact.js	line:274		Unlink {0} {1} from {2}?	desk
+frappe	frappe/public/js/frappe/utils/address_and_contact.js	line:293		{0} unlinked	desk
+frappe	frappe/public/js/frappe/utils/help.js	line:26		Invalid YouTube video ID	desk
+frappe	frappe/public/js/frappe/utils/user.js	line:57		Password changed	desk
+frappe	frappe/public/js/frappe/widgets/chart_widget.js	line:196		This chart has not been built	desk
+frappe	frappe/public/js/frappe/widgets/chart_widget.js	line:199		Its assets are missing. Build the app that ships it.	desk
+frappe	frappe/public/js/frappe/widgets/chart_widget.js	line:725		This chart couldn't load	desk
+frappe	frappe/public/js/frappe/widgets/chart_widget.js	line:833		No data yet	desk
+frappe	frappe/public/js/frappe/widgets/number_card_widget.js	line:445		This card has not been built	desk
+frappe	frappe/public/js/frappe/widgets/number_card_widget.js	line:448		Its assets are missing. Build the app that ships it.	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:240		Play video	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:258		YouTube video player	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:384		Submit it to finish this step.	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:436		Done: {0}	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:474		You're all set.	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:82		{0} of {1} done · {2} skipped	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:83		{0} of {1} steps done	desk
+frappe	frappe/public/js/frappe/widgets/onboarding_widget.js	line:96		Optional	desk
+frappe	frappe/public/js/frappe/widgets/widget_dialog.js	line:101		quick list	desk
+frappe	frappe/public/js/frappe/widgets/widget_dialog.js	line:102		number card	desk
+frappe	frappe/public/js/frappe/widgets/widget_dialog.js	line:103		custom block	desk
+frappe	frappe/public/js/frappe/widgets/widget_dialog.js	line:104		widget	desk
+frappe	frappe/public/js/frappe/widgets/widget_dialog.js	line:154		Another {0} in this workspace is already labelled {1}. Labels are used to tell widgets apart when the workspace is saved, so the two would overwrite each other. Please pick a different label.	desk
+frappe	frappe/public/js/frappe/widgets/widget_dialog.js	line:177		This label is already used by another {0} in this workspace.	desk
+frappe	frappe/public/js/frappe/widgets/widget_dialog.js	line:98		shortcut	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:105		An expert will reach out to you shortly.	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:124		An expert will reach out to you shortly.	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:129		Thanks, we have added this for your consultant. An expert will reach out to you shortly.	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:136		An expert will reach out to you shortly.	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:25		Help us prepare	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:25		Your details	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:32		Talk to us	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:53		Anything our consultant should know to help you better?	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:54		e.g. what your business does, what you use today, what you want sorted before your trial ends	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:61		What do you run your business on today?	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:68		Team size	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:73		Request a call	desk
+frappe	frappe/public/js/talk_to_us.bundle.js	line:84		Thank you for taking time to contact us	desk
+frappe	frappe/public/js/vue-components/Autocomplete.vue	line:66		No results	desk
+erpnext	erpnext/accounts/print_format/accounts_payable_standard/accounts_payable_standard.json	name		Accounts Payable Standard	print-report-select
+erpnext	erpnext/accounts/print_format/accounts_payable_summary_standard/accounts_payable_summary_standard.json	name		Accounts Payable Summary Standard	print-report-select
+erpnext	erpnext/accounts/print_format/accounts_receivable_standard/accounts_receivable_standard.json	name		Accounts Receivable Standard	print-report-select
+erpnext	erpnext/accounts/print_format/accounts_receivable_summary_standard/accounts_receivable_summary_standard.json	name		Accounts Receivable Summary Standard	print-report-select
+erpnext	erpnext/accounts/print_format/balance_sheet_standard/balance_sheet_standard.json	name		Balance Sheet Standard	print-report-select
+erpnext	erpnext/accounts/print_format/bank_and_cash_payment_voucher/bank_and_cash_payment_voucher.json	name		Bank and Cash Payment Voucher	print-document-select
+erpnext	erpnext/accounts/print_format/cash_flow_statement_standard/cash_flow_statement_standard.json	name		Cash Flow Statement Standard	print-report-select
+erpnext	erpnext/accounts/print_format/cheque_printing_format/cheque_printing_format.json	name		Cheque Printing Format	print-document-select
+erpnext	erpnext/accounts/print_format/customer_balance_confirmation/customer_balance_confirmation.json	name		Customer Balance Confirmation	print-report-select
+erpnext	erpnext/accounts/print_format/customer_bill_wise_pending/customer_bill_wise_pending.json	name		Customer Bill-wise Pending	print-report-select
+erpnext	erpnext/accounts/print_format/general_ledger_standard/general_ledger_standard.json	name		General Ledger Standard	print-report-select
+erpnext	erpnext/accounts/print_format/journal_auditing_voucher/journal_auditing_voucher.json	name		Journal Auditing Voucher	print-document-select
+erpnext	erpnext/accounts/print_format/p&l_statement_standard/p&l_statement_standard.json	name		P&L Statement Standard	print-report-select
+erpnext	erpnext/accounts/print_format/payment_receipt_voucher/payment_receipt_voucher.json	name		Payment Receipt Voucher	print-document-select
+erpnext	erpnext/accounts/print_format/pos_invoice_bordered/pos_invoice_bordered.json	name		POS Invoice Bordered	print-document-select
+erpnext	erpnext/accounts/print_format/pos_invoice_classic/pos_invoice_classic.json	name		POS Invoice Classic	print-document-select
+erpnext	erpnext/accounts/print_format/pos_invoice_modern/pos_invoice_modern.json	name		POS Invoice Modern	print-document-select
+erpnext	erpnext/accounts/print_format/pos_invoice_modern_with_images/pos_invoice_modern_with_images.json	name		POS Invoice Modern with Images	print-document-select
+erpnext	erpnext/accounts/print_format/purchase_auditing_voucher/purchase_auditing_voucher.json	name		Purchase Auditing Voucher	print-document-select
+erpnext	erpnext/accounts/print_format/purchase_invoice_bordered/purchase_invoice_bordered.json	name		Purchase Invoice Bordered	print-document-select
+erpnext	erpnext/accounts/print_format/purchase_invoice_classic/purchase_invoice_classic.json	name		Purchase Invoice Classic	print-document-select
+erpnext	erpnext/accounts/print_format/purchase_invoice_modern/purchase_invoice_modern.json	name		Purchase Invoice Modern	print-document-select
+erpnext	erpnext/accounts/print_format/purchase_invoice_modern_with_images/purchase_invoice_modern_with_images.json	name		Purchase Invoice Modern with Images	print-document-select
+erpnext	erpnext/accounts/print_format/sales_auditing_voucher/sales_auditing_voucher.json	name		Sales Auditing Voucher	print-document-select
+erpnext	erpnext/accounts/print_format/sales_invoice_bordered/sales_invoice_bordered.json	name		Sales Invoice Bordered	print-document-select
+erpnext	erpnext/accounts/print_format/sales_invoice_classic/sales_invoice_classic.json	name		Sales Invoice Classic	print-document-select
+erpnext	erpnext/accounts/print_format/sales_invoice_modern/sales_invoice_modern.json	name		Sales Invoice Modern	print-document-select
+erpnext	erpnext/accounts/print_format/sales_invoice_modern_with_images/sales_invoice_modern_with_images.json	name		Sales Invoice Modern with Images	print-document-select
+erpnext	erpnext/accounts/print_format/sales_invoice_return/sales_invoice_return.json	name		Sales Invoice Return	print-document-select
+erpnext	erpnext/accounts/print_format/supplier_balance_confirmation/supplier_balance_confirmation.json	name		Supplier Balance Confirmation	print-report-select
+erpnext	erpnext/accounts/print_format/supplier_bill_wise_pending/supplier_bill_wise_pending.json	name		Supplier Bill-wise Pending	print-report-select
+erpnext	erpnext/accounts/print_format/trial_balance_standard/trial_balance_standard.json	name		Trial Balance Standard	print-report-select
+erpnext	erpnext/buying/print_format/drop_shipping_format/drop_shipping_format.json	name		Drop Shipping Format	print-document-select
+erpnext	erpnext/buying/print_format/purchase_order_bordered/purchase_order_bordered.json	name		Purchase Order Bordered	print-document-select
+erpnext	erpnext/buying/print_format/purchase_order_classic/purchase_order_classic.json	name		Purchase Order Classic	print-document-select
+erpnext	erpnext/buying/print_format/purchase_order_modern/purchase_order_modern.json	name		Purchase Order Modern	print-document-select
+erpnext	erpnext/buying/print_format/purchase_order_modern_with_images/purchase_order_modern_with_images.json	name		Purchase Order Modern with Images	print-document-select
+erpnext	erpnext/buying/print_format/request_for_quotation_bordered/request_for_quotation_bordered.json	name		Request for Quotation Bordered	print-document-select
+erpnext	erpnext/buying/print_format/request_for_quotation_classic/request_for_quotation_classic.json	name		Request for Quotation Classic	print-document-select
+erpnext	erpnext/buying/print_format/request_for_quotation_modern/request_for_quotation_modern.json	name		Request for Quotation Modern	print-document-select
+erpnext	erpnext/buying/print_format/request_for_quotation_modern_with_images/request_for_quotation_modern_with_images.json	name		Request for Quotation Modern with Images	print-document-select
+erpnext	erpnext/regional/print_format/detailed_tax_invoice/detailed_tax_invoice.json	name		Detailed Tax Invoice	print-region-UAE-select
+erpnext	erpnext/regional/print_format/irs_1099_form/irs_1099_form.json	name		IRS 1099 Form	print-region-US-select
+erpnext	erpnext/regional/print_format/simplified_tax_invoice/simplified_tax_invoice.json	name		Simplified Tax Invoice	print-region-UAE-select
+erpnext	erpnext/regional/print_format/tax_invoice/tax_invoice.json	name		Tax Invoice	print-region-UAE-select
+erpnext	erpnext/selling/print_format/quotation_bordered/quotation_bordered.json	name		Quotation Bordered	print-document-select
+erpnext	erpnext/selling/print_format/quotation_classic/quotation_classic.json	name		Quotation Classic	print-document-select
+erpnext	erpnext/selling/print_format/quotation_modern/quotation_modern.json	name		Quotation Modern	print-document-select
+erpnext	erpnext/selling/print_format/quotation_modern_with_images/quotation_modern_with_images.json	name		Quotation Modern with Images	print-document-select
+erpnext	erpnext/selling/print_format/return_pos_invoice/return_pos_invoice.json	name		Return POS Invoice	print-document-select
+erpnext	erpnext/selling/print_format/sales_order_bordered/sales_order_bordered.json	name		Sales Order Bordered	print-document-select
+erpnext	erpnext/selling/print_format/sales_order_classic/sales_order_classic.json	name		Sales Order Classic	print-document-select
+erpnext	erpnext/selling/print_format/sales_order_modern/sales_order_modern.json	name		Sales Order Modern	print-document-select
+erpnext	erpnext/selling/print_format/sales_order_modern_with_images/sales_order_modern_with_images.json	name		Sales Order Modern with Images	print-document-select
+erpnext	erpnext/stock/print_format/delivery_note_bordered/delivery_note_bordered.json	name		Delivery Note Bordered	print-document-select
+erpnext	erpnext/stock/print_format/delivery_note_classic/delivery_note_classic.json	name		Delivery Note Classic	print-document-select
+erpnext	erpnext/stock/print_format/delivery_note_modern/delivery_note_modern.json	name		Delivery Note Modern	print-document-select
+erpnext	erpnext/stock/print_format/delivery_note_modern_with_images/delivery_note_modern_with_images.json	name		Delivery Note Modern with Images	print-document-select
+erpnext	erpnext/stock/print_format/purchase_receipt_serial_and_batch_bundle_print/purchase_receipt_serial_and_batch_bundle_print.json	name		Purchase Receipt Serial and Batch Bundle Print	print-document-select
+hrms	hrms/hr/doctype/job_offer/job_offer.py	line:328		Take Home* (Income Tax applicable as per IT Act)	computed-offer-label
+hrms	hrms/hr/print_format/appointment_letter_classic/appointment_letter_classic.json	name		Appointment Letter Classic	print-document-select
+hrms	hrms/payroll/print_format/salary_slip_classic/salary_slip_classic.json	name		Salary Slip Classic	print-document-select
+hrms	hrms/payroll/print_format/salary_slip_compact/salary_slip_compact.json	name		Salary Slip Compact	print-document-select
+hrms	hrms/payroll/print_format/salary_slip_detailed/salary_slip_detailed.json	name		Salary Slip Detailed	print-document-select
+hrms	hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html	line:106		Salary Structure:	jinja-ctc
+hrms	hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html	line:107		Income Tax Slab:	jinja-ctc
+hrms	hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html	line:108		Assignment Date:	jinja-ctc
+hrms	hrms/recruitment/print_format/job_offer_classic/job_offer_classic.json	name		Job Offer Classic	print-document-select
+hrms	hrms/recruitment/print_format/job_offer_minimal/job_offer_minimal.json	name		Job Offer Minimal	print-document-select
+hrms	hrms/recruitment/print_format/job_offer_with_salary_breakup/job_offer_with_salary_breakup.json	name		Job Offer with Salary Breakup	print-document-select

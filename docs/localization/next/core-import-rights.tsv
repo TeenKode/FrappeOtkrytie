@@ -1,0 +1,202 @@
+context	source	russian
+	"""{0}"" does not match a field and will be ignored."	«{0}» не соответствует ни одному полю и будет пропущено.
+	"""{0}"" is not a valid number."	«{0}» не является допустимым числом.
+	"""{0}"" is not a valid rating. Use a number between 0 and 1."	Недопустимая оценка «{0}». Укажите число от 0 до 1.
+	"""{0}"" is not a valid time. Use {1}"	«{0}» не является допустимым временем. Используйте {1}
+	"""{0}"" is not a valid {1}."	Значение «{0}» не подходит для типа «{1}».
+	"""{0}"" is not valid. Use {1}"	Недопустимое значение «{0}». Используйте {1}
+	1 node	1 узел
+	1 row will be inserted and {0} updated.	Будет добавлена 1 строка. Строк к обновлению: {0}.
+	1 row will be inserted.	Будет добавлена 1 строка.
+	1 row will be updated.	Будет обновлена 1 строка.
+	1 warning found.	Найдено 1 предупреждение.
+	"<div class=""section-head import-log-title"">Import Log</div>"	"<div class=""section-head import-log-title"">Журнал импорта</div>"
+	A Frappe UI page has to be Standard. Its Vue source lives in the app's page folder.	Страница Frappe UI должна быть стандартной. Её исходный Vue-файл хранится в папке страницы внутри приложения.
+	A custom settings map already exists for {0}.	Для «{0}» уже есть пользовательское сопоставление настроек.
+	A folder cannot have a File URL	У папки не может быть адреса файла
+	A page is either a System Page, which opens in no sidebar, or a Shared Page, which opens in any. It cannot be both.	Системная страница открывается без боковой панели. Общая страница может открываться в любой панели. Указать оба варианта нельзя.
+	A standard settings map already exists for {0} in {1}.	Для «{0}» в «{1}» уже есть стандартное сопоставление настроек.
+	Add Permission for {0}	Добавить права для «{0}»
+	Add Series Prefix	Добавить префикс серии
+	Allowed special characters are '/' and '-'	Из специальных символов допустимы '/' и '-'
+	Allows the user to amend a cancelled document into a new copy.	Разрешает создать исправленную копию отменённого документа.
+	Allows the user to cancel submitted documents.	Разрешает пользователю отменять проведённые документы.
+	Allows the user to export document data from the system.	Разрешает экспортировать данные документов из системы.
+	Allows the user to print or download the document as a PDF.	Разрешает печатать документ или скачивать его в формате PDF.
+	Allows the user to search and select records in other forms. This does not allow the user to view the record itself.	Разрешает находить и выбирать записи в других формах. Саму запись открыть для просмотра это право не позволяет.
+	Allows the user to send emails linked to the document.	Разрешает отправлять письма, связанные с документом.
+	Allows the user to share document access with other users who may not have access to the document themselves.	Разрешает предоставлять другим пользователям доступ к документу, даже если изначально такого доступа у них нет.
+	Allows the user to submit documents.	Разрешает пользователю проводить документы.
+	Allows the user to use import documents into the system.	Разрешает импортировать документы в систему.
+	Allows the user to view the value of a masked field in the document.	Разрешает просматривать значение поля документа, которое в обычном режиме скрыто маской.
+	An icon named {0} already ships with the desk, and it takes precedence.	Значок с именем «{0}» уже входит в поставку рабочего стола и имеет приоритет.
+	Are you sure you want to relink this communication?	Привязать это сообщение к другой записи?
+	Are you sure you want to resend the invitation?	Отправить приглашение ещё раз?
+	Ask your administrator for access to its reports or document types.	Запросите у администратора доступ к отчётам или типам документов этой панели.
+	At least one recipient is required	Укажите хотя бы одного получателя
+	Attach a PDF or an image. Other file types cannot be previewed.	Прикрепите PDF или изображение. Предпросмотр других типов файлов недоступен.
+	Autoname: {0}	Автоматическое имя: {0}
+	Cancel Task	Отменить задачу
+	Cannot change the provider of this sign-in identifier.	Нельзя изменить поставщика для этого идентификатора входа.
+	Cannot change the sign-in identifier for the frappe provider.	Нельзя изменить идентификатор входа для поставщика frappe.
+	Cannot download more than {0} rows. Export a blank template instead.	Число строк для скачивания ограничено: {0}. Вместо этого экспортируйте пустой шаблон.
+	Check the link, or open one from the dashboard list.	Проверьте ссылку или откройте панель из списка.
+	Child Table {0} cannot have a Table field {1}	В дочерней таблице «{0}» не может быть табличного поля «{1}»
+	Clients sign in with OAuth: they open this site's login and ask you to allow access. Configure this in {0}.	Клиенты входят через OAuth: открывают страницу входа этого сайта и запрашивают ваше разрешение на доступ. Настройки находятся в разделе «{0}».
+	Collapse all	Свернуть всё
+	Column {0} has no header and will be ignored.	У столбца {0} нет заголовка. Он будет пропущен.
+	Columns {0} map to {1}. Only one column can fill a field.	Столбцы {0} сопоставлены с одним полем «{1}». Поле можно заполнить только из одного столбца.
+	Company Abbreviation (requires ERPNext to be installed)	Сокращённое название организации (требуется ERPNext)
+	Connect MCP clients to {0}.	Подключайте клиенты MCP к «{0}».
+	Content must be a single <svg> element	Содержимое должно состоять из одного элемента <svg>
+	Creator's Access	Права создателя
+	Current Series	Текущая серия
+	Dashboard List	Список панелей
+	Day of month	День месяца
+	DocType files can only be written in developer mode.	Запись файлов типов документов доступна только в режиме разработчика.
+	Document Naming Rule {0} already has the same priority and conditions	Правило присвоения имён «{0}» уже использует такой же приоритет и условия
+	Duplicate Naming Rule	Правило присвоения имён повторяется
+	ERPNext and Frappe HR dashboards have new versions built with Insights.	Для панелей ERPNext и Frappe HR доступны новые версии на базе Insights.
+	Edit the highlighted cells to fix them, or select rows to skip them during import.	Исправьте выделенные ячейки или отметьте строки, которые нужно пропустить при импорте.
+	Edited	Изменено
+	Examples:	Примеры:
+	Expand all	Развернуть всё
+	Failed to load the import wizard bundle.	Не удалось загрузить мастер импорта.
+	Failed to remove permission.	Не удалось удалить право.
+	Failed to save permission.	Не удалось сохранить право.
+	File Changed	Файл изменился
+	Filter nodes	Отфильтровать узлы
+	First Seen	Впервые замечено
+	Fiscal Year (requires ERPNext to be installed)	Финансовый год (требуется ERPNext)
+	Fix Issues	Исправить ошибки
+	For more information, see the {0}.	Подробнее: {0}.
+	Generate SBOM	Сформировать перечень компонентов ПО (SBOM)
+	Hide until Insights dashboards can be switched on	Скрыть до тех пор, пока не появится возможность включить панели Insights
+	ID is mandatory to update records.	Для обновления записей нужен ID.
+	ID {0} appears in rows {1}. Only the last one will apply.	ID «{0}» встречается в строках {1}. Будет применена только последняя из них.
+	Icon Name can only contain letters, numbers, hyphens and underscores	В имени значка допустимы только буквы, цифры, дефисы и знаки подчёркивания
+	Import {0}	Импорт: {0}
+	In {0}, {1} is required in every row.	В таблице «{0}» поле «{1}» обязательно в каждой строке.
+	In {0}, {1} is required in row {2}.	В таблице «{0}» поле «{1}» обязательно в строке {2}.
+	Install Insights	Установить Insights
+	Invalid Field Type	Недопустимый тип поля
+	Invalid Filters for field {0}. Filters must be a list of filters, where each filter is a list with four values: doctype, fieldname, operator, and value.	Недопустимые фильтры поля «{0}». Требуется список фильтров. Каждый фильтр — список из четырёх значений: тип документа, имя поля, оператор и значение.
+	Invalid Filters for field {0}. Filters must be valid JSON.	Недопустимые фильтры поля «{0}». Фильтры должны быть в формате JSON.
+	Invalid Length	Недопустимая длина
+	Invalid Package Name	Недопустимое имя пакета
+	Invalid or expired key	Ключ недействителен или срок его действия истёк
+	Invitation resent	Приглашение повторно передано на отправку
+	"Island ""{0}"" is not on this site."	Компонента интерфейса «{0}» нет на этом сайте.
+	"Island ""{0}"" is not on this site. Build the app that ships it."	Компонента интерфейса «{0}» нет на этом сайте. Соберите приложение, которое его поставляет.
+	Keep classic dashboards. You can switch later in System Settings.	Оставить классические панели. Переключиться можно позже в системных настройках.
+	Last Seen	Последнее появление
+	Length of {0} must be between {1} and {2}	Длина «{0}» должна быть от {1} до {2}
+	Loading error stats...	Загрузка статистики ошибок…
+	Mark as group	Отметить как группу
+	Mark as leaf	Отметить как конечный узел
+	Missing Island	Компонент интерфейса не найден
+	Module changed to {0}. Files in the previous module were not moved and remain at {1}, remove or relocate them manually.	Модуль изменён на «{0}». Файлы прежнего модуля не перенесены и остались в «{1}». При необходимости переместите или удалите их вручную.
+	Move to…	Переместить в…
+	Naming Series updated	Серии нумерации обновлены
+	New Email on {0}	Новое письмо по «{0}»
+	No actions available	Нет доступных действий
+	No available parents	Нет доступных родительских узлов
+	No dashboard named {0}	Панель «{0}» не найдена
+	No naming series defined	Серии нумерации не заданы
+	"No row in this table has the ID ""{0}""."	В таблице нет строки с ID «{0}».
+	No valid tree nodes found in the import file.	В файле для импорта не найдено допустимых узлов дерева.
+	Not Enabled	Не включено
+	Not configured	Не настроено
+	Nothing to Import	Нечего импортировать
+	Occurrences (last 30 days)	Число случаев за последние 30 дней
+	Only Administrator can change this, in developer mode	Изменение доступно только пользователю Administrator в режиме разработчика
+	Only pending invitations can be resent	Повторно отправить можно только действующее приглашение, которое ожидает ответа
+	Optionally, set the number of digits in the series using dot (.) followed by hashes (#). For example, '.####' means that the series will have four digits. Default is five digits.	Чтобы задать число цифр номера, после точки (.) укажите знаки #. Например, '.####' означает четыре цифры. По умолчанию используются пять.
+	Options required for Vue Component field {0}	Для поля Vue-компонента «{0}» укажите параметры
+	Package contains disallowed path entry	В пакете есть запись с недопустимым путём
+	Pass either an existing {0} name or a {1} to import into.	Укажите имя имеющегося «{0}» или «{1}» для импорта.
+	Permission added.	Право добавлено.
+	Permission removed.	Право удалено.
+	Permission updated.	Право обновлено.
+	Please add at least one naming series.	Добавьте хотя бы одну серию нумерации.
+	Please select a transaction.	Выберите вид операции.
+	Please set at least one filter: User or DocType	Укажите хотя бы один фильтр: пользователь или тип документа
+	Reading Google Sheet	Чтение таблицы Google
+	Reading {0}	Чтение «{0}»
+	Remove Permission	Удалить право
+	Remove this role's permission on {0}?	Удалить право этой роли на «{0}»?
+	Report {0} failed to generate.	Не удалось сформировать отчёт «{0}».
+	Report {0} is ready.	Отчёт «{0}» готов.
+	Reporting & Sharing	Отчёты и общий доступ
+	Resend	Отправить повторно
+	Reset all	Сбросить всё
+	Reset node	Сбросить изменения узла
+	Retry Task	Повторить задачу
+	Roles must be a list of string identifiers.	Роли должны быть заданы списком строковых идентификаторов.
+	Rules for configuring series	Правила настройки серий
+	SMS could not be sent to {0}	Не удалось отправить SMS на номер {0}
+	SMS gateway request failed	Не удалось выполнить запрос к SMS-шлюзу
+	See warning icons on nodes below or check the Warnings section.	Проверьте узлы со значком предупреждения или откройте раздел предупреждений.
+	Selected Print Format is invalid for this Report.	Выбранная печатная форма не подходит для этого отчёта.
+	Set Print Defaults	Настроить печать по умолчанию
+	Show Similar Errors	Показать похожие ошибки
+	Skip Invalid and Continue	Пропустить ошибочные строки и продолжить
+	Skip row {0}	Пропустить строку {0}
+	Standard DocType Settings Map can only be changed in Developer Mode.	Стандартное сопоставление настроек типа документа можно изменять только в режиме разработчика.
+	Standard reports can only be created in developer mode.	Создавать стандартные отчёты можно только в режиме разработчика.
+	Supported Variables:	Поддерживаемые переменные:
+	Switch dashboards for everyone?	Переключить панели для всех пользователей?
+	Switch for everyone	Переключить для всех
+	Switch to Insights dashboards	Перейти на панели Insights
+	Sync Data	Синхронизировать данные
+	The ERPNext and Frappe HR dashboards will open their Insights version for all users on this site. You can switch back anytime in System Settings → Dashboards.	Для всех пользователей сайта панели ERPNext и Frappe HR будут открываться в Insights. Вернуться к прежнему виду можно в системных настройках, в разделе панелей.
+	The File URL does not belong to this File record	Адрес файла не относится к этой записи файла
+	The default value for the Check field {0} must be either '0' or '1'	Значение по умолчанию для флажка «{0}» должно быть '0' или '1'
+	The file changed after you selected it. Select it again to load the latest version.	После выбора файл изменился. Выберите его снова, чтобы загрузить последнюю версию.
+	The file for {0} is no longer available.	Файл для «{0}» больше недоступен.
+	There are no rows to import in this file.	В файле нет строк для импорта.
+	This email is already being sent	Отправка этого письма уже началась
+	This field is mandatory and is blank.	Обязательное поле не заполнено.
+	This file is attached to a protected document and cannot be changed or deleted.	Файл приложен к защищённому документу. Изменять или удалять его нельзя.
+	Too Many Errors	Слишком много ошибок
+	Too many redirects while fetching {0}	Слишком много перенаправлений при загрузке «{0}»
+	Top level	Верхний уровень
+	Tree preview of {0} nodes	Предпросмотр дерева (узлов: {0})
+	Two columns map to the same field. Fix the mapping to continue.	Два столбца соответствуют одному полю. Исправьте сопоставление, чтобы продолжить.
+	Unsupported File	Неподдерживаемый файл
+	Update Insights to v3.50 or later to use them.	Чтобы ими воспользоваться, обновите Insights до версии 3.50 или новее.
+	Upload {0}	Загрузить «{0}»
+	Users must be a list of string identifiers.	Пользователи должны быть заданы списком строковых идентификаторов.
+	Waiting for a worker to pick up this task...	Задача ожидает свободного обработчика…
+	Week of the year	Номер недели в году
+	Year in 2 digits	Год двумя цифрами
+	Year in 4 digits	Год четырьмя цифрами
+	You are not permitted to send SMS	У вас нет прав на отправку SMS
+	You can also use variables in the series name by putting them between (.) dots	В имени серии можно использовать переменные. Отделяйте их точками (.).
+	You can only change emails you scheduled	Вы можете изменять только письма, отправку которых запланировали сами
+	You do not have permission to access this file	У вас нет прав на доступ к этому файлу
+	You do not have permission to create or restore documents of type {0}.	У вас нет прав на создание или восстановление документов типа «{0}».
+	You do not have permission to restore this document.	У вас нет прав на восстановление этого документа.
+	You don't have access to anything on this dashboard	На этой панели нет доступных вам данных
+	Zip file contains more than the maximum allowed {0} files	В ZIP-архиве слишком много файлов. Допустимое количество: {0}
+	fieldname on the document e.g.	имя поля документа, например
+	{0} Error: {1}	Ошибка «{0}»: {1}
+	{0} Naming Series	Серии нумерации: {0}
+	{0} Permission for {1}	Права «{0}» для «{1}»
+	{0} added, {1} skipped, save to apply	Добавлено: {0}, пропущено: {1}. Сохраните, чтобы применить изменения
+	{0} added, {1} updated, {2} skipped, save to apply	Добавлено: {0}, обновлено: {1}, пропущено: {2}. Сохраните, чтобы применить изменения
+	{0} does not allow document creation from an uploaded file.	Для «{0}» нельзя создавать документы из загруженного файла.
+	{0} has already produced {1} {2}.	По «{0}» уже создан документ: {1} {2}.
+	{0} of {1} imported rows have issues · {2} skipped.	Ошибки в импортированных строках: {0} из {1}. Пропущено: {2}.
+	{0} of {1} imported rows have issues.	Ошибки в импортированных строках: {0} из {1}.
+	{0} of {1} uploaded rows need fixing. Correct the file and upload it again, or skip the invalid rows to continue.	Требуют исправления {0} из {1} загруженных строк. Исправьте файл и загрузите его снова или пропустите ошибочные строки.
+	{0} rows will be inserted and {1} updated.	Строк к добавлению: {0}, к обновлению: {1}.
+	{0} rows will be inserted.	Строк к добавлению: {0}.
+	{0} rows will be updated.	Строк к обновлению: {0}.
+	{0} sent an email on {1} {2}	Письмо от {0} по документу {1} {2}
+	{0} size exceeded the maximum allowed size.	Размер «{0}» превысил допустимый предел.
+	{0} updated, {1} skipped, save to apply	Обновлено: {0}, пропущено: {1}. Сохраните, чтобы применить изменения
+	{0} warnings found.	Найдено предупреждений: {0}.
+	{0} {1} does not exist.	Документ {1} типа «{0}» не существует.
+	{0}.js will no longer run. A Frappe UI page is drawn by its island.	Файл {0}.js больше не будет выполняться. Страницу Frappe UI отображает её компонент интерфейса.
+	Replies to this email do not reach {0}. To reply, open the document.	Ответ на это письмо не дойдёт до отправителя ({0}). Чтобы ответить, откройте документ.

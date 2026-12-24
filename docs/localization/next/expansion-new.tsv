@@ -1,0 +1,943 @@
+context	source	russian	groups
+	"""{0}"" is not a valid {1}"	Значение «{0}» недопустимо для типа «{1}»	Desk-nav
+	"""{0}"" is not valid. Allowed: {1}"	Значение «{0}» недопустимо. Допустимые значения: {1}	Desk-nav
+	"""{0}"" needs a country code, like {1}."	Для «{0}» нужен код страны, например {1}.	Desk-nav
+	% of Lost Quotations	Доля от числа проигранных предложений, %	ERP-HR-1245
+	'Days Since Last Order' must be greater than zero	Число дней с последнего заказа должно быть больше нуля.	ERP-HR-1245
+	1 bill	1 счёт	ERP-HR-1245
+	"<h4>Body Text and Closing Text Example</h4>
+
+<div>We have noticed that the following payments, totaling {{ currency }} {{ total_outstanding }}, are overdue:</div>
+<ul>
+{% for row in overdue_payments %}
+<li>Invoice {{ row.sales_invoice }}: {{ currency }} {{ row.outstanding }}, due on {{ row.due_date }}.</li>
+{% endfor %}
+</ul>
+<div>Please pay the amount due immediately to avoid any further dunning cost.</div>
+
+<h4>How to get fieldnames</h4>
+
+<p>The fieldnames you can use in your template are the fields in the document. You can find out the fields of any documents via Setup &gt; Customize Form View and selecting Dunning or Overdue Payment for the payment rows</p>
+
+<h4>Templating</h4>
+
+<p>Templates are compiled using the Jinja Templating Language. To learn more about Jinja, <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">read this documentation.</a></p>"	"<h4>Пример основного и заключительного текста</h4>
+
+<div>По нашим данным, срок оплаты по перечисленным ниже платежам истёк. Общая сумма задолженности: {{ currency }} {{ total_outstanding }}.</div>
+<ul>
+{% for row in overdue_payments %}
+<li>Счёт {{ row.sales_invoice }}: {{ currency }} {{ row.outstanding }}. Срок оплаты: {{ row.due_date }}.</li>
+{% endfor %}
+</ul>
+<div>Просим погасить задолженность, чтобы избежать дополнительных расходов за просрочку.</div>
+
+<h4>Как узнать имена полей</h4>
+
+<p>В шаблоне можно использовать поля документа. Откройте раздел «Настройка» &gt; «Настроить форму» и выберите документ требования об оплате (Dunning). Для полей отдельных строк выберите просроченный платёж (Overdue Payment).</p>
+
+<h4>Работа с шаблонами</h4>
+
+<p>Для обработки шаблонов используется язык Jinja. Подробнее о его синтаксисе — в <a class=""strong"" href=""http://jinja.pocoo.org/docs/dev/templates/"">документации Jinja</a></p>"	ERP-HR-1245
+	<strong>Total qty</strong> of the rows (<strong>{0}</strong>) does not match the <strong>Item Qty</strong> (<strong>{1}</strong>). Qty of the item will be changed to <strong>{0}</strong>. Are you sure want to proceed?	<strong>Общее количество</strong> в строках (<strong>{0}</strong>) не совпадает с <strong>количеством позиции</strong> (<strong>{1}</strong>). Количество позиции изменится на <strong>{0}</strong>. Продолжить?	ERP-HR-1245
+	A Customer exists with the same name: {0}	Клиент с таким именем уже существует: {0}.	ERP-HR-1245
+	A Process Period Closing Voucher already exists for {0}	Для {0} уже создан документ обработки закрытия периода.	ERP-HR-1245
+	A closing balance already exists for Bank Account {0} on {1}.	Для банковского счёта {0} уже записан конечный остаток на {1}.	ERP-HR-1245
+	A conversion factor already exists between these UOMs.	Коэффициент пересчёта между этими единицами уже задан.	ERP-HR-1245
+	A customer or supplier is required	Укажите клиента или поставщика.	ERP-HR-1245
+	A customization for {0} already exists for this layer.	Для «{0}» уже существуют настройки этого уровня.	Desk-nav
+	A customization needs the sidebar or the module it changes.	В настройках нужно указать боковую панель или модуль, к которому они относятся.	Desk-nav
+	A shared workspace needs a module other than {0}.	Для общей рабочей области нужен модуль, отличный от «{0}».	Desk-nav
+	A sidebar's name is part of its desk URL, so it cannot contain {0}.	Имя боковой панели входит в её адрес на рабочем столе, поэтому не может содержать «{0}».	Desk-nav
+	A standard list layout cannot belong to a user	Стандартный вид списка не может принадлежать отдельному пользователю	Desk-nav
+	A standard sidebar needs a module or an app to be written to.	Укажите модуль или приложение, в которое будет записана стандартная боковая панель.	Desk-nav
+	A standard workspace belongs to the module that ships it.	Стандартная рабочая область принадлежит модулю, который её поставляет.	Desk-nav
+	A sub-assembly BOM is made for one unit.	Спецификацию сборочной единицы составляют на одну единицу продукции.	ERP-HR-1245
+	A transaction for customer {0} is blocked by its credit limit. Current outstanding: {1}, credit limit: {2}	Операция для клиента {0} заблокирована из-за кредитного лимита. Текущая задолженность: {1}. Лимит: {2}.	ERP-HR-1245
+	Account Name cannot be empty	Введите название счёта.	ERP-HR-1245
+	Account for Return Entries	Учитывать возвраты	ERP-HR-1245
+	Account {0} and Party Type {1} have different account types	Счёт {0} и тип контрагента {1} предусматривают разные типы счетов.	ERP-HR-1245
+	Account {0} must be a non-group account of type Bank	Счёт {0} должен быть банковским счётом, а не группой счетов.	ERP-HR-1245
+	Across 1 purchase order	По одному заказу поставщику	ERP-HR-1245
+	Across {0} purchase orders	По заказам поставщику: {0}	ERP-HR-1245
+	Add 3D Model	Добавить 3D-модель	ERP-HR-1245
+	Add Another Batch	Добавить ещё одну партию	ERP-HR-1245
+	Add Back to BOM	Вернуть в спецификацию	ERP-HR-1245
+	Add Customer Specific Item	Добавить разрешённую позицию для клиента	ERP-HR-1245
+	Add Material	Добавить материал	ERP-HR-1245
+	Add Operation	Добавить операцию	ERP-HR-1245
+	Add Sub-Assembly BOM	Добавить спецификацию сборочной единицы	ERP-HR-1245
+	Add Supplier Specific Item	Добавить разрешённую позицию поставщика	ERP-HR-1245
+	Add Task	Добавить задачу	ERP-HR-1245
+	Add material to {0}	Добавить материал в {0}	ERP-HR-1245
+	Add raw material	Добавить сырьё	ERP-HR-1245
+	Add the items of each sub-assembly BOM under the sub-assembly.	Добавить под каждой сборочной единицей позиции из её спецификации.	ERP-HR-1245
+	Add to	Добавить в	ERP-HR-1245
+	Additional Discount has been removed as Pricing Rule {0} is no longer applicable	Дополнительная скидка снята: правило ценообразования {0} больше не применяется.	ERP-HR-1245
+	Adjustment during the period	Корректировка за период	ERP-HR-1245
+	Advances Paid	Выданные авансы	ERP-HR-1245
+	After this, only items in Customer Specific Items can be sold to this customer.	После этого клиенту можно будет продавать только позиции из его списка разрешённых.	ERP-HR-1245
+	After this, only items in Supplier Specific Items can be bought from this supplier.	После этого у поставщика можно будет закупать только позиции из списка разрешённых.	ERP-HR-1245
+	Against Bill	В счёт документа	ERP-HR-1245
+	All rejected qty of {0} {1} is already returned.	Всё забракованное количество из документа «{0}» {1} уже возвращено.	ERP-HR-1245
+	All set! Opening your workspace	Всё готово. Открываем вашу рабочую область	Desk-nav
+	Almost done	Почти готово	Desk-nav
+	Ambiguous Company Field	Неоднозначное поле компании	ERP-HR-1245
+	Ambiguous Exchange Journal	Неоднозначное соответствие операций по курсовой разнице	ERP-HR-1245
+	An arrangement is a list of items.	Расположение элементов должно быть задано списком.	Desk-nav
+	An employee can only appear once in an Employee Group	Сотрудника можно включить в группу сотрудников только один раз.	ERP-HR-1245
+	An error occurred while attempting to log out!	Не удалось выйти из системы.	HR-mobile24v2
+	Another transaction changed the committed amount of Budget {0}. Please try again.	Другая операция изменила сумму обязательств по бюджету {0}. Повторите попытку.	ERP-HR-1245
+	App {0} is not installed, so a standard dock cannot be written to it.	Приложение «{0}» не установлено. Записать в него стандартную панель навигации нельзя.	Desk-nav
+	App {0} is not installed, so a standard sidebar cannot be written to it.	Приложение «{0}» не установлено. Записать в него стандартную боковую панель нельзя.	Desk-nav
+	Appointment Duration must be greater than 0 minutes.	Продолжительность встречи должна быть больше нуля минут.	ERP-HR-1245
+	Appointment With must be a Customer or a Lead	Для встречи выберите действующего или потенциального клиента.	ERP-HR-1245
+	Appointment must start at the beginning of an available slot.	Начало встречи должно совпадать с началом доступного интервала.	ERP-HR-1245
+	As on {0}	На {0}	ERP-HR-1245
+	As per our books of account, the balance in your account as on {0} is {1} {2} ({3}).	По данным нашего учёта, остаток по расчётам с вами на {0} составляет {1} {2} ({3}).	ERP-HR-1245
+	Asset Repair {0} deleted	Документ ремонта {0} удалён	ERP-HR-1245
+	Asset Repair {0} discarded	Оформление ремонта по документу {0} прекращено	ERP-HR-1245
+	Asset Repair {0} marked as Cancelled	Ремонт основного средства {0} отмечен как отменённый	ERP-HR-1245
+	Asset Repair {0} marked as Completed	Ремонт основного средства {0} отмечен как завершённый	ERP-HR-1245
+	Asset Split	Разделение основного средства	ERP-HR-1245
+	Asset Value Adjustment cannot be posted before the last depreciation entry dated {0}	Корректировку стоимости основного средства нельзя провести датой раньше последнего начисления амортизации ({0}).	ERP-HR-1245
+	Asset returned by Employee {0}	Возврат основного средства от сотрудника {0}	ERP-HR-1245
+	Asset {0} cannot be restored, as it is not scrapped	Нельзя восстановить основное средство {0}: оно не было списано.	ERP-HR-1245
+	Asset {0} is disposed, its value cannot be adjusted	Основное средство {0} выбыло. Скорректировать его стоимость нельзя.	ERP-HR-1245
+	Asset {0} is {1} and cannot be moved	Нельзя переместить основное средство {0}. Его статус: {1}.	ERP-HR-1245
+	Asset {0} was split into Asset {1} after this adjustment, so it cannot be cancelled. Adjust the value of each asset instead.	Нельзя отменить корректировку: после неё основное средство {0} было разделено с созданием объекта {1}. Скорректируйте стоимость каждого объекта отдельно.	ERP-HR-1245
+	Assigned to	Исполнитель	ERP-HR-1245
+	Attachment Gallery filters must target File.	В галерее вложений фильтры должны относиться к типу документа File.	Desk-nav
+	Attendee not found in this event.	Участник отсутствует в этом событии.	Desk-nav
+	Authorised Signatory	Уполномоченное лицо	ERP-HR-1245
+	Availability slots for {0} cannot overlap: rows {1} and {2}	Интервалы доступности для {0} пересекаются в строках {1} и {2}.	ERP-HR-1245
+	Average Commission Rate	Средняя ставка комиссии	ERP-HR-1245
+	Back to Login	Вернуться ко входу	HR-mobile24v2
+	Balance Confirmation	Подтверждение остатка	ERP-HR-1245
+	Balance due from you as on {0}	Ваш долг перед нами на {0}	ERP-HR-1245
+	Balance payable to you as on {0}	Наш долг перед вами на {0}	ERP-HR-1245
+	Bank Account {0} does not belong to Company {1}	Банковский счёт {0} не принадлежит компании {1}.	ERP-HR-1245
+	Bank Account {0} does not belong to {1} {2}	Банковский счёт {0} не принадлежит контрагенту «{1}» {2}.	ERP-HR-1245
+	Bank Account {0} is missing or disabled	Банковский счёт {0} не найден или отключён.	ERP-HR-1245
+	Bank Account {0} must be a company account belonging to {1}	Банковский счёт {0} должен быть собственным счётом компании {1}.	ERP-HR-1245
+	Bank Book	Книга банковских операций	ERP-HR-1245
+	Bank {0} is not linked with Plaid	Банк {0} не связан с Plaid.	ERP-HR-1245
+	Bill	Счёт	ERP-HR-1245
+	Bill To	Плательщик	ERP-HR-1245
+	Bill-wise Pending	Задолженность по счетам	ERP-HR-1245
+	Books Closed Through	Учёт закрыт по указанную дату включительно	ERP-HR-1245
+	Calendar Event is set by the appointment and cannot be set by hand.	Событие календаря задаётся самой встречей. Задать его вручную нельзя.	ERP-HR-1245
+	Call Schedule Row {0}: To time slot should always be ahead of From time slot. Split overnight slots by day.	Строка {0} расписания звонков: конец интервала должен быть позже начала. Интервал через полночь разделите на два дня.	ERP-HR-1245
+	Call Type {0} is not submitted.	Документ типа звонка {0} не проведён.	ERP-HR-1245
+	Cancel Maintenance Visits {0} before cancelling this Maintenance Visit	Перед отменой этого выезда на обслуживание отмените выезды {0}.	ERP-HR-1245
+	Cancel or delete the deferred revenue entries for Sales Invoice {0} before cancelling this credit note.	Прежде чем отменять эту кредит-ноту, отмените или удалите записи о доходах будущих периодов по счёту клиенту {0}.	ERP-HR-1245
+	Cancel the Process Period Closing Voucher document to stop processing	Чтобы остановить обработку, отмените документ обработки закрытия периода.	ERP-HR-1245
+	Cancelled transactions cannot be deleted when Immutable Ledger is enabled.	При включённом неизменяемом регистре удалять отменённые операции нельзя.	ERP-HR-1245
+	Cancelled {0} linked documents.	Отменены связанные документы (количество: {0}).	Desk-nav
+	Cannot Cancel Timesheet	Невозможно отменить табель времени	ERP-HR-1245
+	Cannot Retry Deletion	Нельзя повторить удаление	ERP-HR-1245
+	Cannot add an open task under completed Parent Task {0}.	Нельзя добавить открытую задачу к завершённой родительской задаче {0}.	ERP-HR-1245
+	Cannot assign a disabled Department	Нельзя назначить отключённое подразделение.	ERP-HR-1245
+	Cannot cancel since the asset's depreciation schedule has changed or depreciation has been posted after this allocation was submitted	Отмена невозможна: после проведения распределения был изменён график амортизации или проведено начисление амортизации.	ERP-HR-1245
+	Cannot cancel the depreciation schedule of submitted Asset {0}. Cancel the Asset instead.	Нельзя отменить график амортизации проведённого основного средства {0} отдельно. Отмените проведение карточки основного средства.	ERP-HR-1245
+	Cannot change Account Type for {0} after ledger entries exist	Нельзя изменить тип счёта для «{0}», если уже есть проводки.	ERP-HR-1245
+	Cannot change Report Type of {0} from {1} to {2} because Period Closing Voucher {3} has closed a period with ledger entries of the account or its child accounts. Cancel {3} and the Period Closing Vouchers after it, starting with the latest, and try again.	Нельзя изменить вид отчёта для счёта {0} с {1} на {2}: документ {3} закрыл период с проводками по этому счёту или его дочерним счетам. Отмените {3} и последующие документы закрытия периода, начиная с самого позднего, затем повторите попытку.	ERP-HR-1245
+	Cannot change Report Type of {0} while the GL Entry Processing Status of Period Closing Voucher {1} is {2}. Try again after it is Completed.	Нельзя изменить вид отчёта для счёта {0}: статус обработки проводок документа закрытия периода {1} — {2}. Повторите попытку после завершения обработки.	ERP-HR-1245
+	Cannot change the company or company shareholder status while shares or submitted share transfers exist	Нельзя изменить компанию или признак акционера-компании, пока есть акции или проведённые документы передачи акций.	ERP-HR-1245
+	Cannot change {0} for company {1} since it has active assets in this category	Нельзя изменить {0} для организации {1}: в этой категории у неё есть действующие основные средства.	ERP-HR-1245
+	Cannot change {0} of a certificate that is used in Tax Withholding Entries	Нельзя изменить поле «{0}» у сертификата, который уже используется в записях об удержании налога.	ERP-HR-1245
+	Cannot configure Core DocTypes for Global Search.	Поля глобального поиска для системных типов документов Core изменить нельзя.	Desk-nav
+	Cannot create Intercompany Sales Invoice. Purchase Invoice {0} already has Sales Invoice {1}.	Не удалось создать межфирменный счёт клиенту: со счётом от поставщика {0} уже связан счёт клиенту {1}.	ERP-HR-1245
+	Cannot create Intercompany {0}. All items in the source {1} have already been fully ordered. Please check the existing linked {2}s.	Не удалось создать межфирменный документ «{0}». Все позиции исходного документа «{1}» уже полностью заказаны. Проверьте связанные документы типа «{2}».	ERP-HR-1245
+	Cannot create Intercompany {0}. {1} {2} was created from {0} {3}.	Нельзя создать межфирменный документ «{0}»: документ «{1}» {2} создан из документа «{0}» {3}.	ERP-HR-1245
+	Cannot create a Sales Invoice against Lost Quotation {0}.	Нельзя выставить счёт клиенту по проигранному коммерческому предложению {0}.	ERP-HR-1245
+	Cannot create recurring document: no exchange rate found for {0} to {1} on {2}. Please create a Currency Exchange record.	Не удалось создать повторяющийся документ: не найден курс для пересчёта из {0} в {1} на {2}. Добавьте запись о курсе валют.	ERP-HR-1245
+	Cannot delete a certificate that is used in Tax Withholding Entries	Нельзя удалить сертификат, который уже используется в записях об удержании налога.	ERP-HR-1245
+	Cannot delete a shareholder with shares or submitted share transfers	Нельзя удалить акционера, у которого есть акции или проведённые документы передачи акций.	ERP-HR-1245
+	Cannot delete {0}, it is in the Excluded DocTypes list	Нельзя удалить документы типа «{0}»: этот тип находится в списке исключений.	ERP-HR-1245
+	Cannot determine the owning company field for {0}	Не удалось определить, какое поле указывает компанию-владельца для «{0}».	ERP-HR-1245
+	Cannot distribute Additional Costs based on {0}, as the finished goods have zero {0}.	Нельзя распределить дополнительные затраты по показателю «{0}»: у готовой продукции значение показателя «{0}» равно нулю.	ERP-HR-1245
+	Cannot download more than {0} rows.	Нельзя скачать больше строк, чем {0}.	Desk-nav
+	Cannot find {0} for Item {1}	Для позиции {1} не найдено: {0}.	ERP-HR-1245
+	Cannot import table with more than {0} rows.	Нельзя импортировать таблицу с числом строк больше {0}.	Desk-nav
+	Cannot log time against cancelled Tasks: {0}	Нельзя учитывать время по отменённым задачам: {0}.	ERP-HR-1245
+	Cannot make Customer Group {0} a group while it has customers	Нельзя преобразовать {0} в родительскую группу, пока в ней есть клиенты.	ERP-HR-1245
+	Cannot mark the category as Non Depreciable since it has assets being depreciated	Нельзя указать, что категория не амортизируется: по объектам этой категории уже начисляется амортизация.	ERP-HR-1245
+	Cannot merge Unit of Measure {0} into {1} because Item {2} uses both.	Нельзя объединить единицы измерения {0} и {1}: позиция {2} использует обе.	ERP-HR-1245
+	Cannot merge into {0}. Its balance after the merge would be in {1}, but its Balance must be is {2}.	Нельзя объединить счета в {0}: после объединения сторона сальдо — {1}, а требуется {2}.	ERP-HR-1245
+	Cannot select a Group type Supplier Group. Please select a non-group Supplier Group.	Выберите конечную группу поставщиков, а не группу, объединяющую другие группы.	ERP-HR-1245
+	Cannot set the status of a Purchase Order to {0}.	Для заказа поставщику нельзя установить статус {0}.	ERP-HR-1245
+	Cannot uniquely match exchange journals {0} to {1}. Review and cancel the matching exchange journal and reconciliation journal instead.	Не удалось однозначно сопоставить операции по курсовым разницам {0} с {1}. Проверьте данные и отмените соответствующие операции по курсовой разнице и сверке.	ERP-HR-1245
+	Cannot update items of Purchase Order {0} because it is {1}.	Нельзя изменить позиции заказа поставщику {0}. Статус заказа: {1}.	ERP-HR-1245
+	Cannot update items of Quotation {0} because it has expired.	Нельзя изменить позиции коммерческого предложения {0}: срок его действия истёк.	ERP-HR-1245
+	Cannot update items of Quotation {0} because it is {1}.	Нельзя изменить позиции коммерческого предложения {0}. Статус предложения: {1}.	ERP-HR-1245
+	Cannot update items of Supplier Quotation {0} because it is {1}.	Нельзя изменить позиции предложения поставщика {0}. Статус предложения: {1}.	ERP-HR-1245
+	Cash Book	Кассовая книга	ERP-HR-1245
+	Certificate Limit must be greater than 0	Лимит по сертификату должен быть больше нуля.	ERP-HR-1245
+	Change Existing BOM	Выбрать другую спецификацию	ERP-HR-1245
+	Change the Finished Good Quantity to make more.	Для выпуска большего количества измените количество готовой продукции.	ERP-HR-1245
+	Check Serial No	Проверьте серийный номер	ERP-HR-1245
+	Check from	Начинать проверку с	ERP-HR-1245
+	Choose what happens when spending goes over, and where it is checked	Выберите, где проверять расходы и что делать при превышении бюджета.	ERP-HR-1245
+	Choose which notification types are emailed to you. Unchecked types still show as in-app notifications.	Выберите типы уведомлений, которые нужно отправлять вам по электронной почте. Уведомления остальных типов останутся в приложении.	Desk-nav
+	Circular reference found for account {0}	Для счёта {0} обнаружена циклическая ссылка.	ERP-HR-1245
+	Clear Link	Очистить поле	ERP-HR-1245
+	Click on the model where {0} goes.	Укажите на модели место для «{0}».	ERP-HR-1245
+	Closing Account {0} cannot be a group account	Счёт закрытия {0} не может быть группой счетов.	ERP-HR-1245
+	Closing Account {0} does not belong to Company {1}	Счёт закрытия {0} не принадлежит компании {1}.	ERP-HR-1245
+	Closing Account {0} is disabled	Счёт закрытия {0} отключён.	ERP-HR-1245
+	Closing balances can only be recorded for company bank accounts.	Конечные остатки можно указывать только для банковских счетов компании.	ERP-HR-1245
+	Company Field Required	Не указано поле компании	ERP-HR-1245
+	Company cannot be changed for an existing Cost Center	Нельзя изменить компанию существующего центра затрат.	ERP-HR-1245
+	Company cannot be changed, create South Africa VAT Settings for {0} instead	Компанию изменить нельзя. Создайте отдельные настройки НДС ЮАР для компании {0}.	ERP-HR-1245
+	Company is mandatory when Based On is Amount	Для расчёта по суммам необходимо указать организацию.	ERP-HR-1245
+	Company is mandatory when Data Based On is Amount	Для расчёта по суммам необходимо указать организацию.	ERP-HR-1245
+	Company {0} does not exist or has no abbreviation	Компания {0} не найдена или для неё не указано сокращение.	ERP-HR-1245
+	Company {0} does not match the company of Maintenance Schedule {1}	Организация {0} не совпадает с организацией в графике обслуживания {1}.	ERP-HR-1245
+	Company {0} does not match the company {1} of {2} {3}	Указана компания {0}, а документ «{2}» {3} относится к компании {1}.	ERP-HR-1245
+	Company {0} is not in United Arab Emirates.	Компания {0} не находится в ОАЭ.	ERP-HR-1245
+	Compensatory Leave Requests	Заявки на отгулы	HR-mobile24v2
+	Completion Date cannot be in the future	Дата завершения не может быть в будущем.	ERP-HR-1245
+	Completion Date is mandatory for a completed Asset Repair	Для завершённого ремонта укажите дату окончания.	ERP-HR-1245
+	Computer-generated document · Printed on {0}	Документ сформирован автоматически · Дата и время печати: {0}	ERP-HR-1245
+	Configure search fields	Настроить поля поиска	Desk-nav
+	Conversion Rate from {0} to {1} must be greater than zero.	Курс для пересчёта из {0} в {1} должен быть больше нуля.	ERP-HR-1245
+	Conversion Rate must be greater than zero.	Курс пересчёта должен быть больше нуля.	ERP-HR-1245
+	Convert at Reporting Date Exchange Rate	Пересчитать по курсу на отчётную дату	ERP-HR-1245
+	Convert company currency amounts to account currency at the exchange rate on To Date	Пересчитать суммы из валюты компании в валюту счёта по курсу на дату окончания отчёта	ERP-HR-1245
+	Cost Center Allocation {0} for {1} is already valid from {2}	Распределение затрат {0} для {1} уже действует с {2}.	ERP-HR-1245
+	Cost Center {0} is a group cost center and cannot be used in an allocation	Центр затрат {0} является группой и не может участвовать в распределении.	ERP-HR-1245
+	Cost Center {0} is disabled	Центр затрат {0} отключён.	ERP-HR-1245
+	Could not be created from:	Не удалось создать на основании:	ERP-HR-1245
+	Could not cancel {0} linked documents: {1}	Не удалось отменить связанные документы (количество: {0}): {1}	Desk-nav
+	Could not delete {0} linked documents: {1}	Не удалось удалить связанные документы (количество: {0}): {1}	Desk-nav
+	Could not find a YouTube video ID in the URL	В ссылке не найден идентификатор видео YouTube.	ERP-HR-1245
+	Could not load payables	Не удалось загрузить данные о кредиторской задолженности.	ERP-HR-1245
+	Could not load purchases	Не удалось загрузить данные о закупках.	ERP-HR-1245
+	Could not read the uploaded file	Не удалось прочитать загруженный файл	Desk-nav
+	Could not write {0} to {1}. Left unchanged.	Не удалось записать «{0}» в «{1}». Изменения не внесены.	Desk-nav
+	Could not write {0}'s dock to it. Left unchanged.	Не удалось записать панель навигации в приложение «{0}». Изменения не внесены.	Desk-nav
+	Covers	Охват	ERP-HR-1245
+	Covers every item in this group and its sub-groups.	Распространяется на все позиции этой группы и её подгрупп.	ERP-HR-1245
+	Covers every item of this brand.	Распространяется на все позиции этого бренда.	ERP-HR-1245
+	Create Contact	Создать контакт	ERP-HR-1245
+	Create Visit	Создать выезд на обслуживание	ERP-HR-1245
+	Create a {0} to finish this step.	Чтобы завершить этот шаг, создайте «{0}».	Desk-nav
+	Create your account	Создайте учётную запись	Desk-nav
+	Credit Manager	Кредитный менеджер	ERP-HR-1245
+	Currency must be same as {0} {1} ({2})	Валюта должна совпадать с валютой документа «{0}» {1}: {2}.	ERP-HR-1245
+	Currency must be {0} to match {1} {2}	Для соответствия документу «{1}» {2} требуется валюта {0}.	ERP-HR-1245
+	Custom Block	Пользовательский блок	Desk-nav
+	Customer Group is mandatory to merge invoices based on Customer Group	Для объединения счетов по группе клиентов укажите эту группу.	ERP-HR-1245
+	Customer Name is mandatory	Укажите имя или название клиента.	ERP-HR-1245
+	Customer Name:	Имя или название клиента:	ERP-HR-1245
+	Customer Specific Items	Разрешённые позиции для клиента	ERP-HR-1245
+	Customer {0} already exists for this Opportunity	Для этой потенциальной сделки уже создан клиент {0}.	ERP-HR-1245
+	Customer {0} does not match the customer of Maintenance Schedule {1}	Клиент {0} не совпадает с клиентом, указанным в графике обслуживания {1}.	ERP-HR-1245
+	Customer {0} is not enrolled in a Loyalty Program	Клиент {0} не участвует в программе лояльности.	ERP-HR-1245
+	Customer:	Клиент:	ERP-HR-1245
+	Days Since Last {0}	Дней с даты последнего документа «{0}»	ERP-HR-1245
+	Dear Sir/Madam,	Добрый день!	ERP-HR-1245
+	Debit balance, no bills to apply it to	Дебетовое сальдо: нет счетов, в счёт которых его можно зачесть.	ERP-HR-1245
+	Default Common Code {0} does not belong to Code List {1}	Общий код по умолчанию {0} не относится к перечню кодов {1}.	ERP-HR-1245
+	Default Quotation Validity Days must be a whole number of days, 0 or more.	Срок действия коммерческого предложения по умолчанию задаётся целым числом дней не меньше нуля.	ERP-HR-1245
+	Deleted {0} linked documents.	Удалены связанные документы (количество: {0}).	Desk-nav
+	Deliver By	Срок поставки	ERP-HR-1245
+	Delivery Note {0} is closed and cannot be invoiced	Документ отгрузки {0} закрыт. Выставить по нему счёт нельзя.	ERP-HR-1245
+	Delivery Performance	Соблюдение сроков поставки	ERP-HR-1245
+	Design file: {0}	Файл конструкции: {0}	ERP-HR-1245
+	Detached attachments are retained in {0} for review.	Отвязанные вложения сохранены в {0} для проверки.	ERP-HR-1245
+	Detailed	Подробно	ERP-HR-1245
+	Different Customer	Другой клиент	ERP-HR-1245
+	Disabled Item Tax Template	Шаблон налогов для позиции отключён	ERP-HR-1245
+	Discount Removed	Скидка снята	ERP-HR-1245
+	Discount must be between 0 and 100	Скидка должна быть от 0 до 100.	ERP-HR-1245
+	Discounts Cannot Be Combined	Скидки нельзя совмещать	ERP-HR-1245
+	Document Name (ID)	Имя документа (ID)	Desk-nav
+	Document Type is required	Укажите тип документа	Desk-nav
+	Download Failed	Не удалось скачать файл	Desk-nav,HR-mobile24v2
+	Due On	Срок оплаты	ERP-HR-1245
+	Dunning Letter Text of Dunning Type {0} could not be rendered: {1}	Не удалось сформировать текст требования об оплате типа {0}: {1}	ERP-HR-1245
+	Dunning {0} has already been settled through Dunning {1}.	Требование об оплате {0} уже погашено через требование {1}.	ERP-HR-1245
+	Duplicate Label	Подпись уже используется	Desk-nav
+	Duplicate {0} labels: {1}. Labels are used to tell widgets apart when a workspace is saved, so each {0} needs a unique label.	Повторяющиеся подписи элементов типа «{0}»: {1}. При сохранении рабочей области виджеты различаются по подписям. У каждого элемента типа «{0}» должна быть своя подпись.	Desk-nav
+	Edit in Full Page	Открыть для редактирования на отдельной странице	ERP-HR-1245
+	Either the documents to process or a root document is required	Укажите документы для обработки или исходный документ	Desk-nav
+	Enable developer mode to change whether a dock is standard -- it is backed by a file in its app.	Чтобы изменить статус стандартной панели навигации, включите режим разработчика. Панель хранится в файле приложения.	Desk-nav
+	Enable developer mode to change whether a sidebar is standard -- it is backed by a file in its app.	Чтобы изменить статус стандартной боковой панели, включите режим разработчика. Панель хранится в файле приложения.	Desk-nav
+	Enter a valid http or https URL	Введите корректную ссылку с протоколом http или https.	ERP-HR-1245
+	Enter an amount for each of the {0} periods	Укажите сумму для каждого из {0} периодов.	ERP-HR-1245
+	Enter your email address and we'll send you a link to reset your password.	Введите адрес электронной почты для сброса пароля.	HR-mobile24v2
+	Every day from {0} to {1} is a holiday for Sales Person {2}.	Для сотрудника отдела продаж {2} все дни с {0} по {1} нерабочие.	ERP-HR-1245
+	Exchange Journal Mismatch	Операция по курсовой разнице не соответствует операции сверки	ERP-HR-1245
+	Exchange Rate Missing	Курс валюты не найден	ERP-HR-1245
+	Exchange Rate Not Found	Курс обмена не найден	ERP-HR-1245
+	Exchange journal {0} could not be matched to reconciliation journal {1}.	Не удалось сопоставить операцию по курсовой разнице {0} с операцией сверки {1}.	ERP-HR-1245
+	Exchange rate from {0} to {1} on {2} not found. Create a {3} record and run the report again.	Не найден курс для пересчёта из {0} в {1} на {2}. Создайте запись «{3}» и повторно запустите отчёт.	ERP-HR-1245
+	Excluded DocType	Исключённый тип документа	ERP-HR-1245
+	Expected End Date cannot be before the Expected End Date of child tasks {0}.	Плановая дата окончания не может быть раньше плановой даты окончания дочерних задач {0}.	ERP-HR-1245
+	Failed to download PDF	Не удалось скачать PDF	HR-mobile24v2
+	Failed to send reset link	Не удалось отправить ссылку для сброса пароля	HR-mobile24v2
+	Failed to update password	Не удалось обновить пароль	HR-mobile24v2
+	File must be of type {0}	Требуется файл типа «{0}»	Desk-nav
+	Filter Name, Reference Document Type and Module are required for a standard list layout	Для стандартного вида списка укажите название фильтра, тип документа и модуль	Desk-nav
+	Finance Book {0} is not set on Asset {1}	В карточке основного средства {1} не указана учётная книга {0}.	ERP-HR-1245
+	Finish {0} to finish this step.	Чтобы завершить этот шаг, завершите «{0}».	Desk-nav
+	Fiscal year	Финансовый год	ERP-HR-1245
+	Frequently Bought	Часто заказывают	ERP-HR-1245
+	From UOM and To UOM must be different.	Исходная и конечная единицы измерения должны различаться.	ERP-HR-1245
+	Fulfilment terms cannot be added or removed after submission.	После проведения нельзя добавлять или удалять условия исполнения.	ERP-HR-1245
+	GL Balance (Account Currency)	Остаток по главной книге (в валюте счёта)	ERP-HR-1245
+	Getting started	Начало работы	Desk-nav
+	Go Back	Назад	ERP-HR-1245
+	Hi {0}, let's get the basics right	Здравствуйте, {0}! Проверим основные настройки	Desk-nav
+	Immutable Ledger Enabled	Включён неизменяемый регистр	ERP-HR-1245
+	Include Existing BOM	Включить существующую спецификацию	ERP-HR-1245
+	Include Items of Sub-Assemblies	Включить состав сборочных единиц	ERP-HR-1245
+	Income Account is required to collect dunning fees or interest.	Чтобы начислить сборы или проценты за просрочку, укажите счёт доходов.	ERP-HR-1245
+	Inside a used assembly	Входит в используемую сборочную единицу	ERP-HR-1245
+	Inter Company Purchase Invoice	Межфирменный счёт от поставщика	ERP-HR-1245
+	Internal Purchase Invoice	Внутренний счёт от поставщика	ERP-HR-1245
+	Invalid Account Currency	Недопустимая валюта счёта	ERP-HR-1245
+	Invalid Accounts	Недопустимые счета	ERP-HR-1245
+	Invalid Cashier	Недопустимый кассир	ERP-HR-1245
+	Invalid Clearance Date	Недопустимая дата проведения банком	ERP-HR-1245
+	Invalid Company	Недопустимая компания	ERP-HR-1245
+	Invalid File	Неподходящий файл	Desk-nav
+	Invalid Item Code or Item Group	Недопустимый код позиции или группа номенклатуры	ERP-HR-1245
+	Invalid Item Selection	Недопустимый выбор позиции	ERP-HR-1245
+	Invalid Key	Недопустимый ключ	Desk-nav
+	Invalid Parent Task	Некорректная родительская задача	ERP-HR-1245
+	Invalid Party	Недопустимый контрагент	ERP-HR-1245
+	Invalid Party Type	Недопустимый тип контрагента	ERP-HR-1245
+	Invalid Posting Date and Time	Недопустимые дата и время проведения	ERP-HR-1245
+	Invalid Project	Некорректный проект	ERP-HR-1245
+	Invalid Route	Недопустимый маршрут	Desk-nav
+	Invalid Supplier Group	Некорректная группа поставщиков	ERP-HR-1245
+	Invalid Tax Row	Недопустимая строка налога	ERP-HR-1245
+	Invalid Terms and Conditions query order	Недопустимый порядок сортировки в запросе для условий договора	ERP-HR-1245
+	Invalid Transaction Type	Недопустимый тип операции	ERP-HR-1245
+	Invalid UOM	Недопустимая единица измерения	ERP-HR-1245
+	Invalid Voucher	Недопустимый документ	ERP-HR-1245
+	Invalid action	Недопустимое действие	Desk-nav
+	Invalid company address filter	Недопустимый фильтр для адресов компании	ERP-HR-1245
+	Invalid currency: {0}	Недопустимая валюта: {0}	ERP-HR-1245
+	Invalid prompt	Неизвестный вариант запроса	Desk-nav
+	Invalid template data	Недопустимые данные шаблона	Desk-nav
+	Invalid transaction date	Недопустимая дата операции	ERP-HR-1245
+	Invalid video URL	Недопустимая ссылка на видео	ERP-HR-1245
+	Invoice No.	№ счёта	ERP-HR-1245
+	Invoice Total	Итоговая сумма счёта	ERP-HR-1245
+	Invoiced Amount (Excl. Tax)	Сумма по выставленным счетам без налога	ERP-HR-1245
+	Invoiced and paid each month	Суммы по счетам и платежам по месяцам	ERP-HR-1245
+	Invoices {0} of this POS session are not in this POS Closing Entry. Create the POS Closing Entry again to include them.	Счета {0} из этой кассовой смены не включены в документ закрытия. Чтобы включить их, создайте документ закрытия заново.	ERP-HR-1245
+	Item Already on the Sidebar	Элемент уже есть на боковой панели	Desk-nav
+	Item Tax Row {0}: Account {1} is a group account	Строка налога по позиции {0}: счёт {1} является группой счетов.	ERP-HR-1245
+	Item Tax Template {0} does not belong to Company {1}	Шаблон налогов для позиции {0} не относится к компании {1}.	ERP-HR-1245
+	Item Tax Template {0} is disabled	Шаблон налогов для позиции {0} отключён.	ERP-HR-1245
+	Item Type Not Allowed	Недопустимый тип элемента	Desk-nav
+	Item image updated	Изображение позиции обновлено	ERP-HR-1245
+	Item row {0} does not belong to {1} {2}.	Строка позиции {0} не относится к документу «{1}» {2}.	ERP-HR-1245
+	Item this step makes	Позиция, выпускаемая на этом шаге	ERP-HR-1245
+	Item {0} is already a component of Product Bundle {1}; nested bundles are not supported.	Позиция {0} уже входит в комплект {1}. Вложенные комплекты не поддерживаются.	ERP-HR-1245
+	Items bought most often from this supplier are listed first.	В начале списка показаны позиции, которые чаще всего заказывают у этого поставщика.	ERP-HR-1245
+	Items this customer orders most often are listed first.	Сначала показаны позиции, которые клиент заказывает чаще всего.	ERP-HR-1245
+	Journal Entries are already created for Supplier {0}	Для поставщика {0} уже созданы бухгалтерские операции.	ERP-HR-1245
+	Last Ordered	Последний заказ	ERP-HR-1245
+	Last {0} Amount	Сумма последнего документа «{0}»	ERP-HR-1245
+	Last {0} Date	Дата последнего документа «{0}»	ERP-HR-1245
+	Latitude must be between -90 and 90	Широта должна быть в пределах от −90 до 90 градусов.	ERP-HR-1245
+	Lead {0} is added more than once	Потенциальный клиент {0} указан несколько раз.	ERP-HR-1245
+	Lead {0} is already converted to Customer {1}	По лиду {0} уже создан клиент {1}.	ERP-HR-1245
+	Lead {0} is already in Prospect {1}	Потенциальный клиент {0} уже закреплён за организацией {1}.	ERP-HR-1245
+	Lead {0} is already in another Prospect	Потенциальный клиент {0} уже закреплён за другой организацией.	ERP-HR-1245
+	Lead {0} is disabled. Enable it to create a new {1}.	Карточка потенциального клиента {0} отключена. Включите её, чтобы создать документ «{1}».	ERP-HR-1245
+	Let's get the basics right	Проверим основные настройки	Desk-nav
+	Let's get your workspace ready. It only takes a few minutes.	Подготовим вашу рабочую область. Это займёт несколько минут.	Desk-nav
+	Loading 3D model...	Загрузка 3D-модели…	ERP-HR-1245
+	Log Type: {0}	Тип отметки: {0}	HR-mobile24v2
+	Log in to customize this sidebar.	Чтобы настроить боковую панель, войдите в систему.	Desk-nav
+	Longitude must be between -180 and 180	Долгота должна быть в пределах от −180 до 180 градусов.	ERP-HR-1245
+	Loyalty Points ({0}): {1}	Бонусные баллы ({0}): {1}	ERP-HR-1245
+	Loyalty Points can be redeemed in a Payment Request only for Shopping Cart orders	Списать бонусные баллы в запросе на оплату можно только для заказов из корзины интернет-магазина.	ERP-HR-1245
+	Loyalty Points to redeem must be greater than 0.	Количество списываемых бонусных баллов должно быть больше нуля.	ERP-HR-1245
+	Maintenance Manager {0} must be a member of the team.	Руководитель обслуживания {0} должен входить в бригаду.	ERP-HR-1245
+	Map Item	Сопоставить с позицией	ERP-HR-1245
+	Mark as Standard	Сделать стандартной	Desk-nav
+	Material request	Заявка на материалы	ERP-HR-1245
+	Merging is only possible if following properties are same in both records. Is Group, Root Type, Company, Account Currency and, for ledger accounts, Account Type	Для объединения у обеих записей должны совпадать признак группы, тип корневого счёта, компания и валюта счёта. Для счетов, по которым ведутся проводки, должен совпадать и тип счёта.	ERP-HR-1245
+	Message (if any)	Сообщение (необязательно)	ERP-HR-1245
+	Method '{0}' must be registered in the {1} hook, whitelisted and permit GET requests.	Метод «{0}» должен быть зарегистрирован в обработчике {1}, разрешён для вызова и принимать запросы GET.	ERP-HR-1245
+	Method {0} is not registered in the {1} hook	Метод {0} не зарегистрирован в обработчике {1}.	ERP-HR-1245
+	Missing Account Types	Не хватает счетов обязательных типов	ERP-HR-1245
+	Missing Dependency	Отсутствует зависимость	ERP-HR-1245
+	Missing Invoices	В документе не хватает счетов	ERP-HR-1245
+	Missing POS Fields	Не заполнены поля кассы	ERP-HR-1245
+	Missing Part	Деталь не найдена	ERP-HR-1245
+	Missing Party	Не указан контрагент	ERP-HR-1245
+	Mode of Payment {0} is disabled.	Способ оплаты {0} отключён.	ERP-HR-1245
+	Mode of Payment {0} is not allowed in POS Profile {1}.	Способ оплаты {0} недоступен в профиле кассы {1}.	ERP-HR-1245
+	Module {0} has no folder in an app, so a standard sidebar cannot be written to it.	У модуля «{0}» нет папки в приложении. Записать в него стандартную боковую панель нельзя.	Desk-nav
+	Multiple {0} records match {1}. Please select the Party ID.	Значению {1} соответствуют несколько записей типа «{0}». Выберите идентификатор контрагента.	ERP-HR-1245
+	Name the sidebar to customize.	Укажите боковую панель, которую хотите настроить.	Desk-nav
+	Need Workspace Manager role to edit public workspaces.	Чтобы редактировать общие рабочие области, нужна роль управляющего рабочими областями.	Desk-nav
+	Nested Product Bundle	Вложенный комплект	ERP-HR-1245
+	Net Change in Other Balance Sheet Accounts	Чистое изменение по прочим балансовым счетам	ERP-HR-1245
+	Net Purchases	Чистая сумма закупок	ERP-HR-1245
+	New Asset Value cannot be negative	Новая стоимость основного средства не может быть отрицательной.	ERP-HR-1245
+	New Asset Value is the same as the current asset value	Новая стоимость основного средства совпадает с текущей.	ERP-HR-1245
+	New passwords do not match	Новые пароли не совпадают	HR-mobile24v2
+	No Customer Group	Группа клиентов не задана	ERP-HR-1245
+	No bills in this period	За этот период счетов нет	ERP-HR-1245
+	No exchange rate found for {0} to {1} on {2}. Create a Currency Exchange record, or enable live rates in Currency Exchange Settings.	Не найден курс для пересчёта из {0} в {1} на {2}. Добавьте запись о курсе валют или включите получение актуальных курсов в настройках обмена валют.	ERP-HR-1245
+	No exchange rate was found for {0} to {1} on {2}. Please set the Exchange Rate, or create a Currency Exchange record for a rate of 1.	Не найден курс {0} к {1} на дату {2}. Укажите курс или создайте запись обменного курса со значением 1.	ERP-HR-1245
+	No file content received	Содержимое файла не получено	Desk-nav
+	No invoices in this period	Счетов за этот период нет	ERP-HR-1245
+	No items	Нет позиций	ERP-HR-1245
+	No limits set. Every item can be bought from this supplier.	Ограничений нет. У этого поставщика можно закупать любые позиции.	ERP-HR-1245
+	No limits set. Every item can be sold to this customer.	Ограничений нет. Этому клиенту можно продавать любые позиции.	ERP-HR-1245
+	No login methods are available. Please contact your administrator.	Нет доступных способов входа. Обратитесь к администратору.	HR-mobile24v2
+	No pending balance to confirm	Нет задолженности для подтверждения.	ERP-HR-1245
+	No pending bills	Неоплаченных счетов нет	ERP-HR-1245
+	No pending orders	Нет неисполненных заказов	ERP-HR-1245
+	No purchase invoices in this period	Счетов от поставщиков за этот период нет	ERP-HR-1245
+	No purchase orders from this supplier yet.	Этому поставщику пока не оформлено ни одного заказа.	ERP-HR-1245
+	No sales orders from this customer yet.	Заказов от этого клиента пока нет.	ERP-HR-1245
+	No transactions in this period	За этот период операций нет	ERP-HR-1245
+	No vouchers in this period	За этот период документов нет	ERP-HR-1245
+	Non stock item	Позиция без складского учёта	ERP-HR-1245
+	Not Due	Срок оплаты не наступил	ERP-HR-1245
+	Not Editable	Редактирование недоступно	Desk-nav
+	Not Mapped	Не сопоставлено	ERP-HR-1245
+	Not Used	Пока не использовано	ERP-HR-1245
+	Not an Arrangement	Неверный формат расположения элементов	Desk-nav
+	Not applied to 1 unpaid bill	Не зачтено в счёт одного неоплаченного счёта	ERP-HR-1245
+	Not applied to {0} unpaid bills	Не зачтено в счёт неоплаченных счетов: {0}	ERP-HR-1245
+	Not available with your permissions	Недоступно с вашими правами	ERP-HR-1245
+	Not permitted to query these fields in Terms and Conditions	Нет прав на запрос этих полей в условиях договора.	ERP-HR-1245
+	Not your workspace	Это не ваша рабочая область	Desk-nav
+	Nothing to bill	Нет позиций для выставления счёта	ERP-HR-1245
+	Nothing to deliver	Нет позиций к отгрузке	ERP-HR-1245
+	Nothing to receive	Нет ожидаемых поступлений	ERP-HR-1245
+	Nothing unpaid	Задолженности нет	ERP-HR-1245
+	Number of {0}s	Количество документов «{0}»	ERP-HR-1245
+	Only a POS Closing Entry that is Failed, or Queued with no running job, can be retried	Повторный запуск разрешён только после ошибки или для документа закрытия кассовой смены, который находится в очереди без активного задания.	ERP-HR-1245
+	Only a Page item has a route inside it. {0} links a {1}.	Маршрут внутри страницы можно задать только для элемента типа «Страница». Элемент «{0}» ссылается на «{1}».	Desk-nav
+	Only a new list layout can be made standard	Только новый вид списка можно сделать стандартным	Desk-nav
+	Only a submitted Purchase Order can be held, closed or re-opened.	Приостановить, закрыть или снова открыть можно только проведённый заказ поставщику.	ERP-HR-1245
+	Only a submitted Quotation can be set as Lost.	Только проведённое коммерческое предложение можно отметить как проигранное.	ERP-HR-1245
+	Only a submitted Sales Order can be put On Hold, Closed or re-opened	Только проведённый заказ клиента можно приостановить, закрыть или открыть заново.	ERP-HR-1245
+	Only a submitted deletion with status Failed can be retried. {0} is {1} with status {2}.	Повторить можно только проведённую операцию удаления, завершившуюся ошибкой. Документ {0}: состояние {1}, статус {2}.	ERP-HR-1245
+	Only an Asset Repair with Repair Status Completed can be submitted.	Провести документ ремонта основного средства можно только со статусом «Завершён».	ERP-HR-1245
+	Only system users can fetch exchange rates from an external provider.	Получать курсы валют из внешнего источника могут только системные пользователи.	ERP-HR-1245
+	Only the owning company field may be used for {0}	Для «{0}» можно использовать только поле компании-владельца.	ERP-HR-1245
+	Only {0} Loyalty Points of Customer {1} are free. The other points are used in open Shopping Cart orders.	У клиента {1} доступно бонусных баллов: {0}. Остальные баллы зарезервированы за открытыми заказами из корзины.	ERP-HR-1245
+	Open Supplier Quotations	Открытые предложения поставщика	ERP-HR-1245
+	Open a design with a STEP file to place parts in the model.	Чтобы разместить детали на модели, откройте конструкцию с файлом STEP.	ERP-HR-1245
+	Open full form	Открыть полную форму	ERP-HR-1245
+	Opportunity From must be one of {0}	Для поля «Источник потенциальной сделки» допустимы значения: {0}.	ERP-HR-1245
+	Opportunity {0} is already for a Customer	Для потенциальной сделки {0} уже указан клиент.	ERP-HR-1245
+	Order lines received by their due date	Позиции заказов, полученные в срок	ERP-HR-1245
+	Original Invoice	Исходный счёт	ERP-HR-1245
+	Original Quantity: {0}	Исходное количество: {0}	ERP-HR-1245
+	Our books show {0} ________________ Dr / Cr.	По нашим данным остаток составляет {0} ________________ по дебету / кредиту.	ERP-HR-1245
+	Output Item	Выходная позиция	ERP-HR-1245
+	Overdue Deliveries	Просроченные поставки	ERP-HR-1245
+	Overlapping Slabs	Диапазоны пересекаются	ERP-HR-1245
+	Own BOM	Своя спецификация	ERP-HR-1245
+	PROFORMA INVOICE	СЧЁТ-ПРОФОРМА	ERP-HR-1245
+	Paid {0} of {1} invoiced · {2}%	Оплачено: {0}. Сумма по счетам: {1}. Доля оплаты: {2}%.	ERP-HR-1245
+	Parent Cost Center must belong to the same Company	Родительский центр затрат должен принадлежать той же компании.	ERP-HR-1245
+	Parent Task {0} is not in Project {1}. Pick a group task of the same project.	Родительская задача {0} не относится к проекту {1}. Выберите группу задач этого проекта.	ERP-HR-1245
+	Part	Деталь	ERP-HR-1245
+	Parts	Детали	ERP-HR-1245
+	Parts Not Used in Any BOM	Детали, не используемые ни в одной спецификации	ERP-HR-1245
+	Parts used directly	Детали используются напрямую	ERP-HR-1245
+	Party Type must be Customer or Supplier	Допустимые типы контрагентов: клиент и поставщик.	ERP-HR-1245
+	Party Type {0} is not valid for {1} {2}	Тип контрагента {0} недопустим для документа «{1}» {2}.	ERP-HR-1245
+	Password reset link has been sent to your email.	Запрос принят. Проверьте почту: если сброс пароля доступен, вы получите инструкции.	HR-mobile24v2
+	Payables Ageing	Кредиторская задолженность по срокам	ERP-HR-1245
+	Payment Advice	Уведомление о платеже	ERP-HR-1245
+	Payment Ledger Balance (Account Currency)	Остаток по регистру платежей (в валюте счёта)	ERP-HR-1245
+	Payment amount must be greater than 0.	Сумма платежа должна быть больше нуля.	ERP-HR-1245
+	Pending Receipt	Ожидается поступление	ERP-HR-1245
+	Pending Value	Сумма неисполненной части заказов	ERP-HR-1245
+	Pending bills as on {0}	Неоплаченные счета на {0}	ERP-HR-1245
+	Period Closing Voucher {0} has GL Entry Processing Status {1}. Complete or cancel it before closing the next period.	Статус обработки проводок по документу закрытия периода {0}: {1}. Завершите обработку или отмените документ, прежде чем закрывать следующий период.	ERP-HR-1245
+	Period Closing Voucher {0} has already been processed	Документ закрытия периода {0} уже обработан.	ERP-HR-1245
+	Period Closing Voucher {0} must be submitted before processing	Прежде чем запускать обработку, проведите документ закрытия периода {0}.	ERP-HR-1245
+	Pick a module	Выберите модуль	Desk-nav
+	Pick another title	Выберите другое название	Desk-nav
+	Pick one party or one account in the report filters to print a ledger statement with running balance.	Чтобы напечатать выписку с остатком после каждой операции, выберите в фильтрах отчёта одного контрагента или один счёт.	ERP-HR-1245
+	Place in Model ({0} of {1} placed)	Разместить на модели (размещено {0} из {1})	ERP-HR-1245
+	Please add accounts for the following Account Types: {0}	Добавьте счета следующих типов: {0}.	ERP-HR-1245
+	Please attach a CSV file to rename	Прикрепите CSV-файл с данными для переименования.	ERP-HR-1245
+	Please confirm this balance by {0}. If it does not agree with your books, please send us your statement of account for the period so that we can reconcile the difference.	Просим подтвердить остаток до {0}. Если он расходится с вашими данными, пришлите выписку по расчётам за этот период для сверки.	ERP-HR-1245
+	Please enter Account Name for every row in the uploaded template	Заполните название счёта в каждой строке загруженного шаблона.	ERP-HR-1245
+	Please enter a valid email address	Введите действительный адрес электронной почты	HR-mobile24v2
+	Please enter your email address	Введите адрес электронной почты	HR-mobile24v2
+	Please fill all fields	Заполните все поля	HR-mobile24v2
+	Please save the document before creating or updating the Print Format.	Сохраните документ, прежде чем создавать или обновлять форму печати.	ERP-HR-1245
+	Please select Document Type first.	Сначала выберите тип документа.	Desk-nav
+	Please select a Task	Выберите задачу.	ERP-HR-1245
+	Please select an Account	Выберите счёт.	ERP-HR-1245
+	Please select at least one Lost Reason	Укажите хотя бы одну причину потери сделки.	ERP-HR-1245
+	Please set a default Asset Shift Factor to use shift based depreciation.	Для начисления амортизации по сменам задайте коэффициент сменности по умолчанию.	ERP-HR-1245
+	Please set {0} in Company {1}	Укажите «{0}» в карточке компании {1}.	ERP-HR-1245
+	Posting Date and Time {0} cannot be before {1}, when {2} {3} sent this material.	Дата и время проведения {0} не могут быть раньше {1}: именно тогда материал был отправлен по документу «{2}» {3}.	ERP-HR-1245
+	Posting date and time must be on the same day as, and at or after, the start of POS Opening Entry {0}: {1}.	Дата проведения должна совпадать с датой открытия кассовой смены {0}, а время проведения не должно быть раньше времени открытия: {1}.	ERP-HR-1245
+	Previous period is not closed. Close the period from {0} first.	Предыдущий период не закрыт. Сначала закройте период, который начинается {0}.	ERP-HR-1245
+	Price List {0} cannot be used in {1}	Прайс-лист {0} нельзя использовать в документе «{1}».	ERP-HR-1245
+	Pricing Rule Removed	Правило ценообразования удалено	ERP-HR-1245
+	Print Format Conflict	Конфликт форм печати	ERP-HR-1245
+	Print Format {0} already exists and could not be identified as generated by this template. Rename the existing Print Format before continuing.	Форма печати {0} уже существует. Не удалось подтвердить, что её создал этот шаблон. Сначала переименуйте существующую форму.	ERP-HR-1245
+	Print Format {0} is not valid for {1}	Форма печати {0} не подходит для документов типа «{1}».	ERP-HR-1245
+	Print Preview	Предварительный просмотр печати	ERP-HR-1245
+	Process Period Closing Voucher must be submitted before processing	Перед запуском обработки проведите документ обработки закрытия периода.	ERP-HR-1245
+	Progress % for a task must be between 0 and 100.	Процент выполнения задачи должен быть в пределах от 0 до 100.	ERP-HR-1245
+	Prospect Name	Название организации — потенциального клиента	ERP-HR-1245
+	Prospect {0} is already converted to Customer {1}	Для организации {0} уже создан клиент {1}.	ERP-HR-1245
+	Prospect {0} is already converted to a Customer	Организация {0} уже переведена в клиенты.	ERP-HR-1245
+	Purchase Orders Outstanding	Невыполненные заказы поставщикам	ERP-HR-1245
+	Purchase Period	Период закупок	ERP-HR-1245
+	Purchase Receipt {0} is closed and cannot be invoiced	Документ поступления {0} закрыт. Оформить по нему счёт от поставщика нельзя.	ERP-HR-1245
+	Purchase order	Заказ поставщику	ERP-HR-1245
+	Purchases vs Payments	Закупки и платежи	ERP-HR-1245
+	Quantity Exceeded	Превышено количество	ERP-HR-1245
+	Quantity of the finished good the BOM is made for	Количество готовой продукции, на которое составлена спецификация	ERP-HR-1245
+	Quick List	Быстрый список	Desk-nav
+	Quotations, orders, bills and payments for this supplier will show up here.	Здесь появятся предложения, заказы, счета и платежи по этому поставщику.	ERP-HR-1245
+	Quotations:	Коммерческие предложения:	ERP-HR-1245
+	Rate must be at least 0 and less than 100	Ставка должна быть не меньше 0 и строго меньше 100.	ERP-HR-1245
+	Raw Materials Not Linked to an Operation	Сырьё без привязки к операции	ERP-HR-1245
+	Reassign the maintenance tasks of {0} before removing them from the team.	Переназначьте задачи по обслуживанию сотрудника {0}, прежде чем исключать его из бригады.	ERP-HR-1245
+	Receipt No	№ чека	ERP-HR-1245
+	Received late	Получено с опозданием	ERP-HR-1245
+	Reconcile with 1 unpaid bill	Сверить с одним неоплаченным счётом	ERP-HR-1245
+	Reconcile with {0} unpaid bills	Сверить с неоплаченными счетами: {0}	ERP-HR-1245
+	Reference / Cheque Date	Дата документа или чека	ERP-HR-1245
+	Reference / Cheque No.	Номер документа или чека	ERP-HR-1245
+	Remove Existing BOM	Отвязать существующую спецификацию	ERP-HR-1245
+	Remove Operation	Удалить операцию	ERP-HR-1245
+	Remove from BOM	Исключить из спецификации	ERP-HR-1245
+	Remove {0} from {1}?	Удалить «{0}» из «{1}»?	ERP-HR-1245
+	Removed {0} from {1}	Из «{1}» удалено: {0}.	ERP-HR-1245
+	Rename Tool: {0} of {1} {2} rows could not be renamed	Переименование: не удалось переименовать {0} из {1} строк типа «{2}».	ERP-HR-1245
+	Request Compensatory Leave	Подать заявку на отгул	HR-mobile24v2
+	Return Invoice	Счёт на возврат	ERP-HR-1245
+	Return Warehouse	Склад возврата	ERP-HR-1245
+	Returned exchange rate must be a positive finite number.	Полученный курс валюты должен быть конечным числом больше нуля.	ERP-HR-1245
+	Returns of {0} would take back more of raw material {1} than it consumed. Use Reset Raw Materials Table to pick the raw materials again.	При возврате {0} количество возвращённого сырья {1} превысит его расход. Сбросьте таблицу сырья и выберите материалы заново.	ERP-HR-1245
+	Role Allowed to Close Books & Make Changes to Closed Periods	Роль с правом закрывать периоды и вносить в них изменения	ERP-HR-1245
+	Rotate	Повернуть	ERP-HR-1245
+	Route Not Allowed	Здесь нельзя указать маршрут	Desk-nav
+	Route {0} is already used by another Sales Partner. Please choose another route.	Адрес страницы {0} занят другим партнёром по продажам. Выберите другой адрес.	ERP-HR-1245
+	Row # {0}: Cannot return {1}, only {2} {3} of its component {4} is left to return	Строка {0}: нельзя вернуть {1}. Для возврата по компоненту {4} осталось только {2} {3}.	ERP-HR-1245
+	Row #{0}: A Product Bundle cannot contain its own parent Item {1}.	Строка {0}: комплект не может включать собственную родительскую позицию {1}.	ERP-HR-1245
+	Row #{0}: Account is mandatory	Строка {0}: укажите счёт.	ERP-HR-1245
+	Row #{0}: Account {1} is a group account	Строка {0}: счёт {1} является группой счетов.	ERP-HR-1245
+	Row #{0}: Account {1} is a group account.	Строка {0}: счёт {1} является группой счетов.	ERP-HR-1245
+	Row #{0}: Account {1} is added more than once	Строка {0}: счёт {1} добавлен несколько раз.	ERP-HR-1245
+	Row #{0}: Account {1} is disabled.	Строка {0}: счёт {1} отключён.	ERP-HR-1245
+	Row #{0}: Additional Costs account {1} is not in the company currency {2}. Select an account in {2}.	Строка {0}: валюта счёта дополнительных затрат {1} отличается от валюты компании {2}. Выберите счёт в валюте {2}.	ERP-HR-1245
+	Row #{0}: Additional Costs row targets an item row that is not a finished good.	Строка {0}: дополнительные затраты отнесены на строку позиции, которая не является готовой продукцией.	ERP-HR-1245
+	Row #{0}: Asset {1} cannot be sold before its last depreciation entry dated {2}	Строка {0}: дату продажи основного средства {1} нельзя установить раньше даты последнего начисления амортизации ({2}).	ERP-HR-1245
+	Row #{0}: Asset {1} is already added in another row	Строка {0}: основное средство {1} уже указано в другой строке.	ERP-HR-1245
+	Row #{0}: Asset {1} is not an asset of Item {2} in Company {3}	Строка {0}: основное средство {1} не относится к позиции {2} в компании {3}.	ERP-HR-1245
+	Row #{0}: Asset {1} must be submitted	Строка {0}: карточка основного средства {1} должна быть проведена.	ERP-HR-1245
+	Row #{0}: Cannot allocate {1} against {2} {3}, only {4} is remaining	Строка {0}: нельзя распределить {1} в счёт документа «{2}» {3}. Осталось только {4}.	ERP-HR-1245
+	Row #{0}: Cannot change the UOM or conversion factor of Item {1} after part of it was received or delivered.	Строка {0}: нельзя менять единицу измерения или коэффициент пересчёта позиции {1}, если часть уже получена или отгружена.	ERP-HR-1245
+	Row #{0}: Cannot change the item of an existing row from {1} to {2}. Remove the row and add a new one instead.	Строка {0}: нельзя заменить позицию {1} на {2} в существующей строке. Удалите строку и добавьте новую.	ERP-HR-1245
+	Row #{0}: Cannot delete item {1} which is already ordered on {2} {3}.	Строка {0}: нельзя удалить позицию {1}, которая уже заказана в документе «{2}» {3}.	ERP-HR-1245
+	Row #{0}: Cannot set quantity less than delivered and reserved quantity. Unreserve stock before reducing the quantity.	Строка {0}: количество не может быть меньше суммарного количества уже отгруженных и зарезервированных единиц. Перед уменьшением количества снимите резерв.	ERP-HR-1245
+	Row #{0}: Commission Rate must be between 0 and 100	Строка {0}: ставка комиссии должна быть от 0 до 100%.	ERP-HR-1245
+	Row #{0}: Consumed Asset {1} cannot be capitalized before its last depreciation entry dated {2}	Строка {0}: использованное основное средство {1} нельзя включить в капитализацию раньше его последней амортизационной проводки от {2}.	ERP-HR-1245
+	Row #{0}: Consumed Asset {1} is added more than once	Строка {0}: основное средство {1} включено в затраты на создание более одного раза.	ERP-HR-1245
+	Row #{0}: Contribution (%) must be between 0 and 100	Строка {0}: доля участия должна быть от 0 до 100%.	ERP-HR-1245
+	Row #{0}: Customer {1} of POS Invoice {2} is not in Customer Group {3}	Строка {0}: клиент {1} из кассового счёта {2} не входит в группу клиентов {3}.	ERP-HR-1245
+	Row #{0}: Delivery Note Item does not belong to Delivery Note {1}	Строка {0}: выбранная позиция не относится к документу отгрузки {1}.	ERP-HR-1245
+	Row #{0}: Delivery Note {1} was created from Sales Invoice {2}, which already bills it	Строка {0}: документ отгрузки {1} создан из счёта клиенту {2}, в котором эта отгрузка уже учтена.	ERP-HR-1245
+	Row #{0}: Depreciation Amount must be greater than zero	Строка {0}: сумма амортизации должна быть больше нуля.	ERP-HR-1245
+	Row #{0}: Due Date must match the {1}.	Строка {0}: срок оплаты должен совпадать с данными {1}.	ERP-HR-1245
+	Row #{0}: Dunning charges must have a negative deduction amount.	Строка {0}: сумма удержания по требованию об оплате должна быть отрицательной.	ERP-HR-1245
+	Row #{0}: Dunning charges must use the income account {1} configured on Dunning {2}.	Строка {0}: для сборов укажите счёт доходов {1} из требования об оплате {2}.	ERP-HR-1245
+	Row #{0}: Dunning charges require a Receive payment from a Customer.	Строка {0}: сборы по требованию об оплате можно учитывать только при поступлении платежа от клиента.	ERP-HR-1245
+	Row #{0}: Dunning {1} belongs to a different company.	Строка {0}: требование об оплате {1} относится к другой компании.	ERP-HR-1245
+	Row #{0}: Dunning {1} belongs to a different customer.	Строка {0}: требование об оплате {1} относится к другому клиенту.	ERP-HR-1245
+	Row #{0}: Dunning {1} must be submitted.	Строка {0}: требование об оплате {1} должно быть проведено.	ERP-HR-1245
+	Row #{0}: Either Target Qty or Target Amount is mandatory	Строка {0}: укажите плановое количество или плановую сумму.	ERP-HR-1245
+	Row #{0}: Installation can only be recorded against a submitted Delivery Note	Строка {0}: зарегистрировать монтаж можно только по проведённому документу отгрузки.	ERP-HR-1245
+	Row #{0}: Item {1} does not match the item of its schedule row	Строка {0}: позиция {1} отличается от позиции в соответствующей строке графика.	ERP-HR-1245
+	Row #{0}: Item {1} exceeds the quantity in {2} {3} by {4} {5}, counting all documents made against it.	Строка {0}: с учётом всех связанных документов количество позиции {1} превышает указанное в документе «{2}» {3} на {4} {5}.	ERP-HR-1245
+	Row #{0}: Item {1} is not the item {2} picked in {3}.	Строка {0}: указана позиция {1}, но в документе подбора {3} отобрана позиция {2}.	ERP-HR-1245
+	Row #{0}: Mode of Payment {1} is added more than once	Строка {0}: способ оплаты {1} добавлен несколько раз.	ERP-HR-1245
+	Row #{0}: Next Due Date cannot be before the Start Date	Строка {0}: дата следующего обслуживания не может быть раньше даты начала.	ERP-HR-1245
+	Row #{0}: Objective {1} is not part of Quality Goal {2}	Строка {0}: показатель {1} не входит в цель в области качества {2}.	ERP-HR-1245
+	Row #{0}: Only {1} of Batch {2} delivered against Subcontracting Inward Order {3} is left to return.	Строка {0}: из партии {2}, поставленной по входящему заказу на переработку {3}, осталось вернуть только {1}.	ERP-HR-1245
+	Row #{0}: Opening Amount for {1} cannot be negative	Строка {0}: начальная сумма для способа оплаты {1} не может быть отрицательной.	ERP-HR-1245
+	Row #{0}: Outstanding must be positive and cannot exceed the unpaid invoice or installment amount.	Строка {0}: сумма задолженности должна быть больше нуля и не может превышать остаток к оплате по счёту или отдельному платежу.	ERP-HR-1245
+	Row #{0}: Parameter {1} is already added	Строка {0}: параметр {1} уже добавлен.	ERP-HR-1245
+	Row #{0}: Parameter {1} is not part of Quality Feedback Template {2}	Строка {0}: параметр {1} не входит в шаблон отзыва о качестве {2}.	ERP-HR-1245
+	Row #{0}: Payment Schedule must belong to the selected Sales Invoice.	Строка {0}: график платежей должен относиться к выбранному счёту клиенту.	ERP-HR-1245
+	Row #{0}: Payment must be overdue on the Dunning Posting Date.	Строка {0}: на дату проведения требования срок оплаты должен уже истечь.	ERP-HR-1245
+	Row #{0}: Percentage (%) for Cost Center {1} must be greater than 0	Строка {0}: доля центра затрат {1} в процентах должна быть больше нуля.	ERP-HR-1245
+	Row #{0}: Quantity must be a positive number	Строка {0}: количество должно быть больше нуля.	ERP-HR-1245
+	Row #{0}: Sales Invoice {1} must have the same {2} as this Dunning.	Строка {0}: у счёта клиенту {1} и этого требования об оплате должно совпадать поле «{2}».	ERP-HR-1245
+	Row #{0}: Schedule Date cannot be before the Available-for-use Date {1}	Строка {0}: дата по графику не может быть раньше даты готовности к эксплуатации {1}.	ERP-HR-1245
+	Row #{0}: Select an accessible, submitted Sales Invoice.	Строка {0}: выберите доступный вам проведённый счёт клиенту.	ERP-HR-1245
+	Row #{0}: Set a Rate of Depreciation or an Expected Value After Useful Life for the Written Down Value method	Строка {0}: для метода уменьшаемого остатка укажите норму амортизации или ожидаемую стоимость по окончании срока полезного использования.	ERP-HR-1245
+	Row #{0}: The batch {1} is disabled.	Строка {0}: партия {1} отключена.	ERP-HR-1245
+	Row #{0}: The same Sales Order line is already in row #{1}	Строка {0}: эта строка заказа клиента уже указана в строке {1}.	ERP-HR-1245
+	Row #{0}: The valuation rate of Item {1} rounds to 0 in the invoice currency. Increase the precision of Rate or enter the rate.	Строка {0}: после округления оценочная цена позиции {1} равна нулю в валюте счёта. Увеличьте точность поля цены или введите цену вручную.	ERP-HR-1245
+	Row #{0}: UOM {1} is not configured for Item {2}. Add a UOM conversion on the Item or use its stock UOM.	Строка {0}: единица измерения {1} не настроена для позиции {2}. Добавьте коэффициент пересчёта в карточке позиции или выберите единицу складского учёта.	ERP-HR-1245
+	Row #{0}: Unreserve stock before changing the UOM or conversion factor of Item {1}.	Строка {0}: снимите резерв, прежде чем менять единицу измерения или коэффициент пересчёта позиции {1}.	ERP-HR-1245
+	Row #{0}: Unreserve stock before deleting item {1}.	Строка {0}: перед удалением позиции {1} снимите резерв.	ERP-HR-1245
+	Row #{0}: Work Order {1} reserved Item {2} after this return. Cancel the Work Order first.	Строка {0}: после этого возврата позицию {2} зарезервировали для производственного заказа {1}. Сначала отмените заказ.	ERP-HR-1245
+	Row #{0}: a dock entry opens a Sidebar, a Workspace or a web address, not a {1}.	Строка {0}: элемент панели навигации может открывать боковую панель, рабочую область или веб-адрес, но не «{1}».	Desk-nav
+	Row #{0}: an entry on this dock needs an icon and a title of its own.	Строка {0}: у элемента этой панели навигации должны быть свои значок и название.	Desk-nav
+	Row #{0}: {1} assets of {2} are linked to {3}, which keeps only {4} after this return. Cancel the extra submitted assets or delete the extra draft assets first.	Строка {0}: с {3} связаны основные средства по позиции {2} в количестве {1}, а после возврата остаётся только {4}. Сначала отмените проведение лишних карточек основных средств или удалите лишние черновики.	ERP-HR-1245
+	Row #{0}: {1} does not hold enough of item {2} at the rate of {3}, at which {4} received it. Move the goods back to {5} and return them from there.	Строка {0}: на складе {1} не хватает позиции {2} по оценочной цене {3}, по которой она оприходована документом {4}. Верните товар на склад {5} и оформите возврат оттуда.	ERP-HR-1245
+	Row #{0}: {1} is already a member of this team.	Строка {0}: {1} уже входит в эту бригаду.	ERP-HR-1245
+	Row #{0}: {1} is already included in this Dunning.	Строка {0}: {1} уже включено в это требование об оплате.	ERP-HR-1245
+	Row #{0}: {1} is not a member of the maintenance team {2}	Строка {0}: {1} не входит в бригаду обслуживания {2}.	ERP-HR-1245
+	Row #{0}: {1} must match the Payment Schedule.	Строка {0}: значение поля «{1}» должно совпадать с графиком платежей.	ERP-HR-1245
+	Row #{0}: {1} {2} belongs to Company {3}, not {4}	Строка {0}: документ «{1}» {2} относится к компании {3}, а не к {4}.	ERP-HR-1245
+	Row #{0}: {1} {2} is already in another Payment Order	Строка {0}: документ «{1}» {2} уже включён в другое платёжное поручение.	ERP-HR-1245
+	Row #{0}: {1} {2} is already paid	Строка {0}: документ «{1}» {2} уже оплачен.	ERP-HR-1245
+	Row #{0}: {1} {2} is not allocated against {3} {4}	Строка {0}: сумма по документу «{1}» {2} не распределена в счёт документа «{3}» {4}.	ERP-HR-1245
+	Row {0} does not belong to this Sales Order	Строка {0} не относится к этому заказу клиента.	ERP-HR-1245
+	Row {0} has no value in the code column {1}	Строка {0}: в столбце кода {1} нет значения.	ERP-HR-1245
+	Row {0} in {1} and row {2} in {3} apply to the same quantity and amount. Change the ranges, set a different {4}, or enable {5} on both rows.	Строка {0} в «{1}» и строка {2} в «{3}» действуют для одного и того же количества и суммы. Измените диапазоны, выберите разные значения «{4}» или включите «{5}» в обеих строках.	ERP-HR-1245
+	Row {0} is not part of Request for Quotation {1}.	Строка {0} не входит в запрос предложений {1}.	ERP-HR-1245
+	Row {0}: A target already exists for this fiscal year and item group.	Строка {0}: план для этой группы номенклатуры на этот финансовый год уже задан.	ERP-HR-1245
+	Row {0}: Account {1} is disabled	Строка {0}: счёт {1} отключён.	ERP-HR-1245
+	Row {0}: Account {1} is disabled.	Строка {0}: счёт {1} отключён.	ERP-HR-1245
+	Row {0}: Account {1} must be a ledger account of type Bank, Cash or Receivable.	Строка {0}: счёт {1} должен быть счётом для проводок одного из трёх типов: банковский, кассовый или дебиторская задолженность.	ERP-HR-1245
+	Row {0}: Account {1} must be a {2} account	Строка {0}: для счёта {1} требуется тип «{2}».	ERP-HR-1245
+	Row {0}: Activity Type {1} is disabled	Строка {0}: вид работ {1} отключён.	ERP-HR-1245
+	Row {0}: Number of visits can not be more than the {1} days between Start and End Date	Строка {0}: число выездов не может превышать число дней между датами начала и окончания ({1}).	ERP-HR-1245
+	Row {0}: Please enter Account Name	Строка {0}: введите название счёта.	ERP-HR-1245
+	Row {0}: Please select an active and submitted BOM for Item {1}.	Строка {0}: выберите действующую проведённую спецификацию для позиции {1}.	ERP-HR-1245
+	Row {0}: Pricing Rule {1} no longer applies to item {2} and has been removed	Строка {0}: правило ценообразования {1} больше не применимо к позиции {2} и удалено.	ERP-HR-1245
+	Row {0}: Rate of Depreciation cannot be negative	Строка {0}: норма амортизации не может быть отрицательной.	ERP-HR-1245
+	Row {0}: Recipient {1} must be an enabled System User.	Строка {0}: получатель {1} должен быть активным системным пользователем.	ERP-HR-1245
+	Row {0}: Salvage Value Percentage must be between 0 and 100	Строка {0}: доля ликвидационной стоимости должна быть от 0 до 100%.	ERP-HR-1245
+	Row {0}: Select the time log of Timesheet {1} that this amount bills	Строка {0}: выберите в табеле {1} запись о времени, за которую выставляется эта сумма.	ERP-HR-1245
+	Row {0}: Target Qty and Target Amount cannot be negative	Строка {0}: плановое количество и плановая сумма не могут быть отрицательными.	ERP-HR-1245
+	Row {0}: Task {1} ends after its parent task {2}	Строка {0}: задача {1} заканчивается позже родительской задачи {2}.	ERP-HR-1245
+	Row {0}: Task {1} is not a Template Task	Строка {0}: задача {1} не является шаблонной.	ERP-HR-1245
+	Row {0}: The same time log of Timesheet {1} is added more than once	Строка {0}: одна и та же запись о времени из табеля {1} добавлена несколько раз.	ERP-HR-1245
+	Row {0}: Timesheet {1} belongs to Customer {2}	Строка {0}: табель {1} относится к клиенту {2}.	ERP-HR-1245
+	Row {0}: Timesheet {1} has no unbilled billable time logs	Строка {0}: в табеле {1} нет оплачиваемых записей о времени, которые ещё не включены в счёт.	ERP-HR-1245
+	Row {0}: To Time must be later than From Time. Split overnight slots by day.	Строка {0}: время окончания должно быть позже времени начала. Интервал через полночь разделите на два дня.	ERP-HR-1245
+	Row {0}: Voucher is not eligible for clearance with the selected filters.	Строка {0}: при выбранных фильтрах документ нельзя отметить как проведённый банком.	ERP-HR-1245
+	Row {0}: {1} cannot be a key. Keys are unique within a sidebar and hold no |.	Строка {0}: «{1}» нельзя использовать как ключ. Ключ должен быть уникальным в пределах боковой панели и не может содержать символ |.	Desk-nav
+	Row {0}: {1} cannot be {2} when {3} is {4}	Строка {0}: для поля «{1}» нельзя указать «{2}», если для поля «{3}» выбрано «{4}».	ERP-HR-1245
+	Row {0}: {1} is a {2} account and cannot be used as {3} Account. Please select a different account.	Строка {0}: тип счёта {1} — «{2}». Он не подходит для поля «{3}». Выберите другой счёт.	ERP-HR-1245
+	Row {0}: {1} is not a valid Party Type	Строка {0}: недопустимый тип контрагента — {1}.	ERP-HR-1245
+	Row {0}: {1} items belong to another app's sidebars.	Строка {0}: элементы типа «{1}» относятся к боковым панелям другого приложения.	Desk-nav
+	Row {0}: {1} {2} visits need an End Date of {3}. Change the End Date or the Number of Visits.	Строка {0}: для графика из {1} выездов с периодичностью «{2}» нужна дата окончания {3}. Измените дату окончания или число выездов.	ERP-HR-1245
+	SR.No	№ п/п	ERP-HR-1245
+	Sales Invoice (due)	Счёт клиенту (по сроку оплаты)	ERP-HR-1245
+	Sales Order status cannot be set to {0}	Заказу клиента нельзя присвоить статус «{0}».	ERP-HR-1245
+	Sales Order {0} has reserved stock. Unreserve it before closing.	Под заказ клиента {0} зарезервированы запасы. Перед закрытием снимите резерв.	ERP-HR-1245
+	Sales Orders Outstanding	Невыполненные заказы клиентов	ERP-HR-1245
+	Sales Person {0} cannot be disabled because {1} {2} is unfinished.	Нельзя отключить менеджера по продажам {0}: документ «{1}» {2} ещё не завершён.	ERP-HR-1245
+	Sales Person {0} is a group.	Менеджер по продажам {0} является группой.	ERP-HR-1245
+	Sales Person {0} is repeated in the sales team.	Менеджер по продажам {0} указан в команде несколько раз.	ERP-HR-1245
+	Saving your language and region	Сохраняем язык и регион	Desk-nav
+	Schedule Conflict	Конфликт в графике задач	ERP-HR-1245
+	Schedule rows {0} do not belong to Maintenance Schedule {1}	Строки {0} не входят в график обслуживания {1}.	ERP-HR-1245
+	Scorecard	Карта оценки	ERP-HR-1245
+	Search fields updated.	Поля поиска обновлены.	Desk-nav
+	Select a Company field for DocType {0}	Выберите поле компании для типа документа «{0}».	ERP-HR-1245
+	Select a Finance Book, as Asset {0} has named finance books	Выберите учётную книгу: для основного средства {0} заданы отдельные книги.	ERP-HR-1245
+	Select a submitted Maintenance Schedule for the scheduled visits	Для плановых выездов выберите проведённый график обслуживания.	ERP-HR-1245
+	Select a valid Sales Order row for Item {0}.	Выберите действительную строку заказа клиента для позиции {0}.	ERP-HR-1245
+	Semi-Finished	Полуфабрикат	ERP-HR-1245
+	Send Reset Link	Отправить ссылку для сброса пароля	HR-mobile24v2
+	Serial No {0} is still in stock in Warehouse {1}	Изделие с серийным номером {0} всё ещё находится на складе {1}.	ERP-HR-1245
+	Serial No {0} is still in stock in Warehouse {1} and was not delivered to a customer.	Изделие с серийным номером {0} находится на складе {1} и не отгружалось клиенту.	ERP-HR-1245
+	Serial No {0} was delivered to Customer {1}, not to {2}.	Изделие с серийным номером {0} отгружено клиенту {1}, а не клиенту {2}.	ERP-HR-1245
+	Serial No {0} was sold to Customer {1}, not {2}	Изделие с серийным номером {0} было продано клиенту {1}, а не {2}.	ERP-HR-1245
+	Set Item Image	Задать изображение позиции	ERP-HR-1245
+	Set an Item Price for item {0} before removing or replacing its Rate pricing rule.	Задайте цену позиции {0}, прежде чем удалять или заменять правило ценообразования, которое устанавливает цену.	ERP-HR-1245
+	Set up a Fiscal Year for {0} first	Сначала задайте финансовый год для {0}.	ERP-HR-1245
+	Set {0} in {1} to finish this step.	Чтобы завершить этот шаг, задайте «{0}» в «{1}».	Desk-nav
+	Setting things up	Идёт настройка	Desk-nav
+	Setting up your apps	Настраиваем ваши приложения	Desk-nav
+	Setup is already in progress. Please try again in a moment.	Начальная настройка уже идёт. Попробуйте через некоторое время.	Desk-nav
+	Share balances can only be changed through Share Transfer	Остаток акций можно изменить только документом передачи акций.	ERP-HR-1245
+	Share usage data to help us improve	Делиться данными об использовании, чтобы помочь улучшить приложение	Desk-nav
+	Shift Factor must be greater than zero.	Коэффициент сменности должен быть больше нуля.	ERP-HR-1245
+	Show Completed Orders	Показывать завершённые заказы	ERP-HR-1245
+	Sidebar Changed	Боковая панель изменилась	Desk-nav
+	Sidebar Moved	Боковая панель перемещена	Desk-nav
+	Signature, name and stamp	Подпись, расшифровка подписи и печать	ERP-HR-1245
+	Signee and Signed On are required for a signed contract.	Для подписанного договора укажите подписавшее лицо и дату подписания.	ERP-HR-1245
+	Someone saved this sidebar after you opened it. Reload it and make your change again.	Кто-то сохранил боковую панель после того, как вы её открыли. Обновите её и повторите изменение.	Desk-nav
+	Standard list layout {0} already exists with a similar name	Стандартный вид списка «{0}» с похожим названием уже существует	Desk-nav
+	Standard list layouts can only be changed in developer mode	Менять стандартные виды списков можно только в режиме разработчика	Desk-nav
+	Standard list layouts can only be deleted in developer mode	Удалять стандартные виды списков можно только в режиме разработчика	Desk-nav
+	Standard rated supplies with no VAT Emirate	Поставки по стандартной ставке НДС без указанного эмирата	ERP-HR-1245
+	Standard workspaces can't be edited directly. Your changes are saved as a customization.	Стандартные рабочие области нельзя редактировать напрямую. Изменения сохраняются как местные настройки.	Desk-nav
+	Standard workspaces cannot be deleted. Reset to standard instead.	Стандартные рабочие области нельзя удалять. Вместо этого восстановите стандартные настройки.	Desk-nav
+	Started {0}	Начало: {0}	ERP-HR-1245
+	Statement of Account	Выписка по счёту	ERP-HR-1245
+	Status cannot be changed because an ordered Quotation exists.	Нельзя изменить статус: для одного из коммерческих предложений уже оформлен заказ.	ERP-HR-1245
+	Status {0} is set from the Opportunity's Quotations	Статус {0} определяется связанными коммерческими предложениями.	ERP-HR-1245
+	Step {0}	Шаг {0}	ERP-HR-1245
+	Step {0} Output	Результат шага {0}	ERP-HR-1245
+	Stop it	Блокировать операцию	ERP-HR-1245
+	Stop shipping {0} with its app? Its exported file and this document are removed, and {1} goes back to the sidebar computed from its contents.	Перестать поставлять «{0}» вместе с приложением? Экспортированный файл и этот документ будут удалены. Для «{1}» снова будет показана боковая панель, сформированная из содержимого модуля.	Desk-nav
+	Stops on expenses	Блокировать при отражении расходов	ERP-HR-1245
+	Stops on orders	Блокировать при оформлении заказов поставщикам	ERP-HR-1245
+	Stops on requests	Блокировать при оформлении заявок на материалы	ERP-HR-1245
+	Stops on total spend	Блокировать при превышении общих расходов	ERP-HR-1245
+	Sub-Assembly	Сборочная единица	ERP-HR-1245
+	Sub-Assembly BOM	Спецификация сборочной единицы	ERP-HR-1245
+	Sub-assembly item	Позиция сборочной единицы	ERP-HR-1245
+	Subject: Confirmation of balance as on {0}	Тема: подтверждение остатка на {0}	ERP-HR-1245
+	Submit a {0} to finish this step.	Чтобы завершить этот шаг, проведите документ «{0}».	Desk-nav
+	Submitted purchase orders that include this item	Проведённые заказы поставщику, в которые входит эта позиция	ERP-HR-1245
+	Submitted sales orders that include this item	Проведённые заказы клиента, в которых есть эта позиция	ERP-HR-1245
+	Supplier Invoice No.	№ счёта поставщика	ERP-HR-1245
+	Supplier Invoice {0} is already imported in Purchase Invoice {1}	Счёт поставщика {0} уже импортирован в документ «Счёт от поставщика» {1}.	ERP-HR-1245
+	Supplier Quotation {0} has expired.	Срок действия предложения поставщика {0} истёк.	ERP-HR-1245
+	Supplier Scorecard standing of {0}: {1}	Категория поставщика {0} по результатам оценки: {1}	ERP-HR-1245
+	Supplier Scorecard {0} already has a submitted period overlapping {1} to {2}	В оценочной карте поставщика {0} уже проведён период, который пересекается с датами от {1} до {2}.	ERP-HR-1245
+	Supplier Specific Items	Разрешённые позиции поставщика	ERP-HR-1245
+	Tap	Нажмите	HR-mobile24v2
+	Target Asset is mandatory	Укажите формируемое основное средство.	ERP-HR-1245
+	Task {0} does not belong to Asset Maintenance {1}	Задача {0} не относится к обслуживанию основного средства {1}.	ERP-HR-1245
+	Task {0} has child tasks in another project. Move them out of this group first.	У задачи {0} есть дочерние задачи в другом проекте. Сначала перенесите их из этой группы.	ERP-HR-1245
+	Taxable Value	Налогооблагаемая стоимость	ERP-HR-1245
+	Template Type	Тип шаблона	ERP-HR-1245
+	Terms and Conditions queries require dictionary filters	Для запросов в условиях договора фильтры должны быть переданы в виде словаря.	ERP-HR-1245
+	Terms and Conditions {0} could not be rendered due to missing permissions.	Не удалось сформировать текст условий договора {0}: недостаточно прав.	ERP-HR-1245
+	Terms and Conditions {0} could not be rendered: {1}	Не удалось сформировать текст условий договора {0}: {1}	ERP-HR-1245
+	Terms and Conditions {0} is disabled	Набор условий договора {0} отключён.	ERP-HR-1245
+	Terms and Conditions {0} is not applicable to {1}	Набор условий договора {0} не применим к документу «{1}».	ERP-HR-1245
+	Thank you, please visit again.	Спасибо за покупку! Будем рады видеть вас снова.	ERP-HR-1245
+	The 3D file could not be loaded.	Не удалось загрузить файл 3D-модели.	ERP-HR-1245
+	The 3D viewer files are missing. Run yarn install for ERPNext.	Отсутствуют файлы для просмотра 3D-модели. Выполните yarn install для ERPNext.	ERP-HR-1245
+	The Blank Template contains just the account type and root type required to build the Chart of Accounts. Please enter the account names and add more rows as per your requirement.	В пустом шаблоне указаны только типы счетов и корневые типы для построения плана счетов. Введите названия счетов и при необходимости добавьте строки.	ERP-HR-1245
+	The STEP file could not be read.	Не удалось прочитать файл STEP.	ERP-HR-1245
+	The Sample Template contains all the required accounts pre filled in the template. You can add more accounts or change existing accounts in the template as per your choice.	В образце шаблона уже заполнены все обязательные счета. При необходимости добавьте новые счета или измените существующие.	ERP-HR-1245
+	The Supplier Scorecard standing of {0} is now {1}.	Новая категория поставщика {0} по результатам оценки: {1}.	ERP-HR-1245
+	The appointment time has passed. Please book the appointment again.	Время записи уже прошло. Выберите новое время.	ERP-HR-1245
+	The background process for this POS Closing Entry stopped before it finished. You can retry the process again.	Фоновая обработка документа закрытия кассовой смены прервалась. Её можно запустить повторно.	ERP-HR-1245
+	The cash or non-trade discount cannot be combined with discounts carried from other documents.	Скидку за оплату или неторговую скидку нельзя совмещать со скидками, перенесёнными из других документов.	ERP-HR-1245
+	The cash or non-trade discount cannot be combined with the discount of {0}.	Скидку за оплату или неторговую скидку нельзя совмещать со скидкой из {0}.	ERP-HR-1245
+	The closing balance {0} of the Stock Asset accounts differs from the closing value {1} of the Stock Balance report by {2}, which is within the allowed {3}% tolerance. Submit the Period Closing Voucher with this difference?	Конечный остаток по счетам учёта запасов ({0}) отличается от стоимости запасов по складскому отчёту ({1}) на {2}. Это в пределах допустимого отклонения {3}%. Провести документ закрытия периода с этой разницей?	ERP-HR-1245
+	The company {0} is not in the United States. IRS 1099 is only available for companies in the United States.	Компания {0} не находится в США. Отчёт IRS 1099 доступен только для компаний из США.	ERP-HR-1245
+	The cost of items consumed in Asset Capitalization {0} has changed, but its Target Asset {1} is already submitted. Cancel the Target Asset and this Asset Capitalization, then repost.	Стоимость позиций, использованных при капитализации {0}, изменилась, но карточка созданного основного средства {1} уже проведена. Отмените проведение карточки и документа капитализации, затем проведите их заново.	ERP-HR-1245
+	The criteria formula fails when every variable is {0}. Check its syntax and guard divisions by a variable, for example: {1}	Формула критерия не вычисляется, когда все переменные равны {0}. Проверьте синтаксис и предусмотрите проверку делителя, например: {1}.	ERP-HR-1245
+	The grand total of a Proforma Invoice cannot be negative.	Общая сумма счёта-проформы не может быть отрицательной.	ERP-HR-1245
+	The increase in shifts cannot be balanced by reducing the shifts of the rows after the changed rows	Смен в последующих строках недостаточно, чтобы компенсировать увеличение числа смен в изменённых строках.	ERP-HR-1245
+	The item image could not be uploaded.	Не удалось загрузить изображение позиции.	ERP-HR-1245
+	The items ordered most often from this supplier.	Позиции, которые чаще всего заказывают у этого поставщика.	ERP-HR-1245
+	The items this customer orders most often.	Позиции, которые этот клиент заказывает чаще всего.	ERP-HR-1245
+	The licence expiry date cannot precede its issuing date.	Срок действия водительского удостоверения не может истекать раньше даты выдачи.	ERP-HR-1245
+	The list of pending bills is given below.	Ниже перечислены счета с непогашенным остатком.	ERP-HR-1245
+	The materials come from BOM {0}.	Материалы взяты из спецификации {0}.	ERP-HR-1245
+	The parent account {0} does not exist in the uploaded template	В загруженном шаблоне нет родительского счёта {0}.	ERP-HR-1245
+	The parts under {0} will be removed from the BOM.	Из спецификации будут удалены детали, входящие в {0}.	ERP-HR-1245
+	The same order can appear under Pending Receipt, Pending Billing and Overdue Deliveries.	Один заказ может одновременно отображаться среди ожидаемых поступлений, ожидающих счёта и просроченных поставок.	ERP-HR-1245
+	The signature of a signed contract cannot be changed. Amend the contract instead.	В подписанном договоре изменить подпись нельзя. Оформите новую редакцию договора.	ERP-HR-1245
+	The uploaded genericode file has no {0} element.	В загруженном файле Genericode отсутствует элемент {0}.	ERP-HR-1245
+	The value {0} cannot be removed as it is assigned to an existing Item {1}.	Нельзя удалить значение {0}: оно указано у существующей позиции {1}.	ERP-HR-1245
+	There are no overdue payments to include in this Dunning.	Нет просроченных платежей, которые можно включить в это требование об оплате.	ERP-HR-1245
+	There is nothing to export for {0}. Put some entries on its dock first.	Для «{0}» нечего экспортировать. Сначала добавьте элементы на панель навигации.	Desk-nav
+	These set how dates, numbers and money look across the app.	Эти параметры определяют формат дат, чисел и денежных сумм во всём приложении.	Desk-nav
+	This Gift Card cannot be used by this customer	Этот клиент не может воспользоваться данной подарочной картой.	ERP-HR-1245
+	This amount is in full / part settlement of the listed bills	Эта сумма полностью или частично погашает задолженность по перечисленным счетам.	ERP-HR-1245
+	This amount is payable by us to you.	Мы должны перечислить вам эту сумму.	ERP-HR-1245
+	This amount is receivable by us from you.	Вы должны перечислить нам эту сумму.	ERP-HR-1245
+	This can take a minute. Please keep this page open.	Это может занять минуту. Не закрывайте страницу.	Desk-nav
+	This is an archive of the previous navigation. Customize the module's sidebar instead.	Это архив прежнего меню. Настройте вместо него боковую панель модуля.	Desk-nav
+	This item comes from BOM {0} and cannot be changed.	Эта позиция взята из спецификации {0}, изменить её здесь нельзя.	ERP-HR-1245
+	This schedule was restored when Asset Shift Allocation {0} was cancelled.	График восстановлен при отмене распределения смен основного средства {0}.	ERP-HR-1245
+	This sidebar was changed for everyone after you opened it. Reload it and make your change again.	Общие настройки боковой панели изменились после того, как вы её открыли. Обновите её и повторите изменение.	Desk-nav
+	This site's setup must run through the built-in wizard.	Начальную настройку сайта нужно выполнить через встроенный мастер.	Desk-nav
+	Time logs cannot be changed when a Timesheet is cancelled.	В отменённом табеле времени нельзя менять записи о затраченном времени.	ERP-HR-1245
+	Too Many Rows	Слишком много строк	Desk-nav
+	Total Cost {0}	Общая стоимость: {0}	ERP-HR-1245
+	Total Depreciation Amount {0} must be equal to the depreciable value {1}	Общая сумма амортизации {0} должна равняться амортизируемой стоимости {1}.	ERP-HR-1245
+	Total Excl. Tax	Итого без налога	ERP-HR-1245
+	Total Lost Quotations	Всего проигранных коммерческих предложений	ERP-HR-1245
+	Total Lost Value	Сумма проигранных коммерческих предложений	ERP-HR-1245
+	Total delivery schedule quantity cannot be greater than the item quantity	Суммарное количество по графику поставок не может превышать количество позиции в заказе.	ERP-HR-1245
+	Total {0} Considered	Учтённая сумма по документам «{0}»	ERP-HR-1245
+	Total {0} Value	Общая сумма по документам «{0}»	ERP-HR-1245
+	Track only	Только отслеживать	ERP-HR-1245
+	Tracks only	Только отслеживание	ERP-HR-1245
+	Unable to find exchange rate from {0} to {1} on {2}	Не удалось найти курс для пересчёта из {0} в {1} на {2}.	ERP-HR-1245
+	Unit of Measure {0} is disabled.	Единица измерения {0} отключена.	ERP-HR-1245
+	Unmark as Standard	Снять отметку «Стандартная»	Desk-nav
+	Unpaid bills by due date	Неоплаченные счета по сроку оплаты	ERP-HR-1245
+	Unsubscribe from this campaign	Отписаться от этой рассылки	ERP-HR-1245
+	Unsupported filter operator {0}	Оператор фильтра {0} не поддерживается.	ERP-HR-1245
+	Untyped	Тип не указан	Desk-nav
+	Up	Вверх	ERP-HR-1245
+	Updating search index	Обновляется поисковый индекс	Desk-nav
+	Upload Item Image	Загрузить изображение позиции	ERP-HR-1245
+	User {0} has no read or select permission on {1}	У пользователя {0} нет прав на чтение или выбор документов типа «{1}».	ERP-HR-1245
+	User {0} is disabled. Only a user who can edit Users can enable it.	Пользователь {0} отключён. Включить его может только тот, у кого есть право изменять пользователей.	ERP-HR-1245
+	User {0} is not in Applicable for Users of POS Profile {1}	Пользователь {0} не входит в список пользователей профиля кассы {1}.	ERP-HR-1245
+	Uses existing BOM {0}	Используется существующая спецификация {0}	ERP-HR-1245
+	Value Based On field is required to create a dashboard chart	Чтобы создать диаграмму, заполните поле, по которому рассчитывается значение.	Desk-nav
+	Value must be greater than zero.	Значение должно быть больше нуля.	ERP-HR-1245
+	Value of Assets Consumed in Capitalization	Стоимость основных средств, использованных при капитализации	ERP-HR-1245
+	Value {0} for Attribute {1} must be a number for Item {2}	У позиции {2} значение «{0}» атрибута «{1}» должно быть числом.	ERP-HR-1245
+	View Details	Посмотреть подробности	HR-mobile24v2
+	Voucher Already Reconciled	Документ уже сверен	ERP-HR-1245
+	Voucher Date	Дата документа	ERP-HR-1245
+	Voucher No.	№ документа	ERP-HR-1245
+	Warns on expenses	Предупреждать при отражении расходов	ERP-HR-1245
+	Warns on orders	Предупреждать при оформлении заказов поставщикам	ERP-HR-1245
+	Warns on requests	Предупреждать при оформлении заявок на материалы	ERP-HR-1245
+	Warns on total spend	Предупреждать при превышении общих расходов	ERP-HR-1245
+	Warranty Claims {0} do not belong to Customer {1} and Company {2}	Гарантийные обращения {0} не относятся к клиенту {1} и организации {2}.	ERP-HR-1245
+	We confirm the above balance.	Подтверждаем указанный остаток.	ERP-HR-1245
+	We couldn't finish setting things up	Не удалось завершить настройку	Desk-nav
+	We couldn't finish setting up your apps	Не удалось завершить настройку ваших приложений	Desk-nav
+	We couldn't save your language and region	Не удалось сохранить язык и регион	Desk-nav
+	We do not allow editing of this document.	Этот документ нельзя редактировать.	Desk-nav
+	When buying from this supplier, only these items can be selected.	При закупке у этого поставщика можно будет выбрать только перечисленные позиции.	ERP-HR-1245
+	When over	При превышении бюджета	ERP-HR-1245
+	When selling to this customer, only these items can be selected.	При продаже этому клиенту можно выбрать только перечисленные позиции.	ERP-HR-1245
+	Write Off Account must be a Profit and Loss account	Счёт списания должен относиться к отчёту о прибылях и убытках.	ERP-HR-1245
+	Write {0} into {1} so the app ships it?	Записать «{0}» в «{1}», чтобы панель поставлялась вместе с приложением?	Desk-nav
+	You are not allowed to assign layouts to other users	У вас нет прав на назначение видов списков другим пользователям	Desk-nav
+	You are not allowed to create or edit global layouts	У вас нет прав на создание или изменение общих видов списков	Desk-nav
+	You are not allowed to delete global layouts	У вас нет прав на удаление общих видов списков	Desk-nav
+	You are not allowed to delete this layout	У вас нет прав на удаление этого вида списка	Desk-nav
+	You are not allowed to see this onboarding step	У вас нет прав на просмотр этого шага знакомства с системой	Desk-nav
+	You are not allowed to update attendance for another user.	Вы не можете изменить отметку об участии другого пользователя.	Desk-nav
+	You are not allowed to update global layouts	У вас нет прав на изменение общих видов списков	Desk-nav
+	You are not allowed to update this layout	У вас нет прав на изменение этого вида списка	Desk-nav
+	You are not permitted to link an address to a Company	У вас нет прав на привязку адреса к компании.	ERP-HR-1245
+	You are not permitted to link or update User {0}	У вас нет прав на привязку или изменение пользователя {0}.	ERP-HR-1245
+	You are not permitted to view the timesheets of this project.	У вас нет прав на просмотр табелей рабочего времени этого проекта.	ERP-HR-1245
+	You are not permitted to view {0}	У вас нет прав на просмотр: {0}.	ERP-HR-1245
+	You can only create a private workspace for yourself.	Вы можете создать личную рабочую область только для себя.	Desk-nav
+	You do not have permission to create {0}.	У вас нет прав на создание документов типа «{0}».	ERP-HR-1245
+	You do not have permission to select Mode of Payment {0}	У вас нет прав на выбор способа оплаты {0}.	ERP-HR-1245
+	You need read permission on {0} and {1} to get advances.	Для получения авансов нужны права на чтение документов «{0}» и «{1}».	ERP-HR-1245
+	You need the Workspace Manager role to create a workspace others can see.	Чтобы создать рабочую область, которую увидят другие пользователи, нужна роль управляющего рабочими областями.	Desk-nav
+	You need the Workspace Manager role to delete this workspace.	Чтобы удалить эту рабочую область, нужна роль управляющего рабочими областями.	Desk-nav
+	You need the Workspace Manager role to edit this workspace.	Чтобы редактировать эту рабочую область, нужна роль управляющего рабочими областями.	Desk-nav
+	You need the Workspace Manager role to make a workspace public.	Чтобы открыть рабочую область для всех, нужна роль управляющего рабочими областями.	Desk-nav
+	You need the Workspace Manager role to manage this workspace.	Чтобы управлять этой рабочей областью, нужна роль управляющего рабочими областями.	Desk-nav
+	You need the Workspace Manager role to move this workspace.	Чтобы переместить эту рабочую область, нужна роль управляющего рабочими областями.	Desk-nav
+	You need the {0} role to change this sidebar for everyone.	Чтобы изменить эту боковую панель для всех пользователей, нужна роль «{0}».	Desk-nav
+	You need the {0} role to move this sidebar's layer for everyone.	Чтобы переместить настройки боковой панели для всех пользователей, нужна роль «{0}».	Desk-nav
+	You need to be Workspace Manager to change the dock for everyone.	Чтобы изменить панель навигации для всех пользователей, нужна роль управляющего рабочими областями.	Desk-nav
+	You need to be Workspace Manager to move this layer to another user.	Чтобы передать настройки этого уровня другому пользователю, нужна роль управляющего рабочими областями.	Desk-nav
+	You need to be Workspace Manager to reset the dock for everyone.	Чтобы сбросить панель навигации для всех пользователей, нужна роль управляющего рабочими областями.	Desk-nav
+	You need to be Workspace Manager to reset this for everyone.	Чтобы сбросить эти настройки для всех пользователей, нужна роль управляющего рабочими областями.	Desk-nav
+	You need to be Workspace Manager to see the dock's site layer.	Чтобы увидеть общие настройки панели навигации, нужна роль управляющего рабочими областями.	Desk-nav
+	You need to cancel Sales Invoice {0} to be able to cancel this document.	Чтобы отменить этот документ, сначала отмените счёт клиенту {0}.	ERP-HR-1245
+	You'll use these details to sign in.	Эти данные понадобятся вам для входа.	Desk-nav
+	Your confirmation	Ваше подтверждение	ERP-HR-1245
+	Your password has been updated.	Ваш пароль обновлён.	HR-mobile24v2
+	added {0} row(s) to {1}	в «{1}» добавлены строки (количество: {0})	Desk-nav
+	"and then ""Add to Home Screen"""	и выберите «На экран „Домой“»	HR-mobile24v2
+	changed {0}	изменение: {0}	Desk-nav
+	cleared {0}	очистка: {0}	Desk-nav
+	credit limit	кредитный лимит	ERP-HR-1245
+	field is mandatory	— обязательное поле	HR-mobile24v2
+	fields are mandatory	— обязательные поля	HR-mobile24v2
+	its app	его приложение	Desk-nav
+	min	мин	ERP-HR-1245
+	next due {0}	ближайший срок: {0}	ERP-HR-1245
+	oldest 1 day late	наибольшая просрочка: 1 день	ERP-HR-1245
+	oldest {0} days late	наибольшая просрочка: {0} дн.	ERP-HR-1245
+	received, not billed	получено, но не включено в счёт	ERP-HR-1245
+	removed {0} row(s) from {1}	из «{1}» удалены строки (количество: {0})	Desk-nav
+	set {0} to	новое значение для {0}:	Desk-nav
+	set {0} to {1} in row #{2}	в строке №{2} для «{0}» задано «{1}»	Desk-nav
+	then	затем	ERP-HR-1245
+	updated {0}	обновление: {0}	Desk-nav
+	visible_types entries must be strings or {type: [fields]} maps	Элементы visible_types должны быть строками или объектами вида {type: [fields]}	Desk-nav
+	visible_types fields for {0} must be a list	Для «{0}» в visible_types нужно указать список полей	Desk-nav
+	visible_types is not valid JSON: {0}	Значение visible_types не является корректным JSON: {0}	Desk-nav
+	visible_types must be a list	В visible_types должен быть список	Desk-nav
+	{0} Account Not Allowed	Недопустимый счёт для «{0}»	ERP-HR-1245
+	{0} BOMs will be created	Будет создано спецификаций: {0}	ERP-HR-1245
+	{0} account {1} does not belong to company {2}	Счёт {1} категории «{0}» не принадлежит компании {2}.	ERP-HR-1245
+	{0} already answers to the URL {1}, and two shells cannot share one.	Адрес «{1}» уже используется для «{0}». Две панели не могут использовать один адрес.	Desk-nav
+	{0} and above	От {0} и выше	ERP-HR-1245
+	{0} and {1} are required	Заполните оба поля: «{0}» и «{1}».	ERP-HR-1245
+	{0} are mandatory in POS Settings	Заполните обязательные поля в настройках кассы: {0}.	ERP-HR-1245
+	{0} balance	Остаток: {0}	HR-mobile24v2
+	{0} belongs to its app and can only be edited in developer mode. Customize the sidebar instead to change it for this site.	«{0}» принадлежит приложению. Редактировать исходную панель можно только в режиме разработчика. Чтобы изменить её только на этом сайте, настройте боковую панель.	Desk-nav
+	{0} bill	Счетов: {0}	ERP-HR-1245
+	{0} bills	Счетов: {0}	ERP-HR-1245
+	{0} cannot be a group	Для поля «{0}» нельзя выбрать группу.	ERP-HR-1245
+	{0} cannot be changed to Sales Invoice while POS Invoices {1} are not consolidated. Consolidate them with a POS Closing Entry or a POS Invoice Merge Log first.	Нельзя выбрать «Счёт клиенту» для поля «{0}», пока не объединены кассовые счета {1}. Сначала объедините их через документ закрытия смены или журнал объединения кассовых счетов.	ERP-HR-1245
+	{0} cannot be renamed with the Rename Tool	Тип документа «{0}» недоступен в инструменте переименования.	ERP-HR-1245
+	{0} cannot be used in Dunning Letter Text	В тексте требования об оплате нельзя использовать {0}.	ERP-HR-1245
+	{0} cannot be used in Terms and Conditions	В условиях договора нельзя использовать {0}.	ERP-HR-1245
+	{0} does not exist	«{0}» не существует	Desk-nav
+	{0} expiring this week	Истекает на этой неделе: {0}	ERP-HR-1245
+	{0} invoice	Счетов: {0}	ERP-HR-1245
+	{0} is an archive of the previous navigation and can no longer be edited. Customize the module's sidebar instead.	«{0}» — архив прежнего меню. Редактирование недоступно. Настройте вместо него боковую панель модуля.	Desk-nav
+	{0} is another module's name, and a sidebar's title is what the desk calls it by.	Название «{0}» уже принадлежит другому модулю. Рабочий стол находит боковую панель по её названию.	Desk-nav
+	{0} is mandatory in POS Settings	Заполните обязательное поле «{0}» в настройках кассы.	ERP-HR-1245
+	{0} is no longer a sidebar of {1}. Reopen the one you meant to arrange.	«{0}» больше не является боковой панелью «{1}». Заново откройте ту панель, которую хотите настроить.	Desk-nav
+	{0} is no longer standard; its exported file has been removed.	«{0}» больше не входит в стандартную поставку. Экспортированный файл удалён.	Desk-nav
+	{0} is not a layer. A sidebar has a user layer and a site layer.	«{0}» не является уровнем настроек. У боковой панели есть личные настройки и настройки сайта.	Desk-nav
+	{0} is not a module you can assign a workspace to.	Рабочую область нельзя отнести к модулю «{0}».	Desk-nav
+	{0} is not a module.	«{0}» не является модулем.	Desk-nav
+	{0} is not a path inside a page. Give a relative path, with no query or fragment.	«{0}» не является путём внутри страницы. Укажите относительный путь без параметров запроса и фрагмента.	Desk-nav
+	{0} is not a sidebar of {1}.	«{0}» не является боковой панелью «{1}».	Desk-nav
+	{0} is not a sidebar.	«{0}» не является боковой панелью.	Desk-nav
+	{0} is not a supported file type	Файлы типа «{0}» не поддерживаются	Desk-nav
+	{0} is not a table field	«{0}» не является полем таблицы	Desk-nav
+	{0} is not a valid Party Type	Недопустимый тип контрагента: {0}.	ERP-HR-1245
+	{0} is not a valid time zone	Недопустимый часовой пояс: {0}.	ERP-HR-1245
+	{0} is not an app on this site.	Приложения «{0}» нет на этом сайте.	Desk-nav
+	{0} is not supported when {1} is {2}	Значение «{0}» не поддерживается, если для «{1}» указано «{2}».	ERP-HR-1245
+	{0} is now standard and exported to {1}.	Стандартная версия «{0}» экспортирована в «{1}».	Desk-nav
+	{0} is on this sidebar more than once. Remove one of them and save again.	Элемент «{0}» указан на боковой панели несколько раз. Удалите дубликат и сохраните снова.	Desk-nav
+	{0} is required to enable YouTube tracking	Для включения отслеживания YouTube заполните поле «{0}».	ERP-HR-1245
+	{0} is reserved. Pick another name.	Название «{0}» зарезервировано. Выберите другое.	Desk-nav
+	{0} is shipped by an app and can only be edited in developer mode. An app adds a kind of sidebar item by shipping this record with the code that draws it.	«{0}» поставляется приложением и редактируется только в режиме разработчика. Для добавления нового типа элемента боковой панели приложение должно поставлять эту запись вместе с кодом её отображения.	Desk-nav
+	{0} is used in a later step	«{0}» используется на одном из следующих шагов	ERP-HR-1245
+	{0} item	Элементов: {0}	ERP-HR-1245
+	{0} items added	Добавлено позиций: {0}	ERP-HR-1245
+	{0} items cannot be added to this sidebar.	На эту боковую панель нельзя добавить элементы типа «{0}».	Desk-nav
+	{0} minutes	{0} мин	ERP-HR-1245
+	{0} more not shown	Не показано ещё: {0}	Desk-nav
+	{0} must be a non-negative integer	Значение «{0}» должно быть целым неотрицательным числом.	ERP-HR-1245
+	{0} must be between 0 and 100	Значение поля «{0}» должно быть от 0 до 100.	ERP-HR-1245
+	{0} now has no rail; its exported dock has been removed.	У «{0}» больше нет панели навигации. Экспортированный файл панели удалён.	Desk-nav
+	{0} of raw material {1} was not consumed by {2} or was already returned. Use Reset Raw Materials Table to pick the raw materials again.	Для сырья {1} партия или серийный номер {0} не были использованы по документу {2} либо уже возвращены. Сбросьте таблицу сырья и выберите материалы заново.	ERP-HR-1245
+	{0} order	Заказов: {0}	ERP-HR-1245
+	{0} parts	Деталей: {0}	ERP-HR-1245
+	{0} parts not mapped	Не сопоставлено деталей: {0}	ERP-HR-1245
+	{0} parts not used	Не используется деталей: {0}	ERP-HR-1245
+	{0} removed from BOM	Исключено из спецификации: {0}	ERP-HR-1245
+	{0} ships no dock yet. Export one to the app first.	Приложение «{0}» пока не поставляет панель навигации. Сначала экспортируйте в него панель.	Desk-nav
+	{0} voucher	Документов: {0}	ERP-HR-1245
+	{0} vouchers	Документов: {0}	ERP-HR-1245
+	{0} was moved after the task it depends on. {1}	Задача {0} перенесена на более поздний срок, чем задача, от которой она зависит. {1}	ERP-HR-1245
+	{0} {1} has unsubscribed from emails	Для {0} {1} оформлена отписка от рассылки.	ERP-HR-1245
+	{0} {1} is already in Payment Order {2}	Документ «{0}» {1} уже включён в платёжное поручение {2}.	ERP-HR-1245
+	{0} {1} is for {2} {3}, not {4}	Документ {0} {1} относится к {2} {3}, а не к {4}.	ERP-HR-1245
+	{0} {1} is not a valid date and time	Недопустимые дата и время: {0} {1}.	ERP-HR-1245
+	{0} {1} is not linked to Customer {2}	Документ «{0}» {1} не связан с клиентом {2}.	ERP-HR-1245
+	{0} {1} is not linked to Supplier {2}	{0} {1} не связан с поставщиком {2}.	ERP-HR-1245
+	{0} {1} is not linked to {2} {3}	Нет связи между {0} {1} и {2} {3}.	ERP-HR-1245
+	{0} {1} is not the {0} of {2} {3}	{0}: {1} не совпадает со значением поля «{0}» в документе «{2}» {3}.	ERP-HR-1245
+	{0}'s dock belongs to its app and can only be authored in developer mode. Arrange the dock instead to change it for this site.	Панель навигации «{0}» принадлежит приложению. Менять исходную панель можно только в режиме разработчика. Чтобы изменить её только на этом сайте, настройте расположение элементов.	Desk-nav
+	{0}'s dock is now standard and exported to the app.	Панель навигации «{0}» стала стандартной и экспортирована в приложение.	Desk-nav
+	{0}: Clearance date cannot be before cheque date.	{0}: дата проведения банком не может быть раньше даты чека.	ERP-HR-1245
+	{0}: Clearance date cannot be before posting date.	{0}: дата проведения банком не может быть раньше даты проводки.	ERP-HR-1245
+	{0}: Excluded DocType	{0}: тип документа исключён	ERP-HR-1245
+	{0}: Invalid company field	{0}: недопустимое поле компании	ERP-HR-1245
+	{0}: Only submitted vouchers can be cleared.	{0}: отметить прохождение через банк можно только у проведённых документов.	ERP-HR-1245
+	{0}: Unreconcile the voucher from its Bank Transaction before changing the clearance date.	{0}: прежде чем изменить дату проведения банком, отмените сверку документа с банковской операцией.	ERP-HR-1245
+	{0}: placement {1} of {2}	{0}: размещение {1} из {2}	ERP-HR-1245
+Financial Report Template	Template row {0}: {1}	Строка шаблона {0}: {1}	ERP-HR-1245

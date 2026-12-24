@@ -1,0 +1,10 @@
+{
+  "archive": "0423e7bea893c04017e2f9c09bad81fe0f5e82e8d774dbcb80ce173c4d6fb719",
+  "pairs": "ff0335031a74b2ddbf5378ffc9fd215b2972a46495f936d6d4bac2f1834767e0",
+  "explorer": 55,
+  "callers": 64,
+  "separate_html": 2,
+  "omitted_testid_coupled": 103,
+  "identity_or_nonreached": 8,
+  "group_drafts_included": false
+}
