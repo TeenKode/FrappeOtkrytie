@@ -47,13 +47,33 @@ HISTORICAL = {
         "wheel": "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd",
         "sums": "d317e0e69acfa7810e3c37d3d1f966cd2d71364473dc00b92c055d79285ee3a2",
     },
+    "0.1.0.dev8": {
+        "tag": "app-v0.1.0-dev.8", "activation": "bf56c6b15a00d6a9bb0129f2c7e50f2f344d3e81",
+        "source": "3cb2490749deefb2d47d517be7568e19b3893a5d",
+        "wheel": "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070",
+        "sums": "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470",
+    },
 }
 DEV1 = ("465ec7a97960112ea3d84f97c14aa71040831543",
         "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5")
-# Each non-adjacent pair is a separate, tested on-disk transition, NOT a
-# version range. Both immutable wheel identities must match even with a receipt.
-DIRECT = {("0.1.0.dev1", "0.1.0.dev5"):
-          (DEV1, (HISTORICAL["0.1.0.dev5"]["source"], HISTORICAL["0.1.0.dev5"]["wheel"]))}
+# Reviewed routes only. Even an adjacent route listed here must match both
+# immutable identities; a receipt cannot authorize different package bytes.
+def identity(version):
+    if version == "0.1.0.dev1":
+        return DEV1
+    pin = HISTORICAL[version]
+    return (pin["source"], pin["wheel"])
+
+
+DIRECT = {
+    (old, new): (identity(old), identity(new))
+    for old, new in (
+        ("0.1.0.dev1", "0.1.0.dev5"),
+        ("0.1.0.dev5", "0.1.0.dev8"),
+        ("0.1.0.dev6", "0.1.0.dev8"),
+        ("0.1.0.dev7", "0.1.0.dev8"),
+    )
+}
 MANIFEST = "deploy/app-only/release-approved.json"
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_FILES = ("scripts/build_app_overlay.sh", "scripts/build_app_package.py",
