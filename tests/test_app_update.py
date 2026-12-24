@@ -16,12 +16,12 @@ from app_update_backup import backup_destination, copy_inputs, archive, rehearse
 
 class UpdateTests(unittest.TestCase):
     def test_upgrade_path(self):
-        previews = [f"0.1.0.dev{n}" for n in range(1, 7)]
+        previews = [f"0.1.0.dev{n}" for n in range(1, 10)]
         for i, current in enumerate(previews):
             self.assertEqual(relation(current, current), 0)
             for j, requested in enumerate(previews):
                 with self.subTest(current=current, requested=requested):
-                    if i + 1 == j:
+                    if i + 1 == j and (current, requested) != ("0.1.0.dev7", "0.1.0.dev8"):
                         self.assertEqual(relation(current, requested), 1)
                     elif i != j:
                         with self.assertRaises(ValueError):
@@ -57,6 +57,32 @@ class UpdateTests(unittest.TestCase):
                 cli.transact(stack,{"frappe":"other-stack"},state,a,None,None,True)
         stack.retag_override.assert_not_called()
 
+    def test_direct_dev8_entries_require_the_published_bytes_on_both_ends(self):
+        # Independent values from the published manifests; no range shortcut.
+        target = ("3cb2490749deefb2d47d517be7568e19b3893a5d",
+                  "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070")
+        sources = {
+            "0.1.0.dev5": ("c7981179d56f1eb3f5b3730c12c0384cb96ab254", "c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3"),
+            "0.1.0.dev6": ("ab863d0ce4c2c0e5cbf36ef9173bed1a0a6ca2ac", "eab2f139f4144cb987cfcb2bac980ed3d223fba0166cc3d552479fc494c3e3c6"),
+            "0.1.0.dev7": ("9d009bce31208b969a937208d8e5215c71687940", "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd"),
+        }
+        for ver, bits in sources.items():
+            dst = "0.1.0.dev8"
+            with self.subTest(ver=ver):
+                self.assertEqual(relation(ver, dst, installed=bits, target=target), 1)
+                for i in range(4):
+                    forged = list((*bits, *target))
+                    forged[i] = "0" * len(forged[i])
+                    with self.assertRaisesRegex(ValueError, "exact published"):
+                        relation(ver, dst, installed=tuple(forged[:2]), target=tuple(forged[2:]))
+                with self.assertRaisesRegex(ValueError, "skipped"):
+                    relation(dst, ver, installed=target, target=bits)
+                with self.assertRaisesRegex(ValueError, "skipped"):
+                    relation(ver, "0.1.0.dev9", installed=bits, target=target)
+        for old in ("0.1.0.dev1", "0.1.0.dev2", "0.1.0.dev3", "0.1.0.dev4", "0.1.1.dev5"):
+            with self.subTest(old=old), self.assertRaisesRegex(ValueError, "skipped"):
+                relation(old, "0.1.0.dev8", installed=sources["0.1.0.dev5"], target=target)
+
     def test_historical_tag_survives_channel_advance(self):
         # Stop at the public tag lookup: use an immutable historical manifest
         # for --tag, and simulate a newer approved release on mutable main.
@@ -78,6 +104,9 @@ class UpdateTests(unittest.TestCase):
             ("0.1.0.dev7", "0.1.0.dev8", "0cbce52a5b084acb0b57f36895ccc63bfb3925fc",
              "9d009bce31208b969a937208d8e5215c71687940", "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd",
              "d317e0e69acfa7810e3c37d3d1f966cd2d71364473dc00b92c055d79285ee3a2"),
+            ("0.1.0.dev8", "0.1.0.dev9", "bf56c6b15a00d6a9bb0129f2c7e50f2f344d3e81",
+             "3cb2490749deefb2d47d517be7568e19b3893a5d", "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070",
+             "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470"),
         )
 
         class TagFetch(Exception):
@@ -160,6 +189,12 @@ class UpdateTests(unittest.TestCase):
                         labels = {cli.PREFIX+"wheel-sha256": digest, "org.opencontainers.image.revision": revision}
                         live = dict(upstream, otkrytie=installed)
                         state = ({}, "old:tag", "old", labels, "sha256:"+"c"*64, "orig", live, "sites")
+                        if (installed, target) in releases.DIRECT:
+                            # Even for adjacent dev7→8 the target is now immutable.
+                            if target == "0.1.0.dev8" and target == next_release:
+                                a["source_revision"], a["files"][f"otkrytie-{target}-py3-none-any.whl"] = releases.identity(target)
+                            if expect:
+                                expect = "exact published"
                         if expect:
                             with self.assertRaisesRegex(ValueError, expect):
                                 cli.transact(stack, upstream, state, a, None, None, True)

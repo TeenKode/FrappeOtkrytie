@@ -265,14 +265,17 @@ if [[ $mode == --app-overlay ]]; then
   done
 fi
 
+restore_snapshot() {
+  "$1" up -d db redis-cache redis-queue
+  "$1" run --rm configurator
+  "$1" run --no-deps --rm backend bench new-site "$restore" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
+  "$1" run --no-deps --rm -v "$work/backup:/opt/rollback:ro" backend \
+    bench --site "$restore" restore "/opt/rollback/$sql" --db-root-password "$DB_PASSWORD" \
+         --with-public-files "/opt/rollback/$public" --with-private-files "/opt/rollback/$private"
+  "$1" up -d --no-deps backend
+}
 use_image "$restore_image"
-rc up -d db redis-cache redis-queue
-rc run --rm configurator
-rc run --no-deps --rm backend bench new-site "$restore" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
-rc run --no-deps --rm -v "$work/backup:/opt/rollback:ro" backend \
-  bench --site "$restore" restore "/opt/rollback/$sql" --db-root-password "$DB_PASSWORD" \
-       --with-public-files "/opt/rollback/$public" --with-private-files "/opt/rollback/$private"
-rc up -d --no-deps backend
+restore_snapshot rc
 after=$(rc exec -T backend env/bin/python - "$restore" "$installed_state" <"$root/scripts/upgrade_fixture.py" |
   sed -n 's/^OTKRYTIE_FIXTURE //p')
 test "$after" = "$before"
@@ -307,4 +310,48 @@ if [[ -n $installed_overlay ]]; then
   fi
 else
   echo "Verified restoration to a separate old-image Compose project"
+  if [[ $mode == --app-overlay ]]; then
+    dc down -v --remove-orphans
+    rc down -v --remove-orphans
+    # Reuse the immutable four-app baseline and the same seeded stock backup
+    # made above. Every fork STARTS with its own original published wheel:
+    # never get dev6/dev7 by upgrading a dev5 fixture. No upstream reinstall.
+    for source_ver in 0.1.0.dev5 0.1.0.dev6 0.1.0.dev7; do (
+      set -eu
+      token=$(python3 -c 'import secrets;print(secrets.token_hex(8))')
+      fork_project="otkrytie-upgrade-$token-rollback"
+      source_tag="otkrytie:direct8-from-${source_ver##*.dev}-$token"
+      test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$fork_project")"
+      test -z "$(docker volume ls -q --filter "label=com.docker.compose.project=$fork_project")"
+      if docker image inspect "$source_tag" >/dev/null 2>&1; then exit 1; fi
+      fork() { compose "$fork_project" "$@"; }
+      use_image "$source_tag"
+      cleanup_fork() {
+        fork down -v --remove-orphans
+        docker image rm --no-prune "$source_tag"
+      }
+      # select() verifies historical activation, public tag, asset origin,
+      # all three payloads and local build recipe just like the host CLI.
+      PYTHONPATH="$root/scripts" python3 - "$source_ver" "$previous" "$source_tag" <<'PYFIX'
+from pathlib import Path
+import subprocess, sys, tempfile
+from app_update_release import select
+version, base, tag = sys.argv[1:]
+with tempfile.TemporaryDirectory() as scratch:
+    release, _, src, dist = select(Path(scratch), "app-v" + version.replace(".dev", "-dev."))
+    wheel = f"otkrytie-{version}-py3-none-any.whl"
+    iid = subprocess.check_output(["docker", "image", "inspect", "-f", "{{.Id}}", base], text=True).strip()
+    subprocess.run(["bash", src/"scripts/build_app_overlay.sh", iid, dist/wheel, release["files"][wheel], tag], check=True)
+PYFIX
+      trap cleanup_fork EXIT
+      restore_snapshot fork
+      test "$(fixture_at fork "$restore" old)" = "$before"
+      fork exec -T backend bench --site "$restore" install-app otkrytie
+      fork exec -T backend bench --site "$restore" migrate
+      assert_runtime_version fork "$source_ver"
+      test "$(fixture_at fork "$restore" updated)" = "$before"
+      bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$fork_project" "$restore" "$previous" "$source_tag" direct8 "$source_ver"
+      test "$(fixture_at fork "$restore" updated)" = "$before"
+    ); done
+  fi
 fi
