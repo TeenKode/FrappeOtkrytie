@@ -225,6 +225,10 @@ p=pathlib.Path("sites",sys.argv[1],"site_config.json");p.write_text(json.dumps(j
 if [[ $route == direct10 ]]; then
   assert_hop 0.1.0.dev10 c6009d65257b85e9f31089e81ee3a8cac1a27ef8 31182bf4360bd2f05f8ee92e0b23eb0e96ad01706f60931f21bb8247ae117d85 1 apply --tag app-v0.1.0-dev.10
   direct_run=$(jq -ser 'select(length == 1) | .[0].run' "$w/state"/receipt-*.json)
+  "${cli[@]}" retention-plan | tee "$w/retention.log"
+  grep -F "Keep $direct_run (newest 3 verified" "$w/retention.log"
+  grep -Fx "Retention: no backup files eligible for removal." "$w/retention.log"
+  test -z "$(find "$w/state" -maxdepth 1 -name 'retention-*.json' -print -quit)"
   restore_prior_fixture "$w/backup/$direct_run" rollback
   assert_fixture
   "${c[@]}" rm --stop --force -v cron
@@ -251,6 +255,10 @@ if [[ $route == direct ]]; then
   exit 0
 fi
 assert_hop 0.1.0.dev2 84c93dd4b2f06a7da1904b062c5138862ce4f0b9 5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b 1 apply --tag app-v0.1.0-dev.2
+# This specific earliest fixture is intentionally kept for the explicit
+# missing-pin/restore proof after the fourth successful update.
+first=$(jq -ser 'select(length == 1) | .[0].run' "$w/state"/receipt-*.json)
+touch "$w/state/keep-$first"
 
 # Keep both historical transitions after main has advanced. Each uses the
 # real immutable public artifact, on the same fixture and updater state.
@@ -278,6 +286,8 @@ first=$(jq -sre 'sort_by(.run)[0].run' "$w/state"/receipt-*.json)
 restore_prior_fixture "$w/backup/$first" direct
 first_old=$(jq -er .retained_id "$w/backup/$first/recovery.json")
 pin=otkrytie-recovery-${first_old#sha256:}
+scope=$(jq -r '.pin_scope // empty' "$w/backup/$first/recovery.json")
+if [[ -n $scope ]]; then pin="$pin-$scope"; fi
 test "$(docker inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.local-recovery-image" }}' "$pin")" = "$first_old"
 docker container rm "$pin"
 if "${cli[@]}" check-local-backup --run "$first" > "$w/missing-pin" 2>&1; then exit 1; fi

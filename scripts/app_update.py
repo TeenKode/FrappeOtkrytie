@@ -8,6 +8,9 @@ import os
 from pathlib import Path
 import re
 import secrets
+import shutil
+import stat
+from datetime import datetime, timezone
 import subprocess
 import sys
 import signal
@@ -15,7 +18,9 @@ import tempfile
 import time
 
 from app_release_guard import require
-from app_update_backup import FINGERPRINT, archive, archive_images, backup_destination, isolated_restore, local_space, rehearse, sha
+from app_update_backup import (FINGERPRINT, archive, archive_images, backup_destination, isolated_restore,
+    local_space, rehearse, sha, RECOVERY_RUN, IMAGE_ID, SHA256, private_stat, read_private_json,
+    mount_paths, backup_tree, backup_inventory, tree_bytes, sync_directory)
 from app_update_release import DEV1, HISTORICAL, irreversible_boundaries, relation, select
 from app_update_locale import SOURCE_CHECK, matching_prior_tree, published_profile
 from app_update_health import FRONTEND_CHECK, health, SafeHealthError
@@ -300,10 +305,12 @@ def retain(image_id, name):
     if not found:
         docker("image", "tag", image_id, name)
     require(image(name)["Id"] == image_id, "Could not retain image")
+    return not found
 
 
 PIN_MODE = "docker-pins-v1"
 PIN_LABEL = PREFIX + "local-recovery-image"
+PIN_SCOPE_LABEL = PREFIX + "retention-scope"
 
 
 def pin_name(iid):
@@ -317,7 +324,10 @@ def local_pins(record, create=False):
             "Not a local image-pin recovery copy")
     base, old = record["original_id"], record["retained_id"]
     images = dict.fromkeys((base, old, record["db_image"], record["redis_image"], record["redis_cache_image"]))
-    names = {iid: pin_name(iid) for iid in images}
+    scope = record.get("pin_scope")
+    require(scope is None or (isinstance(scope,str) and re.fullmatch(r"[0-9a-f]{16}",scope)), "Invalid recovery pin scope")
+    names = {iid: pin_name(iid) + ("-"+scope if scope and iid==old else "") for iid in images}
+    created = None
     require(record["original"] == "otkrytie-four-apps-original:sha-" + base[7:]
             and record["retained"] == "otkrytie-rollback:sha-" + old[7:], "Unexpected recovery tags")
     refs = {iid:iid for iid in images}
@@ -346,19 +356,24 @@ def local_pins(record, create=False):
             # volumes or copy image directories. Never start these containers.
             volumes = sorted((meta["Config"].get("Volumes") or {}).keys())
             require(all(re.fullmatch(r"/[a-zA-Z0-9_./-]+", v) for v in volumes), "Unsupported recovery image volume")
+            scope_label = ("--label", PIN_SCOPE_LABEL+"="+scope) if scope and iid==old else ()
             ids = [docker("container", "create", "--pull", "never", "--name", name, "--label", PIN_LABEL + "=" + iid,
-                          "--network", "none", "--restart", "no", "--read-only", "--entrypoint", "/bin/true",
+                          *scope_label, "--network", "none", "--restart", "no", "--read-only", "--entrypoint", "/bin/true",
                           *(x for v in volumes for x in ("--tmpfs", v)), refs[iid])]
+            if scope and iid==old:
+                created=dict(id=ids[0], image=iid, name=name, ref=refs[iid], scope=scope)
         require(len(ids) == 1, "Missing/ambiguous local recovery pin: " + name)
         row = live(ids[0]); host = row["HostConfig"]
         require(row["Name"] == "/" + name and row["Image"] == iid and row["State"]["Status"] == "created"
                 and row["Config"]["Image"] == refs[iid] and row["Config"]["Labels"].get(PIN_LABEL) == iid
+                and (not (scope and iid==old) or row["Config"]["Labels"].get(PIN_SCOPE_LABEL)==scope)
                 and host["NetworkMode"] == "none"
                 and host["ReadonlyRootfs"] and host["RestartPolicy"]["Name"] == "no"
                 and all(m["Type"] == "tmpfs" for m in row["Mounts"]), "Invalid local recovery pin: " + name)
     # Config digests include all runtime labels and the complete filesystem
     # diff-ID sequence. Check provenance and strict ancestry, not mutable names.
     verify_candidate(images[old], images[base], {"source_revision": record["old_revision"]}, record["old_wheel"])
+    return created
 
 
 def checked_backup_record(t, *, verify_files=False):
@@ -391,10 +406,14 @@ def finish(t, result):
     # Make the receipt durable before removing the active (still resumable)
     # journal. Do not mark the in-memory result before both operations succeed.
     done=dict(t,phase=result); receipt=STATE/("receipt-"+t["run"]+".json")
+    if result == "complete" and t.get("retention"):
+        done["completed_at_ns"] = time.time_ns()
     if receipt.exists():
         old=json.loads(receipt.read_text())
         require(old.get("run")==t["run"] and old.get("phase")==result and old.get("candidate")==t.get("candidate"),
                 "Recovery receipt conflicts with active transaction")
+        if type(old.get("completed_at_ns")) is int:
+            done["completed_at_ns"]=old["completed_at_ns"]
     save(receipt,done)
     (STATE/ACTIVE).unlink()
     fd=os.open(STATE,os.O_RDONLY)
@@ -658,7 +677,14 @@ def finish_validated(s, t, seen=None):
             and ("cron" not in prev or final["cron"]["Id"]==prev["cron"]),
             "Final service identities or restart policies differ; not marking complete")
     finish(t,"complete")
+    t["_completed_monotonic"]=time.monotonic()  # in memory only, excludes post-success retention
     print(f"Updated {s.site}: {checked['otkrytie']}. Verified recovery copy: {t['dest']}")
+    if t.get("retention") and s.c.get("backup_mode")=="local":
+        try:
+            retention(s, apply=True)
+        except Exception as error:
+            print("Update complete; retention stopped safely:", type(error).__name__, str(error),
+                  "Review with otkrytie-update retention-plan.",file=sys.stderr)
 
 
 def interrupted(s,t,error):
@@ -744,7 +770,8 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     }
     prior_release = a.get("history", {}).get(prior_version, {})
     expected = known.get(prior_version) or (prior_release and (prior_release["source"], prior_release["wheel"]))
-    for boundary in irreversible_boundaries(prior_version, a):
+    boundaries = irreversible_boundaries(prior_version, a)
+    for boundary in boundaries:
         print(f"Critical migration {boundary['release']}: {boundary['reason']}. "
               "Rollback requires restoring the pre-upgrade backup, not downgrading the updated database.", flush=True)
     previous_profile = None
@@ -780,7 +807,8 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     if plan:
         return
     timings = {}
-    if not docker("image", "ls", "-q", "--filter", "reference=" + tag):
+    built = not docker("image", "ls", "-q", "--filter", "reference=" + tag)
+    if built:
         with timed("build app overlay", timings):
             subprocess.run(["bash", src/"scripts/build_app_overlay.sh", base, dist/wheel, h, tag], check=True)
     new = image(tag)
@@ -793,7 +821,7 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
                              'import hashlib,pathlib;print(hashlib.sha256(pathlib.Path("assets/locale/ru/LC_MESSAGES/otkrytie.mo").read_bytes()).hexdigest())')
         require(re.fullmatch(r"[0-9a-f]{64}", catalog_sha), "Cannot verify candidate compiled catalog")
     retained = "otkrytie-rollback:sha-" + old[7:]
-    retain(old, retained)
+    alias_created = retain(old, retained)
     runid = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + secrets.token_hex(4)
     dest = destroot / runid
     dest.mkdir(mode=0o700)
@@ -813,9 +841,14 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
          compose_inputs=[str(p) for p in inputs], db_image=rows["db"]["Image"], redis_image=rows["redis-queue"]["Image"])
     capacity()  # the build may have consumed free space
     if mode == "local":
+        scope=retention_scope(s)
         recovery.update(image_storage=PIN_MODE, old_revision=expected[0], old_wheel=expected[1],
-                        redis_cache_image=rows["redis-cache"]["Image"])
-        local_pins(recovery, create=True)
+                        redis_cache_image=rows["redis-cache"]["Image"], pin_scope=scope)
+        owned={}
+        if built: owned[tag]=image_id
+        if alias_created: owned[retained]=old
+        t["retention"]=dict(schema=1,scope=scope,critical=[b["release"] for b in boundaries],
+                             owned_tags=owned,owned_pin=local_pins(recovery, create=True))
         image_sha = None
     else:
         image_sha = archive_images(docker, dest, {original:base, retained:old})
@@ -889,6 +922,11 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
         t["backup_checksum"] = sha(dest / "checksums.json")
         if mode == "local":
             check_saved_pins(t, verify_files=compact)  # compact route also re-reads every archived byte before migrate
+            # Capture exact filesystem identity after hashing and isolated restore.
+            try:
+                t["retention"]["tree"]=backup_tree(dest,destroot,mount_paths())
+            except (ValueError,OSError) as error:
+                print("Backup kept without automatic-retention identity:",str(error),flush=True)
         phase(t, "verified")
         stop(("backend",))
         require(sha(s.ov) == t["before"] and all(sha(Path(p)) == v for p,v in t["other_inputs"].items()),
@@ -925,7 +963,7 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
                                volume=volume,volume_identity=volume_stamp,db_volume=db_stamp,site_identity=route_stamp,probe=probe,infra={n:rows[n]["Id"] for n in INFRA},versions=checked)
         phase(t, "validated")
         finish_validated(s,t)
-        print(f"Elapsed: fence through completion: {time.monotonic()-fenced_at:.2f}s", flush=True)
+        print(f"Elapsed: fence through completion: {t.get('_completed_monotonic',time.monotonic())-fenced_at:.2f}s", flush=True)
     except BaseException as error:
         if t["phase"] in ("prepared","fencing","backup","verified","switching"):
             restore_pre(s,t)
@@ -937,10 +975,353 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
 
 
 
+def retention_scope(s):
+    return digest(json.dumps([str(STATE),s.project,s.site],separators=(",",":")).encode())[:16]
+
+
+def completed_rank(receipt, path):
+    started=int(datetime.strptime(receipt["run"][:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).timestamp()*10**9)
+    stamp=receipt.get("completed_at_ns",path.stat().st_mtime_ns)
+    require(type(stamp) is int and started<=stamp<=time.time_ns(), "Unreliable completion timestamp")
+    return stamp
+
+
+def retention_identity(t, record, s, identity):
+    v=t.get("validation",{})
+    require(t.get("phase")=="complete" and isinstance(v,dict) and
+            all(v.get(k)==value for k,value in identity.items()) and
+            v.get("project")==s.project and v.get("site")==s.site and
+            record.get("project")==s.project and record.get("site")==s.site and
+            record.get("volume")==v["volume"] and record.get("image_storage")==PIN_MODE
+            and record.get("backup_mode")=="local" and record.get("retained_id")==t.get("old")
+            and record.get("old_local_tag")==t.get("old_ref")
+            and isinstance(v.get("versions"),dict) and isinstance(record.get("versions"),dict)
+            and all(isinstance(i,str) and IMAGE_ID.fullmatch(i) for i in (
+                t.get("candidate"),t.get("old"),record.get("original_id"),record.get("db_image"),
+                record.get("redis_image"),record.get("redis_cache_image"))),
+            "Not a verified complete backup of this installation")
+    ver=v["versions"].get("otkrytie")
+    require(isinstance(ver,str) and t.get("tag")=="app-v"+ver.replace(".dev","-dev.")
+            and isinstance(t.get("revision"),str) and re.fullmatch(r"[0-9a-f]{40}",t["revision"])
+            and isinstance(t.get("wheel"),str) and SHA256.fullmatch(t["wheel"]),
+            "Unknown completed package provenance")
+    meta=t.get("retention")
+    if meta is None:
+        pin=HISTORICAL.get(ver)
+        require(pin and (t["revision"],t["wheel"])==(pin["source"],pin["wheel"]),
+                "Legacy receipt has unknown migration boundary")
+    else:
+        require(isinstance(meta,dict) and meta.get("schema")==1 and meta.get("scope")==retention_scope(s)
+                and record.get("pin_scope")==meta["scope"] and isinstance(meta.get("critical"),list)
+                and all(isinstance(x,str) and re.fullmatch(r"0\.1\.0\.dev[1-9][0-9]*",x) for x in meta["critical"]),
+                "Unrecognized retention or migration boundary metadata")
+    return meta or {}
+
+
+def docker_inventory():
+    ids=docker("container","ls","-aq","--no-trunc").split()
+    require(len(set(ids))==len(ids) and all(re.fullmatch(r"[0-9a-f]{64}",cid) for cid in ids),
+            "Incomplete Docker container inventory")
+    rows={}
+    for cid in ids:
+        row=live(cid)
+        require(row["Id"]==cid and IMAGE_ID.fullmatch(row["Image"]) and
+                isinstance(row.get("Mounts"),list), "Incomplete Docker container inspection")
+        rows[cid]=row
+    require(set(docker("container","ls","-aq","--no-trunc").split())==set(rows),
+            "Docker containers changed during retention inventory")
+    return rows
+
+
+def retained_images(record):
+    return {record[k] for k in ("original_id","retained_id","db_image","redis_image","redis_cache_image")}
+
+
+def retention_marker(root, path, t, receipt_path):
+    m=read_private_json(path)
+    require(m.get("schema")==1 and m.get("run")==t["run"] and m.get("root")==str(root)
+            and m.get("receipt_sha")==sha(receipt_path) and m.get("stage") in ("retiring","quarantined","files-removed")
+            and isinstance(m.get("tree"),dict) and isinstance(m.get("record"),dict),
+            "Retirement marker is inconsistent")
+    return m
+
+
+def explicit_keep(run, dest):
+    return os.path.lexists(STATE/("keep-"+run)) or os.path.lexists(dest/".keep")
+
+
+def retire_files(root, run, t, path, record, tree, marker=None):
+    require(read_private_json(path)==t, "Recovery receipt changed before retirement")
+    require(not explicit_keep(run,root/run), "Explicit keep marker appeared; retirement stopped")
+    require(not (STATE/ACTIVE).exists(), "Active transaction appeared; retirement stopped")
+    require(shutil.rmtree.avoids_symlink_attacks, "Safe directory retirement is unsupported")
+    dest=root/run; quarantine=root/(".retention-"+run)
+    marker_path=STATE/("retention-"+run+".json")
+    if marker is None:
+        marker=dict(schema=1,run=run,root=str(root),receipt_sha=sha(path),
+                    record=record,tree=tree,stage="retiring")
+        require(not os.path.lexists(quarantine) and not os.path.lexists(marker_path), "Unexpected retirement destination")
+        save(marker_path,marker)
+    else:
+        require(marker==retention_marker(root,marker_path,t,path) and marker["tree"]==tree
+                and marker["record"]==record, "Retirement marker or backup identity changed")
+    if os.path.lexists(dest):
+        require(marker["stage"]=="retiring" and not os.path.lexists(quarantine)
+                and backup_tree(dest,root,mount_paths())==tree,
+                "Backup changed before retirement")
+        require(not explicit_keep(run,dest), "Explicit keep marker appeared; retirement stopped")
+        dest.rename(quarantine); sync_directory(root)
+    if os.path.lexists(quarantine):
+        residual=backup_tree(quarantine,root,mount_paths())
+        require(residual["identity"]==tree["identity"] and set(residual["dirs"])<=set(tree["dirs"])
+                and all(tree["files"].get(name)==value for name,value in residual["files"].items()),
+                "Quarantined backup changed; keep it for manual review")
+        marker["stage"]="quarantined"; save(marker_path,marker)
+        require(not explicit_keep(run,quarantine), "Explicit keep marker appeared; retirement stopped")
+        shutil.rmtree(quarantine); sync_directory(root)
+    else:
+        require(marker["stage"]=="quarantined", "Retirement directory missing without deletion evidence")
+    marker["stage"]="files-removed"; save(marker_path,marker)
+    return marker
+
+
+def owned_pin_matches(pin,row,scope):
+    iid=pin.get("image")
+    name=pin.get("name")
+    cfg=row["Config"]; host=row["HostConfig"]
+    return (isinstance(iid,str) and IMAGE_ID.fullmatch(iid) and pin.get("scope")==scope
+            and name==pin_name(iid)+"-"+scope and pin.get("id")==row["Id"]
+            and pin.get("ref")=="otkrytie-rollback:sha-"+iid[7:]
+            and row["Name"]=="/"+name and row["Image"]==iid and row["State"]["Status"]=="created"
+            and cfg["Image"]==pin["ref"] and cfg["Labels"].get(PIN_LABEL)==iid
+            and cfg["Labels"].get(PIN_SCOPE_LABEL)==scope and cfg.get("Entrypoint")==["/bin/true"]
+            and host["NetworkMode"]=="none" and host["ReadonlyRootfs"] and host["RestartPolicy"]["Name"]=="no"
+            and all(m["Type"]=="tmpfs" for m in row["Mounts"]))
+
+
+def prune_owned_images(s, receipts, retired, protected, *, apply):
+    scope=retention_scope(s)
+    old_ids={m["record"]["retained_id"] for m in retired}
+    pins,tags={},{}
+    for t in receipts:
+        if t.get("phase")!="complete": continue
+        own=t.get("retention",{})
+        if own.get("schema")!=1 or own.get("scope")!=scope: continue
+        owned=own.get("owned_tags",{})
+        require(isinstance(owned,dict), "Malformed recorded image ownership")
+        for tag,iid in owned.items():
+            require(isinstance(iid,str) and IMAGE_ID.fullmatch(iid)
+                    and (tag=="otkrytie-rollback:sha-"+iid[7:] or
+                         re.fullmatch(r"otkrytie-local:app-[0-9a-f]{12}-[0-9a-f]{12}",tag)), "Unexpected owned image alias")
+            require(tag not in tags or tags[tag]==iid, "Conflicting image ownership records")
+            tags[tag]=iid
+        pin=own.get("owned_pin")
+        if pin:
+            require(isinstance(pin,dict) and re.fullmatch(r"[0-9a-f]{64}",pin.get("id","")), "Malformed recorded pin ownership")
+            require(pin["id"] not in pins or pins[pin["id"]]==pin, "Conflicting pin ownership records")
+            pins[pin["id"]]=pin
+    # Never remove original/base, Redis or MariaDB pins. The same scoped app
+    # image may be pinned by several backups or other updater states/projects.
+    configured={v["image"] for v in s.config()["services"].values() if v.get("image")}
+    for ref in configured:
+        iid=image(ref)["Id"]
+        require(isinstance(iid,str) and IMAGE_ID.fullmatch(iid),"Incomplete configured image inventory")
+        protected.add(iid)
+    def kept_now(iid):
+        return iid in protected or any(m["record"]["retained_id"]==iid and
+            os.path.lexists(STATE/("keep-"+m["run"])) for m in retired)
+    for iid in sorted(old_ids):
+        if kept_now(iid):
+            print("Keep rollback image (protected recovery/current configuration):",iid); continue
+        rows=docker_inventory()
+        candidates=[(cid,pin) for cid,pin in pins.items() if pin.get("image")==iid and cid in rows
+                    and owned_pin_matches(pin,rows[cid],scope)]
+        others=[cid for cid,row in rows.items() if row["Image"]==iid and cid not in {x[0] for x in candidates}]
+        if others:
+            print("Keep rollback image (another container/pin uses it):",iid); continue
+        if not candidates and any(row["Image"]==iid for row in rows.values()):
+            print("Keep rollback image (pin ownership unknown):",iid); continue
+        aliases=[tag for tag,value in tags.items() if value==iid and tag not in configured]
+        if not aliases and not candidates:
+            print("Keep rollback image (no proven owned orphan reference):",iid); continue
+        for cid,pin in candidates:
+            print(("Remove" if apply else "Would remove")+" owned stopped recovery pin:",pin["name"])
+            if apply:
+                fresh=docker_inventory()
+                if kept_now(iid) or any(row["Image"]==iid and other not in {x[0] for x in candidates}
+                                        for other,row in fresh.items()):
+                    print("Keep recovery pin (protected reference appeared):",pin["name"]); continue
+                require(owned_pin_matches(pin,live(cid),scope), "Owned pin changed; image cleanup stopped")
+                docker("container","rm",cid)  # no force, no volumes
+        for tag in sorted(aliases):
+            if kept_now(iid):
+                print("Keep alias (explicit keep appeared):",tag); continue
+            found=tag_ids(tag)
+            if not found: continue
+            if found!=[iid] or image(tag)["Id"]!=iid:
+                print("Keep moved image alias:",tag); continue
+            rows=docker_inventory()
+            if apply and (kept_now(iid) or any(row["Image"]==iid for row in rows.values())):
+                print("Keep alias (protected reference/container appeared):",tag); continue
+            print(("Remove" if apply else "Would remove")+" exact owned rollback/overlay alias:",tag)
+            if apply:
+                require(tag_ids(tag)==[iid] and image(tag)["Id"]==iid, "Image alias changed")
+                docker("image","rm","--no-prune",tag)  # no force; never remove by ID or global prune
+
+
+def retention(s, *, apply=False):
+    if s.c.get("backup_mode","independent")!="local":
+        print("Retention: independent/legacy backups are not automatically removed."); return
+    require(not (STATE/ACTIVE).exists(), "Retention blocked by active transaction")
+    root=backup_destination(s.c["backup_dir"],"local")
+    current=s.preflight()
+    identity=dict(volume=current[7],volume_identity=volume_identity(current[7]),
+                  db_volume=db_volume(current[0]["db"]),
+                  site_identity=site_identity(s.site,current[7],current[2],current[0]["backend"]["Id"]))
+    require(identity["db_volume"] is not None, "Retention requires identifiable DB volume")
+    containers=docker_inventory()
+    engine=Path(docker("info","--format","{{.DockerRootDir}}")).resolve(strict=True)
+    protected_paths=[STATE,engine,*[Path(m["Source"]).resolve(strict=True) for row in containers.values()
+                                    for m in row["Mounts"] if m.get("Source")]]
+    require(all(not root.is_relative_to(p) and not p.is_relative_to(root) for p in protected_paths),
+            "Backup directory overlaps live Docker/state storage")
+    mounts=mount_paths()
+    receipts, eligible, pending, retired = [],[],[],[]
+    protected=set(); known=set(); unknown=False; invalid=False
+    for path in sorted(STATE.glob("receipt-*.json")):
+        t=read_private_json(path); run=t.get("run")
+        require(isinstance(run,str) and RECOVERY_RUN.fullmatch(run) and path.name=="receipt-"+run+".json",
+                "Invalid recovery receipt name or identity")
+        receipts.append(t)
+        dest=root/run; q=root/(".retention-"+run); mark=STATE/("retention-"+run+".json")
+        if t.get("dest")!=str(dest):
+            print("Keep",run,"(different backup root or legacy receipt)"); unknown=True; continue
+        known.update((dest.name,q.name))
+        marker=retention_marker(root,mark,t,path) if os.path.lexists(mark) else None
+        if os.path.lexists(q) and (marker is None or os.path.lexists(dest)):
+            print("Keep",run,"(unexpected quarantine)"); invalid=True; unknown=True; continue
+        if marker and marker["stage"]=="files-removed":
+            require(not os.path.lexists(dest) and not os.path.lexists(q), "Retired path was reused; no cleanup")
+            meta=retention_identity(t,marker["record"],s,identity)
+            if explicit_keep(run,dest) or meta.get("critical"):
+                protected.update(retained_images(marker["record"])); protected.add(t["candidate"])
+                print("Keep remaining images",run,"(explicit/critical hold; backup files already retired)")
+            retired.append(marker); print("Retired",run,"(receipt preserved)"); continue
+        v=t.get("validation",{})
+        # Manual/interrupted, independent/legacy, and other installations
+        # never participate in ranking. Their known image references still
+        # count; unknown references disable *only* image cleanup.
+        target_version=v.get("versions",{}).get("otkrytie") if isinstance(v,dict) else None
+        if (t.get("phase")!="complete" or not isinstance(v,dict) or
+                v.get("project")!=s.project or v.get("site")!=s.site or
+                any(v.get(k)!=value for k,value in identity.items()) or
+                (not t.get("retention") and target_version not in HISTORICAL)):
+            print("Keep",run,"(interrupted/manual/legacy or different installation)")
+            try:
+                record,_=backup_inventory(dest,root,t,mounts)
+                protected.update(retained_images(record))
+                protected.update(i for i in (t.get("old"),t.get("candidate")) if isinstance(i,str) and IMAGE_ID.fullmatch(i))
+            except (ValueError,OSError,TypeError,KeyError):
+                unknown=True
+            continue
+        if marker and not os.path.lexists(dest):
+            require(marker["stage"]=="quarantined" or os.path.lexists(q), "Incomplete retirement is ambiguous")
+            retention_identity(t,marker["record"],s,identity)
+            if explicit_keep(run,q) or t.get("retention",{}).get("critical"):
+                print("Keep",run,"(explicit/critical quarantine)"); unknown=True; continue
+            pending.append((run,t,path,marker["record"],marker["tree"],marker)); continue
+        try:
+            record,tree=backup_inventory(dest,root,t,mounts)
+            meta=retention_identity(t,record,s,identity)
+            if meta:
+                require(isinstance(meta.get("tree"),dict) and meta["tree"]["identity"]==tree["identity"],
+                        "Recorded backup directory identity missing or changed")
+            local_pins(record)
+            stamp=completed_rank(t,path)
+            protected_reason="explicit keep" if explicit_keep(run,dest) else ("critical migration checkpoint" if meta.get("critical") else "")
+            eligible.append((stamp,run,t,path,record,tree,marker,protected_reason))
+        except (ValueError,OSError,KeyError,TypeError,RuntimeError) as error:
+            # Protect every unfamiliar or damaged candidate. Do not let it
+            # replace a healthy one in the three-set guarantee.
+            print("Keep",run,"(unverified/legacy/incompatible copy):",type(error).__name__,str(error))
+            invalid=True; unknown=True
+    receipt_runs={t["run"] for t in receipts}
+    for marker in STATE.glob("retention-*.json"):
+        if marker.name.removeprefix("retention-").removesuffix(".json") not in receipt_runs:
+            print("Keep",marker.name,"(retirement marker without receipt)"); unknown=True
+    for item in root.iterdir():
+        if item.name not in known:
+            print("Keep",item.name,"(unrecognized/partial entry)"); unknown=True
+    stamps=[item[0] for item in eligible]
+    require(len(set(stamps))==len(stamps), "Ambiguous completion ordering; no retention")
+    eligible.sort(reverse=True)
+    require([x[1][:16] for x in eligible] == sorted((x[1][:16] for x in eligible),reverse=True),
+            "Completion timestamps conflict with serialized run order; no retention")
+    normal_keep={item[1] for item in eligible[:3]}
+    targets=[]
+    for _,run,t,path,record,tree,marker,reason in eligible:
+        if run in normal_keep or reason or invalid:
+            protected.update(retained_images(record)); protected.add(t["candidate"])
+            logical,allocated=tree_bytes(tree)
+            print("Keep",run,"("+ (reason or ("unverified inventory" if invalid else "newest 3 verified")) +f"; {logical:,} apparent B, {allocated:,} allocated B)")
+        else:
+            targets.append((run,t,path,record,tree,marker))
+    if invalid or len(eligible)<3:
+        if pending: print("Keep pending quarantines (fewer than three confirmed healthy or uncertain copies)")
+    else:
+        targets.extend(pending)
+    # The three healthy survivors are rehashed before any destructive
+    # work, including retrying an already-retired backup's image cleanup.
+    # A routine run with no expiration does not reread large SQL/TARs.
+    if not invalid and (targets or (retired and not unknown and len(eligible)>=3)):
+        try:
+            for _,run,t,path,record,tree,marker,reason in eligible[:3]:
+                checked_record,checked_tree=backup_inventory(root/run,root,t,mount_paths(),force_hash=True)
+                require(checked_record==record and checked_tree==tree, "Retained backup changed")
+                local_pins(record)
+        except (ValueError,OSError,RuntimeError,KeyError,TypeError) as error:
+            print("Retention stopped; could not confirm three healthy copies:",str(error)); return
+    if not targets:
+        print("Retention: no backup files eligible for removal.")
+    free_before=shutil.disk_usage(root).free
+    for run,t,path,record,tree,marker in targets:
+        if os.path.lexists(root/run):
+            try:
+                actual,observed=backup_inventory(root/run,root,t,mount_paths(),verify_data=True)
+                require(actual==record and observed==tree, "Backup changed before retirement")
+            except (ValueError,OSError,RuntimeError,TypeError,KeyError) as error:
+                print("Keep",run,"(expired copy changed):",str(error))
+                unknown=True; continue
+        logical,allocated=tree_bytes(tree)
+        print(("Retire" if apply else "Would retire"),run,f"({logical:,} apparent B, {allocated:,} allocated B; receipt kept)")
+        if apply:
+            retired.append(retire_files(root,run,t,path,record,tree,marker))
+        else:
+            retired.append(dict(record=record,run=run))
+    if apply and targets:
+        print("Observed free-space change:",f"{shutil.disk_usage(root).free-free_before:+,} B")
+    if unknown or invalid or (pending and len(eligible)<3):
+        print("Docker image retention: kept all aliases/pins because protected references are incomplete.")
+    elif len(eligible)>=3 and retired:
+        image_free=shutil.disk_usage(engine).free
+        prune_owned_images(s,receipts,retired,protected,apply=apply)
+        if apply:
+            print("Observed Docker filesystem free-space change:",f"{shutil.disk_usage(engine).free-image_free:+,} B")
+    if not apply:
+        try:
+            for line in docker("system","df","--format","{{json .}}").splitlines():
+                item=json.loads(line)
+                if item.get("Type")=="Build Cache":
+                    print("Docker build cache (report only):",item.get("Size","unknown"),"reclaimable:",item.get("Reclaimable","unknown"))
+        except (ValueError,RuntimeError,OSError):
+            print("Docker build cache size unavailable (report only).")
+    print("Docker build cache is separate; no image/container/system/builder prune is run.")
+
+
 def main(argv=None, *, held_lock=None, channel=None):
     global STATE
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery","resume","check-local-backup"))
+    p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery","resume","check-local-backup","retention-plan"))
     p.add_argument("--tag")
     p.add_argument("--health-ca", type=Path, help="Additional trusted local CA PEM for this frontend probe only")
     p.add_argument("--run", help="Recovery receipt ID for check-local-backup")
@@ -998,12 +1379,21 @@ def main(argv=None, *, held_lock=None, channel=None):
             path = STATE / ("receipt-" + args.run + ".json")
             t = json.loads((path if path.is_file() else STATE/ACTIVE).read_text())
             require(t["run"] == args.run, "Unknown recovery run ID")
+            marker=STATE/("retention-"+args.run+".json")
+            if marker.exists():
+                require(path.is_file(), "Retirement marker requires a completed receipt")
+                removed=retention_marker(Path(t["dest"]).parent,marker,t,path)
+                require(removed.get("stage") not in ("quarantined","files-removed") and Path(t["dest"]).is_dir(),
+                        "Recovery copy retired or pending retirement; receipt preserved")
             context(); check_saved_pins(t, verify_files=True)
             print("Verified local backup files and image pins:", args.run)
             return
         if (STATE/ACTIVE).exists():
             t=json.loads((STATE/ACTIVE).read_text())
             print("Interrupted update:", t["run"], t["phase"], "backup:", t["dest"])
+            if args.action=="retention-plan":
+                print("Retention blocked by active transaction; no backup or image changes.")
+                return
             if args.action=="status":
                 if t.get("operation"): print("Last operation:",t["operation"])
                 if t.get("last_error"): print("Failure:",t["last_error"])
@@ -1038,6 +1428,8 @@ def main(argv=None, *, held_lock=None, channel=None):
             return
         require(args.action not in ("recover","accept-recovery","resume"),"No interrupted transaction")
         context()
+        if args.action=="retention-plan":
+            retention(s, apply=False); return
         state=s.preflight()
         if args.action=="status":
             print(s.site, state[6], "image:",state[2]); return
