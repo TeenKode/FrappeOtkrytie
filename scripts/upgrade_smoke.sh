@@ -34,7 +34,7 @@ assert_published_overlay() {
   test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$image")" = "$base_id"
 }
 if [[ -n $installed_overlay ]]; then
-  plan=$(python3 "$root/scripts/installed_release_plan.py" "$app_version")
+  plan=$(python3 "$root/scripts/release_route_matrix.py" previous "$app_version")
   installed_version=$(plan_value previous_version <<< "$plan")
   test "$installed_overlay" != "$candidate"
   base_id=$(docker image inspect -f '{{.Id}}' "$previous")
@@ -46,7 +46,7 @@ if [[ -n $installed_overlay ]]; then
     test -n "$cli_dev1_overlay"
     test "$cli_dev1_overlay" != "$installed_overlay"
     test "$cli_dev1_overlay" != "$candidate"
-    cli_plan=$(python3 "$root/scripts/installed_release_plan.py" 0.1.0.dev2)
+    cli_plan=$(python3 "$root/scripts/release_route_matrix.py" previous 0.1.0.dev2)
     cli_installed_version=$(plan_value previous_version <<< "$cli_plan")
     assert_published_overlay "$cli_plan" "$cli_dev1_overlay"
   else
@@ -166,6 +166,8 @@ if [[ -n $installed_overlay ]]; then
   test "$(fixture updated)" = "$before"
   old_mo=$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
   test -n "$old_mo"
+  test "$old_mo" = "$(docker run --rm --network none --entrypoint sha256sum "$installed_overlay" \
+    /home/frappe/frappe-bench/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)"
   if [[ $installed_version == 0.1.0.dev9 && $app_version == 0.1.0.dev10 ]]; then
     relationship_before=$(relationship_fixture_at dc "$site" seed)
     [[ $relationship_before =~ ^[0-9a-f]{64}$ ]]
@@ -229,7 +231,8 @@ if [[ $mode == --app-overlay ]]; then
 fi
 if [[ -n $installed_overlay ]]; then
   assert_runtime_version dc "$app_version"
-  test "$old_mo" != "$image_mo"
+  # The two verified catalogs may legitimately match for a code-only release.
+  # The target's image-vs-running asset digest was checked independently above.
   echo "Installed $installed_version site opened on $app_version with the same database and with fresh baked locale; no install-app."
 else
   bench install-app otkrytie
@@ -288,13 +291,21 @@ if [[ $mode == --app-overlay ]]; then
   done
 fi
 
+record_route() {
+  [[ -n ${MATRIX_RESULTS:-} ]] || return 0
+  local row=$1
+  printf '%s %s %s %s %s %s\n' "$(plan_value previous_version <<< "$row")" \
+    "$(plan_value source_revision <<< "$row")" "$(plan_value wheel_sha256 <<< "$row")" "$app_version" "$revision" \
+    "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.wheel-sha256" }}' "$candidate")" >> "$MATRIX_RESULTS"
+}
 restore_snapshot() {
+  local snapshot=${2:-"$work/backup"} dbfile=${3:-"$sql"} pubfile=${4:-"$public"} privfile=${5:-"$private"}
   "$1" up -d db redis-cache redis-queue
   "$1" run --rm configurator
   "$1" run --no-deps --rm backend bench new-site "$restore" --db-root-password "$DB_PASSWORD" --db-password "$db_site_password" --admin-password "$admin" --mariadb-user-host-login-scope='%'
-  "$1" run --no-deps --rm -v "$work/backup:/opt/rollback:ro" backend \
-    bench --site "$restore" restore "/opt/rollback/$sql" --db-root-password "$DB_PASSWORD" \
-         --with-public-files "/opt/rollback/$public" --with-private-files "/opt/rollback/$private"
+  "$1" run --no-deps --rm -v "$snapshot:/opt/rollback:ro" backend \
+    bench --site "$restore" restore "/opt/rollback/$dbfile" --db-root-password "$DB_PASSWORD" \
+         --with-public-files "/opt/rollback/$pubfile" --with-private-files "/opt/rollback/$privfile"
   "$1" up -d --no-deps backend
 }
 use_image "$restore_image"
@@ -309,6 +320,7 @@ if [[ -n $installed_overlay ]]; then
     test "$(relationship_fixture_at rc "$restore" rollback)" = "$relationship_before"
     echo "Relationship fixture restored under original dev9; new schemas and links absent."
   fi
+  record_route "$plan"
   echo "Verified installed $installed_version backup on a separate Compose project with the original wheel and locale."
   if [[ $app_version == 0.1.0.dev2 ]]; then
     # Preserve the #13 public dev1 → dev2 updater path on the dev1 rollback project.
@@ -340,45 +352,8 @@ else
   if [[ $mode == --app-overlay ]]; then
     dc down -v --remove-orphans
     rc down -v --remove-orphans
-    # Reuse the immutable four-app baseline and the same seeded stock backup
-    # made above. Every fork STARTS with its own original published wheel:
-    # never get dev6/dev7 by upgrading a dev5 fixture. No upstream reinstall.
-    for source_ver in 0.1.0.dev5 0.1.0.dev6 0.1.0.dev7; do (
-      set -eu
-      token=$(python3 -c 'import secrets;print(secrets.token_hex(8))')
-      fork_project="otkrytie-upgrade-$token-rollback"
-      source_tag="otkrytie:direct8-from-${source_ver##*.dev}-$token"
-      test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$fork_project")"
-      test -z "$(docker volume ls -q --filter "label=com.docker.compose.project=$fork_project")"
-      if docker image inspect "$source_tag" >/dev/null 2>&1; then exit 1; fi
-      fork() { compose "$fork_project" "$@"; }
-      use_image "$source_tag"
-      cleanup_fork() {
-        fork down -v --remove-orphans
-        docker image rm --no-prune "$source_tag"
-      }
-      # select() verifies historical activation, public tag, asset origin,
-      # all three payloads and local build recipe just like the host CLI.
-      PYTHONPATH="$root/scripts" python3 - "$source_ver" "$previous" "$source_tag" <<'PYFIX'
-from pathlib import Path
-import subprocess, sys, tempfile
-from app_update_release import select
-version, base, tag = sys.argv[1:]
-with tempfile.TemporaryDirectory() as scratch:
-    release, _, src, dist = select(Path(scratch), "app-v" + version.replace(".dev", "-dev."))
-    wheel = f"otkrytie-{version}-py3-none-any.whl"
-    iid = subprocess.check_output(["docker", "image", "inspect", "-f", "{{.Id}}", base], text=True).strip()
-    subprocess.run(["bash", src/"scripts/build_app_overlay.sh", iid, dist/wheel, release["files"][wheel], tag], check=True)
-PYFIX
-      trap cleanup_fork EXIT
-      restore_snapshot fork
-      test "$(fixture_at fork "$restore" old)" = "$before"
-      fork exec -T backend bench --site "$restore" install-app otkrytie
-      fork exec -T backend bench --site "$restore" migrate
-      assert_runtime_version fork "$source_ver"
-      test "$(fixture_at fork "$restore" updated)" = "$before"
-      bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$fork_project" "$restore" "$previous" "$source_tag" direct8 "$source_ver"
-      test "$(fixture_at fork "$restore" updated)" = "$before"
-    ); done
+    # Reuse one baseline and the stock backup; every direct path has its own old DB/files.
+    source "$root/scripts/native_direct_matrix.sh"
+    route_matrix_nonadjacent
   fi
 fi

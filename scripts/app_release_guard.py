@@ -17,6 +17,7 @@ REQUIRED_STEPS = {
     "Retain tested app-only packages (not a full image or release)",
 }
 UPGRADE_STEP = "Verify already installed Otkrytie version upgrade and rollback"
+MATRIX_STEP = "Verify native direct upgrades and restores from every released predecessor"
 MAX_ARCHIVE = 3_000_000
 MAX_FILE = 1_000_000
 
@@ -33,12 +34,25 @@ def valid_hex(regex, value):
 def approval(record):
     required = {"schema", "approved", "version", "tag", "source_revision", "audited_head", "workflow_run_id",
                 "workflow_attempt", "artifact_id", "artifact_sha256", "files"}
+    schema = record.get("schema") if isinstance(record, dict) else None
+    if schema == 2:
+        required.add("direct_from")
     require(isinstance(record, dict) and set(record) == required
-            and type(record["schema"]) is int and record["schema"] == 1 and record["approved"] is True,
+            and type(record["schema"]) is int and schema in (1, 2) and record["approved"] is True,
             "App-only approval is absent or invalid")
     version = record["version"]
     match = re.fullmatch(r"([0-9]+\.[0-9]+\.[0-9]+)\.dev([1-9][0-9]*)", version) if isinstance(version, str) else None
     require(match and record["tag"] == f"app-v{match[1]}-dev.{match[2]}", "Wrong app-only preview version or tag")
+    require(match[1] == "0.1.0" and len(match[2]) <= 6, "Unreviewed preview release line")
+    number = int(match[2])
+    require((schema == 1 and number <= 10) or (schema == 2 and number > 10),
+            "A new release requires complete direct-route matrix evidence")
+    if schema == 2:
+        pins = record["direct_from"]
+        require(isinstance(pins, dict) and len(pins) == number - 1 and all(
+            (v := pins.get(f"0.1.0.dev{i}")) and isinstance(v, list) and len(v) == 2 and
+            valid_hex(COMMIT, v[0]) and valid_hex(SHA, v[1]) for i in range(1, number)),
+            "Missing or invalid direct-route predecessor evidence")
     for key in ("source_revision", "audited_head"):
         require(valid_hex(COMMIT, record[key]), f"Expected exact {key}")
     for key in ("workflow_run_id", "workflow_attempt", "artifact_id"):
@@ -64,6 +78,10 @@ def check_actions(a, run, jobs, artifact):
     require(REQUIRED_STEPS <= success, "App-only acceptance or tested-package retention did not run successfully")
     if a["version"] != "0.1.0.dev1":
         require(UPGRADE_STEP in success, "Installed-version upgrade/rollback did not run successfully")
+    if a.get("schema") == 2:
+        rows = [s for s in candidates[0].get("steps", []) if s["name"] == MATRIX_STEP]
+        require(len(rows) == 1 and rows[0].get("status") == "completed" and rows[0].get("conclusion") == "success",
+                "Every published predecessor must pass native direct migration and isolated restore")
     own_run = artifact.get("workflow_run", {})
     size = artifact.get("size_in_bytes")
     require(artifact.get("id") == a["artifact_id"] and artifact.get("name") == ARTIFACT

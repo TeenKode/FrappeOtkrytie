@@ -14,7 +14,7 @@ import app_update as cli
 from app_update_locale import SOURCE_TREES, fingerprints
 from test_locale_updater import sample
 import hashlib
-from app_update_release import HISTORICAL, identity
+from app_update_release import DIRECT, HISTORICAL, identity
 
 
 class LocaleTransaction(unittest.TestCase):
@@ -101,8 +101,9 @@ class LocaleTransaction(unittest.TestCase):
             if foundation or prior:
                 # Rehearse the hypothetical unpublished schema-to-locale sequence
                 # independently of the real dev9 pin and the live release resolver.
+                patches.enter_context(patch.dict(DIRECT, {pair: pins for pair, pins in DIRECT.items() if pair[1] != "0.1.0.dev10"}, clear=True))
                 patches.enter_context(patch.dict(HISTORICAL,
-                    {v: pin for v, pin in HISTORICAL.items() if v != "0.1.0.dev9"}, clear=True))
+                    {v: pin for v, pin in HISTORICAL.items() if v not in ("0.1.0.dev9", "0.1.0.dev10")}, clear=True))
             for name,fn in {"context":lambda:None,"select":lambda *a:(
                     dict(version=new,tag=tag,source_revision=target[0],files={f"otkrytie-{new}-py3-none-any.whl":target[1]}),
                     versions,root,Path(dist) if dist else root),

@@ -24,7 +24,7 @@ concurrency:
 jobs:
   clean-site:
     runs-on: ubuntu-24.04
-    timeout-minutes: 85
+    timeout-minutes: 165
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -117,10 +117,22 @@ jobs:
           retention-days: 14
       - name: Verify adding only otkrytie, recreated RU/EN, and isolated old-image restore
         if: ${{ steps.route.outputs.scope == 'full' }}
-        run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
+        env:
+          MATRIX_RESULTS: ${{ runner.temp }}/native-direct-routes.tsv
+        run: |
+          test ! -e "$MATRIX_RESULTS"
+          bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
       - name: Verify already installed Otkrytie version upgrade and rollback
         if: ${{ steps.route.outputs.scope == 'full' }}
+        env:
+          MATRIX_RESULTS: ${{ runner.temp }}/native-direct-routes.tsv
         run: bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
+      - name: Verify native direct upgrades and restores from every released predecessor
+        if: ${{ steps.route.outputs.scope == 'full' }}
+        run: |
+          v=$(PYTHONPATH=scripts python3 -c 'from build_app_package import version; print(version())')
+          sha=$(sha256sum "$RUNNER_TEMP/otkrytie-app-only/otkrytie-$v-py3-none-any.whl" | cut -d' ' -f1)
+          python3 scripts/release_route_matrix.py verify "$v" "$RUNNER_TEMP/native-direct-routes.tsv" "$sha"
       - name: Retain tested app-only packages (not a full image or release)
         if: ${{ steps.route.outputs.scope == 'full' && (success() && inputs.source_reference != true) }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

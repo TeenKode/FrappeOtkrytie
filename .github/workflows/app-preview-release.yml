@@ -29,6 +29,7 @@ jobs:
           d="$RUNNER_TEMP/app-verification"
           mkdir "$d"
           python3 scripts/app_release_guard.py validate "$a"
+          python3 scripts/release_route_matrix.py check "$a"
           source=$(jq -er .source_revision "$a")
           tested=$(jq -er .audited_head "$a")
           run=$(jq -er .workflow_run_id "$a")

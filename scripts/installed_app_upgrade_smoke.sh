@@ -19,7 +19,7 @@ nonce=$(python3 -c 'import secrets; print(secrets.token_hex(8))')
 build_predecessor() {
   local next_version=$1 destination=$2 plan prior_release published prior_wheel prior_sha dir
   local archive archive_sha
-  plan=$(python3 "$root/scripts/installed_release_plan.py" "$next_version")
+  plan=$(python3 "$root/scripts/release_route_matrix.py" previous "$next_version")
   plan_value() {
     python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1" <<< "$plan"
   }

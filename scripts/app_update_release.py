@@ -11,6 +11,18 @@ REPO_URL = f"https://github.com/{REPO}"
 # mutable main manifest. The same exact source/wheel pair identifies a prior
 # manual installation when there is no completed updater receipt.
 HISTORICAL = {
+    "0.1.0.dev1": {
+        "tag": "app-v0.1.0-dev.1", "activation": "caf169c11093a906d1b0e75f786b05626145d1d9",
+        "source": "465ec7a97960112ea3d84f97c14aa71040831543",
+        "wheel": "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5",
+        "sums": "a254b31db2946f1d56a1062c4aba1834b4df2a02238e66cbb3caf575afdd1761",
+    },
+    "0.1.0.dev10": {
+        "tag": "app-v0.1.0-dev.10", "activation": "69f63650d998fffb41bd68ab896465efe82b8cba",
+        "source": "c6009d65257b85e9f31089e81ee3a8cac1a27ef8",
+        "wheel": "31182bf4360bd2f05f8ee92e0b23eb0e96ad01706f60931f21bb8247ae117d85",
+        "sums": "69e7583e652e8e030243f82a11364e90d25f50bd9b0f07b8e5cb3ca1b027711e",
+    },
     "0.1.0.dev2": {
         "tag": "app-v0.1.0-dev.2", "activation": "37a6868511683ec138ce390953653d381dff3772",
         "source": "84c93dd4b2f06a7da1904b062c5138862ce4f0b9",
@@ -78,6 +90,9 @@ DIRECT = {
         ("0.1.0.dev5", "0.1.0.dev8"),
         ("0.1.0.dev6", "0.1.0.dev8"),
         ("0.1.0.dev7", "0.1.0.dev8"),
+        # Retroactive, exact-input matrix for the already-published dev10.
+        # Do not extrapolate these receipts to another target/source line.
+        *((f"0.1.0.dev{n}", "0.1.0.dev10") for n in (1, 2, 3, 4, 5, 6, 7, 8, 9)),
     )
 }
 MANIFEST = "deploy/app-only/release-approved.json"
@@ -91,7 +106,9 @@ def command(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
-def select(work, pin=None):
+def select(work, pin=None, *, channel=None):
+    require(channel is None or (isinstance(channel, str) and re.fullmatch(r"[0-9a-f]{40}", channel)),
+            "Expected immutable channel revision")
     src = work / "source"
     src.mkdir()
     def git(*args):
@@ -99,7 +116,7 @@ def select(work, pin=None):
     git("init", "-q")
     # The default reads the approved app-only channel. A missing, withdrawn or
     # not-yet-published release stops here; GitHub /latest includes full images.
-    head = next((r["activation"] for r in HISTORICAL.values() if r["tag"] == pin), "refs/heads/main")
+    head = next((r["activation"] for r in HISTORICAL.values() if r["tag"] == pin), channel or "refs/heads/main")
     git("fetch", "-q", "--no-tags", "--depth=1", REPO_URL + ".git", head)
     a = approval(json.loads(git("show", "FETCH_HEAD:" + MANIFEST)))
     require(pin in (None, a["tag"]), "Requested tag is not the selected approved app-only release")
@@ -143,7 +160,7 @@ def select(work, pin=None):
     return a, versions, src, dist
 
 
-def relation(old, new, *, installed=None, target=None):
+def relation(old, new, *, installed=None, target=None, approved=None):
     def parse(v):
         m = re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)\.dev([1-9]\d*)", v)
         require(m, "Unsupported installed app version: " + v)
@@ -153,6 +170,14 @@ def relation(old, new, *, installed=None, target=None):
         return 0
     if (old, new) in DIRECT:
         require((installed, target) == DIRECT[(old, new)], "Direct upgrade requires the exact published source and target wheels/revisions")
+        return 1
+    if hi >= (0, 1, 0, 11):
+        require(lo[:3] == hi[:3] == (0, 1, 0) and lo < hi and approved and approved.get("schema") == 2,
+                "Downgrade, skipped preview or untested release line; complete matrix approval required")
+        a = approval(approved)
+        require(a["version"] == new and a["direct_from"].get(old) == list(installed or ()) and
+                target == (a["source_revision"], a["files"][f"otkrytie-{new}-py3-none-any.whl"]),
+                "Direct upgrade requires the exact published source and target wheels/revisions")
         return 1
     # No inference from a tested pair to another skip or release line.
     require(hi[:3] == lo[:3] and hi[3] == lo[3] + 1,

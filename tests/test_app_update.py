@@ -21,7 +21,7 @@ class UpdateTests(unittest.TestCase):
             self.assertEqual(relation(current, current), 0)
             for j, requested in enumerate(previews):
                 with self.subTest(current=current, requested=requested):
-                    if i + 1 == j and (current, requested) != ("0.1.0.dev7", "0.1.0.dev8"):
+                    if i + 1 == j and (current, requested) not in releases.DIRECT:
                         self.assertEqual(relation(current, requested), 1)
                     elif i != j:
                         with self.assertRaises(ValueError):
@@ -109,12 +109,15 @@ class UpdateTests(unittest.TestCase):
              "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470"),
             ("0.1.0.dev9", "0.1.0.dev10", "aba2ded78a9ba3c376aaed2b86fccfe3deb4095c",
              "c8cf3b1ff28f6910bd11ee7fd55ad8e76bd97c36", "0be5927318fdaee683d95e10897e34b6980816e58c3cadefb0a9e7e4287f3b01", "914cbcb399b285301d78d3077f740d56b79fa7307d6edcafca48751accc7e024"),
+            ("0.1.0.dev10", "0.1.0.dev11", "69f63650d998fffb41bd68ab896465efe82b8cba",
+             "c6009d65257b85e9f31089e81ee3a8cac1a27ef8", "31182bf4360bd2f05f8ee92e0b23eb0e96ad01706f60931f21bb8247ae117d85",
+             "69e7583e652e8e030243f82a11364e90d25f50bd9b0f07b8e5cb3ca1b027711e"),
         )
 
         class TagFetch(Exception):
             pass
 
-        def simulate(previous, pin, expected_ref, drift=None):
+        def simulate(previous, pin, expected_ref, drift=None, channel=None):
             version, next_version, activation, source, wheel, sums = previous
             refs = []
 
@@ -137,6 +140,8 @@ class UpdateTests(unittest.TestCase):
                     record = dict(schema=1, approved=True, version=ver, tag="app-v" + ver.replace(".dev", "-dev."),
                                   source_revision=rev, audited_head="a"*40, workflow_run_id=1, workflow_attempt=1,
                                   artifact_id=1, artifact_sha256="a"*64, files=files)
+                    if ver == "0.1.0.dev11":
+                        record.update(schema=2, direct_from={v: list(releases.identity(v)) for v in releases.HISTORICAL})
                     if drift == "source": record["source_revision"] = "a"*40
                     if drift == "wheel": files[file] = "a"*64
                     if drift == "sums": files["SHA256SUMS"] = "a"*64
@@ -149,7 +154,7 @@ class UpdateTests(unittest.TestCase):
             )
             with tempfile.TemporaryDirectory() as t, patch.object(releases, "command", side_effect=fake):
                 with self.assertRaisesRegex(error, message):
-                    releases.select(Path(t), pin)
+                    releases.select(Path(t), pin, channel=channel)
             self.assertEqual(refs, [expected_ref])
 
         for previous in reviewed:
@@ -158,6 +163,8 @@ class UpdateTests(unittest.TestCase):
             with self.subTest(version=version):
                 simulate(previous, None, "refs/heads/main")
                 simulate(previous, tag, activation)
+                simulate(previous, None, "a"*40, channel="a"*40)
+                simulate(previous, tag, activation, channel="a"*40)
             for drift in ("source", "wheel", "sums"):
                 with self.subTest(version=version, drift=drift):
                     simulate(previous, tag, activation, drift)
@@ -195,7 +202,7 @@ class UpdateTests(unittest.TestCase):
                         state = ({}, "old:tag", "old", labels, "sha256:"+"c"*64, "orig", live, "sites")
                         if (installed, target) in releases.DIRECT:
                             # Even for adjacent dev7→8 the target is now immutable.
-                            if target == "0.1.0.dev8" and target == next_release:
+                            if target == next_release:
                                 a["source_revision"], a["files"][f"otkrytie-{target}-py3-none-any.whl"] = releases.identity(target)
                             if expect:
                                 expect = "exact published"

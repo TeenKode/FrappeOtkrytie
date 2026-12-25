@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "files": {
+    "deploy/app-only/Containerfile": "a4668c2e48fe3e1e46a1392a8347e5bae108b8cea35ec98ccd7386ea0302cc72",
+    "deploy/app-only/install-wheel.sh": "323838c5139d145eac4ae3eadd6641a83ce7be2a6864129b835a5b22e71a3077",
+    "scripts/app_release_guard.py": "442f5e9119fc275b14da8f2472b9b58c6b219e02bd605ed1ae64398676ce1baa",
+    "scripts/app_update.py": "bbb31e064adc64425ec6903606c0908a3c80c027d14658391b582aa1888804e3",
+    "scripts/app_update_backup.py": "329933f3d9a23fcccf1329aa8b99710d0dc6beed182896357f2af16e4fa8eb9a",
+    "scripts/app_update_health.py": "73f28b8d23d55fea1ff16f180d228180d00498c592696a543d2285910c1c2775",
+    "scripts/app_update_locale.py": "de90041ffc9beba1f5725337b38f10b73e9de04b81280493a069dd862c9c0f84",
+    "scripts/app_update_release.py": "9ac775e932824c0f6b18c1cd8c0ebd43d38c3bae9981c99de2067fe20dac9db1",
+    "scripts/build_app_overlay.sh": "2958d57200d33137662a2a0775009c8e1419d8ffb8310bc43eb5b7fbe575f9ca",
+    "scripts/build_app_package.py": "1082c4f5a5f837f6bd1cb594917866fa4246b284076e235148d989bc8daaf4b8",
+    "scripts/verify_app_overlay.py": "eef149aa398d25db1703eacd26bc187eb087c8ee0ee777316cffa31ef73fb7c9"
+  }
+}
