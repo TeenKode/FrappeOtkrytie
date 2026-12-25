@@ -1,0 +1,170 @@
+"""CLI plan/apply and failure boundaries with a modeled Docker adapter, not a Docker acceptance test."""
+from contextlib import ExitStack, contextmanager, redirect_stdout
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
+import app_update as cli
+from app_update_locale import SOURCE_TREES, fingerprints
+from test_locale_updater import sample
+import hashlib
+from app_update_release import identity
+
+
+class LocaleTransaction(unittest.TestCase):
+    def exercise(self, root, action, failure=None, *, foundation=False, prior=None):
+        # If supplied by the offline evidence runner, use the actual downloaded target;
+        # otherwise unit-test the orchestration independently of the profile tests.
+        dist=os.environ.get("OTK_TEST_PUBLISHED_WHEELS")
+        old=os.environ.get("OTK_TEST_PRIOR_VERSION","0.1.0.dev7")
+        new="0.1.0.dev8"; expected=identity(old); target=identity(new)
+        old_tree,new_tree=SOURCE_TREES[old],SOURCE_TREES[new]
+        old_id="old"; compact=not foundation
+        if foundation or prior:
+            old="0.1.0.dev9" if prior else "0.1.0.dev8"
+            new="0.1.0.dev10" if prior else "0.1.0.dev9"
+            if prior:
+                expected=(prior["revision"],prior["wheel"])
+                old_tree=prior["locale_proof"]["tree"]; old_id=prior["candidate"]
+            else:
+                expected=identity(old); old_tree=SOURCE_TREES[old]
+            pkg=sample(new,role="new school hook",added={"otkrytie/new.json":b"{}"},po="translated "+new)
+            dist=root/"dist"; dist.mkdir()
+            (dist/f"otkrytie-{new}-py3-none-any.whl").write_bytes(pkg)
+            target=("a"*40,hashlib.sha256(pkg).hexdigest()); new_tree=fingerprints(pkg,new)[1]
+        tag="app-v"+new.replace(".dev","-dev.")
+        candidate="candidate-"+new
+        versions=dict(frappe="16.67.1",education="16.0.1",erpnext="16.64.0",hrms="16.61.0")
+        state=root/"state"; state.mkdir(mode=0o700); dest=root/"backups"; dest.mkdir(mode=0o700)
+        ov=root/"override.yaml"; ov.write_bytes(b"before"); calls=[]
+        cfg=dict(project="synthetic",site="synthetic.test",files=[str(ov)],backup_mode="local",backup_dir=str(dest))
+        (state/"config.json").write_text(json.dumps(cfg))
+        if prior: (state/"receipt-prior.json").write_text(json.dumps(prior))
+        labels={"org.opencontainers.image.revision":expected[0],cli.PREFIX+"wheel-sha256":expected[1]}
+        rows={n:dict(Id=n,Image=old_id,State=dict(Status="exited",OOMKilled=False,ExitCode=0),
+                     HostConfig=dict(RestartPolicy={"Name":"no","MaximumRetryCount":0}), Config={"Cmd":[],"Entrypoint":[]})
+              for n in ("backend","scheduler","websocket",*cli.INFRA)}
+        for n,cmd in (("scheduler",["bench","schedule"]),("websocket",["node",cli.BENCH+"/apps/frappe/socketio.js"])):
+            rows[n]["Config"]={"Cmd":cmd,"Entrypoint":["/usr/local/bin/entrypoint.sh"]}
+        live=(rows,"old:tag",old_id,labels,"sha256:"+"1"*64,"original",dict(versions,otkrytie=old),"sites")
+        @contextmanager
+        def warm(*a,**k):
+            self.assertTrue(k["compact"]); calls.append("warm"); self.assertFalse((state/cli.ACTIVE).exists())
+            try: yield "scratch"
+            finally: calls.append("cleaned")
+        def docker(*a,**k):
+            if a[:2]==("image","ls"): return "candidate"
+            if a[0]=="run" and "--network" in a: return "d"*64
+            if a[0]=="stop":
+                if set(a[3:])=={"scheduler","websocket"}: self.assertEqual(a[2],"5" if compact else "30")
+                else: self.assertEqual(a[2],"120")
+            return ""
+        def dc(self,*a):
+            if cli.SOURCE_CHECK in a:
+                if a[0]=="run" and failure=="source": return "0"*64
+                return new_tree if a[0]=="run" else old_tree
+            if cli.LOCALE_SITE_CHECK in a:
+                calls.append("db-check-"+a[-2])
+                if failure in ("version","catalog") and a[-2]==new: raise RuntimeError("synthetic stale database version or catalog")
+                return "OK"
+            if cli.FINGERPRINT in a:
+                return '["changed"]' if failure=="data" else '["unchanged"]'
+            if "migrate" in a:
+                calls.append("migrate"); assert (state/cli.ACTIVE).is_file()
+                if failure=="migrate": raise RuntimeError("synthetic migrate")
+            if "otkrytie.checks.verify_site" in a: return json.dumps({"versions":dict(versions,otkrytie=new)})
+            return ""
+        def bench(self,*a):
+            if a[0]=="set-maintenance-mode": calls.append(a[1])
+            return ""
+        def archive(d,be,site,dest,*a):
+            calls.append("backup"); (dest/"checksums.json").write_text("{}"); return dest,{}
+        def restore(*a,**k):
+            self.assertEqual(k["prepared"],"scratch" if compact else None)
+            calls.append("restore")
+            if failure=="restore": raise RuntimeError("synthetic bad data")
+            return ["unchanged"]
+        def pins(t,*,verify_files):
+            self.assertEqual(verify_files,compact); calls.append("checksums")
+        def finish(s,t):
+            calls.append("finish")
+            self.assertEqual(t["phase"],"validated"); self.assertEqual(t["compact_locale"],compact)
+            self.assertEqual(t["locale_proof"]["tree"],new_tree)
+            cli.finish(t,"complete")
+        with ExitStack() as patches:
+            for name,fn in {"context":lambda:None,"select":lambda *a:(
+                    dict(version=new,tag=tag,source_revision=target[0],files={f"otkrytie-{new}-py3-none-any.whl":target[1]}),
+                    versions,root,Path(dist) if dist else root),
+                "backup_destination":lambda *a:dest,"verify_candidate":lambda *a:None,"local_space":lambda *a:None,
+                "image":lambda ref: {"Id":old_id if ref=="old:tag" else candidate},"retain":lambda *a:None,
+                "local_pins":lambda *a,**k:None,"isolated_restore":warm,"live":lambda cid: rows[cid],
+                "site_identity":lambda *a:"site","volume_identity":lambda *a:"volume","db_volume":lambda *a:"db",
+                "docker":docker,"archive":archive,"rehearse":restore,"check_saved_pins":pins,
+                "finish_validated":finish,"fence_validated":lambda *a:calls.append("fenced-after-failure")}.items():
+                patches.enter_context(patch.object(cli,name,fn))
+            if dist is None:
+                patches.enter_context(patch.object(cli,"published_profile",return_value={"tree":new_tree}))
+                patches.enter_context(patch.object(cli,"matching_prior_tree",return_value=old_tree))
+            patches.enter_context(patch.object(cli.Stack,"preflight",lambda s: live))
+            def override(s,*a): s.proposed_config_digest="render"; return b"before",b"after"
+            patches.enter_context(patch.object(cli.Stack,"retag_override",override))
+            patches.enter_context(patch.object(cli.Stack,"dc",dc));patches.enter_context(patch.object(cli.Stack,"bench",bench))
+            # main() changes module-level STATE and default umask as the real shell command does.
+            patches.enter_context(patch.object(cli,"STATE",state))
+            mask=os.umask(0o077); patches.callback(os.umask,mask)
+            with redirect_stdout(io.StringIO()):
+                if failure:
+                    with self.assertRaisesRegex((RuntimeError,ValueError),"synthetic|assigned roles|Candidate app files"):
+                        cli.main([action,"--state-dir",str(state),"--tag",tag])
+                else: cli.main([action,"--state-dir",str(state),"--tag",tag])
+        if action=="plan":
+            self.assertEqual(calls,["db-check-"+old] if compact else []); self.assertFalse(list(dest.iterdir()))
+            self.assertEqual(ov.read_bytes(),b"before"); return
+        if compact: self.assertLess(calls.index("warm"),calls.index("on"))
+        else: self.assertNotIn("warm",calls)
+        self.assertLess(calls.index("on"),calls.index("backup"))
+        self.assertLess(calls.index("backup"),calls.index("restore"))
+        if failure=="restore":
+            self.assertNotIn("migrate",calls); self.assertIn("off",calls)
+            if compact: self.assertIn("cleaned",calls)
+            self.assertFalse((state/cli.ACTIVE).exists())
+            self.assertEqual(ov.read_bytes(),b"before")
+        else:
+            if compact: self.assertLess(calls.index("cleaned"),calls.index("checksums"))
+            self.assertLess(calls.index("checksums"),calls.index("migrate"))
+            self.assertEqual(ov.read_bytes(),b"after")
+            if failure in ("migrate","version","data","source","catalog"):
+                journal=json.loads((state/cli.ACTIVE).read_text())
+                self.assertEqual(journal["phase"],"migrating"); self.assertIsNone(journal.get("locale_proof"))
+                self.assertNotIn("off",calls); self.assertIn("fenced-after-failure",calls)
+            else:
+                self.assertIn("finish",calls); self.assertFalse((state/cli.ACTIVE).exists())
+                receipt=next(r for r in (json.loads(f.read_text()) for f in state.glob("receipt-*.json")) if r["candidate"]==candidate)
+                self.assertEqual(receipt["phase"],"complete"); self.assertIn("native bench migrate",receipt["timings"])
+                return receipt
+
+    def test_user_cli_through_plan_apply_and_both_failure_boundaries(self):
+        for action, fail in (("plan",None),("apply",None),("apply","restore"),("apply","migrate"),("apply","version"),("apply","data")):
+            with self.subTest(action=action,fail=fail), tempfile.TemporaryDirectory() as w:
+                self.exercise(Path(w),action,fail)
+
+    def test_full_schema_update_then_next_locale_update_and_failure_provenance(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work); f=root/"full"; f.mkdir(); n=root/"next"; n.mkdir()
+            receipt=self.exercise(f,"apply",foundation=True)
+            self.assertFalse(receipt["compact_locale"]); self.assertEqual(receipt["locale_proof"]["schema"],2)
+            self.assertEqual(receipt["locale_proof"]["version"],"0.1.0.dev9")
+            next_receipt=self.exercise(n,"apply",prior=receipt)
+            self.assertTrue(next_receipt["compact_locale"])
+            self.assertEqual(next_receipt["locale_proof"]["normalized"],receipt["locale_proof"]["normalized"])
+            for name in ("source","version","catalog"):
+                w=root/name;w.mkdir()
+                with self.subTest(gate=name):
+                    self.exercise(w,"apply",failure=name,foundation=True)
+                    self.assertFalse(list((w/"state").glob("receipt-*.json")))

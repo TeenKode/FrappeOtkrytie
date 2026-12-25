@@ -121,6 +121,10 @@ assert_hop() {
     test ! -e "$w/state/transaction.json"
   elif [[ $route == direct8 ]]; then
     "${cli[@]}" "$@" | tee "$w/apply.log"
+    grep -Fx 'Locale-only route: prepare isolated DB online; restore the fresh backup once; native migrate.' "$w/apply.log"
+    grep -Fx 'verify database version and native locale' "$w/apply.log"
+    awk '/^Starting: isolated database setup/{w=NR} /^fencing$/{f=NR} /^backup$/{b=NR} /^verified$/{v=NR}
+         END{exit !(0<w && w<f && f<b && b<v)}' "$w/apply.log"
     for marker in backup verified migrating validated complete; do
       test "$(grep -Fxc "$marker" "$w/apply.log")" -eq 1
     done

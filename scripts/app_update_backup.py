@@ -1,4 +1,5 @@
 """A private complete copy and an isolated old-image restoration; no live restore."""
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -27,7 +28,9 @@ for prefix in ("public/files", "private/files"):
         if f.is_file():
             h.update(str(f.relative_to(p)).encode()+b"\0")
             with f.open("rb") as s: h.update(hashlib.file_digest(s,"sha256").digest())
-print(json.dumps([h.hexdigest(), [frappe.db.count(t) for t in ("Student","Guardian","User","File")]]))
+roles = frappe.get_all("Has Role", fields=["parenttype","parent","parentfield","role"], as_list=True)
+roles_sha = hashlib.sha256(json.dumps(sorted(json.dumps(r) for r in roles), separators=(",",":")).encode()).hexdigest()
+print(json.dumps([h.hexdigest(), [frappe.db.count(t) for t in ("Student","Guardian","User","File")], roles_sha]))
 frappe.destroy()
 """
 
@@ -170,16 +173,22 @@ def archive(d, be, site, dest, image_sha, config_files, env_input=None):
     return payload, hashes
 
 
-def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions):
-    pre = json.loads(d("exec", be, "env/bin/python", "-c", FINGERPRINT, site))
-    paths = sorted(p.name for p in payload.iterdir())
-    def one(pattern):
-        matches = [p for p in paths if re.fullmatch(pattern, p)]
-        require(len(matches) == 1, "Expected one full native backup for " + pattern)
-        return matches[0]
-    sql = one(r".+-database(?:-enc)?\.sql\.gz")
-    pub = one(r".+(?<!-private)-files(?:-enc)?\.(?:tar|tgz)")
-    priv = one(r".+-private-files(?:-enc)?\.(?:tar|tgz)")
+# Bootstrap just the isolated directories for Bench's native restore. Pinned
+# Frappe restore calls _new_site(source_sql=...) itself; no blank framework
+# schema (subsequently dropped) is needed. No production config or mounts.
+SEED_RESTORE_SITE = """
+import json, pathlib, secrets, sys
+p = pathlib.Path("sites") / sys.argv[1]
+p.mkdir(mode=0o700)
+(p/"locks").mkdir(mode=0o700)
+(p/"logs").mkdir(mode=0o700)
+(p/"site_config.json").write_text(json.dumps(dict(db_type="mariadb",
+    db_name="_rehearsal", db_password=secrets.token_hex(24))))
+"""
+
+
+@contextmanager
+def isolated_restore(d, old, db_image, redis_image, *, compact=False):
     net = "otkrytie-restore-" + secrets.token_hex(12)
     password = secrets.token_hex(24)  # ephemeral isolated MariaDB only
     ids = []
@@ -212,22 +221,54 @@ def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions):
             exe("bench", "set-config", "-g", key, value)
         print("Isolated old-image restore: temporary DB/Redis ready",flush=True)
         testsite = "restore-check.localhost"
-        exe("bench", "new-site", testsite, "--db-root-password", password, "--admin-password", secrets.token_hex(24),
-            "--mariadb-user-host-login-scope=%")
-        # No live db_host, Redis URL, webhooks or credentials copied into site_config.
-        cfg = json.loads((dest / "config/common_site_config.json").read_text())
-        cfg.update(json.loads((dest / "config/site_config.json").read_text()))
-        safe_keys = {k: cfg[k] for k in ("encryption_key", "backup_encryption_key") if cfg.get(k)}
-        exe("mkdir", "-m", "700", "/tmp/rehearsal")
-        for name in (sql, pub, priv):
-            d("cp", payload / name, f"{app}:/tmp/rehearsal/{name}")
-        uid, gid = exe("id","-u"), exe("id","-g")
-        require(re.fullmatch(r"[1-9][0-9]*",uid) and re.fullmatch(r"[0-9]+",gid),
-                "Expected the unprivileged user of the old app image")
-        d("exec", "-u", "root", app, "chown", "-R", uid+":"+gid, "/tmp/rehearsal")
-        # Feed sensitive keys only on stdin. Restore can decrypt its private
-        # disposable copies; it never writes to the independent backup media.
-        script = """import json,sys,os,subprocess,pathlib
+        if compact:
+            exe("env/bin/python", "-c", SEED_RESTORE_SITE, testsite)
+        else:
+            exe("bench", "new-site", testsite, "--db-root-password", password, "--admin-password", secrets.token_hex(24),
+                "--mariadb-user-host-login-scope=%")
+        yield app, password, testsite
+    finally:
+        stuck = []
+        for cid in reversed(ids):
+            if subprocess.run(["docker", "rm", "-f", "-v", cid], stdout=subprocess.DEVNULL).returncode:
+                stuck.append(cid)
+        try:
+            d("network", "rm", net_id)
+        except RuntimeError:
+            stuck.append(net)
+        require(not stuck, "Isolated restoration cleanup incomplete (migration blocked): " + ", ".join(stuck))
+
+
+def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, *, prepared=None):
+    if prepared is None:
+        with isolated_restore(d, old, db_image, redis_image) as ready:
+            return rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, prepared=ready)
+    app, password, testsite = prepared
+    def exe(*args):
+        return d("exec", app, *args)
+    pre = json.loads(d("exec", be, "env/bin/python", "-c", FINGERPRINT, site))
+    paths = sorted(p.name for p in payload.iterdir())
+    def one(pattern):
+        matches = [p for p in paths if re.fullmatch(pattern, p)]
+        require(len(matches) == 1, "Expected one full native backup for " + pattern)
+        return matches[0]
+    sql = one(r".+-database(?:-enc)?\.sql\.gz")
+    pub = one(r".+(?<!-private)-files(?:-enc)?\.(?:tar|tgz)")
+    priv = one(r".+-private-files(?:-enc)?\.(?:tar|tgz)")
+    # No live db_host, Redis URL, webhooks or credentials copied into site_config.
+    cfg = json.loads((dest / "config/common_site_config.json").read_text())
+    cfg.update(json.loads((dest / "config/site_config.json").read_text()))
+    safe_keys = {k: cfg[k] for k in ("encryption_key", "backup_encryption_key") if cfg.get(k)}
+    exe("mkdir", "-m", "700", "/tmp/rehearsal")
+    for name in (sql, pub, priv):
+        d("cp", payload / name, f"{app}:/tmp/rehearsal/{name}")
+    uid, gid = exe("id","-u"), exe("id","-g")
+    require(re.fullmatch(r"[1-9][0-9]*",uid) and re.fullmatch(r"[0-9]+",gid),
+            "Expected the unprivileged user of the old app image")
+    d("exec", "-u", "root", app, "chown", "-R", uid+":"+gid, "/tmp/rehearsal")
+    # Feed sensitive keys only on stdin. Restore can decrypt its private
+    # disposable copies; it never writes to the independent backup media.
+    script = """import json,sys,os,subprocess,pathlib
 site,sql,pub,priv,pw=sys.argv[1:]
 p=pathlib.Path("sites",site,"site_config.json")
 keys=json.load(sys.stdin)
@@ -240,19 +281,10 @@ subprocess.run(["bench","--site",site,"restore","/tmp/rehearsal/"+sql,"--db-root
 cfg=json.loads(p.read_text()); cfg.update(keys); p.write_text(json.dumps(cfg))
 if any(json.loads(p.read_text()).get(k)!=v for k,v in keys.items()): raise RuntimeError("Restored keys differ")
 """
-        d("exec", "-i", app, "env/bin/python", "-c", script, testsite, sql, pub, priv, password,
-          data=json.dumps(safe_keys))
-        print("Isolated native restore complete; checking app versions, record counts and attachment bytes",flush=True)
-        actual = json.loads(exe("bench", "--site", testsite, "execute", "otkrytie.checks.verify_site"))
-        require(actual["versions"] == versions and json.loads(exe("env/bin/python", "-c", FINGERPRINT, testsite)) == pre,
-                "Restored site has different app versions, file content or record counts; not migrating")
-    finally:
-        stuck = []
-        for cid in reversed(ids):
-            if subprocess.run(["docker", "rm", "-f", "-v", cid], stdout=subprocess.DEVNULL).returncode:
-                stuck.append(cid)
-        try:
-            d("network", "rm", net_id)
-        except RuntimeError:
-            stuck.append(net)
-        require(not stuck, "Isolated restoration cleanup incomplete (migration blocked): " + ", ".join(stuck))
+    d("exec", "-i", app, "env/bin/python", "-c", script, testsite, sql, pub, priv, password,
+      data=json.dumps(safe_keys))
+    print("Isolated native restore complete; checking app versions, record counts and attachment bytes",flush=True)
+    actual = json.loads(exe("bench", "--site", testsite, "execute", "otkrytie.checks.verify_site"))
+    require(actual["versions"] == versions and json.loads(exe("env/bin/python", "-c", FINGERPRINT, testsite)) == pre,
+            "Restored site has different app versions, file content, roles or record counts; not migrating")
+    return pre
