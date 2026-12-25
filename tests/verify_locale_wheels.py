@@ -72,7 +72,7 @@ def run(directory, python):
         assert locale.locale_route(old,target,identity(old),identity(target),directory,upstream=locale.AUDITED_CORE)
     # The fictional dev9 samples below retain their original pre-publication
     # counterfactual. The actual live dev9 source and wheel are never changed.
-    unpublished = {v: pin for v, pin in locale.HISTORICAL.items() if v != "0.1.0.dev9"}
+    unpublished = {v: pin for v, pin in locale.HISTORICAL.items() if v not in ("0.1.0.dev9", "0.1.0.dev10")}
     with patch.dict(locale.HISTORICAL, unpublished, clear=True), tempfile.TemporaryDirectory() as work:
         tmp=Path(work); old="0.1.0.dev8"; new="0.1.0.dev9"
         inp=directory/f"otkrytie-{old}-py3-none-any.whl"

@@ -1,5 +1,5 @@
 """CLI for an already-installed, single-site, local Frappe application overlay."""
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 import argparse
 import fcntl
 import hashlib
@@ -16,7 +16,7 @@ import time
 
 from app_release_guard import require
 from app_update_backup import FINGERPRINT, archive, archive_images, backup_destination, isolated_restore, local_space, rehearse, sha
-from app_update_release import DEV1, HISTORICAL, relation, select
+from app_update_release import DEV1, HISTORICAL, irreversible_boundaries, relation, select
 from app_update_locale import SOURCE_CHECK, matching_prior_tree, published_profile
 from app_update_health import FRONTEND_CHECK, health, SafeHealthError
 
@@ -733,7 +733,7 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     wheel = f"otkrytie-{ver}-py3-none-any.whl"
     h = a["files"][wheel]
     installed_bits = (labels.get("org.opencontainers.image.revision"), labels.get(PREFIX+"wheel-sha256"))
-    if relation(live_versions["otkrytie"], ver, installed=installed_bits, target=(a["source_revision"], h)) == 0:
+    if relation(live_versions["otkrytie"], ver, installed=installed_bits, target=(a["source_revision"], h), approved=a) == 0:
         require(labels.get(PREFIX + "wheel-sha256") == h and labels.get("org.opencontainers.image.revision") == a["source_revision"], "Same version but different installed wheel or source")
         print(f"Already current: {ver}. No services, images or data changed.")
         return
@@ -742,12 +742,18 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
         "0.1.0.dev1": DEV1,
         **{v:(r["source"],r["wheel"]) for v,r in HISTORICAL.items()},
     }
-    expected = known.get(prior_version)
+    prior_release = a.get("history", {}).get(prior_version, {})
+    expected = known.get(prior_version) or (prior_release and (prior_release["source"], prior_release["wheel"]))
+    for boundary in irreversible_boundaries(prior_version, a):
+        print(f"Critical migration {boundary['release']}: {boundary['reason']}. "
+              "Rollback requires restoring the pre-upgrade backup, not downgrading the updated database.", flush=True)
     previous_profile = None
     for receipt in STATE.glob("receipt-*.json"):
         item=json.loads(receipt.read_text())
         if item["phase"]=="complete" and item["candidate"]==old:
-            expected=(item["revision"],item["wheel"])
+            received = (item["revision"],item["wheel"])
+            require(not expected or expected == received, "Completed receipt conflicts with published predecessor identity")
+            expected=received
             previous_profile = item.get("locale_proof")
     require(expected and (labels.get("org.opencontainers.image.revision"),labels.get(PREFIX+"wheel-sha256"))==expected,
             "Cannot establish provenance of installed overlay")
@@ -931,9 +937,9 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
 
 
 
-def main(argv=None):
+def main(argv=None, *, held_lock=None, channel=None):
     global STATE
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("action", nargs="?", default="apply", choices=("init","set-backup","release","plan","apply","status","recover","accept-recovery","resume","check-local-backup"))
     p.add_argument("--tag")
     p.add_argument("--health-ca", type=Path, help="Additional trusted local CA PEM for this frontend probe only")
@@ -957,13 +963,16 @@ def main(argv=None):
         require(not any((args.site,args.compose,args.env_file)), "Site/Compose arguments are only for init")
     if args.action=="release":
         with tempfile.TemporaryDirectory(prefix="otkrytie-release-") as tmp:
-            a,versions,_,_=select(Path(tmp), args.tag)
+            a,versions,_,_=select(Path(tmp), args.tag, channel=channel) if channel else select(Path(tmp), args.tag)
             print(json.dumps({"tag":a["tag"],"source":a["source_revision"],"upstream":versions,"files":a["files"]},indent=2))
         return
     STATE = args.state_dir.resolve()
     STATE.mkdir(mode=0o700, exist_ok=True)
     require(not STATE.is_symlink() and STATE.stat().st_uid == os.geteuid() and not STATE.stat().st_mode & 0o077, "Unsafe state directory")
-    with (STATE/"lock").open("a") as lock:
+    if held_lock is not None:
+        require(os.path.samestat(os.fstat(held_lock.fileno()), (STATE/"lock").stat()),
+                "Launcher lock does not cover this state directory")
+    with (nullcontext(held_lock) if held_lock is not None else (STATE/"lock").open("a")) as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         cfg = STATE/"config.json"
         if args.action == "init":
@@ -1034,7 +1043,7 @@ def main(argv=None):
             print(s.site, state[6], "image:",state[2]); return
         with tempfile.TemporaryDirectory(prefix="otkrytie-update-") as tmp:
             with timed("select and verify published release"):
-                a,vs,src,dist=select(Path(tmp),args.tag)
+                a,vs,src,dist=select(Path(tmp),args.tag,channel=channel) if channel else select(Path(tmp),args.tag)
             transact(s,vs,state,a,src,dist,args.action=="plan")
 
 

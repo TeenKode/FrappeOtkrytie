@@ -67,6 +67,13 @@ jobs:
           python -m unittest discover -s tests -v
           python scripts/prepare_build.py .upstream "$RUNNER_TEMP/recipe-test"
           for script in scripts/*.sh; do bash -n "$script"; done
+      - name: Prefetch published release metadata for native updater fixtures
+        if: ${{ steps.route.outputs.scope == 'full' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(PYTHONPATH=scripts python3 -c 'from build_app_package import version; print(version())')
+          python3 scripts/ci_release_metadata.py "$v" "$RUNNER_TEMP/otkrytie-ci-release-metadata"
       - name: Build the source-recipe candidate for the two-image timing reference
         if: ${{ steps.route.outputs.scope == 'full' && (inputs.source_reference == true) }}
         run: bash scripts/build_image.sh .upstream otkrytie:smoke
@@ -115,12 +122,43 @@ jobs:
           path: ${{ runner.temp }}/runtime-inventory/
           if-no-files-found: error
           retention-days: 14
+      - name: Fetch one exact previous wheel for compatibility profile
+        if: ${{ steps.route.outputs.scope == 'full' }}
+        run: |
+          v=$(PYTHONPATH=scripts python3 -c 'from build_app_package import version; print(version())')
+          plan=$(python3 scripts/release_route_matrix.py previous "$v")
+          tag=$(jq -er .tag <<< "$plan")
+          wheel=$(jq -er .wheel <<< "$plan")
+          sha=$(jq -er .wheel_sha256 <<< "$plan")
+          curl -q -fsSL --retry 2 --max-time 120 --proto '=https' --proto-redir '=https' \
+            "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$tag/$wheel" -o "$RUNNER_TEMP/compatibility-prior.whl"
+          printf '%s  %s\n' "$sha" "$RUNNER_TEMP/compatibility-prior.whl" | sha256sum -c --strict
       - name: Verify adding only otkrytie, recreated RU/EN, and isolated old-image restore
         if: ${{ steps.route.outputs.scope == 'full' }}
-        run: bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
+        env:
+          MATRIX_RESULTS: ${{ runner.temp }}/native-direct-routes.tsv
+          MATRIX_DIST: ${{ runner.temp }}/otkrytie-app-only
+          MATRIX_PRIOR: ${{ runner.temp }}/compatibility-prior.whl
+          OTKRYTIE_CI_RELEASE_METADATA: ${{ runner.temp }}/otkrytie-ci-release-metadata
+        run: |
+          export PATH="$PWD/tests/ci_release_transport:$PATH"
+          test ! -e "$MATRIX_RESULTS"
+          bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
       - name: Verify already installed Otkrytie version upgrade and rollback
         if: ${{ steps.route.outputs.scope == 'full' }}
-        run: bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
+        env:
+          MATRIX_RESULTS: ${{ runner.temp }}/native-direct-routes.tsv
+          MATRIX_PRIOR: ${{ runner.temp }}/compatibility-prior.whl
+          OTKRYTIE_CI_RELEASE_METADATA: ${{ runner.temp }}/otkrytie-ci-release-metadata
+        run: |
+          export PATH="$PWD/tests/ci_release_transport:$PATH"
+          bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
+      - name: Verify cumulative migration contract and representative native restores
+        if: ${{ steps.route.outputs.scope == 'full' }}
+        run: |
+          v=$(PYTHONPATH=scripts python3 -c 'from build_app_package import version; print(version())')
+          python3 scripts/release_route_matrix.py verify "$v" "$RUNNER_TEMP/native-direct-routes.tsv" \
+            "$RUNNER_TEMP/otkrytie-app-only/otkrytie-$v-py3-none-any.whl" "$RUNNER_TEMP/compatibility-prior.whl"
       - name: Retain tested app-only packages (not a full image or release)
         if: ${{ steps.route.outputs.scope == 'full' && (success() && inputs.source_reference != true) }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

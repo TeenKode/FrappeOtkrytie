@@ -4,13 +4,25 @@ from pathlib import Path
 import re
 import subprocess
 
-from app_release_guard import REPO, approval, read_payloads, require
+from app_release_guard import REPO, approval, compatibility, sequence, read_payloads, require
 
 REPO_URL = f"https://github.com/{REPO}"
 # An explicit historical tag uses its immutable activation commit, never a
 # mutable main manifest. The same exact source/wheel pair identifies a prior
 # manual installation when there is no completed updater receipt.
 HISTORICAL = {
+    "0.1.0.dev1": {
+        "tag": "app-v0.1.0-dev.1", "activation": "caf169c11093a906d1b0e75f786b05626145d1d9",
+        "source": "465ec7a97960112ea3d84f97c14aa71040831543",
+        "wheel": "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5",
+        "sums": "a254b31db2946f1d56a1062c4aba1834b4df2a02238e66cbb3caf575afdd1761",
+    },
+    "0.1.0.dev10": {
+        "tag": "app-v0.1.0-dev.10", "activation": "69f63650d998fffb41bd68ab896465efe82b8cba",
+        "source": "c6009d65257b85e9f31089e81ee3a8cac1a27ef8",
+        "wheel": "31182bf4360bd2f05f8ee92e0b23eb0e96ad01706f60931f21bb8247ae117d85",
+        "sums": "69e7583e652e8e030243f82a11364e90d25f50bd9b0f07b8e5cb3ca1b027711e",
+    },
     "0.1.0.dev2": {
         "tag": "app-v0.1.0-dev.2", "activation": "37a6868511683ec138ce390953653d381dff3772",
         "source": "84c93dd4b2f06a7da1904b062c5138862ce4f0b9",
@@ -62,8 +74,8 @@ HISTORICAL = {
 }
 DEV1 = ("465ec7a97960112ea3d84f97c14aa71040831543",
         "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5")
-# Reviewed routes only. Even an adjacent route listed here must match both
-# immutable identities; a receipt cannot authorize different package bytes.
+# Frozen compatibility for old targets through dev9. Do not extend this
+# legacy table: dev10 and newer use the cumulative compatibility contract.
 def identity(version):
     if version == "0.1.0.dev1":
         return DEV1
@@ -91,7 +103,9 @@ def command(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
-def select(work, pin=None):
+def select(work, pin=None, *, channel=None):
+    require(channel is None or (isinstance(channel, str) and re.fullmatch(r"[0-9a-f]{40}", channel)),
+            "Expected immutable channel revision")
     src = work / "source"
     src.mkdir()
     def git(*args):
@@ -99,9 +113,28 @@ def select(work, pin=None):
     git("init", "-q")
     # The default reads the approved app-only channel. A missing, withdrawn or
     # not-yet-published release stops here; GitHub /latest includes full images.
-    head = next((r["activation"] for r in HISTORICAL.values() if r["tag"] == pin), "refs/heads/main")
+    head = next((r["activation"] for r in HISTORICAL.values() if r["tag"] == pin), channel or "refs/heads/main")
     git("fetch", "-q", "--no-tags", "--depth=1", REPO_URL + ".git", head)
     a = approval(json.loads(git("show", "FETCH_HEAD:" + MANIFEST)))
+    if a["schema"] == 2:
+        require(all(a["history"].get(v) == known for v, known in HISTORICAL.items()
+                    if sequence(v) < sequence(a["version"])), "Published history differs from known release pins")
+        if pin is not None and pin != a["tag"]:
+            # A previously published v11+ can be selected explicitly even after
+            # main advances. Never select arbitrary source refs or mutable tags.
+            historical = next((r for r in a["history"].values() if r["tag"] == pin), None)
+            require(historical, "Requested tag is not a published historical release")
+            current = a
+            git("fetch", "-q", "--no-tags", "--depth=1", REPO_URL + ".git", historical["activation"])
+            a = approval(json.loads(git("show", "FETCH_HEAD:" + MANIFEST)))
+            v = a["version"]
+            require((a["tag"], a["source_revision"], a["files"][f"otkrytie-{v}-py3-none-any.whl"], a["files"]["SHA256SUMS"]) ==
+                    (historical["tag"], historical["source"], historical["wheel"], historical["sums"]),
+                    "Historical approval differs from channel history")
+            require(a["schema"] == 2 and a["history"] == {k:r for k,r in current["history"].items()
+                    if sequence(k) < sequence(v)} and a["compatibility"]["boundaries"] ==
+                    [b for b in current["compatibility"]["boundaries"] if sequence(b["release"]) <= sequence(v)],
+                    "Historical compatibility differs from channel history")
     require(pin in (None, a["tag"]), "Requested tag is not the selected approved app-only release")
     if h := HISTORICAL.get(a["version"]):
         wheel = f"otkrytie-{a['version']}-py3-none-any.whl"
@@ -143,7 +176,7 @@ def select(work, pin=None):
     return a, versions, src, dist
 
 
-def relation(old, new, *, installed=None, target=None):
+def relation(old, new, *, installed=None, target=None, approved=None):
     def parse(v):
         m = re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)\.dev([1-9]\d*)", v)
         require(m, "Unsupported installed app version: " + v)
@@ -154,7 +187,39 @@ def relation(old, new, *, installed=None, target=None):
     if (old, new) in DIRECT:
         require((installed, target) == DIRECT[(old, new)], "Direct upgrade requires the exact published source and target wheels/revisions")
         return 1
+    if hi >= (0, 1, 0, 10):
+        require(lo[:3] == hi[:3] == (0, 1, 0) and lo < hi,
+                "Downgrade, skipped preview or untested release line")
+        if new == "0.1.0.dev10":
+            # The immutable published baseline is grandfathered, not a table
+            # of individually approved pairs. All earlier native schema
+            # migrations are cumulative on the pinned four-app stack.
+            require(old in HISTORICAL and (installed, target) == (identity(old), identity(new)),
+                    "Direct upgrade requires the exact published source and target wheels/revisions")
+        else:
+            require(approved and approved.get("schema") == 2,
+                    "Downgrade, skipped preview or untested release line; compatibility approval required")
+            a = approval(approved)
+            row = a["history"].get(old, {})
+            if old in HISTORICAL:
+                require(row == HISTORICAL[old], "Published predecessor identity differs")
+            require(a["version"] == new and installed == (row.get("source"), row.get("wheel"))
+                    and row and target == (a["source_revision"], a["files"][f"otkrytie-{new}-py3-none-any.whl"]),
+                    "Direct upgrade requires the exact published source and target wheels/revisions")
+            floor = compatibility(a["compatibility"], new)
+            if sequence(old) < sequence(floor):
+                boundary = next(b for b in a["compatibility"]["boundaries"] if sequence(b["minimum_source"]) > sequence(old))
+                raise ValueError(f"Direct update blocked at {boundary['release']}: minimum supported source {floor}. "
+                                 f"{boundary['reason']}. Rehearse the required bridge separately; no changes made.")
+        return 1
     # No inference from a tested pair to another skip or release line.
     require(hi[:3] == lo[:3] and hi[3] == lo[3] + 1,
             "Downgrade, skipped preview or untested release line; rehearse the transition separately")
     return 1
+
+
+def irreversible_boundaries(old, approved):
+    if approved.get("schema") != 2:
+        return []
+    return [b for b in approved["compatibility"]["boundaries"]
+            if b["irreversible"] and sequence(old) < sequence(b["release"]) <= sequence(approved["version"])]

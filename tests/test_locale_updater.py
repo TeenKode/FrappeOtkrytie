@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 import app_update as cli
 import app_update_backup as backup
 import app_update_locale as locale
-from app_update_release import identity
+from app_update_release import DIRECT, identity
 
 
 def sample(version, *, added=None, init=None, metadata=None, role="school", po="one", corrupt_record=False):
@@ -67,8 +67,15 @@ class LocaleUpdater(unittest.TestCase):
     def test_future_approved_next_wheel_is_classified_by_content_not_tag(self):
         # Model the time when dev9 was still an unpublished candidate; never
         # substitute these synthetic bytes for the now-known public dev9 release.
-        unpublished = {v: pin for v, pin in locale.HISTORICAL.items() if v != "0.1.0.dev9"}
-        with patch.dict(locale.HISTORICAL, unpublished, clear=True), tempfile.TemporaryDirectory() as work:
+        unpublished = {v: pin for v, pin in locale.HISTORICAL.items() if v not in ("0.1.0.dev9", "0.1.0.dev10")}
+        before_dev10 = {pair: pins for pair, pins in DIRECT.items() if pair[1] != "0.1.0.dev10"}
+        historical_relation=locale.relation
+        def prepublication_relation(old,new,**kwargs):
+            if new=="0.1.0.dev10":
+                if old=="0.1.0.dev9": return 1
+                raise ValueError("skipped historical test candidate")
+            return historical_relation(old,new,**kwargs)
+        with patch.object(locale,"relation",side_effect=prepublication_relation), patch.dict(DIRECT, before_dev10, clear=True), patch.dict(locale.HISTORICAL, unpublished, clear=True), tempfile.TemporaryDirectory() as work:
             root = Path(work); old, ver = "0.1.0.dev8", "0.1.0.dev9"
             baseline=locale.normalized(sample(old),old)
             def choose(v, n, blob, source, previous=None, core=locale.AUDITED_CORE):

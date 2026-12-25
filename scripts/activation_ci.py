@@ -74,6 +74,9 @@ def verify_git(base, head):
     versions = [ast.literal_eval(n.value) for n in module.body if isinstance(n,ast.Assign) and
                 any(isinstance(t,ast.Name) and t.id=="__version__" for t in n.targets)]
     require(versions==[a["version"]], "Source package version differs")
+    if a["schema"] == 2:
+        from release_route_matrix import check_manifest
+        check_manifest(a)
     return a
 
 
