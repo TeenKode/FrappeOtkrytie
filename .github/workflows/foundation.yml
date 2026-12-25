@@ -67,6 +67,13 @@ jobs:
           python -m unittest discover -s tests -v
           python scripts/prepare_build.py .upstream "$RUNNER_TEMP/recipe-test"
           for script in scripts/*.sh; do bash -n "$script"; done
+      - name: Prefetch published release metadata for native updater fixtures
+        if: ${{ steps.route.outputs.scope == 'full' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(PYTHONPATH=scripts python3 -c 'from build_app_package import version; print(version())')
+          python3 scripts/ci_release_metadata.py "$v" "$RUNNER_TEMP/otkrytie-ci-release-metadata"
       - name: Build the source-recipe candidate for the two-image timing reference
         if: ${{ steps.route.outputs.scope == 'full' && (inputs.source_reference == true) }}
         run: bash scripts/build_image.sh .upstream otkrytie:smoke
@@ -132,7 +139,9 @@ jobs:
           MATRIX_RESULTS: ${{ runner.temp }}/native-direct-routes.tsv
           MATRIX_DIST: ${{ runner.temp }}/otkrytie-app-only
           MATRIX_PRIOR: ${{ runner.temp }}/compatibility-prior.whl
+          OTKRYTIE_CI_RELEASE_METADATA: ${{ runner.temp }}/otkrytie-ci-release-metadata
         run: |
+          export PATH="$PWD/tests/ci_release_transport:$PATH"
           test ! -e "$MATRIX_RESULTS"
           bash scripts/upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only --app-overlay
       - name: Verify already installed Otkrytie version upgrade and rollback
@@ -140,7 +149,10 @@ jobs:
         env:
           MATRIX_RESULTS: ${{ runner.temp }}/native-direct-routes.tsv
           MATRIX_PRIOR: ${{ runner.temp }}/compatibility-prior.whl
-        run: bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
+          OTKRYTIE_CI_RELEASE_METADATA: ${{ runner.temp }}/otkrytie-ci-release-metadata
+        run: |
+          export PATH="$PWD/tests/ci_release_transport:$PATH"
+          bash scripts/installed_app_upgrade_smoke.sh .upstream otkrytie:baseline otkrytie:app-only
       - name: Verify cumulative migration contract and representative native restores
         if: ${{ steps.route.outputs.scope == 'full' }}
         run: |

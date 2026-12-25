@@ -13,7 +13,12 @@ esac
 # the disposable Compose inputs, never runner credentials or HOME.
 if (( EUID != 0 )); then
   [[ ${GITHUB_ACTIONS:-} == true ]] || { echo "Run this disposable CLI fixture as root" >&2; exit 1; }
-  exec sudo -n --preserve-env=DB_PASSWORD,ERPNEXT_VERSION,PULL_POLICY,COMPOSE_PARALLEL_LIMIT bash "$0" "$@"
+  exec sudo -n --preserve-env=DB_PASSWORD,ERPNEXT_VERSION,PULL_POLICY,COMPOSE_PARALLEL_LIMIT,OTKRYTIE_CI_RELEASE_METADATA bash "$0" "$@"
+fi
+# sudo resets PATH. Re-enable only the public metadata fixture transport;
+# credentials were confined to the previous workflow step and are never passed.
+if [[ -n ${OTKRYTIE_CI_RELEASE_METADATA:-} ]]; then
+  export PATH="$root/tests/ci_release_transport:$PATH"
 fi
 w=$(mktemp -d /root/otkrytie-cli-smoke.XXXXXXXX)
 chmod 700 "$w"
