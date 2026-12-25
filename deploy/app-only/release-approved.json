@@ -1,17 +1,93 @@
 {
-  "schema": 1,
+  "schema": 2,
   "approved": true,
-  "version": "0.1.0.dev10",
-  "tag": "app-v0.1.0-dev.10",
-  "source_revision": "c6009d65257b85e9f31089e81ee3a8cac1a27ef8",
-  "audited_head": "a8141277875668dbd406d2e10727e706b1a5926f",
-  "workflow_run_id": 51704936077,
+  "version": "0.1.0.dev11",
+  "tag": "app-v0.1.0-dev.11",
+  "source_revision": "27fb2ebcf698ef0924000255192a24390a6a0df5",
+  "audited_head": "d444dc1c21b1d233e91083e985170878f90be0f6",
+  "workflow_run_id": 51779822841,
   "workflow_attempt": 1,
-  "artifact_id": 17818793802,
-  "artifact_sha256": "0f4cbe527ea303327cc0af788c0c134ad2bd7c78e8dba705ca9c7f6fcd1d66e0",
+  "artifact_id": 17848370241,
+  "artifact_sha256": "307fee712333037096dee9f752c6b20f1705fb60cb20875adeb581908c98c409",
   "files": {
-    "SHA256SUMS": "69e7583e652e8e030243f82a11364e90d25f50bd9b0f07b8e5cb3ca1b027711e",
-    "otkrytie-0.1.0.dev10-py3-none-any.whl": "31182bf4360bd2f05f8ee92e0b23eb0e96ad01706f60931f21bb8247ae117d85",
-    "otkrytie-0.1.0.dev10.tar.gz": "195563ff968ef1cb714802a393da328318ffbd528bc2fa6f3c2cf33bc89472c7"
+    "SHA256SUMS": "8605ed71a5c1ed86268154753cab005e317e6112ed3e42883e7966586f5291d4",
+    "otkrytie-0.1.0.dev11-py3-none-any.whl": "8405063646205b0dce86084837b7a62616479cad281e1d7b6c1769f9e8360925",
+    "otkrytie-0.1.0.dev11.tar.gz": "7dfb3d8934d01058c557e3c211f6c00ddd38acdb2277bac2d1c1cd116cb05af4"
+  },
+  "history": {
+    "0.1.0.dev1": {
+      "tag": "app-v0.1.0-dev.1",
+      "activation": "caf169c11093a906d1b0e75f786b05626145d1d9",
+      "source": "465ec7a97960112ea3d84f97c14aa71040831543",
+      "wheel": "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5",
+      "sums": "a254b31db2946f1d56a1062c4aba1834b4df2a02238e66cbb3caf575afdd1761"
+    },
+    "0.1.0.dev2": {
+      "tag": "app-v0.1.0-dev.2",
+      "activation": "37a6868511683ec138ce390953653d381dff3772",
+      "source": "84c93dd4b2f06a7da1904b062c5138862ce4f0b9",
+      "wheel": "5c49012ebb5a0afc1a2b11c49e9b89941ec7ab5025a6f646f8da35b8486b081b",
+      "sums": "631186e94fbd2ab0fd3234b5e2220602e921fd16ca5c2bd386c44330cf57fcdc"
+    },
+    "0.1.0.dev3": {
+      "tag": "app-v0.1.0-dev.3",
+      "activation": "08e465b1473556cf829a4211e90fdf51ea3f3965",
+      "source": "3a3221caf5ec2ee700d2ec531ac51c7524c98402",
+      "wheel": "b4d7ac6e4e488354a04f85352019873e7fa22de63b46c37e30a5901cbeb74728",
+      "sums": "0a6390f44762fa82eda545755fdee8d62ad38c9884543f05084b1c316d8d6660"
+    },
+    "0.1.0.dev4": {
+      "tag": "app-v0.1.0-dev.4",
+      "activation": "1f3b1d840e6b3346aa655dd8ea78ef74377f0929",
+      "source": "2109a99826ea5eb22dd787e3509dc8c4b2a733b5",
+      "wheel": "573751fbd87bd297a58325c01ba05392da19c17ea3e9367a8280ac019b4e139a",
+      "sums": "73d64b83b6e512eaead9d40d6686b4c341ef1f95189e4ea7d07212a214af2adf"
+    },
+    "0.1.0.dev5": {
+      "tag": "app-v0.1.0-dev.5",
+      "activation": "075b9b9a3d6c7b5a54dba64d416ca55413359105",
+      "source": "c7981179d56f1eb3f5b3730c12c0384cb96ab254",
+      "wheel": "c6a9d5f7921cb2cfb77a5d0d909d578fc076e4e754da92cb2013a8ab16ae20e3",
+      "sums": "4dc726c051f9f4dd4d47615a7dbdcfe65a430a0d8aabb18919d5e4cc2ac99618"
+    },
+    "0.1.0.dev6": {
+      "tag": "app-v0.1.0-dev.6",
+      "activation": "2ea408fee24eaa0898cb18ec4586b4628952ab84",
+      "source": "ab863d0ce4c2c0e5cbf36ef9173bed1a0a6ca2ac",
+      "wheel": "eab2f139f4144cb987cfcb2bac980ed3d223fba0166cc3d552479fc494c3e3c6",
+      "sums": "88b4751f971a54f05df65158870024cea18631da4bed1aa8bfd002fd1f30a243"
+    },
+    "0.1.0.dev7": {
+      "tag": "app-v0.1.0-dev.7",
+      "activation": "0cbce52a5b084acb0b57f36895ccc63bfb3925fc",
+      "source": "9d009bce31208b969a937208d8e5215c71687940",
+      "wheel": "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd",
+      "sums": "d317e0e69acfa7810e3c37d3d1f966cd2d71364473dc00b92c055d79285ee3a2"
+    },
+    "0.1.0.dev8": {
+      "tag": "app-v0.1.0-dev.8",
+      "activation": "bf56c6b15a00d6a9bb0129f2c7e50f2f344d3e81",
+      "source": "3cb2490749deefb2d47d517be7568e19b3893a5d",
+      "wheel": "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070",
+      "sums": "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470"
+    },
+    "0.1.0.dev9": {
+      "tag": "app-v0.1.0-dev.9",
+      "activation": "aba2ded78a9ba3c376aaed2b86fccfe3deb4095c",
+      "source": "c8cf3b1ff28f6910bd11ee7fd55ad8e76bd97c36",
+      "wheel": "0be5927318fdaee683d95e10897e34b6980816e58c3cadefb0a9e7e4287f3b01",
+      "sums": "914cbcb399b285301d78d3077f740d56b79fa7307d6edcafca48751accc7e024"
+    },
+    "0.1.0.dev10": {
+      "tag": "app-v0.1.0-dev.10",
+      "activation": "69f63650d998fffb41bd68ab896465efe82b8cba",
+      "source": "c6009d65257b85e9f31089e81ee3a8cac1a27ef8",
+      "wheel": "31182bf4360bd2f05f8ee92e0b23eb0e96ad01706f60931f21bb8247ae117d85",
+      "sums": "69e7583e652e8e030243f82a11364e90d25f50bd9b0f07b8e5cb3ca1b027711e"
+    }
+  },
+  "compatibility": {
+    "schema": 1,
+    "boundaries": []
   }
 }
