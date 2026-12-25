@@ -6,17 +6,23 @@ import unittest
 from zipfile import ZipFile
 
 from flit_core import buildapi
-from otkrytie import hooks
+from otkrytie import hooks, __version__
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = b"\n#. Otkrytie dev9 native school intake\n"
+INTEGRITY_MARKER = b"\n#. Otkrytie dev11 read-only people integrity\n"
 RELATIONSHIPS_MARKER = b"\n#. Otkrytie dev10 internal school relationships\n"
 
 
 class SchoolFoundationIntegration(unittest.TestCase):
     def test_dev8_catalogue_bytes_survive_and_hooks_match(self):
         data = (ROOT / "otkrytie/locale/ru.po").read_bytes()
+        self.assertEqual(data.count(INTEGRITY_MARKER), 1)
+        data, integrity = data.split(INTEGRITY_MARKER)
+        self.assertEqual(len([line for line in integrity.splitlines() if line.startswith(b"msgid ")]), 2)
+        data = data.replace(("Project-Id-Version: Otkrytie "+__version__).encode(),
+                            b"Project-Id-Version: Otkrytie 0.1.0.dev10", 1)
         self.assertEqual(data.count(RELATIONSHIPS_MARKER), 1)
         dev9, relationships = data.split(RELATIONSHIPS_MARKER)
         self.assertEqual(dev9.count(b"Project-Id-Version: Otkrytie 0.1.0.dev10"), 1)
@@ -47,6 +53,6 @@ class SchoolFoundationIntegration(unittest.TestCase):
         with TemporaryDirectory() as output:
             wheel = Path(output) / buildapi.build_wheel(output)
             with ZipFile(wheel) as archive:
-                for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py", "relationships.py"):
+                for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py", "relationships.py", "integrity.py"):
                     path = "otkrytie/school_foundation/" + module
                     self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
