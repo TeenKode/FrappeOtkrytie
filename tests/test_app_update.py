@@ -16,7 +16,7 @@ from app_update_backup import backup_destination, copy_inputs, archive, rehearse
 
 class UpdateTests(unittest.TestCase):
     def test_upgrade_path(self):
-        previews = [f"0.1.0.dev{n}" for n in range(1, 10)]
+        previews = [f"0.1.0.dev{n}" for n in range(1, 11)]
         for i, current in enumerate(previews):
             self.assertEqual(relation(current, current), 0)
             for j, requested in enumerate(previews):
@@ -107,6 +107,8 @@ class UpdateTests(unittest.TestCase):
             ("0.1.0.dev8", "0.1.0.dev9", "bf56c6b15a00d6a9bb0129f2c7e50f2f344d3e81",
              "3cb2490749deefb2d47d517be7568e19b3893a5d", "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070",
              "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470"),
+            ("0.1.0.dev9", "0.1.0.dev10", "aba2ded78a9ba3c376aaed2b86fccfe3deb4095c",
+             "c8cf3b1ff28f6910bd11ee7fd55ad8e76bd97c36", "0be5927318fdaee683d95e10897e34b6980816e58c3cadefb0a9e7e4287f3b01", "914cbcb399b285301d78d3077f740d56b79fa7307d6edcafca48751accc7e024"),
         )
 
         class TagFetch(Exception):
@@ -172,6 +174,8 @@ class UpdateTests(unittest.TestCase):
              "eab2f139f4144cb987cfcb2bac980ed3d223fba0166cc3d552479fc494c3e3c6"),
             ("0.1.0.dev7", "0.1.0.dev8", "0.1.0.dev9", "9d009bce31208b969a937208d8e5215c71687940",
              "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd"),
+            ("0.1.0.dev9", "0.1.0.dev10", "0.1.0.dev11", "c8cf3b1ff28f6910bd11ee7fd55ad8e76bd97c36",
+             "0be5927318fdaee683d95e10897e34b6980816e58c3cadefb0a9e7e4287f3b01"),
         )
         upstream = {"frappe":"16"}
         with tempfile.TemporaryDirectory() as t, patch.object(cli, "STATE", Path(t)), \

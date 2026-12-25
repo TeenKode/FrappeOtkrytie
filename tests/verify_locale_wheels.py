@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 from zipfile import ZipFile, ZipInfo
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 import app_update_locale as locale
@@ -69,7 +70,10 @@ def run(directory, python):
     for old in sorted(set(locale.SOURCE_TREES)-{"0.1.0.dev8"}):
         target="0.1.0.dev8"
         assert locale.locale_route(old,target,identity(old),identity(target),directory,upstream=locale.AUDITED_CORE)
-    with tempfile.TemporaryDirectory() as work:
+    # The fictional dev9 samples below retain their original pre-publication
+    # counterfactual. The actual live dev9 source and wheel are never changed.
+    unpublished = {v: pin for v, pin in locale.HISTORICAL.items() if v != "0.1.0.dev9"}
+    with patch.dict(locale.HISTORICAL, unpublished, clear=True), tempfile.TemporaryDirectory() as work:
         tmp=Path(work); old="0.1.0.dev8"; new="0.1.0.dev9"
         inp=directory/f"otkrytie-{old}-py3-none-any.whl"
         for change in (None,"hook","schema"):

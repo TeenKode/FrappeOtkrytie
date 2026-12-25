@@ -11,23 +11,35 @@ from otkrytie import hooks
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = b"\n#. Otkrytie dev9 native school intake\n"
+RELATIONSHIPS_MARKER = b"\n#. Otkrytie dev10 internal school relationships\n"
 
 
 class SchoolFoundationIntegration(unittest.TestCase):
     def test_dev8_catalogue_bytes_survive_and_hooks_match(self):
         data = (ROOT / "otkrytie/locale/ru.po").read_bytes()
-        self.assertEqual(data.count(MARKER), 1)
-        prior, new = data.split(MARKER)
-        self.assertEqual(prior.count(b"Project-Id-Version: Otkrytie 0.1.0.dev9"), 1)
+        self.assertEqual(data.count(RELATIONSHIPS_MARKER), 1)
+        dev9, relationships = data.split(RELATIONSHIPS_MARKER)
+        self.assertEqual(dev9.count(b"Project-Id-Version: Otkrytie 0.1.0.dev10"), 1)
+        verified_dev9 = dev9.replace(b"Project-Id-Version: Otkrytie 0.1.0.dev10",
+                                     b"Project-Id-Version: Otkrytie 0.1.0.dev9", 1)
+        self.assertEqual(hashlib.sha256(verified_dev9).hexdigest(),
+                         "ee81b2746f49fca542f9556d512ff56af6fbe5b8b9dd24bbf034bd2839ccce25")
+        self.assertEqual(verified_dev9.count(MARKER), 1)
+        prior, new = verified_dev9.split(MARKER)
         prior = prior.replace(b"Project-Id-Version: Otkrytie 0.1.0.dev9", b"Project-Id-Version: Otkrytie 0.1.0.dev8", 1)
         self.assertEqual(hashlib.sha256(prior).hexdigest(),
                          "6f651a036f7421afbff975438128883f12fdd38eb1ef40c0bca6b194171d8473")
         self.assertEqual(len([line for line in new.splitlines() if line.startswith(b"msgid ")]), 31)
+        self.assertEqual(len([line for line in relationships.splitlines() if line.startswith(b"msgid ")]), 11)
         self.assertEqual(hooks.doc_events, {
+            "Student Group": {"before_validate": "otkrytie.school_foundation.relationships.check_class_teacher"},
             "Student": {"before_validate": "otkrytie.school_foundation.education.check_student"},
             "Education Settings": {"before_validate": "otkrytie.school_foundation.education.check_settings"},
         })
-        self.assertEqual(hooks.before_uninstall, "otkrytie.school_foundation.education.before_uninstall")
+        self.assertEqual(hooks.before_uninstall, [
+            "otkrytie.school_foundation.education.before_uninstall",
+            "otkrytie.school_foundation.relationships.before_uninstall",
+        ])
         self.assertFalse(hasattr(hooks, "after_install"))
         self.assertFalse(hasattr(hooks, "after_migrate"))
 
@@ -35,6 +47,6 @@ class SchoolFoundationIntegration(unittest.TestCase):
         with TemporaryDirectory() as output:
             wheel = Path(output) / buildapi.build_wheel(output)
             with ZipFile(wheel) as archive:
-                for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py"):
+                for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py", "relationships.py"):
                     path = "otkrytie/school_foundation/" + module
                     self.assertEqual(archive.read(path), (ROOT / path).read_bytes())

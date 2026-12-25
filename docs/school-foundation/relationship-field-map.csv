@@ -1,0 +1,4 @@
+DocType,Field,Type,Target,Use
+Student Group,custom_otkrytie_class_teacher,Link,Employee,Optional existing employee ID for this academic year's group
+Otkrytie Guardian Employee Link,guardian,Link,Guardian,Required unique guardian ID in closed register
+Otkrytie Guardian Employee Link,employee,Link,Employee,Required ID of confirmed same person in Employee; not an automatic deduplication key
