@@ -65,8 +65,10 @@ class LocaleUpdater(unittest.TestCase):
                 locale.locale_route(v5,v8,identity(v5),identity(v8),root,upstream=locale.AUDITED_CORE)
 
     def test_future_approved_next_wheel_is_classified_by_content_not_tag(self):
-        # The release resolver is separate: these are synthetic already-selected bytes.
-        with tempfile.TemporaryDirectory() as work:
+        # Model the time when dev9 was still an unpublished candidate; never
+        # substitute these synthetic bytes for the now-known public dev9 release.
+        unpublished = {v: pin for v, pin in locale.HISTORICAL.items() if v != "0.1.0.dev9"}
+        with patch.dict(locale.HISTORICAL, unpublished, clear=True), tempfile.TemporaryDirectory() as work:
             root = Path(work); old, ver = "0.1.0.dev8", "0.1.0.dev9"
             baseline=locale.normalized(sample(old),old)
             def choose(v, n, blob, source, previous=None, core=locale.AUDITED_CORE):
@@ -97,6 +99,16 @@ class LocaleUpdater(unittest.TestCase):
             self.assertIsNone(choose(old,ver,sample(ver),identity(old),core={"frappe":"17"})[0])
             with self.assertRaisesRegex(ValueError,"skipped"):
                 choose(old,n,sample(n),identity(old))
+
+    def test_published_dev9_rejects_synthetic_release_identity(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work); old, ver = "0.1.0.dev8", "0.1.0.dev9"
+            blob = sample(ver); (root/f"otkrytie-{ver}-py3-none-any.whl").write_bytes(blob)
+            fake = ("a"*40, hashlib.sha256(blob).hexdigest())
+            with self.assertRaisesRegex(ValueError, "exact published target"):
+                locale.locale_route(old, ver, identity(old), fake, root, upstream=locale.AUDITED_CORE)
+            with self.assertRaisesRegex(ValueError, "wheel proof differs"):
+                locale.locale_route(old, ver, identity(old), identity(ver), root, upstream=locale.AUDITED_CORE)
 
     def test_only_known_idle_dispatchers_have_short_grace(self):
         ep=["/usr/local/bin/entrypoint.sh"]

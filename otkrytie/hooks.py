@@ -8,7 +8,8 @@ required_apps = ["erpnext", "education", "hrms"]
 
 # Integrate into otkrytie/hooks.py (merge existing dict/list values, don't replace).
 doc_events = {
+    "Student Group": {"before_validate": "otkrytie.school_foundation.relationships.check_class_teacher"},
     "Student": {"before_validate": "otkrytie.school_foundation.education.check_student"},
     "Education Settings": {"before_validate": "otkrytie.school_foundation.education.check_settings"},
 }
-before_uninstall = "otkrytie.school_foundation.education.before_uninstall"
+before_uninstall = ["otkrytie.school_foundation.education.before_uninstall", "otkrytie.school_foundation.relationships.before_uninstall"]

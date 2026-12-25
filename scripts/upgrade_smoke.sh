@@ -119,6 +119,15 @@ fixture_at() {
     sed -n 's/^OTKRYTIE_FIXTURE //p'
 }
 fixture() { fixture_at dc "$site" "$1"; }
+# Add a narrow native dev9 -> dev10 canary to the same installed-upgrade site.
+# No extra bench build, migration, or weakened existing fixtures.
+relationship_fixture_at() {
+  local compose_fn=$1 fixture_site=$2 action=$3
+  "$compose_fn" exec -T backend env/bin/python - "$fixture_site" "$action" <"$root/scripts/relationship_upgrade_probe.py" |
+    sed -n 's/^OTKRYTIE_RELATIONSHIP //p'
+}
+relationship_before=
+relationship_after=
 prepare_stock_site() {
   local compose_fn=$1 fixture_site=$2
   local args='[{"language":"English","country":"United States","currency":"USD","timezone":"UTC","company_name":"Synthetic Upgrade School","company_abbr":"SUS","chart_of_accounts":"Standard","fy_start_date":"2026-01-01","fy_end_date":"2026-12-31","enable_telemetry":0}]'
@@ -157,6 +166,10 @@ if [[ -n $installed_overlay ]]; then
   test "$(fixture updated)" = "$before"
   old_mo=$(dc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)
   test -n "$old_mo"
+  if [[ $installed_version == 0.1.0.dev9 && $app_version == 0.1.0.dev10 ]]; then
+    relationship_before=$(relationship_fixture_at dc "$site" seed)
+    [[ $relationship_before =~ ^[0-9a-f]{64}$ ]]
+  fi
 fi
 # Frappe's backup retention treats directories within private/backups as expired files.
 backup="sites/$site/private/otkrytie-upgrade-backup"
@@ -225,6 +238,16 @@ for i in 1 2; do
   bench migrate
   bench execute otkrytie.checks.verify_site
   test "$(fixture updated)" = "$before"
+  if [[ -n $relationship_before ]]; then
+    if [[ $i == 1 ]]; then
+      relationship_after=$(relationship_fixture_at dc "$site" activate)
+      [[ $relationship_after =~ ^[0-9a-f]{64}[[:space:]][0-9a-f]{64}$ ]]
+      test "${relationship_after%% *}" = "$relationship_before"
+    else
+      test "$(relationship_fixture_at dc "$site" verify)" = "$relationship_after"
+      echo "Native relationships, access guard and original dev9 register survived the second migration."
+    fi
+  fi
 done
 if [[ $mode == --app-overlay ]]; then
   running=$(dc ps --status running -q frontend websocket queue-short queue-long scheduler)
@@ -282,6 +305,10 @@ test "$after" = "$before"
 if [[ -n $installed_overlay ]]; then
   assert_runtime_version rc "$installed_version"
   test "$(rc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$old_mo"
+  if [[ -n $relationship_before ]]; then
+    test "$(relationship_fixture_at rc "$restore" rollback)" = "$relationship_before"
+    echo "Relationship fixture restored under original dev9; new schemas and links absent."
+  fi
   echo "Verified installed $installed_version backup on a separate Compose project with the original wheel and locale."
   if [[ $app_version == 0.1.0.dev2 ]]; then
     # Preserve the #13 public dev1 → dev2 updater path on the dev1 rollback project.

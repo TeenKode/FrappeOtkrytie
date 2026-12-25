@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev9\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev10\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30702,3 +30702,37 @@ msgstr "В базе осталась старая таблица. Не созд�
 
 msgid "A school register has records. Preserve them before removing this application."
 msgstr "В школьном реестре уже есть записи. Сохраните их перед удалением приложения."
+
+#. Otkrytie dev10 internal school relationships
+msgid "Class Teacher"
+msgstr "Классный руководитель"
+
+msgid "Otkrytie Guardian Employee Link"
+msgstr "Связь представителя с сотрудником"
+
+msgid "Class teacher server guard is not installed."
+msgstr "Серверная проверка прав назначения классного руководителя не подключена."
+
+msgid "Class group metadata differs from the checked baseline."
+msgstr "Структура учебной группы отличается от проверенной."
+
+msgid "A class teacher field or dependent field already exists. Review it first."
+msgstr "В учебной группе уже есть поле классного руководителя или зависимое от него поле. Проверьте его."
+
+msgid "Class teacher customization conflicts with this version. No change made."
+msgstr "Существующее поле классного руководителя конфликтует с этой версией. Изменения не внесены."
+
+msgid "A guardian employee field already exists. Review it instead of duplicating it."
+msgstr "Уже есть поле связи представителя и сотрудника. Проверьте его, не создавайте второе."
+
+msgid "A guardian employee link register already exists. Review it instead of duplicating it."
+msgstr "Уже есть реестр связей представителей и сотрудников. Проверьте его, не создавайте второй."
+
+msgid "Selecting or clearing a class teacher requires access to the referenced employee."
+msgstr "Для назначения или снятия классного руководителя нужен доступ к связанному сотруднику."
+
+msgid "Class teacher links exist. Preserve them before removing this application."
+msgstr "В учебных группах уже есть классные руководители. Сохраните ссылки перед удалением приложения."
+
+msgid "Guardian employee links exist. Preserve them before removing this application."
+msgstr "Связи представителей с сотрудниками уже заполнены. Сохраните их перед удалением приложения."

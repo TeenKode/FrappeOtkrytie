@@ -54,7 +54,7 @@ def _physical(dt):
                               "AND TABLE_NAME=%s", ("tab"+dt,)))
 
 
-def _state(dt):
+def _state(dt, schema=SCHEMA):
     # No changes even to matching external metadata. Never adopt leftover tables
     # or recreate a name for which rights, shares or field overrides still exist.
     if any(frappe.db.exists(t, filt) for t, filt in (
@@ -70,10 +70,10 @@ def _state(dt):
     if (not _same(doc, COMMON) or len(doc.permissions) != 1 or
             not _same(doc.permissions[0], PERM) or doc.links or
             doc.get("title_field") or doc.get("search_fields") or
-            len(doc.fields) != len(SCHEMA[dt]) or
-            any(not _same(field, spec) for field, spec in zip(doc.fields, SCHEMA[dt])) or
+            len(doc.fields) != len(schema[dt]) or
+            any(not _same(field, spec) for field, spec in zip(doc.fields, schema[dt])) or
             not _physical(dt) or not frappe.db.get_column_index(
-                "tab"+dt, SCHEMA[dt][0]["fieldname"], unique=True)):
+                "tab"+dt, schema[dt][0]["fieldname"], unique=True)):
         _stop("An existing register differs from the admin-only school definition. No change made.")
     return "admin_only"
 

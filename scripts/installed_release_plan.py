@@ -45,6 +45,11 @@ PREVIOUS = {
         "3cb2490749deefb2d47d517be7568e19b3893a5d",
         "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070",
     ),
+    "0.1.0.dev10": (
+        "0.1.0.dev9",
+        "c8cf3b1ff28f6910bd11ee7fd55ad8e76bd97c36",
+        "0be5927318fdaee683d95e10897e34b6980816e58c3cadefb0a9e7e4287f3b01",
+    ),
 }
 SOURCE_ARCHIVES = {
     "0.1.0.dev3": "41f7d65222083095d5d7e02cd7e6b4c44bdc0a3a6915db084ff1cc038e3d8fee",
@@ -53,9 +58,11 @@ SOURCE_ARCHIVES = {
     "0.1.0.dev6": "0fcc25e33f8c5a4e2ad33a8b1419da83ba8974a1bb69e5edd60a32b13945495c",
     "0.1.0.dev7": "a45d1df997121030e835e9be8cc7dcec5de36c291a0be71d01704806b9bf63f8",
     "0.1.0.dev8": "d88664d3d198cff01e5b587ddf39547788144f2043ed2d56cacab707d305eff2",
+    "0.1.0.dev9": "efeb7bb4f7c69e8f2f735f0ef4b3a5f71f6cf7024aa50ecbcbd7ab14c74082b6",
 }
 CHECKSUM_MANIFESTS = {
     "0.1.0.dev8": "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470",
+    "0.1.0.dev9": "914cbcb399b285301d78d3077f740d56b79fa7307d6edcafca48751accc7e024",
 }
 
 
