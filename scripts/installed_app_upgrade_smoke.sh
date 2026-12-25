@@ -30,8 +30,12 @@ build_predecessor() {
   dir="$work/$next_version"
   mkdir "$dir"
   if docker image inspect "$destination" >/dev/null 2>&1; then return 1; fi
-  curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 \
-    "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$prior_release/$prior_wheel" -o "$dir/$prior_wheel"
+  if [[ $next_version == "$candidate_version" && -n ${MATRIX_PRIOR:-} ]]; then
+    cp "$MATRIX_PRIOR" "$dir/$prior_wheel"
+  else
+    curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 \
+      "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$prior_release/$prior_wheel" -o "$dir/$prior_wheel"
+  fi
   printf '%s  %s\n' "$prior_sha" "$prior_wheel" | (cd "$dir"; sha256sum --check --strict)
   # The newer predecessor fixtures also pin the public sdist. The wheel alone feeds
   # Docker; the exact pinned Git revision supplies its original build recipe.
@@ -62,8 +66,11 @@ build_predecessor() {
 prior_tag="otkrytie:installed-predecessor-$nonce"
 build_predecessor "$candidate_version" "$prior_tag"
 cli_tag=""
-if [[ $candidate_version != 0.1.0.dev2 ]]; then
-  # Keep the public CLI canary independent from the unpublished candidate.
+last=$(python3 "$root/scripts/release_route_matrix.py" previous "$candidate_version" | jq -er .source_revision)
+if [[ $candidate_version != 0.1.0.dev2 ]] && ! git -C "$root" diff --quiet "$last" HEAD -- \
+  scripts/app_update.py scripts/app_update_backup.py scripts/app_release_guard.py scripts/app_update_release.py \
+  scripts/app_update_health.py scripts/app_update_locale.py scripts/managed_update.py scripts/update_cli_smoke.sh; then
+  # One-hop public CLI canary only when the updater changed; never use an unpublished target.
   # It starts from dev1 and can follow only actual published releases.
   cli_tag="otkrytie:published-dev1-cli-$nonce"
   build_predecessor 0.1.0.dev2 "$cli_tag"

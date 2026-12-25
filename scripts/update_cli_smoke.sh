@@ -5,7 +5,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 upstream=$1 pins=$2 project=$3 site=$4 base=$5 old=$6 route=${7:-adjacent}
 source_version=${8:-0.1.0.dev1}
 case "$route:$source_version" in
-  adjacent:0.1.0.dev1|direct:0.1.0.dev1|direct8:0.1.0.dev[567]) ;;
+  adjacent:0.1.0.dev1|direct:0.1.0.dev1|direct10:0.1.0.dev1|direct8:0.1.0.dev[567]) ;;
   *) exit 2 ;;
 esac
 [[ $project =~ ^otkrytie-upgrade-[a-f0-9]{16}-rollback$ && $site == rollback-smoke.localhost ]]
@@ -84,7 +84,9 @@ test ! -e "$w/state/config.json"
 jq -e '.backup_mode == "local"' "$w/state/config.json"
 if [[ $route != adjacent ]]; then
   target_ver=0.1.0.dev5; target_tag=app-v0.1.0-dev.5
-  if [[ $route == direct8 ]]; then
+  if [[ $route == direct10 ]]; then
+    target_ver=0.1.0.dev10; target_tag=app-v0.1.0-dev.10
+  elif [[ $route == direct8 ]]; then
     target_ver=0.1.0.dev8; target_tag=app-v0.1.0-dev.8
   fi
   "${cli[@]}" plan --tag "$target_tag" | tee "$w/plan.log"
@@ -215,6 +217,14 @@ p=pathlib.Path("sites",sys.argv[1],"site_config.json");p.write_text(json.dumps(j
     echo "Verified rollback to $source_version: same role grants, data and files on separate DB/volume."
   fi
 )
+if [[ $route == direct10 ]]; then
+  assert_hop 0.1.0.dev10 c6009d65257b85e9f31089e81ee3a8cac1a27ef8 31182bf4360bd2f05f8ee92e0b23eb0e96ad01706f60931f21bb8247ae117d85 1 apply --tag app-v0.1.0-dev.10
+  direct_run=$(jq -ser 'select(length == 1) | .[0].run' "$w/state"/receipt-*.json)
+  restore_prior_fixture "$w/backup/$direct_run" rollback
+  assert_fixture
+  "${c[@]}" rm --stop --force -v cron
+  exit 0
+fi
 if [[ $route == direct8 ]]; then
   # No test driver and no uncaptured preparatory upgrades in this state dir.
   # The exact same installed command/set of checks is used on the Docker host.

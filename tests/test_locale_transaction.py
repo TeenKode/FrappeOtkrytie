@@ -101,6 +101,7 @@ class LocaleTransaction(unittest.TestCase):
             if foundation or prior:
                 # Rehearse the hypothetical unpublished schema-to-locale sequence
                 # independently of the real dev9 pin and the live release resolver.
+                patches.enter_context(patch.object(cli, "relation", return_value=1))
                 patches.enter_context(patch.dict(DIRECT, {pair: pins for pair, pins in DIRECT.items() if pair[1] != "0.1.0.dev10"}, clear=True))
                 patches.enter_context(patch.dict(HISTORICAL,
                     {v: pin for v, pin in HISTORICAL.items() if v not in ("0.1.0.dev9", "0.1.0.dev10")}, clear=True))

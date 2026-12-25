@@ -17,7 +17,7 @@ REQUIRED_STEPS = {
     "Retain tested app-only packages (not a full image or release)",
 }
 UPGRADE_STEP = "Verify already installed Otkrytie version upgrade and rollback"
-MATRIX_STEP = "Verify native direct upgrades and restores from every released predecessor"
+COMPATIBILITY_STEP = "Verify cumulative migration contract and representative native restores"
 MAX_ARCHIVE = 3_000_000
 MAX_FILE = 1_000_000
 
@@ -31,12 +31,39 @@ def valid_hex(regex, value):
     return isinstance(value, str) and regex.fullmatch(value) is not None
 
 
+def sequence(version):
+    match = re.fullmatch(r"0\.1\.0\.dev([1-9][0-9]{0,5})", version) if isinstance(version, str) else None
+    require(match, "Unreviewed preview release line")
+    return int(match[1])
+
+
+def compatibility(policy, version):
+    """Append-only exceptions to ordinary cumulative forward migration."""
+    current = sequence(version)
+    require(isinstance(policy, dict) and set(policy) == {"schema", "boundaries"}
+            and type(policy["schema"]) is int and policy["schema"] == 1 and isinstance(policy["boundaries"], list),
+            "Invalid migration compatibility policy")
+    prev, floor = 1, 1
+    for boundary in policy["boundaries"]:
+        require(isinstance(boundary, dict) and set(boundary) == {"release", "minimum_source", "irreversible", "reason"},
+                "Invalid critical release boundary")
+        n, minimum = map(sequence, (boundary["release"], boundary["minimum_source"]))
+        require(prev < n <= current and floor <= minimum < n and
+                type(boundary["irreversible"]) is bool and (boundary["irreversible"] or minimum > floor),
+                "Invalid or decreasing compatibility boundary")
+        reason = boundary["reason"]
+        require(isinstance(reason, str) and 1 <= len(reason.strip()) <= 500 and reason.isprintable(),
+                "Critical release requires a clear explanation")
+        prev, floor = n, minimum
+    return f"0.1.0.dev{floor}"
+
+
 def approval(record):
     required = {"schema", "approved", "version", "tag", "source_revision", "audited_head", "workflow_run_id",
                 "workflow_attempt", "artifact_id", "artifact_sha256", "files"}
     schema = record.get("schema") if isinstance(record, dict) else None
     if schema == 2:
-        required.add("direct_from")
+        required.update(("history", "compatibility"))
     require(isinstance(record, dict) and set(record) == required
             and type(record["schema"]) is int and schema in (1, 2) and record["approved"] is True,
             "App-only approval is absent or invalid")
@@ -46,13 +73,18 @@ def approval(record):
     require(match[1] == "0.1.0" and len(match[2]) <= 6, "Unreviewed preview release line")
     number = int(match[2])
     require((schema == 1 and number <= 10) or (schema == 2 and number > 10),
-            "A new release requires complete direct-route matrix evidence")
+            "A new release requires approved cumulative compatibility and published identities")
     if schema == 2:
-        pins = record["direct_from"]
+        pins = record["history"]
+        def pin(version, value):
+            return (isinstance(value, dict) and set(value) == {"tag", "activation", "source", "wheel", "sums"}
+                    and value["tag"] == "app-v" + version.replace(".dev", "-dev.")
+                    and valid_hex(COMMIT, value["activation"]) and valid_hex(COMMIT, value["source"])
+                    and valid_hex(SHA, value["wheel"]) and valid_hex(SHA, value["sums"]))
         require(isinstance(pins, dict) and len(pins) == number - 1 and all(
-            (v := pins.get(f"0.1.0.dev{i}")) and isinstance(v, list) and len(v) == 2 and
-            valid_hex(COMMIT, v[0]) and valid_hex(SHA, v[1]) for i in range(1, number)),
-            "Missing or invalid direct-route predecessor evidence")
+            pin(v, pins.get(v)) for v in (f"0.1.0.dev{i}" for i in range(1, number))),
+            "Missing or invalid published release identity")
+        compatibility(record["compatibility"], version)
     for key in ("source_revision", "audited_head"):
         require(valid_hex(COMMIT, record[key]), f"Expected exact {key}")
     for key in ("workflow_run_id", "workflow_attempt", "artifact_id"):
@@ -79,9 +111,13 @@ def check_actions(a, run, jobs, artifact):
     if a["version"] != "0.1.0.dev1":
         require(UPGRADE_STEP in success, "Installed-version upgrade/rollback did not run successfully")
     if a.get("schema") == 2:
-        rows = [s for s in candidates[0].get("steps", []) if s["name"] == MATRIX_STEP]
+        job = candidates[0]
+        require((job.get("run_id"), job.get("run_attempt"), job.get("head_sha"), job.get("status")) ==
+                (a["workflow_run_id"], a["workflow_attempt"], expected, "completed"),
+                "Compatibility gate belongs to a different run")
+        rows = [s for s in candidates[0].get("steps", []) if s["name"] == COMPATIBILITY_STEP]
         require(len(rows) == 1 and rows[0].get("status") == "completed" and rows[0].get("conclusion") == "success",
-                "Every published predecessor must pass native direct migration and isolated restore")
+                "Missing cumulative migration contract and representative native restore evidence")
     own_run = artifact.get("workflow_run", {})
     size = artifact.get("size_in_bytes")
     require(artifact.get("id") == a["artifact_id"] and artifact.get("name") == ARTIFACT

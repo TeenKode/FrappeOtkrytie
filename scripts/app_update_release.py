@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from app_release_guard import REPO, approval, read_payloads, require
+from app_release_guard import REPO, approval, compatibility, sequence, read_payloads, require
 
 REPO_URL = f"https://github.com/{REPO}"
 # An explicit historical tag uses its immutable activation commit, never a
@@ -74,8 +74,8 @@ HISTORICAL = {
 }
 DEV1 = ("465ec7a97960112ea3d84f97c14aa71040831543",
         "b4dc1cfa98c94fc95c54cad8b5295fb06dfae9d2d5f9b27a2df10d18c10c01d5")
-# Reviewed routes only. Even an adjacent route listed here must match both
-# immutable identities; a receipt cannot authorize different package bytes.
+# Frozen compatibility for old targets through dev9. Do not extend this
+# legacy table: dev10 and newer use the cumulative compatibility contract.
 def identity(version):
     if version == "0.1.0.dev1":
         return DEV1
@@ -90,9 +90,6 @@ DIRECT = {
         ("0.1.0.dev5", "0.1.0.dev8"),
         ("0.1.0.dev6", "0.1.0.dev8"),
         ("0.1.0.dev7", "0.1.0.dev8"),
-        # Retroactive, exact-input matrix for the already-published dev10.
-        # Do not extrapolate these receipts to another target/source line.
-        *((f"0.1.0.dev{n}", "0.1.0.dev10") for n in (1, 2, 3, 4, 5, 6, 7, 8, 9)),
     )
 }
 MANIFEST = "deploy/app-only/release-approved.json"
@@ -119,6 +116,25 @@ def select(work, pin=None, *, channel=None):
     head = next((r["activation"] for r in HISTORICAL.values() if r["tag"] == pin), channel or "refs/heads/main")
     git("fetch", "-q", "--no-tags", "--depth=1", REPO_URL + ".git", head)
     a = approval(json.loads(git("show", "FETCH_HEAD:" + MANIFEST)))
+    if a["schema"] == 2:
+        require(all(a["history"].get(v) == known for v, known in HISTORICAL.items()
+                    if sequence(v) < sequence(a["version"])), "Published history differs from known release pins")
+        if pin is not None and pin != a["tag"]:
+            # A previously published v11+ can be selected explicitly even after
+            # main advances. Never select arbitrary source refs or mutable tags.
+            historical = next((r for r in a["history"].values() if r["tag"] == pin), None)
+            require(historical, "Requested tag is not a published historical release")
+            current = a
+            git("fetch", "-q", "--no-tags", "--depth=1", REPO_URL + ".git", historical["activation"])
+            a = approval(json.loads(git("show", "FETCH_HEAD:" + MANIFEST)))
+            v = a["version"]
+            require((a["tag"], a["source_revision"], a["files"][f"otkrytie-{v}-py3-none-any.whl"], a["files"]["SHA256SUMS"]) ==
+                    (historical["tag"], historical["source"], historical["wheel"], historical["sums"]),
+                    "Historical approval differs from channel history")
+            require(a["schema"] == 2 and a["history"] == {k:r for k,r in current["history"].items()
+                    if sequence(k) < sequence(v)} and a["compatibility"]["boundaries"] ==
+                    [b for b in current["compatibility"]["boundaries"] if sequence(b["release"]) <= sequence(v)],
+                    "Historical compatibility differs from channel history")
     require(pin in (None, a["tag"]), "Requested tag is not the selected approved app-only release")
     if h := HISTORICAL.get(a["version"]):
         wheel = f"otkrytie-{a['version']}-py3-none-any.whl"
@@ -171,15 +187,39 @@ def relation(old, new, *, installed=None, target=None, approved=None):
     if (old, new) in DIRECT:
         require((installed, target) == DIRECT[(old, new)], "Direct upgrade requires the exact published source and target wheels/revisions")
         return 1
-    if hi >= (0, 1, 0, 11):
-        require(lo[:3] == hi[:3] == (0, 1, 0) and lo < hi and approved and approved.get("schema") == 2,
-                "Downgrade, skipped preview or untested release line; complete matrix approval required")
-        a = approval(approved)
-        require(a["version"] == new and a["direct_from"].get(old) == list(installed or ()) and
-                target == (a["source_revision"], a["files"][f"otkrytie-{new}-py3-none-any.whl"]),
-                "Direct upgrade requires the exact published source and target wheels/revisions")
+    if hi >= (0, 1, 0, 10):
+        require(lo[:3] == hi[:3] == (0, 1, 0) and lo < hi,
+                "Downgrade, skipped preview or untested release line")
+        if new == "0.1.0.dev10":
+            # The immutable published baseline is grandfathered, not a table
+            # of individually approved pairs. All earlier native schema
+            # migrations are cumulative on the pinned four-app stack.
+            require(old in HISTORICAL and (installed, target) == (identity(old), identity(new)),
+                    "Direct upgrade requires the exact published source and target wheels/revisions")
+        else:
+            require(approved and approved.get("schema") == 2,
+                    "Downgrade, skipped preview or untested release line; compatibility approval required")
+            a = approval(approved)
+            row = a["history"].get(old, {})
+            if old in HISTORICAL:
+                require(row == HISTORICAL[old], "Published predecessor identity differs")
+            require(a["version"] == new and installed == (row.get("source"), row.get("wheel"))
+                    and row and target == (a["source_revision"], a["files"][f"otkrytie-{new}-py3-none-any.whl"]),
+                    "Direct upgrade requires the exact published source and target wheels/revisions")
+            floor = compatibility(a["compatibility"], new)
+            if sequence(old) < sequence(floor):
+                boundary = next(b for b in a["compatibility"]["boundaries"] if sequence(b["minimum_source"]) > sequence(old))
+                raise ValueError(f"Direct update blocked at {boundary['release']}: minimum supported source {floor}. "
+                                 f"{boundary['reason']}. Rehearse the required bridge separately; no changes made.")
         return 1
     # No inference from a tested pair to another skip or release line.
     require(hi[:3] == lo[:3] and hi[3] == lo[3] + 1,
             "Downgrade, skipped preview or untested release line; rehearse the transition separately")
     return 1
+
+
+def irreversible_boundaries(old, approved):
+    if approved.get("schema") != 2:
+        return []
+    return [b for b in approved["compatibility"]["boundaries"]
+            if b["irreversible"] and sequence(old) < sequence(b["release"]) <= sequence(approved["version"])]

@@ -21,7 +21,7 @@ class UpdateTests(unittest.TestCase):
             self.assertEqual(relation(current, current), 0)
             for j, requested in enumerate(previews):
                 with self.subTest(current=current, requested=requested):
-                    if i + 1 == j and (current, requested) not in releases.DIRECT:
+                    if i + 1 == j and requested != "0.1.0.dev10" and (current, requested) not in releases.DIRECT:
                         self.assertEqual(relation(current, requested), 1)
                     elif i != j:
                         with self.assertRaises(ValueError):
@@ -141,7 +141,7 @@ class UpdateTests(unittest.TestCase):
                                   source_revision=rev, audited_head="a"*40, workflow_run_id=1, workflow_attempt=1,
                                   artifact_id=1, artifact_sha256="a"*64, files=files)
                     if ver == "0.1.0.dev11":
-                        record.update(schema=2, direct_from={v: list(releases.identity(v)) for v in releases.HISTORICAL})
+                        record.update(schema=2, history=releases.HISTORICAL, compatibility={"schema":1,"boundaries":[]})
                     if drift == "source": record["source_revision"] = "a"*40
                     if drift == "wheel": files[file] = "a"*64
                     if drift == "sums": files["SHA256SUMS"] = "a"*64
@@ -200,7 +200,7 @@ class UpdateTests(unittest.TestCase):
                         labels = {cli.PREFIX+"wheel-sha256": digest, "org.opencontainers.image.revision": revision}
                         live = dict(upstream, otkrytie=installed)
                         state = ({}, "old:tag", "old", labels, "sha256:"+"c"*64, "orig", live, "sites")
-                        if (installed, target) in releases.DIRECT:
+                        if (installed, target) in releases.DIRECT or target == "0.1.0.dev10":
                             # Even for adjacent dev7→8 the target is now immutable.
                             if target == next_release:
                                 a["source_revision"], a["files"][f"otkrytie-{target}-py3-none-any.whl"] = releases.identity(target)

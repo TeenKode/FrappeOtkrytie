@@ -69,7 +69,13 @@ class LocaleUpdater(unittest.TestCase):
         # substitute these synthetic bytes for the now-known public dev9 release.
         unpublished = {v: pin for v, pin in locale.HISTORICAL.items() if v not in ("0.1.0.dev9", "0.1.0.dev10")}
         before_dev10 = {pair: pins for pair, pins in DIRECT.items() if pair[1] != "0.1.0.dev10"}
-        with patch.dict(DIRECT, before_dev10, clear=True), patch.dict(locale.HISTORICAL, unpublished, clear=True), tempfile.TemporaryDirectory() as work:
+        historical_relation=locale.relation
+        def prepublication_relation(old,new,**kwargs):
+            if new=="0.1.0.dev10":
+                if old=="0.1.0.dev9": return 1
+                raise ValueError("skipped historical test candidate")
+            return historical_relation(old,new,**kwargs)
+        with patch.object(locale,"relation",side_effect=prepublication_relation), patch.dict(DIRECT, before_dev10, clear=True), patch.dict(locale.HISTORICAL, unpublished, clear=True), tempfile.TemporaryDirectory() as work:
             root = Path(work); old, ver = "0.1.0.dev8", "0.1.0.dev9"
             baseline=locale.normalized(sample(old),old)
             def choose(v, n, blob, source, previous=None, core=locale.AUDITED_CORE):

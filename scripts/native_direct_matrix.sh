@@ -2,7 +2,8 @@
 # The full adjacent canary emits its own final row; do not repeat it here.
 route_matrix_nonadjacent() (
   set -euo pipefail
-  sources=$(python3 "$root/scripts/release_route_matrix.py" sources "$app_version")
+  sources=$(python3 "$root/scripts/release_route_matrix.py" representatives "$app_version" \
+    "$MATRIX_DIST/otkrytie-$app_version-py3-none-any.whl" "$MATRIX_PRIOR")
   mapfile -t versions <<< "$sources"
   [[ ${#versions[@]} -ge 1 ]]
   for source_ver in "${versions[@]:0:${#versions[@]}-1}"; do (
@@ -46,6 +47,7 @@ PYFIX
     fork exec -T backend bench --site "$restore" install-app otkrytie
     fork exec -T backend bench --site "$restore" migrate
     assert_runtime_version fork "$source_ver"
+    assert_registered_version fork "$restore" "$source_ver"
     test "$(fixture_at fork "$restore" updated)" = "$before"
     # Take the only upgrade backup AFTER the old wheel is registered, not the stock backup.
     slot="sites/$restore/private/route-pre-upgrade"
@@ -67,6 +69,7 @@ PYFIX
     test "$(volume fork)" = "$oldvol" && test "$(old_db)" = "$dbid"
     assert_runtime_version fork "$app_version"
     fork exec -T backend bench --site "$restore" migrate
+    assert_registered_version fork "$restore" "$app_version"
     fork exec -T backend bench --site "$restore" execute otkrytie.checks.verify_site |
       jq -e --arg v "$app_version" '.versions.otkrytie == $v'
     test "$(fixture_at fork "$restore" updated)" = "$before"
@@ -75,15 +78,10 @@ PYFIX
     restore_snapshot recovery "$dir" "${sq[0]##*/}" "${pub[0]##*/}" "${pv[0]##*/}"
     test "$(recovery ps -q db)" != "$dbid" && test "$(volume recovery)" != "$oldvol"
     assert_runtime_version recovery "$source_ver"
+    assert_registered_version recovery "$restore" "$source_ver"
     recovery exec -T backend bench --site "$restore" execute otkrytie.checks.verify_site |
       jq -e --arg v "$source_ver" '.versions.otkrytie == $v'
     test "$(fixture_at recovery "$restore" updated)" = "$before"
     record_route "$row"
-    # Retain the historic direct8 CLI check; start from the independently restored old wheel.
-    case "$source_ver" in 0.1.0.dev[567])
-      fork down -v --remove-orphans
-      bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$recovery_project" "$restore" "$previous" "$source_tag" direct8 "$source_ver"
-      test "$(fixture_at recovery "$restore" updated)" = "$before";;
-    esac
   ); done
 )

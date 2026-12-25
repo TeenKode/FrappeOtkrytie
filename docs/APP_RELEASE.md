@@ -1,6 +1,6 @@
 # App-only GitHub Preview gate
 
-[Прямые обновления: матрица всех предыдущих релизов](APP_DIRECT_UPDATES.md).
+[Прямые обновления: накопительная совместимость и критические релизы](APP_DIRECT_UPDATES.md).
 
 This gate is inert until an independently reviewed, authorized
 `deploy/app-only/release-approved.json` is added or replaced on **main**.

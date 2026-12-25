@@ -42,8 +42,7 @@ if [[ -n $installed_overlay ]]; then
   test "$(docker image inspect -f '{{ index .Config.Labels "io.teenkode.otkrytie.base-image-id" }}' "$candidate")" = "$base_id"
   # The exact already-installed plan above rejects unknown versions. Dev2
   # can use its own dev1 rollback; later candidates need a separate CLI bench.
-  if [[ $app_version != 0.1.0.dev2 ]]; then
-    test -n "$cli_dev1_overlay"
+  if [[ -n $cli_dev1_overlay ]]; then
     test "$cli_dev1_overlay" != "$installed_overlay"
     test "$cli_dev1_overlay" != "$candidate"
     cli_plan=$(python3 "$root/scripts/release_route_matrix.py" previous 0.1.0.dev2)
@@ -112,6 +111,21 @@ import otkrytie
 assert otkrytie.__version__ == version("otkrytie") == sys.argv[1]
 print(f"Active app runtime and distribution version: {sys.argv[1]}")
 ' "$version"
+}
+assert_registered_version() {
+  local compose_fn=$1 fixture_site=$2 version=$3
+  "$compose_fn" exec -T backend env/bin/python -c '
+import sys, frappe
+frappe.init(site=sys.argv[1], sites_path="sites")
+try:
+    frappe.connect()
+    rows=frappe.get_all("Installed Application", filters={"parent":"Installed Applications",
+        "parenttype":"Installed Applications","parentfield":"installed_applications","app_name":"otkrytie"},
+        pluck="app_version")
+    assert rows == [sys.argv[2]], rows
+finally:
+    frappe.destroy()
+' "$fixture_site" "$version"
 }
 fixture_at() {
   local compose_fn=$1 fixture_site=$2 action=$3
@@ -240,6 +254,7 @@ fi
 for i in 1 2; do
   bench migrate
   bench execute otkrytie.checks.verify_site
+  assert_registered_version dc "$site" "$app_version"
   test "$(fixture updated)" = "$before"
   if [[ -n $relationship_before ]]; then
     if [[ $i == 1 ]]; then
@@ -315,6 +330,7 @@ after=$(rc exec -T backend env/bin/python - "$restore" "$installed_state" <"$roo
 test "$after" = "$before"
 if [[ -n $installed_overlay ]]; then
   assert_runtime_version rc "$installed_version"
+  assert_registered_version rc "$restore" "$installed_version"
   test "$(rc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$old_mo"
   if [[ -n $relationship_before ]]; then
     test "$(relationship_fixture_at rc "$restore" rollback)" = "$relationship_before"
@@ -325,7 +341,7 @@ if [[ -n $installed_overlay ]]; then
   if [[ $app_version == 0.1.0.dev2 ]]; then
     # Preserve the #13 public dev1 → dev2 updater path on the dev1 rollback project.
     bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$project-rollback" "$restore" "$previous" "$installed_overlay"
-  else
+  elif [[ -n $cli_dev1_overlay ]]; then
     # The preceding rollback is newer than dev1. Never open that database under dev1.
     # Seed a separate stock site and install exact published dev1 before the
     # real CLI exercises already-published releases, never the candidate.
@@ -344,12 +360,12 @@ if [[ -n $installed_overlay ]]; then
     cli_compose exec -T backend bench --site "$restore" migrate
     assert_runtime_version cli_compose "$cli_installed_version"
     test "$(fixture_at cli_compose "$restore" updated)" = "$cli_before"
-    bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$cli_project" "$restore" "$previous" "$cli_dev1_overlay"
+    bash "$root/scripts/update_cli_smoke.sh" "$upstream" "$work/pins.yaml" "$cli_project" "$restore" "$previous" "$cli_dev1_overlay" direct10 0.1.0.dev1
     test "$(fixture_at cli_compose "$restore" updated)" = "$cli_before"
   fi
 else
   echo "Verified restoration to a separate old-image Compose project"
-  if [[ $mode == --app-overlay ]]; then
+  if [[ $mode == --app-overlay && -n ${MATRIX_RESULTS:-} ]]; then
     dc down -v --remove-orphans
     rc down -v --remove-orphans
     # Reuse one baseline and the stock backup; every direct path has its own old DB/files.
