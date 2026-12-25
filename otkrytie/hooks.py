@@ -13,3 +13,6 @@ doc_events = {
     "Education Settings": {"before_validate": "otkrytie.school_foundation.education.check_settings"},
 }
 before_uninstall = ["otkrytie.school_foundation.education.before_uninstall", "otkrytie.school_foundation.relationships.before_uninstall"]
+
+# Keep the native Education controller, form, save behaviour and source links.
+extend_doctype_class = {"Guardian": ["otkrytie.school_foundation.guardian_view.ReadableGuardianStudents"]}
