@@ -35,7 +35,7 @@ class EducationDeskFiltersTests(unittest.TestCase):
         old_header = b'"Project-Id-Version: Otkrytie 0.1.0.dev6\\n"'
         new_header = b'"Project-Id-Version: Otkrytie 0.1.0.dev7\\n"\n"POT-Creation-Date: 2026-12-23 08:34+0000\\n"'
         # Restore the historical dev7 header before verifying exact dev6 bytes.
-        current_header = new_header.replace(b"0.1.0.dev7", b"0.1.0.dev8")
+        current_header = new_header.replace(b"0.1.0.dev7", b"0.1.0.dev9")
         self.assertEqual(data.count(current_header), 1)
         previous = data.split(marker, 1)[0].replace(current_header, new_header, 1)
         self.assertEqual(previous.count(new_header), 1)

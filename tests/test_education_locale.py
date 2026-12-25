@@ -146,8 +146,15 @@ class EducationLocaleTests(unittest.TestCase):
                 portalkeys.update((r["context"] or None,r["source"]) for r in csv.DictReader(f,delimiter="\t"))
         self.assertEqual(len(portalkeys),268)
         self.assertFalse(portalkeys & (represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys | studiokeys | tailkeys))
-        self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
-                         represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys | studiokeys | tailkeys | portalkeys | {(None, "day")})
+        historical = represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys | studiokeys | tailkeys | portalkeys | {(None, "day")}
+        with (ROOT / "docs/school-foundation/education-locale.tsv").open(newline="",encoding="utf8") as f:
+            school = {(r["context"] or None,r["source"]):r["russian"] for r in csv.DictReader(f,delimiter="\t")}
+        self.assertEqual(len(school),31)
+        self.assertFalse(school.keys() & historical)
+        self.assertEqual({(m.context, m.id) for m in self.catalog if m.id}, historical | school.keys())
+        for (context, key), russian in school.items():
+            self.assertEqual(self.catalog.get(key,context=context).string,russian)
+            self.assertEqual(self.ru.pgettext(context,key) if context else self.ru.gettext(key),russian)
         for ctx, source in ADMIN_CONTEXT_KEYS:
             self.assertIsNotNone(self.catalog.get(source, context=ctx))
             if source == "Company":

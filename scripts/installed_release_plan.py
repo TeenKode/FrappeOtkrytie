@@ -40,6 +40,11 @@ PREVIOUS = {
         "9d009bce31208b969a937208d8e5215c71687940",
         "6aed7bf2b249dff976a6de3ee9c43e904caa9e65709da9d543b4d6c70a21fcbd",
     ),
+    "0.1.0.dev9": (
+        "0.1.0.dev8",
+        "3cb2490749deefb2d47d517be7568e19b3893a5d",
+        "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070",
+    ),
 }
 SOURCE_ARCHIVES = {
     "0.1.0.dev3": "41f7d65222083095d5d7e02cd7e6b4c44bdc0a3a6915db084ff1cc038e3d8fee",
@@ -47,6 +52,10 @@ SOURCE_ARCHIVES = {
     "0.1.0.dev5": "f87857c0cbb90b6fab3e14af3a16c22df57a31f5a278de91ed0e2324aad5868c",
     "0.1.0.dev6": "0fcc25e33f8c5a4e2ad33a8b1419da83ba8974a1bb69e5edd60a32b13945495c",
     "0.1.0.dev7": "a45d1df997121030e835e9be8cc7dcec5de36c291a0be71d01704806b9bf63f8",
+    "0.1.0.dev8": "d88664d3d198cff01e5b587ddf39547788144f2043ed2d56cacab707d305eff2",
+}
+CHECKSUM_MANIFESTS = {
+    "0.1.0.dev8": "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470",
 }
 
 
@@ -66,6 +75,8 @@ def previous_release(candidate):
 
     if version in SOURCE_ARCHIVES:
         plan.update(source_archive=f"otkrytie-{version}.tar.gz", source_archive_sha256=SOURCE_ARCHIVES[version])
+    if version in CHECKSUM_MANIFESTS:
+        plan["checksum_manifest_sha256"] = CHECKSUM_MANIFESTS[version]
     return plan
 
 

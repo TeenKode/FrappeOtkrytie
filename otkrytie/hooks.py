@@ -5,3 +5,10 @@ app_description = "School-specific extensions for Frappe Education"
 app_email = ""
 app_license = "GPL-3.0-only"
 required_apps = ["erpnext", "education", "hrms"]
+
+# Integrate into otkrytie/hooks.py (merge existing dict/list values, don't replace).
+doc_events = {
+    "Student": {"before_validate": "otkrytie.school_foundation.education.check_student"},
+    "Education Settings": {"before_validate": "otkrytie.school_foundation.education.check_settings"},
+}
+before_uninstall = "otkrytie.school_foundation.education.before_uninstall"

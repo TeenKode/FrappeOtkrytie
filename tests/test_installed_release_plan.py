@@ -108,7 +108,24 @@ class InstalledReleasePlanTests(unittest.TestCase):
         output = subprocess.check_output([sys.executable, str(helper), "0.1.0.dev8"], text=True)
         self.assertEqual(json.loads(output), expected)
 
+    def test_dev9_fixture_pins_all_public_dev8_package_files(self):
+        expected = {
+            "candidate_version": "0.1.0.dev9",
+            "previous_version": "0.1.0.dev8",
+            "tag": "app-v0.1.0-dev.8",
+            "source_revision": "3cb2490749deefb2d47d517be7568e19b3893a5d",
+            "wheel": "otkrytie-0.1.0.dev8-py3-none-any.whl",
+            "wheel_sha256": "0f0039322755e917c408c4bdad2b99540770b5a568964fb69bb756f566f59070",
+            "source_archive": "otkrytie-0.1.0.dev8.tar.gz",
+            "source_archive_sha256": "d88664d3d198cff01e5b587ddf39547788144f2043ed2d56cacab707d305eff2",
+            "checksum_manifest_sha256": "3a635dcd523bd897f90a27be3944d369d980661e146dfcc2b87a98ce37106470",
+        }
+        self.assertEqual(previous_release("0.1.0.dev9"), expected)
+        helper = Path(__file__).resolve().parents[1] / "scripts" / "installed_release_plan.py"
+        output = subprocess.check_output([sys.executable, str(helper), "0.1.0.dev9"], text=True)
+        self.assertEqual(json.loads(output), expected)
+
     def test_unreviewed_versions_do_not_guess_predecessors(self):
-        for candidate in ("", "0.1.0", "0.1.0.dev1", "0.1.0.dev9"):
+        for candidate in ("", "0.1.0", "0.1.0.dev1", "0.1.0.dev10"):
             with self.subTest(candidate=candidate), self.assertRaises(ValueError):
                 previous_release(candidate)

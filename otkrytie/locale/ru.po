@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev8\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev9\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30608,3 +30608,97 @@ msgstr "Служебный учёт событий активации, кажд�
 #. Otkrytie admin display only: HR telemetry DocType metadata
 msgid "HR Telemetry Milestone"
 msgstr "Отметка активации для телеметрии HR"
+
+#. Otkrytie dev9 native school intake
+msgid "Enrollment Department"
+msgstr "Подразделение зачисления"
+
+msgid "Otkrytie Student File"
+msgstr "Личное дело обучающегося"
+
+msgid "Otkrytie Enrollment Order"
+msgstr "Приказ о зачислении на программу"
+
+msgid "Student Personal File Number"
+msgstr "Номер личного дела"
+
+msgid "Enrollment Order Number"
+msgstr "Номер приказа о зачислении"
+
+msgid "Enrollment Order Date"
+msgstr "Дата приказа о зачислении"
+
+msgid "School intake requires all pinned apps on this site."
+msgstr "На сайте должны быть установлены все приложения проверенного комплекта."
+
+msgid "School intake has not been checked against this stack version."
+msgstr "Эта версия комплекта не проверена для школьных карточек."
+
+msgid "Use maintenance mode and explicit APPLY to change school intake metadata."
+msgstr "Включите режим обслуживания и явно передайте APPLY для изменения схемы."
+
+msgid "School email configuration was modified. Review it before saving."
+msgstr "Настройки почты ученика изменили. Проверьте их перед сохранением."
+
+msgid "Enable Skip User creation for new Student before saving students."
+msgstr "Включите пропуск создания пользователя для нового обучающегося."
+
+msgid "Enter one personal student email address or leave it blank."
+msgstr "Введите один личный адрес электронной почты обучающегося или оставьте поле пустым."
+
+msgid "Disable internal school email mode before enabling student portal account creation."
+msgstr "Сначала отключите внутренний режим учёта без почты, затем разрешайте создание аккаунтов портала."
+
+msgid "Disable internal school email mode before removing its server guards."
+msgstr "Перед удалением приложения отключите внутренний режим учёта без почты."
+
+msgid "Student email metadata conflicts with school intake. No change made."
+msgstr "Настройки поля электронной почты отличаются от ожидаемых. Изменения не внесены."
+
+msgid "The checked MariaDB unique student email index is missing."
+msgstr "В MariaDB нет ожидаемого уникального индекса для электронной почты обучающегося."
+
+msgid "Student email must be a nullable column for internal intake."
+msgstr "Для внутреннего учёта столбец электронной почты должен допускать SQL NULL."
+
+msgid "First enable Skip User creation for new Student in Education Settings."
+msgstr "Сначала в настройках образования включите пропуск создания пользователя для нового обучающегося."
+
+msgid "Program Enrollment metadata differs from the checked baseline."
+msgstr "Структура зачисления на программу отличается от проверенной."
+
+msgid "School intake has not been checked against this database engine."
+msgstr "Эта СУБД не проверена для школьных карточек."
+
+msgid "The enrollment subdivision column differs from the checked schema."
+msgstr "Столбец подразделения зачисления отличается от проверенной схемы."
+
+msgid "An enrollment subdivision customization conflicts with this version. No change made."
+msgstr "Параметры подразделения зачисления конфликтуют с этой версией. Изменения не внесены."
+
+msgid "Administrator required."
+msgstr "Нужна встроенная учётная запись Administrator."
+
+msgid "School intake server guards are not installed."
+msgstr "Серверные проверки внутреннего режима не подключены."
+
+msgid "Some students have no email. Keep internal mode or agree a transition first."
+msgstr "Не у всех обучающихся есть почта. Оставьте внутренний режим или согласуйте порядок перехода."
+
+msgid "An enrollment subdivision field already exists. Review it instead of duplicating it."
+msgstr "В зачислении уже есть поле подразделения. Проверьте его, не создавайте второе."
+
+msgid "An old enrollment subdivision column remains. Review it before adding a field."
+msgstr "В базе остался прежний столбец подразделения зачисления. Проверьте его до добавления поля."
+
+msgid "Register permissions, sharing or field overrides require a manual review."
+msgstr "Проверьте права, общий доступ и изменения полей закрытого реестра."
+
+msgid "An existing register differs from the admin-only school definition. No change made."
+msgstr "Существующий реестр отличается от закрытого профиля. Изменения не внесены."
+
+msgid "An old register table remains. Do not recreate the register under this name."
+msgstr "В базе осталась старая таблица. Не создавайте реестр с тем же именем."
+
+msgid "A school register has records. Preserve them before removing this application."
+msgstr "В школьном реестре уже есть записи. Сохраните их перед удалением приложения."

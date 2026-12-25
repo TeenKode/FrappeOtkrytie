@@ -42,6 +42,13 @@ build_predecessor() {
       "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$prior_release/$archive" -o "$dir/$archive"
     printf '%s  %s\n' "$archive_sha" "$archive" | (cd "$dir"; sha256sum --check --strict)
   fi
+  # For the dev8 predecessor, verify the exact published manifest as well.
+  if jq -e 'has("checksum_manifest_sha256")' <<< "$plan" >/dev/null; then
+    curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 \
+      "https://github.com/TeenKode/FrappeOtkrytie/releases/download/$prior_release/SHA256SUMS" -o "$dir/SHA256SUMS"
+    printf '%s  %s\n' "$(plan_value checksum_manifest_sha256)" SHA256SUMS | (cd "$dir"; sha256sum --check --strict)
+    (cd "$dir"; sha256sum --check --strict SHA256SUMS)
+  fi
   git init -q "$dir/source"
   git -C "$dir/source" fetch --no-tags --depth=1 https://github.com/TeenKode/FrappeOtkrytie.git "$published"
   git -C "$dir/source" checkout --detach --quiet FETCH_HEAD
