@@ -6,6 +6,7 @@ import io
 import json
 import re
 import unittest
+from otkrytie import __version__
 
 from babel.messages import mofile, pofile
 from scripts.frappe_admin_locale_inventory import (COLUMNS, EDU_FILTERS_SNAPSHOT, PO, ROOT, catalog_keys)
@@ -35,7 +36,7 @@ class EducationDeskFiltersTests(unittest.TestCase):
         old_header = b'"Project-Id-Version: Otkrytie 0.1.0.dev6\\n"'
         new_header = b'"Project-Id-Version: Otkrytie 0.1.0.dev7\\n"\n"POT-Creation-Date: 2026-12-23 08:34+0000\\n"'
         # Restore the historical dev7 header before verifying exact dev6 bytes.
-        current_header = new_header.replace(b"0.1.0.dev7", b"0.1.0.dev10")
+        current_header = new_header.replace(b"0.1.0.dev7", __version__.encode())
         self.assertEqual(data.count(current_header), 1)
         previous = data.split(marker, 1)[0].replace(current_header, new_header, 1)
         self.assertEqual(previous.count(new_header), 1)

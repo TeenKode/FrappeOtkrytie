@@ -1,11 +1,12 @@
 import csv,hashlib,io,json,unittest
+from otkrytie import __version__
 from pathlib import Path
 from babel.messages.pofile import read_po
 ROOT=Path(__file__).resolve().parents[1];S=ROOT/'docs/localization/next'
 class RebuiltEducationCore(unittest.TestCase):
     def test_dev7_prefix_is_bit_identical_except_version(self):
         p=(ROOT/'otkrytie/locale/ru.po').read_bytes()
-        base=p.split(b'\n#. Otkrytie dev8 reconstructed Education and native forms\n',1)[0].replace(b'Project-Id-Version: Otkrytie 0.1.0.dev10',b'Project-Id-Version: Otkrytie 0.1.0.dev7')
+        base=p.split(b'\n#. Otkrytie dev8 reconstructed Education and native forms\n',1)[0].replace(('Project-Id-Version: Otkrytie '+__version__).encode(),b'Project-Id-Version: Otkrytie 0.1.0.dev7')
         self.assertEqual(hashlib.sha256(base).hexdigest(),'b28a927fecdf48eff12cd2a2275c090fafce5e2afbbb07df7e5d60e42b863a36')
     def test_pinned_new_rows_and_exceptions(self):
         with (S/'education-core.tsv').open(newline='') as f:pairs={r['source']:r['russian'] for r in csv.DictReader(f,delimiter='\t')}

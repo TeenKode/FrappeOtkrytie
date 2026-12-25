@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev10\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev11\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30736,3 +30736,10 @@ msgstr "В учебных группах уже есть классные рук
 
 msgid "Guardian employee links exist. Preserve them before removing this application."
 msgstr "Связи представителей с сотрудниками уже заполнены. Сохраните их перед удалением приложения."
+
+#. Otkrytie dev11 read-only people integrity
+msgid "Native people metadata differs from the checked integrity schema."
+msgstr "Структура карточек людей отличается от проверенной схемы контроля."
+
+msgid "Use an integer example limit from 0 to 50 and explicit REVIEW for document IDs."
+msgstr "Для показа идентификаторов укажите целое число от 0 до 50 и явно передайте REVIEW."

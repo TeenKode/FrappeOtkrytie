@@ -87,3 +87,6 @@ if [[ ${PRINT_COMPAT_SMOKE:-0} == 1 ]]; then
   "${dc[@]}" exec -T -e "SMOKE_SITE=$site" -e "SMOKE_ADMIN_PASSWORD=$admin" backend \
     env/bin/python - <"$root/scripts/pdf_renderer_smoke.py"
 fi
+
+# Native read-only integrity canary, after all ordinary-user and print smoke checks.
+"${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/people_integrity_smoke.py"
