@@ -288,3 +288,103 @@ if any(json.loads(p.read_text()).get(k)!=v for k,v in keys.items()): raise Runti
     require(actual["versions"] == versions and json.loads(exe("env/bin/python", "-c", FINGERPRINT, testsite)) == pre,
             "Restored site has different app versions, file content, roles or record counts; not migrating")
     return pre
+
+
+# Local retention operates only on a private updater-owned backup tree. The
+# receipt, manifest and inventory together identify a recovery set; a folder
+# name or creation date alone never grants permission to delete it.
+RECOVERY_RUN = re.compile(r"[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+IMAGE_ID = re.compile(r"sha256:[0-9a-f]{64}")
+
+
+def private_stat(path, directory=False):
+    st = path.lstat()
+    require((stat.S_ISDIR(st.st_mode) if directory else stat.S_ISREG(st.st_mode))
+            and st.st_uid == os.geteuid() and not st.st_mode & 0o022
+            and (directory or st.st_nlink == 1), "Untrusted backup or receipt entry: " + path.name)
+    return st
+
+
+def read_private_json(path):
+    private_stat(path)
+    def pairs(items):
+        record = {}
+        for key, value in items:
+            require(key not in record, "Duplicate key in retained metadata")
+            record[key] = value
+        return record
+    record = json.loads(path.read_bytes(), object_pairs_hook=pairs)
+    require(isinstance(record, dict), "Invalid retained metadata")
+    return record
+
+
+def mount_paths():
+    # st_dev alone misses same-device bind mounts. Parse the kernel's actual
+    # mount inventory before walking any directory that might be removed.
+    result = set()
+    for row in Path("/proc/self/mountinfo").read_text().splitlines():
+        bits = row.split()
+        require(len(bits) >= 10 and "-" in bits, "Cannot determine mount boundaries")
+        result.add(Path(re.sub(r"\\([0-7]{3})", lambda m: chr(int(m[1], 8)), bits[4])))
+    require(Path("/") in result, "Incomplete mount inventory")
+    return result
+
+
+def backup_tree(path, root, mounts):
+    require(path.parent == root and path.resolve(strict=True) == path, "Backup path changed or is linked")
+    st = private_stat(path, True)
+    require(st.st_dev == root.stat().st_dev and not any(p.is_relative_to(path) for p in mounts),
+            "Backup contains a mount or filesystem boundary")
+    files, dirs = {}, []
+    def visit(folder):
+        for child in sorted(folder.iterdir()):
+            info = child.lstat()
+            rel = child.relative_to(path).as_posix()
+            require(info.st_dev == st.st_dev, "Backup crosses a filesystem")
+            if stat.S_ISDIR(info.st_mode):
+                private_stat(child, True); dirs.append(rel); visit(child)
+            else:
+                private_stat(child)
+                files[rel] = [info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_blocks*512]
+    visit(path)
+    return dict(identity=[st.st_dev, st.st_ino], files=files, dirs=sorted(dirs))
+
+
+def backup_inventory(dest, root, receipt, mounts, *, verify_data=False, force_hash=False):
+    tree = backup_tree(dest, root, mounts)
+    manifest = dest/"checksums.json"
+    require(sha(manifest) == receipt.get("backup_checksum"), "Retention checksum manifest differs from receipt")
+    hashes = read_private_json(manifest)
+    keep_marker={".keep"} if ".keep" in tree["files"] else set()
+    require(set(tree["files"]) == set(hashes) | {"checksums.json"} | keep_marker and set(tree["dirs"]) == {"backup","config"}
+            and "recovery.json" in hashes and all(isinstance(h, str) and SHA256.fullmatch(h) for h in hashes.values()),
+            "Unexpected backup members")
+    require(all(p == "recovery.json" or re.fullmatch(r"(backup|config)/[^/]+",p) for p in hashes),
+            "Unexpected backup layout")
+    require(hashes["recovery.json"] == sha(dest/"recovery.json"), "Retention recovery metadata differs")
+    def one(pattern):
+        require(sum(bool(re.fullmatch(pattern, p)) for p in hashes)==1, "Incomplete native recovery file set")
+    one(r"backup/.+-database(?:-enc)?\.sql\.gz")
+    one(r"backup/.+(?<!-private)-files(?:-enc)?\.(?:tar|tgz)")
+    one(r"backup/.+-private-files(?:-enc)?\.(?:tar|tgz)")
+    require({"config/site_config.json","config/common_site_config.json"} <= set(hashes), "Missing recovery configuration")
+    record=read_private_json(dest/"recovery.json")
+    require(isinstance(record.get("compose_inputs"),list)
+            and all(f"config/compose-input-{i}" in hashes for i in range(len(record["compose_inputs"]))),
+            "Missing saved Compose inputs")
+    # Newly completed transactions capture an exact stat inventory after the
+    # native restored-copy verification. Unchanged files need not be reread.
+    if force_hash or (verify_data and receipt.get("retention",{}).get("tree") != tree):
+        require(all(sha(dest/p)==h for p,h in hashes.items()), "Recovery payload checksum differs")
+    return record, tree
+
+
+def tree_bytes(tree):
+    return sum(row[2] for row in tree["files"].values()), sum(row[5] for row in tree["files"].values())
+
+
+def sync_directory(path):
+    fd=os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
