@@ -1,0 +1,32 @@
+context	source	russian
+	Enrollment Department	Подразделение зачисления
+	Otkrytie Student File	Личное дело обучающегося
+	Otkrytie Enrollment Order	Приказ о зачислении на программу
+	Student Personal File Number	Номер личного дела
+	Enrollment Order Number	Номер приказа о зачислении
+	Enrollment Order Date	Дата приказа о зачислении
+	School intake requires all pinned apps on this site.	На сайте должны быть установлены все приложения проверенного комплекта.
+	School intake has not been checked against this stack version.	Эта версия комплекта не проверена для школьных карточек.
+	Use maintenance mode and explicit APPLY to change school intake metadata.	Включите режим обслуживания и явно передайте APPLY для изменения схемы.
+	School email configuration was modified. Review it before saving.	Настройки почты ученика изменили. Проверьте их перед сохранением.
+	Enable Skip User creation for new Student before saving students.	Включите пропуск создания пользователя для нового обучающегося.
+	Enter one personal student email address or leave it blank.	Введите один личный адрес электронной почты обучающегося или оставьте поле пустым.
+	Disable internal school email mode before enabling student portal account creation.	Сначала отключите внутренний режим учёта без почты, затем разрешайте создание аккаунтов портала.
+	Disable internal school email mode before removing its server guards.	Перед удалением приложения отключите внутренний режим учёта без почты.
+	Student email metadata conflicts with school intake. No change made.	Настройки поля электронной почты отличаются от ожидаемых. Изменения не внесены.
+	The checked MariaDB unique student email index is missing.	В MariaDB нет ожидаемого уникального индекса для электронной почты обучающегося.
+	Student email must be a nullable column for internal intake.	Для внутреннего учёта столбец электронной почты должен допускать SQL NULL.
+	First enable Skip User creation for new Student in Education Settings.	Сначала в настройках образования включите пропуск создания пользователя для нового обучающегося.
+	Program Enrollment metadata differs from the checked baseline.	Структура зачисления на программу отличается от проверенной.
+	School intake has not been checked against this database engine.	Эта СУБД не проверена для школьных карточек.
+	The enrollment subdivision column differs from the checked schema.	Столбец подразделения зачисления отличается от проверенной схемы.
+	An enrollment subdivision customization conflicts with this version. No change made.	Параметры подразделения зачисления конфликтуют с этой версией. Изменения не внесены.
+	Administrator required.	Нужна встроенная учётная запись Administrator.
+	School intake server guards are not installed.	Серверные проверки внутреннего режима не подключены.
+	Some students have no email. Keep internal mode or agree a transition first.	Не у всех обучающихся есть почта. Оставьте внутренний режим или согласуйте порядок перехода.
+	An enrollment subdivision field already exists. Review it instead of duplicating it.	В зачислении уже есть поле подразделения. Проверьте его, не создавайте второе.
+	An old enrollment subdivision column remains. Review it before adding a field.	В базе остался прежний столбец подразделения зачисления. Проверьте его до добавления поля.
+	Register permissions, sharing or field overrides require a manual review.	Проверьте права, общий доступ и изменения полей закрытого реестра.
+	An existing register differs from the admin-only school definition. No change made.	Существующий реестр отличается от закрытого профиля. Изменения не внесены.
+	An old register table remains. Do not recreate the register under this name.	В базе осталась старая таблица. Не создавайте реестр с тем же именем.
+	A school register has records. Preserve them before removing this application.	В школьном реестре уже есть записи. Сохраните их перед удалением приложения.

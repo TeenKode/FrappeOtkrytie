@@ -1,0 +1,40 @@
+"""Keep the previous localization bytes and app packaging contract intact."""
+import hashlib
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from flit_core import buildapi
+from otkrytie import hooks
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MARKER = b"\n#. Otkrytie dev9 native school intake\n"
+
+
+class SchoolFoundationIntegration(unittest.TestCase):
+    def test_dev8_catalogue_bytes_survive_and_hooks_match(self):
+        data = (ROOT / "otkrytie/locale/ru.po").read_bytes()
+        self.assertEqual(data.count(MARKER), 1)
+        prior, new = data.split(MARKER)
+        self.assertEqual(prior.count(b"Project-Id-Version: Otkrytie 0.1.0.dev9"), 1)
+        prior = prior.replace(b"Project-Id-Version: Otkrytie 0.1.0.dev9", b"Project-Id-Version: Otkrytie 0.1.0.dev8", 1)
+        self.assertEqual(hashlib.sha256(prior).hexdigest(),
+                         "6f651a036f7421afbff975438128883f12fdd38eb1ef40c0bca6b194171d8473")
+        self.assertEqual(len([line for line in new.splitlines() if line.startswith(b"msgid ")]), 31)
+        self.assertEqual(hooks.doc_events, {
+            "Student": {"before_validate": "otkrytie.school_foundation.education.check_student"},
+            "Education Settings": {"before_validate": "otkrytie.school_foundation.education.check_settings"},
+        })
+        self.assertEqual(hooks.before_uninstall, "otkrytie.school_foundation.education.before_uninstall")
+        self.assertFalse(hasattr(hooks, "after_install"))
+        self.assertFalse(hasattr(hooks, "after_migrate"))
+
+    def test_wheel_contains_new_runtime_modules(self):
+        with TemporaryDirectory() as output:
+            wheel = Path(output) / buildapi.build_wheel(output)
+            with ZipFile(wheel) as archive:
+                for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py"):
+                    path = "otkrytie/school_foundation/" + module
+                    self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
