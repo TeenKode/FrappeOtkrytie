@@ -1,4 +1,5 @@
 """CLI for an already-installed, single-site, local Frappe application overlay."""
+from contextlib import ExitStack, contextmanager
 import argparse
 import fcntl
 import hashlib
@@ -14,8 +15,9 @@ import tempfile
 import time
 
 from app_release_guard import require
-from app_update_backup import archive, archive_images, backup_destination, local_space, rehearse, sha
+from app_update_backup import FINGERPRINT, archive, archive_images, backup_destination, isolated_restore, local_space, rehearse, sha
 from app_update_release import DEV1, HISTORICAL, relation, select
+from app_update_locale import SOURCE_CHECK, matching_prior_tree, published_profile
 from app_update_health import FRONTEND_CHECK, health, SafeHealthError
 
 STATE = Path("/var/lib/otkrytie-update")
@@ -260,14 +262,18 @@ class Stack:
         return data, proposed
 
 
-def oneoff_versions(output):
+def oneoff_line(output):
     # The official image's entrypoint writes this banner to stdout before
-    # exec'ing Bench. Only accept its known banner and one complete JSON reply.
+    # exec'ing Bench. Only accept its known banner and one complete output line.
     lines = output.strip().splitlines()
     if lines and lines[0] == "Linking fresh assets to volume...":
         lines = lines[1:]
     require(len(lines) == 1, "Unexpected output before or after one-off Bench verification")
-    obj = json.loads(lines[0])
+    return lines[0]
+
+
+def oneoff_versions(output):
+    obj = json.loads(oneoff_line(output))
     require(isinstance(obj, dict) and isinstance(obj.get("versions"), dict), "Missing one-off Bench versions")
     return obj["versions"]
 
@@ -397,6 +403,23 @@ def finish(t, result):
     t.update(done); print(result,flush=True)
 
 
+def native_dispatcher(name, row):
+    commands = {"scheduler":["bench","schedule"],
+                "websocket":["node",BENCH + "/apps/frappe/socketio.js"]}
+    return (name in commands and row["Config"].get("Cmd") == commands[name]
+            and row["Config"].get("Entrypoint") == ["/usr/local/bin/entrypoint.sh"])
+
+
+def stop_grace(active, rows, drained, compact):
+    if not drained:
+        return "120"
+    # Shorten only an ALREADY permitted escalation for the two known idle PID-1
+    # dispatchers, never for workers/cron, never while there is an attached exec.
+    if compact and all(native_dispatcher(n, rows[n]) and not rows[n].get("ExecIDs") for n in active):
+        return "5"
+    return "30"
+
+
 def verify_stopped(name, row, drained_dispatcher=False):
     st = row["State"]
     code = st["ExitCode"]
@@ -409,10 +432,7 @@ def verify_stopped(name, row, drained_dispatcher=False):
     # The upstream PID-1 commands may ignore TERM, so Docker's documented
     # stop escalation is expected. Never apply this exception to a worker,
     # backend, frontend, cron or a differently configured process.
-    commands = {"scheduler":["bench","schedule"],
-                "websocket":["node",BENCH + "/apps/frappe/socketio.js"]}
-    require(code == 137 and drained_dispatcher and name in commands and row["Config"]["Cmd"] == commands[name]
-            and row["Config"]["Entrypoint"] == ["/usr/local/bin/entrypoint.sh"],
+    require(code == 137 and drained_dispatcher and native_dispatcher(name, row),
             f"{name}: did not stop gracefully (exit {code}); migration is blocked")
     print(f"{name}: idle native dispatcher stopped after Docker grace period; checking queues again",flush=True)
 
@@ -617,6 +637,9 @@ def finish_validated(s, t, seen=None):
         if n in prev and restart_policy(restored[n])!=t["policies"][n]:
             docker("update","--restart",t["policies"][n] or "no",restored[n]["Id"])
     require(json.loads(s.bench("execute","otkrytie.checks.verify_site"))["versions"]==checked,"Backend verification failed")
+    if t.get("locale_proof"):
+        progress(t,"verify database version and native locale")
+        check_locale_site(s, checked["otkrytie"], t["locale_proof"]["tree"], t["catalog_sha"])
     if "frontend" in prev:
         progress(t,"check frontend in maintenance")
         health(s,restored["frontend"],"maintenance",sha,route=v["probe"])
@@ -652,7 +675,58 @@ def interrupted(s,t,error):
     print("Interrupted after migration boundary. No automatic downgrade/restore. See status; backup:",t["dest"],file=sys.stderr)
 
 
+@contextmanager
+def timed(label, timings=None):
+    start = time.monotonic()
+    print("Starting:", label, flush=True)
+    try:
+        yield
+    finally:
+        elapsed = round(time.monotonic() - start, 2)
+        if timings is not None:
+            timings[label] = elapsed
+        print(f"Elapsed: {label}: {elapsed:.2f}s", flush=True)
+
+
+# Import-version is not the version recorded by Frappe in its DB. Verify both.
+# The localized string is a native dev8 catalog addition, absent from dev5/6/7.
+LOCALE_SITE_CHECK = """
+import frappe, hashlib, sys
+site, version, catalog_sha = sys.argv[1:]
+frappe.init(site, sites_path="sites")
+try:
+    frappe.connect()
+    rows = frappe.get_all("Installed Application", filters={"parent":"Installed Applications",
+        "parenttype":"Installed Applications","parentfield":"installed_applications","app_name":"otkrytie"},
+        pluck="app_version")
+    if rows != [version]: raise ValueError("Registered app version differs")
+    if catalog_sha != "-":
+        from frappe.gettext.translate import get_mo_path
+        if hashlib.sha256(get_mo_path("otkrytie","ru").read_bytes()).hexdigest() != catalog_sha:
+            raise ValueError("Active catalog differs from the immutable candidate")
+    key = "Add Article to Topics"
+    if version == "0.1.0.dev8" and (frappe._(key, lang="ru") != "Добавить статью в темы" or
+                                    frappe._(key, lang="en") != key):
+        raise ValueError("Native locale canary differs")
+    print("OK")
+finally:
+    frappe.destroy()
+"""
+
+
+def check_locale_site(s, version, tree, catalog_sha="-"):
+    require(s.dc("exec","-T","backend","env/bin/python","-IB","-c",SOURCE_CHECK) == tree,
+            "Installed app files do not match the exact published wheel")
+    require(s.dc("exec","-T","backend","env/bin/python","-c",LOCALE_SITE_CHECK,s.site,version,catalog_sha) == "OK",
+            "Registered app version or native locale canary differs")
+
+
 def transact(s, versions, state, a, src, dist, plan):
+    with ExitStack() as warm:
+        return _transact(s, versions, state, a, src, dist, plan, warm)
+
+
+def _transact(s, versions, state, a, src, dist, plan, warm):
     rows, oldref, old, labels, base, original, live_versions, volume = state
     ver = a["version"]
     require({k:v for k,v in live_versions.items() if k != "otkrytie"} == versions, "Upstream stack differs from tested release")
@@ -669,15 +743,23 @@ def transact(s, versions, state, a, src, dist, plan):
         **{v:(r["source"],r["wheel"]) for v,r in HISTORICAL.items()},
     }
     expected = known.get(prior_version)
+    previous_profile = None
     for receipt in STATE.glob("receipt-*.json"):
         item=json.loads(receipt.read_text())
         if item["phase"]=="complete" and item["candidate"]==old:
             expected=(item["revision"],item["wheel"])
+            previous_profile = item.get("locale_proof")
     require(expected and (labels.get("org.opencontainers.image.revision"),labels.get(PREFIX+"wheel-sha256"))==expected,
             "Cannot establish provenance of installed overlay")
     tag = f"otkrytie-local:app-{base[7:19]}-{h[:12]}"
     before, after = s.retag_override(oldref, tag)
     mode = s.c.get("backup_mode", "independent")  # pre-policy configs never opt in
+    profile = published_profile(ver,(a["source_revision"],h),dist,versions) if mode in ("local","independent") else None
+    prior_tree = matching_prior_tree(prior_version,installed_bits,profile,previous_profile) if mode == "local" else None
+    compact = prior_tree is not None
+    if compact:
+        check_locale_site(s, prior_version, prior_tree)
+        print("Locale-only route: prepare isolated DB online; restore the fresh backup once; native migrate.", flush=True)
     destroot = backup_destination(s.c["backup_dir"], mode)
     def capacity():
         if mode == "local":
@@ -691,11 +773,19 @@ def transact(s, versions, state, a, src, dist, plan):
           f"Base unchanged: {base}\nExisting services: {', '.join(sorted(rows))}; backup ({mode}): {destroot}", flush=True)
     if plan:
         return
+    timings = {}
     if not docker("image", "ls", "-q", "--filter", "reference=" + tag):
-        subprocess.run(["bash", src/"scripts/build_app_overlay.sh", base, dist/wheel, h, tag], check=True)
+        with timed("build app overlay", timings):
+            subprocess.run(["bash", src/"scripts/build_app_overlay.sh", base, dist/wheel, h, tag], check=True)
     new = image(tag)
     verify_candidate(new, image(base), a, h)
     image_id = new["Id"]
+    catalog_sha = None
+    if profile is not None:
+        catalog_sha = docker("run","--rm","--pull","never","--network","none","--read-only",
+                             "--entrypoint",BENCH+"/env/bin/python",image_id,"-IB","-c",
+                             'import hashlib,pathlib;print(hashlib.sha256(pathlib.Path("assets/locale/ru/LC_MESSAGES/otkrytie.mo").read_bytes()).hexdigest())')
+        require(re.fullmatch(r"[0-9a-f]{64}", catalog_sha), "Cannot verify candidate compiled catalog")
     retained = "otkrytie-rollback:sha-" + old[7:]
     retain(old, retained)
     runid = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + secrets.token_hex(4)
@@ -708,7 +798,7 @@ def transact(s, versions, state, a, src, dist, plan):
     auto_env = s.files[0].parent / ".env"
     if s.env: inputs.append(Path(s.env))
     elif auto_env.exists(): inputs.append(auto_env)
-    t = dict(run=runid, wheel=h, revision=a["source_revision"], tag=a["tag"], dest=str(dest), old=old, old_ref=oldref, candidate=image_id,
+    t = dict(run=runid, compact_locale=compact, catalog_sha=catalog_sha, locale_proof=None, timings=timings, wheel=h, revision=a["source_revision"], tag=a["tag"], dest=str(dest), old=old, old_ref=oldref, candidate=image_id,
              before=digest(before), after=digest(after), mode=s.ov.stat().st_mode & 0o777, before_file=str(original_override),
              previous=prev, policies={n:restart_policy(rows[n]) for n in prev},
              other_inputs={str(p):sha(p) for p in inputs if p != s.ov})
@@ -727,7 +817,9 @@ def transact(s, versions, state, a, src, dist, plan):
     def stop(names, drained_dispatcher=False):
         active = [name for name in names if name in prev]
         if active:
-            docker("stop", "-t", "30" if drained_dispatcher else "120", *[prev[n] for n in active])
+            timeout = stop_grace(active, {n:live(prev[n]) for n in active} if compact and drained_dispatcher else rows,
+                                 drained_dispatcher, compact)
+            docker("stop", "-t", timeout, *[prev[n] for n in active])
             for name in active:
                 verify_stopped(name, live(prev[name]), drained_dispatcher)
 
@@ -739,6 +831,11 @@ def transact(s, versions, state, a, src, dist, plan):
             except RuntimeError:
                 time.sleep(3)
         raise RuntimeError("Workers did not drain; no jobs were killed or purged")
+    prepared = None
+    if compact:
+        with timed("isolated database setup (site online)", timings):
+            prepared = warm.enter_context(isolated_restore(docker, old, rows["db"]["Image"], rows["redis-queue"]["Image"],
+                                                          compact=True))
     # Recheck after potentially long build, before taking anything offline.
     again = s.preflight()
     require(again[1:] == state[1:] and {k:r["Id"] for k,r in again[0].items()} ==
@@ -752,6 +849,7 @@ def transact(s, versions, state, a, src, dist, plan):
     route_stamp = site_identity(s.site,volume,old,rows["backend"]["Id"])
     phase(t, "prepared")
     try:
+        fenced_at = time.monotonic()
         phase(t, "fencing")
         # Suppress 'always' restarts on daemon reboot until verification.
         for cid in prev.values():
@@ -770,14 +868,21 @@ def transact(s, versions, state, a, src, dist, plan):
         require(not live(prev["backend"]).get("ExecIDs"), "Another command is still running in the backend")
         stop(("backend",))
         docker("start",prev["backend"])
+        timings["fence and drain"] = round(time.monotonic() - fenced_at, 2)
+        print(f"Elapsed: fence and drain: {timings['fence and drain']:.2f}s", flush=True)
         phase(t, "backup")
-        files, _ = archive(docker, prev["backend"], s.site, dest, image_sha, inputs,
-                           inputs[-1] if len(inputs) > len(s.files) else None)
-        rehearse(docker, prev["backend"], old, rows["db"]["Image"], rows["redis-queue"]["Image"],
-                 s.site, dest, files, live_versions)
+        with timed("complete native backup", timings):
+            files, _ = archive(docker, prev["backend"], s.site, dest, image_sha, inputs,
+                               inputs[-1] if len(inputs) > len(s.files) else None)
+        with timed("restore and compare fresh backup", timings):
+            try:
+                snapshot = rehearse(docker, prev["backend"], old, rows["db"]["Image"], rows["redis-queue"]["Image"],
+                                    s.site, dest, files, live_versions, prepared=prepared)
+            finally:
+                warm.close()  # attempt cleanup while fenced, even on restore failure
         t["backup_checksum"] = sha(dest / "checksums.json")
         if mode == "local":
-            check_saved_pins(t)  # re-read durable metadata and pins before the migration boundary
+            check_saved_pins(t, verify_files=compact)  # compact route also re-reads every archived byte before migrate
         phase(t, "verified")
         stop(("backend",))
         require(sha(s.ov) == t["before"] and all(sha(Path(p)) == v for p,v in t["other_inputs"].items()),
@@ -790,13 +895,31 @@ def transact(s, versions, state, a, src, dist, plan):
         def once(*cmd):
             return s.dc("run", "--rm", "-T", "--no-deps", "--pull", "never", "backend", *cmd)
         once("grep", "-Fx", "otkrytie", "sites/apps.txt")
-        once("bench", "--site", s.site, "migrate")
+        with timed("native bench migrate", timings):
+            once("bench", "--site", s.site, "migrate")
         checked = oneoff_versions(once("bench","--site",s.site,"execute","otkrytie.checks.verify_site"))
         require(checked == dict(versions, otkrytie=ver), "Migrated app/version verification failed")
+        if profile is not None:
+            with timed("verify installed app files and registered database version", timings):
+                # Even an older CLI may resume a validated journal. Never write
+                # that marker until this newer route's additional gates passed.
+                require(oneoff_line(once("env/bin/python","-IB","-c",SOURCE_CHECK)) == profile["tree"],
+                        "Candidate app files differ from the published wheel")
+                result = once("env/bin/python","-c",LOCALE_SITE_CHECK,s.site,ver,catalog_sha)
+                require(oneoff_line(result) == "OK", "Candidate database version or locale differs")
+            if compact:
+                with timed("verify migrated roles and files", timings):
+                    result = once("env/bin/python","-c",FINGERPRINT,s.site)
+                    require(json.loads(oneoff_line(result)) == snapshot,
+                            "Migrated record counts, assigned roles or attachment bytes differ")
+            # A different code/schema release uses the full recovery path but
+            # establishes its own immutable profile for a later locale-only hop.
+            t["locale_proof"] = profile
         t["validation"] = dict(project=s.project,site=s.site,config=json_digest(s.c),rendered=s.proposed_config_digest,
                                volume=volume,volume_identity=volume_stamp,db_volume=db_stamp,site_identity=route_stamp,probe=probe,infra={n:rows[n]["Id"] for n in INFRA},versions=checked)
         phase(t, "validated")
         finish_validated(s,t)
+        print(f"Elapsed: fence through completion: {time.monotonic()-fenced_at:.2f}s", flush=True)
     except BaseException as error:
         if t["phase"] in ("prepared","fencing","backup","verified","switching"):
             restore_pre(s,t)
@@ -910,7 +1033,8 @@ def main(argv=None):
         if args.action=="status":
             print(s.site, state[6], "image:",state[2]); return
         with tempfile.TemporaryDirectory(prefix="otkrytie-update-") as tmp:
-            a,vs,src,dist=select(Path(tmp),args.tag)
+            with timed("select and verify published release"):
+                a,vs,src,dist=select(Path(tmp),args.tag)
             transact(s,vs,state,a,src,dist,args.action=="plan")
 
 
