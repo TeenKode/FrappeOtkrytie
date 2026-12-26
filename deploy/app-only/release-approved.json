@@ -1,18 +1,18 @@
 {
   "schema": 2,
   "approved": true,
-  "version": "0.1.0.dev14",
-  "tag": "app-v0.1.0-dev.14",
-  "source_revision": "ce5e3e6d61553f8fec9486dfafe4d746a2f4bd3c",
-  "audited_head": "96303280bc5b46c1484b38d9f3c30cfdf9af7f1e",
-  "workflow_run_id": 51894102220,
+  "version": "0.1.0.dev15",
+  "tag": "app-v0.1.0-dev.15",
+  "source_revision": "1edfd52cd79b561ff4ba421f7395a08e964eb07b",
+  "audited_head": "d6b5ed091041b903155861ace0bf4570d8812d44",
+  "workflow_run_id": 51897094088,
   "workflow_attempt": 1,
-  "artifact_id": 17891518951,
-  "artifact_sha256": "220ca24c4f43fb3ec53c66e76a7ec7a88c7ee495273622f63779dc2a9fcf03ef",
+  "artifact_id": 17893472638,
+  "artifact_sha256": "549e17e197b37951c704f08a383d97c78d7b252e8def908aedfed11c80d50cf3",
   "files": {
-    "SHA256SUMS": "e7d1ab1c42672ee66738a7b8de8369e1de40004bc37c2db4e22b444893e3542f",
-    "otkrytie-0.1.0.dev14-py3-none-any.whl": "f130ad82ea0f27f7d9641fa7ace3c57ff10ec4bd1609c613c343f62a10662c92",
-    "otkrytie-0.1.0.dev14.tar.gz": "16b64d69b7b3b9148924bfef95f153d3cab7bd1cc9e14ce876bba6e45d660ba5"
+    "SHA256SUMS": "fed5fad58b8099a14da6afb579eeb7fdff4a584292791255f23a7f39c7252b8d",
+    "otkrytie-0.1.0.dev15-py3-none-any.whl": "753d7609692654b05c7bdd455b0ad0677067cdf6415d89df6b7e8a2e6bceedb9",
+    "otkrytie-0.1.0.dev15.tar.gz": "e407cd6729cbfa66c69141feede0a5f5c7d607361334e1a9f5502b5c930662d3"
   },
   "history": {
     "0.1.0.dev1": {
@@ -105,6 +105,13 @@
       "source": "f6412993bf4d3db28d4009deed0f49679e774d75",
       "wheel": "5d1b551ecad97a60c4d4ad94d4748e7ac7afd1e4040665dc96e2c7e0b188b3f5",
       "sums": "ec9eb1fd28a03462035b924a5c5f7ee1f5d6e6f14c59b635faa4d2cc5a1ddff0"
+    },
+    "0.1.0.dev14": {
+      "tag": "app-v0.1.0-dev.14",
+      "activation": "50378fae2d2a4ee314ffb5fc26f95febcbd50ea0",
+      "source": "ce5e3e6d61553f8fec9486dfafe4d746a2f4bd3c",
+      "wheel": "f130ad82ea0f27f7d9641fa7ace3c57ff10ec4bd1609c613c343f62a10662c92",
+      "sums": "e7d1ab1c42672ee66738a7b8de8369e1de40004bc37c2db4e22b444893e3542f"
     }
   },
   "compatibility": {
