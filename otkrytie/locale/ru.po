@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev13\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev14\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30743,3 +30743,39 @@ msgstr "Структура карточек людей отличается от
 
 msgid "Use an integer example limit from 0 to 50 and explicit REVIEW for document IDs."
 msgstr "Для показа идентификаторов укажите целое число от 0 до 50 и явно передайте REVIEW."
+
+#. Otkrytie dev14 native registry navigation
+#: otkrytie/hooks.py
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+#: otkrytie/otkrytie/sidebar/otkrytie_registry/otkrytie_registry.json
+#: otkrytie/dock/otkrytie/otkrytie.json
+msgid "Otkrytie Registry"
+msgstr "Реестр школы"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Otkrytie Registry Setup"
+msgstr "Справочники и зачисления"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Employee records"
+msgstr "Сотрудники"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Class groups"
+msgstr "Учебные группы"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "School departments"
+msgstr "Подразделения"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Academic years"
+msgstr "Учебные годы"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Study programs"
+msgstr "Образовательные программы"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Program enrollments"
+msgstr "Зачисления на программы"

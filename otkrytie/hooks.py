@@ -13,3 +13,8 @@ doc_events = {
     "Education Settings": {"before_validate": "otkrytie.school_foundation.education.check_settings"},
 }
 before_uninstall = ["otkrytie.school_foundation.education.before_uninstall", "otkrytie.school_foundation.relationships.before_uninstall"]
+
+# Native Apps screen entry for our own workspace; no permission callback.
+add_to_apps_screen = [
+    {"name": "otkrytie", "title": "Otkrytie Registry", "route": "/desk/otkrytie-registry", "logo": None},
+]
