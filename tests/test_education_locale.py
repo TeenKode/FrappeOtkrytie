@@ -162,9 +162,14 @@ class EducationLocaleTests(unittest.TestCase):
                          for r in csv.DictReader(f, delimiter="\t")}
         self.assertEqual(len(integrity), 2)
         self.assertFalse(integrity.keys() & (historical | school.keys() | relationships.keys()))
+        with (ROOT / "docs/school-foundation/registry-navigation-locale.tsv").open(newline="", encoding="utf8") as f:
+            registry_navigation = {(r["context"] or None, r["source"]): r["russian"]
+                                   for r in csv.DictReader(f, delimiter="\t")}
+        self.assertEqual(len(registry_navigation), 8)
+        self.assertFalse(registry_navigation.keys() & (historical | school.keys() | relationships.keys() | integrity.keys()))
         self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
-                         historical | school.keys() | relationships.keys() | integrity.keys())
-        for (context, key), russian in (school | relationships | integrity).items():
+                         historical | school.keys() | relationships.keys() | integrity.keys() | registry_navigation.keys())
+        for (context, key), russian in (school | relationships | integrity | registry_navigation).items():
             self.assertEqual(self.catalog.get(key,context=context).string,russian)
             self.assertEqual(self.ru.pgettext(context,key) if context else self.ru.gettext(key),russian)
         for ctx, source in ADMIN_CONTEXT_KEYS:

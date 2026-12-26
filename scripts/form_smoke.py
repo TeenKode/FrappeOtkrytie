@@ -4,11 +4,81 @@ import shutil
 import sys
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from education_locale_browser import verify_native_education
 from native_admin_locale_browser import verify_native_admin
 from form_smoke_readiness import exact_label, open_document, ready_list
+
+def verify_registry_workspace(page, lang):
+    """Follow the actual native app tile and only our workspace's list links."""
+    name = "Otkrytie Registry"
+    russian = lang == "ru"
+    title = "Реестр школы" if russian else name
+    groups = [
+        (title, [
+            ("Student", "Students", "Обучающиеся", "Education"),
+            ("Guardian", "Guardians", "Законные представители", "Education"),
+            ("Employee", "Employee records", "Сотрудники", "HR Setup"),
+            ("Student Group", "Class groups", "Учебные группы", "Education"),
+        ]),
+        ("Справочники и зачисления" if russian else "Otkrytie Registry Setup", [
+            ("Department", "School departments", "Подразделения", "Setup"),
+            ("Academic Year", "Academic years", "Учебные годы", "Education"),
+            ("Program", "Study programs", "Образовательные программы", "Education"),
+            ("Program Enrollment", "Program enrollments", "Зачисления на программы", "Education"),
+        ]),
+    ]
+    page.goto("/desk/desktop", wait_until="domcontentloaded")
+    page.wait_for_function("""lang => window.frappe?.boot?.lang === lang &&
+        !!frappe.boot.sysdefaults?.setup_complete && !!frappe.app?.sidebar""", arg=lang)
+    tile = page.locator(".desktop-icon:visible").get_by_role("link", name=title, exact=True)
+    expect(tile).to_have_count(1, timeout=20_000)
+    expect(tile).to_be_visible(timeout=20_000)
+    tile.click()
+
+    def workspace_ready():
+        page.wait_for_function("""name => {
+            const route = window.frappe?.get_route?.() || [];
+            return route[0] === "Workspaces" && route.at(-1) === name &&
+                frappe.workspace?._page?.name === name && frappe.app.sidebar.current_module === name;
+        }""", arg=name)
+        cards = page.locator(".editor-js-container:visible .links-widget-box:visible")
+        expect(cards).to_have_count(2, timeout=20_000)
+        expect(cards.locator(".widget-title")).to_have_text([group[0] for group in groups])
+        return cards
+
+    cards = workspace_ready()
+    for i, (_, items) in enumerate(groups):
+        expect(cards.nth(i).locator("a.link-item .link-text")).to_have_text(
+            [ru if russian else en for _, en, ru, _ in items])
+    for i, (_, items) in enumerate(groups):
+        for dt, en, ru, canonical in items:
+            label = ru if russian else en
+            cards = workspace_ready()
+            link = cards.nth(i).get_by_role("link", name=label, exact=True)
+            expect(link).to_have_count(1)
+            assert urlsplit(link.get_attribute("href")).path == "/desk/" + dt.lower().replace(" ", "-")
+            link.click()
+            page.wait_for_function("""([dt, shell]) => {
+                const route = window.frappe?.get_route?.() || [];
+                if (route[1] !== dt || frappe.app.sidebar.current_module !== shell ||
+                    frappe.boot.canonical_shell?.DocType?.[dt] !== shell) return false;
+                if (route[0] === "List") return window.cur_list?.doctype === dt &&
+                    !!cur_list.page?.wrapper?.is(":visible");
+                if (route[0] === "Tree") {
+                    const view = frappe.views.trees?.[dt];
+                    return !!window.cur_tree && view?.tree === window.cur_tree &&
+                        !!view.page?.wrapper?.is(":visible");
+                }
+                return false;
+            }""", arg=[dt, canonical])
+            page.evaluate("() => frappe.set_route('/desk/otkrytie-registry')")
+    page.goto("/desk/otkrytie-registry", wait_until="domcontentloaded")
+    workspace_ready()
+    print(f"{lang}: native Apps tile, both registry cards and eight original list/tree routes verified.",
+          flush=True)
+
 
 url, language = sys.argv[1:]
 if urlsplit(url).hostname != "127.0.0.1" or language not in {"en", "ru"}:
@@ -41,5 +111,6 @@ with sync_playwright() as driver:
                 print(f"{language}: {dt}.{field} = {expected}", flush=True)
         verify_native_education(page, language)
         verify_native_admin(page, language)
+        verify_registry_workspace(page, language)
     finally:
         browser.close()

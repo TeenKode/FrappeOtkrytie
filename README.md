@@ -25,6 +25,7 @@
 
 ## Документация
 
+- [Рабочее пространство «Реестр школы»](docs/school-foundation/REGISTRY_NAVIGATION.md)
 - [Короткая памятка: как завести ученика и родителей](docs/school-foundation/REGISTRY_QUICK.md)
 - [Первое заполнение реестра: сотрудники, представители, ученики](docs/school-foundation/REGISTRY_START.md)
 - [Цели, требования и архитектура](docs/PROJECT_REQUIREMENTS.md)
