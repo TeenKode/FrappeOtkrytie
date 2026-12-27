@@ -129,6 +129,30 @@ os.execv("/usr/bin/git",["git",*a])
         self.env["TEST_REV"]="d"*40
         self.assertIn("different installed",self.runcli(ok=False))
 
+
+    def test_existing_launcher_refreshes_approved_helper_without_new_app_release(self):
+        self.enable()
+        launcher = self.command.read_bytes()
+        original = json.loads((self.state/"managed.json").read_bytes())
+        old_helper = self.repo/"scripts/app_update_backup.py"
+        # Simulate an approved helper-only publication while the installed
+        # persistent launcher and selected application version stay identical.
+        # The sentinel proves the *new* helper runs, not the old local checkout.
+        with old_helper.open("a") as f:
+            f.write("\nprint('fixture: refreshed restore helper')\n")
+        self.approval.write_text(json.dumps(approval(self.repo)))
+        git(self.repo,"commit","-qam","approved restore helper only")
+        updated = self.runcli("plan")
+        self.assertIn("fixture: refreshed restore helper",updated)
+        self.assertIn("Already current",updated)
+        self.assertIn("Already current",self.runcli())
+        pointer = json.loads((self.state/"managed.json").read_bytes())
+        self.assertNotEqual(pointer["head"],original["head"])
+        self.assertEqual(pointer["head"],git(self.repo,"rev-parse","HEAD"))
+        self.assertEqual(self.command.read_bytes(),launcher)
+        self.assertEqual(git(self.tree,"rev-parse","HEAD"),original["head"])
+        self.assertFalse((self.state/"transaction.json").exists())
+
     def test_dirty_withdrawal_rewritten_and_unapproved_code_fail_closed(self):
         self.enable()
         pointer = self.state/"managed.json"; original = pointer.read_bytes()

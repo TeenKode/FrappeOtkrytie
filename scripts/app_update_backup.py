@@ -188,65 +188,90 @@ p.mkdir(mode=0o700)
 
 
 @contextmanager
-def isolated_restore(d, old, db_image, redis_image, *, compact=False):
+def restore_timed(label, timings=None):
+    """Measure the actual restore substeps without printing input paths or keys."""
+    start = time.monotonic()
+    print("Starting:", label, flush=True)
+    try:
+        yield
+    finally:
+        elapsed = round(time.monotonic() - start, 2)
+        if timings is not None:
+            timings[label] = elapsed
+        print(f"Elapsed: {label}: {elapsed:.2f}s", flush=True)
+
+
+@contextmanager
+def isolated_restore(d, old, db_image, redis_image, *, timings=None):
     net = "otkrytie-restore-" + secrets.token_hex(12)
     password = secrets.token_hex(24)  # ephemeral isolated MariaDB only
     ids = []
-    net_id = d("network", "create", "--internal", net)
+    net_id = None
+
     def box(alias, image, *args):
         cid = d("run", "-d", "--pull", "never", "--network", net, "--network-alias", alias, image, *args)
         ids.append(cid)
         return cid
+
     try:
-        db = d("run", "-d", "--pull", "never", "--network", net, "--network-alias", "db", "-e",
-               f"MARIADB_ROOT_PASSWORD={password}", "-e", "MARIADB_ROOT_HOST=%", db_image,
-               "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci")
-        ids.append(db)
-        box("redis", redis_image)
-        app = box("bench", old, "sleep", "infinity")
-        for _ in range(100):
-            if subprocess.run(["docker", "exec", db, "healthcheck.sh", "--connect", "--innodb_initialized"],
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-                break
-            time.sleep(1)
-        else:
-            raise RuntimeError("Isolated MariaDB did not initialize")
+        with restore_timed("isolated restore: start DB/Redis and old app", timings):
+            net_id = d("network", "create", "--internal", net)
+            db = d("run", "-d", "--pull", "never", "--network", net, "--network-alias", "db", "-e",
+                   f"MARIADB_ROOT_PASSWORD={password}", "-e", "MARIADB_ROOT_HOST=%", db_image,
+                   "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci")
+            ids.append(db)
+            box("redis", redis_image)
+            app = box("bench", old, "sleep", "infinity")
+            for _ in range(100):
+                if subprocess.run(["docker", "exec", db, "healthcheck.sh", "--connect", "--innodb_initialized"],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+                    break
+                time.sleep(1)
+            else:
+                raise RuntimeError("Isolated MariaDB did not initialize")
+
         def exe(*args):
             return d("exec", app, *args)
+
         # Use the official configurator's installed-code inventory only in this
         # throwaway bench. Never copy live routing, credentials or volume paths.
-        exe("sh", "-ec", "ls -1 apps > sites/apps.txt; grep -Fx otkrytie sites/apps.txt")
-        for key, value in (("db_host", "db"), ("redis_cache", "redis://redis:6379/0"),
-                           ("redis_queue", "redis://redis:6379/1"), ("redis_socketio", "redis://redis:6379/2")):
-            exe("bench", "set-config", "-g", key, value)
-        print("Isolated old-image restore: temporary DB/Redis ready",flush=True)
+        with restore_timed("isolated restore: configure disposable bench", timings):
+            exe("sh", "-ec", "ls -1 apps > sites/apps.txt; grep -Fx otkrytie sites/apps.txt")
+            for key, value in (("db_host", "db"), ("redis_cache", "redis://redis:6379/0"),
+                               ("redis_queue", "redis://redis:6379/1"), ("redis_socketio", "redis://redis:6379/2")):
+                exe("bench", "set-config", "-g", key, value)
+        # The old-image pinned native restore creates _new_site(source_sql=...)
+        # itself. A complete empty bench new-site before that duplicates the
+        # whole schema setup, including for a non-locale code/schema release.
         testsite = "restore-check.localhost"
-        if compact:
+        with restore_timed("isolated restore: seed disposable site directories", timings):
             exe("env/bin/python", "-c", SEED_RESTORE_SITE, testsite)
-        else:
-            exe("bench", "new-site", testsite, "--db-root-password", password, "--admin-password", secrets.token_hex(24),
-                "--mariadb-user-host-login-scope=%")
+        print("Isolated old-image restore: temporary DB/Redis ready", flush=True)
         yield app, password, testsite
     finally:
-        stuck = []
-        for cid in reversed(ids):
-            if subprocess.run(["docker", "rm", "-f", "-v", cid], stdout=subprocess.DEVNULL).returncode:
-                stuck.append(cid)
-        try:
-            d("network", "rm", net_id)
-        except RuntimeError:
-            stuck.append(net)
-        require(not stuck, "Isolated restoration cleanup incomplete (migration blocked): " + ", ".join(stuck))
+        with restore_timed("isolated restore: clean temporary containers/network", timings):
+            stuck = []
+            for cid in reversed(ids):
+                if subprocess.run(["docker", "rm", "-f", "-v", cid], stdout=subprocess.DEVNULL).returncode:
+                    stuck.append(cid)
+            if net_id is not None:
+                try:
+                    d("network", "rm", net_id)
+                except RuntimeError:
+                    stuck.append(net)
+            require(not stuck, "Isolated restoration cleanup incomplete (migration blocked): " + ", ".join(stuck))
 
 
-def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, *, prepared=None):
+def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, *, prepared=None, timings=None):
     if prepared is None:
-        with isolated_restore(d, old, db_image, redis_image) as ready:
-            return rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, prepared=ready)
+        with isolated_restore(d, old, db_image, redis_image, timings=timings) as ready:
+            return rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, prepared=ready,
+                            timings=timings)
     app, password, testsite = prepared
     def exe(*args):
         return d("exec", app, *args)
-    pre = json.loads(d("exec", be, "env/bin/python", "-c", FINGERPRINT, site))
+    with restore_timed("isolated restore: fingerprint fenced live source", timings):
+        pre = json.loads(d("exec", be, "env/bin/python", "-c", FINGERPRINT, site))
     paths = sorted(p.name for p in payload.iterdir())
     def one(pattern):
         matches = [p for p in paths if re.fullmatch(pattern, p)]
@@ -255,17 +280,18 @@ def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, *
     sql = one(r".+-database(?:-enc)?\.sql\.gz")
     pub = one(r".+(?<!-private)-files(?:-enc)?\.(?:tar|tgz)")
     priv = one(r".+-private-files(?:-enc)?\.(?:tar|tgz)")
-    # No live db_host, Redis URL, webhooks or credentials copied into site_config.
-    cfg = json.loads((dest / "config/common_site_config.json").read_text())
-    cfg.update(json.loads((dest / "config/site_config.json").read_text()))
-    safe_keys = {k: cfg[k] for k in ("encryption_key", "backup_encryption_key") if cfg.get(k)}
-    exe("mkdir", "-m", "700", "/tmp/rehearsal")
-    for name in (sql, pub, priv):
-        d("cp", payload / name, f"{app}:/tmp/rehearsal/{name}")
-    uid, gid = exe("id","-u"), exe("id","-g")
-    require(re.fullmatch(r"[1-9][0-9]*",uid) and re.fullmatch(r"[0-9]+",gid),
-            "Expected the unprivileged user of the old app image")
-    d("exec", "-u", "root", app, "chown", "-R", uid+":"+gid, "/tmp/rehearsal")
+    with restore_timed("isolated restore: copy native backup and keys", timings):
+        # No live db_host, Redis URL, webhooks or credentials copied into site_config.
+        cfg = json.loads((dest / "config/common_site_config.json").read_text())
+        cfg.update(json.loads((dest / "config/site_config.json").read_text()))
+        safe_keys = {k: cfg[k] for k in ("encryption_key", "backup_encryption_key") if cfg.get(k)}
+        exe("mkdir", "-m", "700", "/tmp/rehearsal")
+        for name in (sql, pub, priv):
+            d("cp", payload / name, f"{app}:/tmp/rehearsal/{name}")
+        uid, gid = exe("id","-u"), exe("id","-g")
+        require(re.fullmatch(r"[1-9][0-9]*",uid) and re.fullmatch(r"[0-9]+",gid),
+                "Expected the unprivileged user of the old app image")
+        d("exec", "-u", "root", app, "chown", "-R", uid+":"+gid, "/tmp/rehearsal")
     # Feed sensitive keys only on stdin. Restore can decrypt its private
     # disposable copies; it never writes to the independent backup media.
     script = """import json,sys,os,subprocess,pathlib
@@ -281,12 +307,14 @@ subprocess.run(["bench","--site",site,"restore","/tmp/rehearsal/"+sql,"--db-root
 cfg=json.loads(p.read_text()); cfg.update(keys); p.write_text(json.dumps(cfg))
 if any(json.loads(p.read_text()).get(k)!=v for k,v in keys.items()): raise RuntimeError("Restored keys differ")
 """
-    d("exec", "-i", app, "env/bin/python", "-c", script, testsite, sql, pub, priv, password,
-      data=json.dumps(safe_keys))
+    with restore_timed("isolated restore: native bench restore database and files", timings):
+        d("exec", "-i", app, "env/bin/python", "-c", script, testsite, sql, pub, priv, password,
+          data=json.dumps(safe_keys))
     print("Isolated native restore complete; checking app versions, record counts and attachment bytes",flush=True)
-    actual = json.loads(exe("bench", "--site", testsite, "execute", "otkrytie.checks.verify_site"))
-    require(actual["versions"] == versions and json.loads(exe("env/bin/python", "-c", FINGERPRINT, testsite)) == pre,
-            "Restored site has different app versions, file content, roles or record counts; not migrating")
+    with restore_timed("isolated restore: compare restored versions, files, roles and counts", timings):
+        actual = json.loads(exe("bench", "--site", testsite, "execute", "otkrytie.checks.verify_site"))
+        require(actual["versions"] == versions and json.loads(exe("env/bin/python", "-c", FINGERPRINT, testsite)) == pre,
+                "Restored site has different app versions, file content, roles or record counts; not migrating")
     return pre
 
 
