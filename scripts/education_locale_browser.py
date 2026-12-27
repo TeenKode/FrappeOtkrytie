@@ -83,6 +83,39 @@ def verify_native_education(page, language):
     }""")
 
     new_form("Student")
+    label("nationality", "Nationality", "Национальность")
+    # Reproduce the reported modal on the compiled stock form before the
+    # opt-in email mode is enabled. Assert mandatory metadata explicitly and
+    # invoke the exact native client validator used by Save; never send a
+    # write request or fake its messages/requiredness on this synthetic site.
+    assert page.evaluate("""async () => {
+        const f = cur_frm;
+        if (!f.is_new() || !f.fields_dict.student_email_id.df.reqd ||
+            f.doc.student_email_id) throw Error("Expected an unsaved required-email form");
+        await f.set_value("first_name", "Synthetic locale check");
+        return frappe.ui.form.check_mandatory(f);
+    }""") is False
+    dialog = page.locator(".modal:visible").filter(
+        has_text=term("Please fill the following mandatory fields before saving:",
+                      "Перед сохранением заполните обязательные поля:"))
+    expect(dialog).to_be_visible()
+    message = term("Student Email Address is required.",
+                   "Электронная почта обучающегося — обязательное поле.")
+    item = dialog.locator(".msgprint li").filter(has_text=message)
+    expect(item).to_have_count(1)
+    expect(item).to_have_text(message)
+    # Bootstrap ignores hide requests during its opening transition. Use
+    # the visible native close control after shown and verify the actual
+    # modal/backdrop are gone, not merely that their text was cleared.
+    page.wait_for_function("""() => {
+        const modal = frappe.msg_dialog?.$wrapper?.data("bs.modal");
+        return modal && modal._isShown && !modal._isTransitioning;
+    }""")
+    dialog.locator(".btn-modal-close").click()
+    page.wait_for_function("""() =>
+        !frappe.msg_dialog.$wrapper.is(":visible") &&
+        !document.querySelector(".modal-backdrop.show")""")
+    assert page.evaluate("() => cur_frm.is_new()")
     page.get_by_role("tab", name=term("Exit", "Выбытие"), exact=True).click()
     label("reason_for_leaving", "Reason For Leaving", "Причина выбытия")
     page.get_by_role("tab", name=term("Address", "Адрес"), exact=True).click()
@@ -239,6 +272,8 @@ def verify_native_education(page, language):
     assert page.evaluate("() => __('Applied')") == "Applied"
     assert page.evaluate("() => __('Application Status', null, 'Job Applicant')") == term(
         "Application Status", "Статус приложения")
+    page.get_by_role("tab", name=term("Personal Details", "Личные данные"), exact=True).click()
+    label("nationality", "Nationality", "Национальность")
     page.get_by_role("tab", name=term("Address", "Адрес"), exact=True).click()
     label("pincode", "Pincode", "Почтовый индекс")
     label("state", "State", "Регион")

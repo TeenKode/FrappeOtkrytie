@@ -9,6 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 from education_locale_browser import verify_native_education
 from native_admin_locale_browser import verify_native_admin
 from form_smoke_readiness import exact_label, open_document, ready_list
+from locale_encoding_audit import assert_effective_catalogue, expected_repairs
 
 def verify_registry_workspace(page, lang):
     """Follow the actual native app tile and only our workspace's list links."""
@@ -101,6 +102,16 @@ with sync_playwright() as driver:
         page = context.new_page()
         page.goto("/desk/student", wait_until="domcontentloaded")
         ready_list(page, language)
+        if language == "ru":
+            # The genuine running Desk boot dictionary is produced by Frappe's
+            # installed app order and compiled MO files, not our Python model.
+            effective = page.evaluate("() => window.frappe._messages")
+            assert_effective_catalogue(effective)
+            print(f"ru: {len(effective)} effective native messages, 25 repairs, no detected corruption.", flush=True)
+        else:
+            actual = page.evaluate("keys => keys.map(key => __(key))", list(expected_repairs()))
+            assert actual == list(expected_repairs()), actual
+            print("en: all repair keys keep the original English wording.", flush=True)
         for doctype in dict.fromkeys(row[0] for row in records):
             name = open_document(page, doctype)
             for dt, field, english, russian in records:

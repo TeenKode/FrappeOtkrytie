@@ -167,9 +167,15 @@ class EducationLocaleTests(unittest.TestCase):
                                    for r in csv.DictReader(f, delimiter="\t")}
         self.assertEqual(len(registry_navigation), 8)
         self.assertFalse(registry_navigation.keys() & (historical | school.keys() | relationships.keys() | integrity.keys()))
+        with (ROOT / "docs/localization/ru-repair.tsv").open(newline="", encoding="utf8") as f:
+            repair = {(r["context"] or None, r["source"]): r["russian"]
+                      for r in csv.DictReader(f, delimiter="\t")}
+        self.assertEqual(len(repair), 25)
+        self.assertEqual(repair.keys() & historical, {(None, "Nationality")})
+        self.assertFalse(repair.keys() & (school.keys() | relationships.keys() | integrity.keys() | registry_navigation.keys()))
         self.assertEqual({(m.context, m.id) for m in self.catalog if m.id},
-                         historical | school.keys() | relationships.keys() | integrity.keys() | registry_navigation.keys())
-        for (context, key), russian in (school | relationships | integrity | registry_navigation).items():
+                         historical | school.keys() | relationships.keys() | integrity.keys() | registry_navigation.keys() | repair.keys())
+        for (context, key), russian in (school | relationships | integrity | registry_navigation | repair).items():
             self.assertEqual(self.catalog.get(key,context=context).string,russian)
             self.assertEqual(self.ru.pgettext(context,key) if context else self.ru.gettext(key),russian)
         for ctx, source in ADMIN_CONTEXT_KEYS:
@@ -346,10 +352,12 @@ class EducationLocaleTests(unittest.TestCase):
         ):
             self.assertIn(("Student Applicant Web Form", field, "label", raw, "otkrytie", translated),
                           self.rows)
-        for key in ("Nationality", "EDU-APP-.YYYY.-", "Razorpay"):
+        for key in ("EDU-APP-.YYYY.-", "Razorpay"):
             self.assertIsNone(self.catalog.get(key))
-        self.assertIn(("Student Applicant Web Form", "nationality", "label", "Nationality", "missing", "—"),
-                      self.rows)
+        self.assertEqual(self.ru.gettext("Nationality"), "Национальность")
+        for form in ("Student", "Student Applicant", "Student Applicant Web Form"):
+            self.assertIn((form, "nationality", "label", "Nationality", "otkrytie", "Национальность"),
+                          self.rows)
         self.assertIn(("Student Applicant Web Form", "company", "label", "Company", "otkrytie", "Организация"),
                       self.rows)
         self.assertIsNotNone(self.catalog.get("Guardian Of ", context="Guardian"))
