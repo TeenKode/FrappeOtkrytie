@@ -131,7 +131,7 @@ class LocaleUpdater(unittest.TestCase):
         self.assertEqual(cli.stop_grace(["scheduler"],rows,True,True),"30")
 
     def test_isolated_seed_and_cleanup_after_error(self):
-        calls=[]
+        calls=[]; timings={}
         def d(*a):
             calls.append(a)
             if a[0]=="run":
@@ -140,13 +140,36 @@ class LocaleUpdater(unittest.TestCase):
             return "synthetic"
         with patch.object(backup.subprocess,"run",return_value=Mock(returncode=0)) as proc:
             with self.assertRaisesRegex(OSError,"disk full"):
-                with backup.isolated_restore(d,"previous","db-img","redis-img",compact=True) as ready:
+                with backup.isolated_restore(d,"previous","db-img","redis-img",timings=timings) as ready:
                     self.assertEqual(ready[0], "bench")
                     raise OSError("disk full")
         self.assertEqual([c.args[0][-1] for c in proc.call_args_list if c.args[0][1]=="rm"],["bench","redis","db"])
         self.assertTrue(any(backup.SEED_RESTORE_SITE in c for c in calls))
         self.assertFalse(any("new-site" in c for c in calls))
         self.assertIn(("network","rm","synthetic"),calls)
+        self.assertEqual(set(timings), {
+            "isolated restore: start DB/Redis and old app",
+            "isolated restore: configure disposable bench",
+            "isolated restore: seed disposable site directories",
+            "isolated restore: clean temporary containers/network",
+        })
+
+    def test_partial_isolated_setup_cleans_only_started_resources(self):
+        calls=[]
+        def d(*args):
+            calls.append(args)
+            if args[:2]==("network","create"): return "private-net"
+            if args[0]=="run":
+                alias=args[args.index("--network-alias")+1]
+                if alias=="bench": raise RuntimeError("synthetic startup failure")
+                return alias
+            return ""
+        with patch.object(backup.subprocess,"run",return_value=Mock(returncode=0)) as proc:
+            with self.assertRaisesRegex(RuntimeError,"startup failure"):
+                with backup.isolated_restore(d,"old","db-img","redis-img"):
+                    self.fail("Failed setup must not yield a restore target")
+        self.assertEqual([c.args[0][-1] for c in proc.call_args_list if c.args[0][1]=="rm"],["redis","db"])
+        self.assertIn(("network","rm","private-net"),calls)
 
     def test_seed_uses_only_new_private_local_config(self):
         import subprocess

@@ -870,11 +870,13 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
             except RuntimeError:
                 time.sleep(3)
         raise RuntimeError("Workers did not drain; no jobs were killed or purged")
-    prepared = None
-    if compact:
-        with timed("isolated database setup (site online)", timings):
-            prepared = warm.enter_context(isolated_restore(docker, old, rows["db"]["Image"], rows["redis-queue"]["Image"],
-                                                          compact=True))
+    # Warm the same private old-image restore target for every app update,
+    # before fencing. It contains no live data; the fresh native backup will
+    # still be taken and restored only after workers and ingress are stopped.
+    # This must not change the locale-only/profile or dispatcher-stop policy.
+    with timed("isolated database setup (site online)", timings):
+        prepared = warm.enter_context(isolated_restore(docker, old, rows["db"]["Image"], rows["redis-queue"]["Image"],
+                                                      timings=timings))
     # Recheck after potentially long build, before taking anything offline.
     again = s.preflight()
     require(again[1:] == state[1:] and {k:r["Id"] for k,r in again[0].items()} ==
@@ -916,7 +918,7 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
         with timed("restore and compare fresh backup", timings):
             try:
                 snapshot = rehearse(docker, prev["backend"], old, rows["db"]["Image"], rows["redis-queue"]["Image"],
-                                    s.site, dest, files, live_versions, prepared=prepared)
+                                    s.site, dest, files, live_versions, prepared=prepared, timings=timings)
             finally:
                 warm.close()  # attempt cleanup while fenced, even on restore failure
         t["backup_checksum"] = sha(dest / "checksums.json")

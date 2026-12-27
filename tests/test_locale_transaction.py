@@ -18,14 +18,14 @@ from app_update_release import DIRECT, HISTORICAL, identity
 
 
 class LocaleTransaction(unittest.TestCase):
-    def exercise(self, root, action, failure=None, *, foundation=False, prior=None):
+    def exercise(self, root, action, failure=None, *, foundation=False, prior=None, mode="local"):
         # If supplied by the offline evidence runner, use the actual downloaded target;
         # otherwise unit-test the orchestration independently of the profile tests.
         dist=os.environ.get("OTK_TEST_PUBLISHED_WHEELS")
         old=os.environ.get("OTK_TEST_PRIOR_VERSION","0.1.0.dev7")
         new="0.1.0.dev8"; expected=identity(old); target=identity(new)
         old_tree,new_tree=SOURCE_TREES[old],SOURCE_TREES[new]
-        old_id="old"; compact=not foundation
+        old_id="old"; compact=not foundation and mode=="local"
         if foundation or prior:
             old="0.1.0.dev9" if prior else "0.1.0.dev8"
             new="0.1.0.dev10" if prior else "0.1.0.dev9"
@@ -43,7 +43,7 @@ class LocaleTransaction(unittest.TestCase):
         versions=dict(frappe="16.67.1",education="16.0.1",erpnext="16.64.0",hrms="16.61.0")
         state=root/"state"; state.mkdir(mode=0o700); dest=root/"backups"; dest.mkdir(mode=0o700)
         ov=root/"override.yaml"; ov.write_bytes(b"before"); calls=[]
-        cfg=dict(project="synthetic",site="synthetic.test",files=[str(ov)],backup_mode="local",backup_dir=str(dest))
+        cfg=dict(project="synthetic",site="synthetic.test",files=[str(ov)],backup_mode=mode,backup_dir=str(dest))
         (state/"config.json").write_text(json.dumps(cfg))
         if prior: (state/"receipt-prior.json").write_text(json.dumps(prior))
         labels={"org.opencontainers.image.revision":expected[0],cli.PREFIX+"wheel-sha256":expected[1]}
@@ -55,9 +55,13 @@ class LocaleTransaction(unittest.TestCase):
         live=(rows,"old:tag",old_id,labels,"sha256:"+"1"*64,"original",dict(versions,otkrytie=old),"sites")
         @contextmanager
         def warm(*a,**k):
-            self.assertTrue(k["compact"]); calls.append("warm"); self.assertFalse((state/cli.ACTIVE).exists())
-            try: yield "scratch"
-            finally: calls.append("cleaned")
+            self.assertIsInstance(k["timings"],dict); calls.append("warm"); self.assertFalse((state/cli.ACTIVE).exists())
+            try:
+                if failure=="setup": raise RuntimeError("synthetic setup failure")
+                yield "scratch"
+            finally:
+                calls.append("cleaned")
+                if failure=="cleanup": raise RuntimeError("synthetic cleanup failure")
         def docker(*a,**k):
             if a[:2]==("image","ls"): return "candidate"
             if a[0]=="run" and "--network" in a: return "d"*64
@@ -84,12 +88,17 @@ class LocaleTransaction(unittest.TestCase):
             if a[0]=="set-maintenance-mode": calls.append(a[1])
             return ""
         def archive(d,be,site,dest,*a):
-            calls.append("backup"); (dest/"checksums.json").write_text("{}"); return dest,{}
+            calls.append("backup")
+            if failure=="backup": raise RuntimeError("synthetic native backup failure")
+            (dest/"checksums.json").write_text("{}"); return dest,{}
         def restore(*a,**k):
-            self.assertEqual(k["prepared"],"scratch" if compact else None)
+            self.assertEqual(k["prepared"],"scratch")
+            self.assertIsInstance(k["timings"],dict)
             calls.append("restore")
             if failure=="restore": raise RuntimeError("synthetic bad data")
             return ["unchanged"]
+        def image_archive(*args):
+            calls.append("archive-images"); return "synthetic-image-sha"
         def pins(t,*,verify_files):
             self.assertEqual(verify_files,compact); calls.append("checksums")
         def finish(s,t):
@@ -112,13 +121,19 @@ class LocaleTransaction(unittest.TestCase):
                 "image":lambda ref: {"Id":old_id if ref=="old:tag" else candidate},"retain":lambda *a:None,
                 "local_pins":lambda *a,**k:None,"isolated_restore":warm,"live":lambda cid: rows[cid],
                 "site_identity":lambda *a:"site","volume_identity":lambda *a:"volume","db_volume":lambda *a:"db",
-                "docker":docker,"archive":archive,"rehearse":restore,"check_saved_pins":pins,
+                "docker":docker,"archive":archive,"archive_images":image_archive,"rehearse":restore,"check_saved_pins":pins,
                 "finish_validated":finish,"fence_validated":lambda *a:calls.append("fenced-after-failure")}.items():
                 patches.enter_context(patch.object(cli,name,fn))
             if dist is None:
                 patches.enter_context(patch.object(cli,"published_profile",return_value={"tree":new_tree}))
                 patches.enter_context(patch.object(cli,"matching_prior_tree",return_value=old_tree))
-            patches.enter_context(patch.object(cli.Stack,"preflight",lambda s: live))
+            inspections=[]
+            def inspect(s):
+                inspections.append(True)
+                if failure=="recheck" and len(inspections)>1:
+                    raise RuntimeError("synthetic changed installation")
+                return live
+            patches.enter_context(patch.object(cli.Stack,"preflight",inspect))
             def override(s,*a): s.proposed_config_digest="render"; return b"before",b"after"
             patches.enter_context(patch.object(cli.Stack,"retag_override",override))
             patches.enter_context(patch.object(cli.Stack,"dc",dc));patches.enter_context(patch.object(cli.Stack,"bench",bench))
@@ -133,18 +148,29 @@ class LocaleTransaction(unittest.TestCase):
         if action=="plan":
             self.assertEqual(calls,["db-check-"+old] if compact else []); self.assertFalse(list(dest.iterdir()))
             self.assertEqual(ov.read_bytes(),b"before"); return
-        if compact: self.assertLess(calls.index("warm"),calls.index("on"))
-        else: self.assertNotIn("warm",calls)
+        if mode=="independent": self.assertLess(calls.index("archive-images"),calls.index("warm"))
+        if failure in ("setup","recheck"):
+            self.assertIn("warm",calls); self.assertIn("cleaned",calls)
+            for forbidden in ("on","off","backup","restore","migrate"):
+                self.assertNotIn(forbidden,calls)
+            self.assertFalse((state/cli.ACTIVE).exists())
+            self.assertEqual(ov.read_bytes(),b"before")
+            return
+        self.assertLess(calls.index("warm"),calls.index("on"))
         self.assertLess(calls.index("on"),calls.index("backup"))
-        self.assertLess(calls.index("backup"),calls.index("restore"))
-        if failure=="restore":
+        if failure!="backup": self.assertLess(calls.index("backup"),calls.index("restore"))
+        if failure in ("restore","cleanup","backup"):
             self.assertNotIn("migrate",calls); self.assertIn("off",calls)
-            if compact: self.assertIn("cleaned",calls)
+            self.assertIn("cleaned",calls)
             self.assertFalse((state/cli.ACTIVE).exists())
             self.assertEqual(ov.read_bytes(),b"before")
         else:
-            if compact: self.assertLess(calls.index("cleaned"),calls.index("checksums"))
-            self.assertLess(calls.index("checksums"),calls.index("migrate"))
+            self.assertLess(calls.index("cleaned"),calls.index("migrate"))
+            if mode=="local":
+                self.assertLess(calls.index("cleaned"),calls.index("checksums"))
+                self.assertLess(calls.index("checksums"),calls.index("migrate"))
+            else:
+                self.assertNotIn("checksums",calls)
             self.assertEqual(ov.read_bytes(),b"after")
             if failure in ("migrate","version","data","source","catalog"):
                 journal=json.loads((state/cli.ACTIVE).read_text())
@@ -175,3 +201,12 @@ class LocaleTransaction(unittest.TestCase):
                 with self.subTest(gate=name):
                     self.exercise(w,"apply",failure=name,foundation=True)
                     self.assertFalse(list((w/"state").glob("receipt-*.json")))
+
+    def test_warm_target_for_all_backup_routes_and_failure_boundaries(self):
+        for mode in ("local","independent"):
+            for failure in (None,"setup","recheck","backup","restore","cleanup","migrate"):
+                with self.subTest(mode=mode,failure=failure), tempfile.TemporaryDirectory() as w:
+                    result=self.exercise(Path(w),"apply",failure= failure,foundation=True,mode=mode)
+                    if failure is None:
+                        self.assertFalse(result["compact_locale"])
+                        self.assertIn("isolated database setup (site online)",result["timings"])

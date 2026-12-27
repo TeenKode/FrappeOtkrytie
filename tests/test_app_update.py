@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import app_update as cli
 import app_update_release as releases
 from app_update_release import relation
-from app_update_backup import backup_destination, copy_inputs, archive, rehearse, FINGERPRINT
+from app_update_backup import backup_destination, copy_inputs, archive, rehearse, FINGERPRINT, SEED_RESTORE_SITE
 
 
 class UpdateTests(unittest.TestCase):
@@ -394,11 +394,17 @@ class UpdateTests(unittest.TestCase):
                 files, hashes=archive(d,"live","fixture.localhost",dest,"synthetic-image-sha",[source,env],env)
                 self.assertIn("config/compose-input-1", hashes)
                 with patch("app_update_backup.subprocess.run",return_value=MagicMock(returncode=0)) as process:
-                    rehearse(d,"live","old-image","db-image","redis-image","fixture.localhost",dest,files,wanted)
+                    timings={}
+                    rehearse(d,"live","old-image","db-image","redis-image","fixture.localhost",dest,files,wanted, timings=timings)
                     self.assertEqual([c.args[0][-1] for c in process.call_args_list if c.args[0][1]=="rm"],
                                      ["bench-container","redis-container","db-container"])
                 self.assertEqual(seen,[{"encryption_key":"synthetic-only"}])
                 self.assertIn(("network","rm","private-net"),calls)
+                self.assertFalse(any("new-site" in call for call in calls))
+                self.assertIn(("exec", "bench-container", "env/bin/python", "-c", SEED_RESTORE_SITE,
+                               "restore-check.localhost"), calls)
+                self.assertEqual(len(timings),8)
+                self.assertTrue(all(elapsed >= 0 for elapsed in timings.values()))
             trial("ok")
             with self.assertRaisesRegex(ValueError,"empty required backup"):
                 trial("bad-dump",empty_sql=True)
