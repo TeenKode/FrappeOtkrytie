@@ -759,12 +759,31 @@ def check_locale_site(s, version, tree, catalog_sha="-"):
             "Registered app version or native locale canary differs")
 
 
+def discard_staged_images(dest, directory, archive):
+    # Only an unchanged, single-file export created by this run is disposable.
+    # Never recurse, remove an unknown entry or override the original error.
+    try:
+        path = dest / "retained-images.tar"
+        current = private_stat(path)
+        if (not os.path.samestat(directory, private_stat(dest, True)) or
+                not os.path.samestat(archive, current) or
+                (archive.st_size, archive.st_mtime_ns, archive.st_ctime_ns) !=
+                (current.st_size, current.st_mtime_ns, current.st_ctime_ns) or
+                list(dest.iterdir()) != [path]):
+            raise ValueError("Staged image export changed")
+        path.unlink()
+        dest.rmdir()
+    except (OSError, ValueError):
+        print("Check incomplete preflight image export:", dest, file=sys.stderr)
+
+
 def transact(s, versions, state, a, src, dist, plan):
-    with ExitStack() as warm:
-        return _transact(s, versions, state, a, src, dist, plan, warm)
+    # The image export survives a RAM-to-disk retry, which closes warm.
+    with ExitStack() as pending, ExitStack() as warm:
+        return _transact(s, versions, state, a, src, dist, plan, warm, pending)
 
 
-def _transact(s, versions, state, a, src, dist, plan, warm):
+def _transact(s, versions, state, a, src, dist, plan, warm, pending):
     rows, oldref, old, labels, base, original, live_versions, volume = state
     ver = a["version"]
     require({k:v for k,v in live_versions.items() if k != "otkrytie"} == versions, "Upstream stack differs from tested release")
@@ -837,12 +856,9 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
                              'import hashlib,pathlib;print(hashlib.sha256(pathlib.Path("assets/locale/ru/LC_MESSAGES/otkrytie.mo").read_bytes()).hexdigest())')
         require(re.fullmatch(r"[0-9a-f]{64}", catalog_sha), "Cannot verify candidate compiled catalog")
     retained = "otkrytie-rollback:sha-" + old[7:]
-    alias_created = retain(old, retained)
     runid = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + secrets.token_hex(4)
     dest = destroot / runid
-    dest.mkdir(mode=0o700)
     original_override = STATE / ("override-" + runid)
-    atomic(original_override, before)
     prev = {s:r["Id"] for s,r in rows.items() if s in (*APPS, "cron")}
     inputs = list(s.files)
     auto_env = s.files[0].parent / ".env"
@@ -856,19 +872,12 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
          old_local_tag=oldref, retained=retained, retained_id=old, versions=live_versions, before_services=list(prev),
          compose_inputs=[str(p) for p in inputs], db_image=rows["db"]["Image"], redis_image=rows["redis-queue"]["Image"])
     capacity()  # the build may have consumed free space
-    if mode == "local":
-        scope=retention_scope(s)
-        recovery.update(image_storage=PIN_MODE, old_revision=expected[0], old_wheel=expected[1],
-                        redis_cache_image=rows["redis-cache"]["Image"], pin_scope=scope)
-        owned={}
-        if built: owned[tag]=image_id
-        if alias_created: owned[retained]=old
-        t["retention"]=dict(schema=1,scope=scope,critical=[b["release"] for b in boundaries],
-                             owned_tags=owned,owned_pin=local_pins(recovery, create=True))
-        image_sha = None
-    else:
+    image_sha = None
+    if mode != "local":
+        retain(old, retained)
+        dest.mkdir(mode=0o700)
         image_sha = archive_images(docker, dest, {original:base, retained:old})
-    save(dest / "recovery.json", recovery)
+        pending.callback(discard_staged_images, dest, dest.lstat(), (dest/"retained-images.tar").lstat())
     def stop(names, drained_dispatcher=False):
         active = [name for name in names if name in prev]
         if active:
@@ -915,8 +924,6 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
                 {k:r["Id"] for k,r in rows.items()} and s.ov.read_bytes() == before,
                 "Installation changed during preflight/build")
         capacity()
-        if mode == "local":
-            local_pins(recovery)
     recheck()
     if storage.ram_bytes:
         reconsidered = restore_storage(docker, rows["db"]["Id"], minimum=storage.ram_bytes)
@@ -931,6 +938,22 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     volume_stamp = volume_identity(volume)
     db_stamp=db_volume(rows["db"])
     route_stamp = site_identity(s.site,volume,old,rows["backend"]["Id"])
+    # Publish backup metadata only after the online checks and any fallback.
+    if mode == "local":
+        alias_created = retain(old, retained)
+        scope=retention_scope(s)
+        recovery.update(image_storage=PIN_MODE, old_revision=expected[0], old_wheel=expected[1],
+                        redis_cache_image=rows["redis-cache"]["Image"], pin_scope=scope)
+        owned={}
+        if built: owned[tag]=image_id
+        if alias_created: owned[retained]=old
+        t["retention"]=dict(schema=1,scope=scope,critical=[b["release"] for b in boundaries],
+                             owned_tags=owned,owned_pin=local_pins(recovery, create=True))
+        local_pins(recovery)
+        dest.mkdir(mode=0o700)
+    pending.pop_all()  # Once recovery preparation starts, preserve all files.
+    atomic(original_override, before)
+    save(dest / "recovery.json", recovery)
     phase(t, "prepared")
     try:
         fenced_at = time.monotonic()
