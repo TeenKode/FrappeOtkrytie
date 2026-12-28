@@ -430,12 +430,12 @@ def native_dispatcher(name, row):
             and row["Config"].get("Entrypoint") == ["/usr/local/bin/entrypoint.sh"])
 
 
-def stop_grace(active, rows, drained, compact):
+def stop_grace(active, rows, drained):
     if not drained:
         return "120"
     # Shorten only an ALREADY permitted escalation for the two known idle PID-1
     # dispatchers, never for workers/cron, never while there is an attached exec.
-    if compact and all(native_dispatcher(n, rows[n]) and not rows[n].get("ExecIDs") for n in active):
+    if active and all(native_dispatcher(n, rows[n]) and not rows[n].get("ExecIDs") for n in active):
         return "5"
     return "30"
 
@@ -646,8 +646,19 @@ def finish_validated(s, t, seen=None):
         s.bench("set-maintenance-mode","on")
     progress(t,"verify candidate backend")
     require(json.loads(s.bench("execute","otkrytie.checks.verify_site"))["versions"] == checked, "Backend verification failed")
-    for n in APPS:
-        if n!="backend" and n in prev: start(n)
+    remaining = [n for n in APPS if n != "backend" and n in prev]
+    if seen is not None:
+        # Resume may mix existing and missing containers. Reconcile individually.
+        for n in remaining:
+            start(n)
+    else:
+        # Frontend resolves websocket at startup. Keep it behind the internal services.
+        internal = [n for n in remaining if n != "frontend"]
+        if internal:
+            progress(t, "start " + ", ".join(internal))
+            s.dc(*bring, *internal)
+        if "frontend" in remaining:
+            start("frontend")
     restored=s.running()
     require(all(restored[n]["Id"]==v["infra"][n] for n in INFRA), "Database or Redis was recreated")
     require(all(restored[n]["Image"]==iid for n in APPS if n in prev)
@@ -861,8 +872,8 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     def stop(names, drained_dispatcher=False):
         active = [name for name in names if name in prev]
         if active:
-            timeout = stop_grace(active, {n:live(prev[n]) for n in active} if compact and drained_dispatcher else rows,
-                                 drained_dispatcher, compact)
+            timeout = stop_grace(active, {n:live(prev[n]) for n in active} if drained_dispatcher else rows,
+                                 drained_dispatcher)
             docker("stop", "-t", timeout, *[prev[n] for n in active])
             for name in active:
                 verify_stopped(name, live(prev[name]), drained_dispatcher)

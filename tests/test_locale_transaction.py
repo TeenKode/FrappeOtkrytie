@@ -75,7 +75,7 @@ class LocaleTransaction(unittest.TestCase):
             if a[:2]==("image","ls"): return "candidate"
             if a[0]=="run" and "--network" in a: return "d"*64
             if a[0]=="stop":
-                if set(a[3:])=={"scheduler","websocket"}: self.assertEqual(a[2],"5" if compact else "30")
+                if set(a[3:])=={"scheduler","websocket"}: self.assertEqual(a[2],"5")
                 else: self.assertEqual(a[2],"120")
             return ""
         def dc(self,*a):
