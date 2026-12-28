@@ -1,4 +1,5 @@
 """Model tests of Otkrytie preview and native CSV, not upstream authorization."""
+from collections import Counter
 from copy import deepcopy
 from datetime import date
 import csv
@@ -15,10 +16,14 @@ PATH = Path(__file__).resolve().parents[1] / "otkrytie/school_foundation/year_mo
 
 def load():
     fake = ModuleType("frappe")
+    def unescape(value):
+        return value[1:] if value.startswith(("'=", "'+", "'-", "'@")) else value
+
     spec = importlib.util.spec_from_file_location("fake_year.year_move", PATH)
     module = importlib.util.module_from_spec(spec)
     with patch.dict(sys.modules, {"frappe": fake,
                                  "frappe.utils": SimpleNamespace(cint=lambda x: int(x or 0)),
+                                 "frappe.utils.csvutils": SimpleNamespace(unescape_formula_injection=unescape),
                                  "fake_year.education": SimpleNamespace(_baseline=Mock())}):
         spec.loader.exec_module(module)
     return module, fake
@@ -84,6 +89,102 @@ class YearMove(unittest.TestCase):
         self.blocked("missing_source_route")
         self.routes.append({"source": "чужая", "target": "5А 2027/28"})
         self.blocked("unknown_source_group")
+
+    def test_only_exported_ids_must_survive_native_csv_unescaping(self):
+        for prefix in ("'=", "'+", "'-", "'@"):
+            with self.subTest(prefix=prefix):
+                self.targets[0]["program"] = prefix + "Пятая"
+                self.blocked("csv_id_changed")
+                self.assertEqual(self.plan(False)["status"], "blocked")
+        self.targets[0]["program"] = "'Пятая"
+        self.old[0]["student"] = "'+001"
+        self.students["'+001"] = self.students.pop("001")
+        self.blocked("csv_id_changed")
+        self.overrides.append({"student": "'+001", "target": None, "reason": "выбыл"})
+        self.assertIn("'Пятая", self.plan()["csv"])
+
+    def imported(self):
+        self.params = dict(source_year="2026/27", target_year="2027/28", targets=self.targets,
+                           routes=self.routes, exceptions=self.overrides, new_students=self.new)
+        self.digest = self.plan()["csv_sha256"]
+        self.groups = [dict(t, student_group_name=t["name"], academic_year="2027/28",
+                            group_based_on="Batch", disabled=0) for t in self.targets]
+        self.imported_rows = [row("5А 2027/28", "001", 1), row("5А 2027/28", "005", 2),
+                              row("4А 2027/28", "002", 1)]
+        self.m._year = lambda year: (date(2026, 9, 1), date(2027, 8, 31)) if year == "2026/27" else self.bounds
+        self.m._schema = lambda: True
+        self.m._name_collisions = Mock()
+        self.fr.db = SimpleNamespace(get_single_value=Mock(return_value=0), get_value=Mock(side_effect=lambda dt, n, f: n))
+        self.fr.defaults = SimpleNamespace(get_defaults=lambda: {})
+        self.m._exact = lambda dt, ids: ids
+
+        def get_all(dt, filters, **kw):
+            if dt == "Student":
+                return [dict(v, name=k) for k, v in self.students.items()]
+            if dt == self.m.GROUP:
+                if filters["academic_year"] == "2027/28":
+                    return self.groups
+                return [dict(name=n, group_based_on="Batch", disabled=0) for n in self.snap[0]]
+            self.assertEqual(dt, self.m.CHILD)
+            return [r for r in self.old + self.imported_rows if r["parent"] in filters["parent"][1]]
+        self.fr.get_all = get_all
+
+    def verify(self):
+        result = self.m.verify_year_move(**self.params, csv_sha256=self.digest)
+        self.assertNotIn("csv", result)
+        return result
+
+    def test_verified_roster_does_not_authorize_replay(self):
+        self.imported()
+        self.imported_rows.reverse()
+        verified = self.verify()
+        self.assertEqual(verified["status"], "matched")
+        self.assertEqual(verified, self.verify())
+        self.assertEqual([r["actual"] for r in verified["targets"]], [2, 1])
+        self.fr.db.get_value.assert_not_called()
+        replay = self.m.plan_year_move(**self.params, include_csv=True)
+        self.assertNotIn("csv", replay)
+        self.assertIn("target_exists", {i["code"] for i in replay["issues"]})
+        self.assertIn("already_in_target_year", {i["code"] for i in replay["issues"]})
+
+    def test_verification_requires_original_plan_and_admin(self):
+        self.imported()
+        self.params["targets"][0]["program"] = "Другая"
+        self.assertEqual(self.verify()["issues"], [{"code": "plan_changed"}])
+        for digest in (None, 1, "a" * 63, "g" * 64):
+            self.digest = digest
+            self.assertEqual(self.verify()["issues"], [{"code": "invalid_csv_sha256"}])
+        self.m._baseline.side_effect = PermissionError
+        with self.assertRaises(PermissionError):
+            self.verify()
+
+    def test_partial_import_and_modified_group(self):
+        self.imported()
+        self.groups.pop()
+        self.groups[0].update(program="Другая", disabled=1)
+        result = self.verify()
+        self.assertEqual(result["status"], "mismatch")
+        self.assertEqual(result["issues"], [
+            {"code": "target_fields_changed", "target": "5А 2027/28", "fields": ["program", "disabled"]},
+            {"code": "missing_target_group", "target": "4А 2027/28"}])
+
+    def test_same_size_swapped_and_inactive_members(self):
+        self.imported()
+        self.imported_rows[0].update(student="002", active=0)
+        self.imported_rows[2]["student"] = "001"
+        result = self.verify()
+        self.assertEqual(result["status"], "mismatch")
+        self.assertEqual(Counter(i["code"] for i in result["issues"]),
+                         {"missing_target_student": 2, "unexpected_target_student": 2, "inactive_target_student": 1})
+
+    def test_duplicate_inside_and_outside_planned_groups(self):
+        self.imported()
+        self.groups.append(dict(self.groups[0], name="5В"))
+        self.imported_rows.extend([row("5В", "001", 1), row("5В", "003", 2), row("5А 2027/28", "005", 3)])
+        result = self.verify()
+        self.assertEqual(result["issues"], [
+            {"code": "other_target_group", "target": "5А 2027/28", "student": "001", "group": "5В"},
+            {"code": "duplicate_target_student", "target": "5А 2027/28", "student": "005", "count": 2}])
 
     def test_duplicate_source_student_and_ambiguous_order_rejected(self):
         self.old.append(row("4Б 2026/27", "001", 2))

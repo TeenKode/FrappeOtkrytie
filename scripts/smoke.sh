@@ -107,3 +107,4 @@ run_import_smoke() {
 # operation with technical headings and enables the internal student email mode.
 run_import_smoke family_import_smoke.py
 run_import_smoke registry_start_smoke.py ru-technical
+run_import_smoke year_move_smoke.py

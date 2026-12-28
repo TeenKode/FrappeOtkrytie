@@ -10,7 +10,8 @@ from otkrytie import __version__
 
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
-CASES = (("family_import_smoke.py", []), ("registry_start_smoke.py", ["ru-technical"]))
+CASES = (("family_import_smoke.py", []), ("registry_start_smoke.py", ["ru-technical"]),
+         ("year_move_smoke.py", []))
 SITE = "school-smoke.localhost"
 
 
@@ -20,6 +21,7 @@ class ImportSmoke(unittest.TestCase):
             "frappe", "frappe.core.doctype.data_import.data_import",
             "frappe.core.doctype.data_import.exporter", "otkrytie.school_foundation.education",
             "otkrytie.school_foundation.family_import", "otkrytie.school_foundation.registry_start",
+            "frappe.utils", "frappe.utils.csvutils", "otkrytie.school_foundation.year_move",
         )}
         self.init = modules["frappe"].init
         self.init.side_effect = SystemExit("reached fixture")

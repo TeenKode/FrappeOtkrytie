@@ -4,15 +4,20 @@ import frappe
 from frappe.core.doctype.data_import.exporter import Exporter
 from frappe.core.doctype.data_import.data_import import form_start_import,get_preview_from_template
 from frappe.utils import cint
+from frappe.utils.csvutils import read_csv_content
+from otkrytie import __version__
 from otkrytie.school_foundation.education import email_plan
-from otkrytie.school_foundation.year_move import plan_year_move
+from otkrytie.school_foundation.year_move import plan_year_move, verify_year_move
 SITE="school-smoke.localhost"
 if sys.argv[1:] != [SITE] or os.environ.get("OTKRYTIE_DISPOSABLE_TEST") != "1":
  raise SystemExit("Run only on the explicit disposable synthetic school site")
+if not __debug__ or __version__ != os.environ.get("OTKRYTIE_EXPECTED_VERSION"):
+ raise SystemExit("Requires enabled assertions and the exact candidate app version")
 frappe.init(site=SITE,sites_path=os.environ["SITES_PATH"]);frappe.connect()
 assert os.environ.get("OTKRYTIE_DISPOSABLE_TEST")=="1"
 frappe.set_user("Administrator")
-assert frappe.conf.developer_mode and frappe.get_all("Company",pluck="name")==["Smoke School"]
+assert frappe.conf.developer_mode and frappe.conf.mute_emails and frappe.get_all("Company",pluck="name")==["Smoke School"]
+assert verify_year_move not in frappe.whitelisted and plan_year_move not in frappe.whitelisted
 def new(dt,**kw):
  return frappe.get_doc(dict(doctype=dt,**kw)).insert()
 def state(ids,groups):
@@ -98,6 +103,10 @@ try:
   assert hashlib.sha256(csv_text.encode()).hexdigest()==plan["csv_sha256"]
   rows=list(csv.reader(io.StringIO(csv_text)))
   assert rows[0]==headings and len(rows)==121
+  assert read_csv_content(csv_text)==[[v or None for v in r] for r in rows]
+  missing=verify_year_move(**params,csv_sha256=plan["csv_sha256"])
+  assert missing["status"]=="mismatch" and "csv" not in missing
+  assert [x["code"] for x in missing["issues"]]==["missing_target_group"]*4
  finally:
   frappe.db.rollback()
  def import_draft(raw):
@@ -133,5 +142,15 @@ try:
  assert retry["status"]=="blocked" and "csv" not in retry
  assert sum(x["code"]=="target_exists" for x in retry["issues"])==4
  print("PASS replay blocked before any write using 4 existing target IDs",flush=True)
+ frappe.db.rollback()
+ frappe.db.sql("START TRANSACTION READ ONLY")
+ try:
+  result=verify_year_move(**params,csv_sha256=plan["csv_sha256"])
+  assert result["status"]=="matched" and "csv" not in result,result["issues"]
+  assert sum(g["actual"] for g in result["targets"])==120
+  assert result==verify_year_move(**params,csv_sha256=plan["csv_sha256"])
+ finally:
+  frappe.db.rollback()
+ print("PASS read-only verification of all 120 placements against the original CSV",flush=True)
 finally:
  frappe.destroy()

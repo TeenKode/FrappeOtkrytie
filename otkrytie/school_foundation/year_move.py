@@ -1,4 +1,4 @@
-"""Preview a new-year class roster; no imports, writes, new records or setting changes."""
+"""Preview and verify a new-year class roster without importing or writing records."""
 
 import csv
 from collections import Counter, defaultdict
@@ -9,6 +9,7 @@ import re
 
 import frappe
 from frappe.utils import cint
+from frappe.utils.csvutils import unescape_formula_injection
 
 from .education import _baseline
 
@@ -150,9 +151,10 @@ def _year(name):
 
 
 def _groups(year):
-    rows = frappe.get_all(GROUP, filters={"academic_year": year}, fields=["name", "group_based_on", "disabled"],
+    return frappe.get_all(GROUP, filters={"academic_year": year},
+                          fields=["name", "student_group_name", "academic_year", "group_based_on",
+                                  "disabled", "program", "batch"],
                           order_by="name asc", limit_page_length=MAX_GROUPS + 1)
-    return rows
 
 
 def _members(names):
@@ -197,7 +199,7 @@ def _name_collisions(names, issues):
                 seen[weight] = name
 
 
-def _snapshot(source_year, target_year, dst, issues):
+def _snapshot(source_year, target_year, dst, issues, *, verifying=False):
     start, end = _year(source_year), _year(target_year)
     if start is None or end is None or start[1] >= end[0]:
         _issue(issues, "years_missing_or_overlap")
@@ -215,8 +217,8 @@ def _snapshot(source_year, target_year, dst, issues):
         _issue(issues, "group_limit")
         return None
     old_groups = sorted(r["name"] for r in prev if r["group_based_on"] == "Batch")
-    next_groups = sorted(r["name"] for r in next_ if r["group_based_on"] == "Batch")
-    old, new = _members(old_groups), _members(next_groups)
+    next_groups = {r["name"]: r for r in next_ if r["group_based_on"] == "Batch"}
+    old, new = _members(old_groups), _members(sorted(next_groups))
     if len(old) > MAX_STUDENTS or len(new) > MAX_STUDENTS:
         _issue(issues, "membership_limit")
         return None
@@ -227,14 +229,16 @@ def _snapshot(source_year, target_year, dst, issues):
             _issue(issues, "unknown_program", target=name, program=target["program"])
         if target["batch"] not in batches:
             _issue(issues, "unknown_batch", target=name, batch=target["batch"])
-        existing = frappe.db.get_value(GROUP, name, "name")
-        if existing:
-            _issue(issues, "target_exists", target=name, existing=existing)
+        if not verifying:
+            existing = frappe.db.get_value(GROUP, name, "name")
+            if existing:
+                _issue(issues, "target_exists", target=name, existing=existing)
     disabled_groups = {r["name"] for r in prev if r["group_based_on"] == "Batch" and cint(r["disabled"])}
     return old_groups, next_groups, old, new, len(prev) - len(old_groups), disabled_groups, end
 
 
-def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv):
+def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv,
+          expected_hash=None):
     old_groups, next_groups, old, existing, other_count, disabled_groups, year_bounds = snap
     old_set = set(old_groups)
     for name in sorted(old_set - routes.keys()):
@@ -261,7 +265,8 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
         if row["parent"] not in next_set or not _key(row["student"]) or row["student"] not in known:
             _issue(issues, "invalid_target_membership", group=row["parent"], row=row["name"])
             continue
-        existing_by_student[row["student"]].append(row["parent"])
+        if expected_hash is None:
+            existing_by_student[row["student"]].append(row["parent"])
 
     placements = {n: [] for n in dst}
     used = {}
@@ -362,7 +367,17 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
         if target in placements:
             placements[target].append(sid)
             decisions.append({"student": sid, "source": None, "target": target, "reason": "new_student"})
+    # Frappe treats a leading apostrophe before a formula trigger as an
+    # escape. Only IDs actually exported must survive the native CSV reader.
+    if unescape_formula_injection(target_year) != target_year:
+        _issue(issues, "csv_id_changed", field="academic_year")
     for name, members in placements.items():
+        for field, value in dst[name].items():
+            if unescape_formula_injection(value) != value:
+                _issue(issues, "csv_id_changed", target=name, field=field)
+        for sid in members:
+            if unescape_formula_injection(sid) != sid:
+                _issue(issues, "csv_id_changed", target=name, field="student", student=sid)
         if not members:
             _issue(issues, "empty_target", target=name)
         if len(members) != len(set(members)):
@@ -376,7 +391,7 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
                      "members": len(placements[name])} for name, row in dst.items()],
         "existing_target_year_batch_groups": len(next_groups),
     }
-    if issues or not include_csv:
+    if issues or (not include_csv and expected_hash is None):
         return report
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, lineterminator="\r\n")
@@ -386,19 +401,61 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
             main = ("", name, target_year, "Batch", target["program"], target["batch"]) if i == 0 else ("",) * 6
             writer.writerow((*main, sid, 1))
     content = stream.getvalue()
-    report.update(csv=content, csv_sha256=sha256(content.encode("utf-8")).hexdigest())
+    digest = sha256(content.encode("utf-8")).hexdigest()
+    if expected_hash is not None:
+        if expected_hash != digest:
+            return {"status": "blocked", "issues": [{"code": "plan_changed"}]}
+        return _compare_rosters(target_year, dst, placements, next_groups, existing)
+    report.update(csv=content, csv_sha256=digest)
     return report
 
 
-def plan_year_move(source_year, target_year, targets, routes, exceptions=None, new_students=None, include_csv=False):
-    """Administrator's read-only batch plan. Pass explicit native IDs in JSON."""
-    _baseline()
+def _compare_rosters(year, dst, placements, groups, rows):
+    issues = []
+    actual = defaultdict(Counter)
+    assigned = {sid: name for name, members in placements.items() for sid in members}
+    for row in rows:
+        group, sid = row["parent"], row["student"]
+        if group not in dst:
+            if sid in assigned:
+                _issue(issues, "other_target_group", target=assigned[sid], student=sid, group=group)
+            continue
+        actual[group][sid] += 1
+        if not cint(row["active"]):
+            _issue(issues, "inactive_target_student", target=group, student=sid)
+    summary = []
+    for name, members in placements.items():
+        found = actual[name]
+        summary.append({"name": name, "expected": len(members), "actual": sum(found.values())})
+        if name not in groups:
+            _issue(issues, "missing_target_group", target=name)
+            continue
+        group = groups[name]
+        expected = {"student_group_name": name, "academic_year": year,
+                    "program": dst[name]["program"], "batch": dst[name]["batch"]}
+        fields = [k for k, v in expected.items() if group[k] != v]
+        if cint(group["disabled"]):
+            fields.append("disabled")
+        if fields:
+            _issue(issues, "target_fields_changed", target=name, fields=fields)
+        for sid in sorted(set(members) - found.keys()):
+            _issue(issues, "missing_target_student", target=name, student=sid)
+        for sid in sorted(found.keys() - set(members)):
+            _issue(issues, "unexpected_target_student", target=name, student=sid)
+        for sid, count in found.items():
+            if count > 1:
+                _issue(issues, "duplicate_target_student", target=name, student=sid, count=count)
+    return {"status": "mismatch" if issues else "matched", "target_year": year, "targets": summary,
+            "issues": issues}
+
+
+def _run(source_year, target_year, targets, routes, exceptions, new_students, include_csv, expected_hash=None):
     dst, routes, overrides, newcomers, issues = _parse(
         source_year, target_year, targets, routes,
         [] if exceptions is None else exceptions, [] if new_students is None else new_students, include_csv)
     if issues:
         return {"status": "blocked", "issues": issues}
-    snap = _snapshot(source_year, target_year, dst, issues)
+    snap = _snapshot(source_year, target_year, dst, issues, verifying=expected_hash is not None)
     if snap is None:
         return {"status": "blocked", "issues": issues}
     ids = {r["student"] for r in snap[2] if _key(r["student"])} | newcomers.keys()
@@ -407,4 +464,19 @@ def plan_year_move(source_year, target_year, targets, routes, exceptions=None, n
     students = {r["name"]: r for r in frappe.get_all(
         "Student", filters={"name": ["in", sorted(ids)]},
         fields=["name", "enabled", "joining_date", "date_of_leaving"])} if ids else {}
-    return _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv)
+    return _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues,
+                 include_csv, expected_hash)
+
+
+def plan_year_move(source_year, target_year, targets, routes, exceptions=None, new_students=None, include_csv=False):
+    """Administrator's read-only batch plan. Pass explicit native IDs in JSON."""
+    _baseline()
+    return _run(source_year, target_year, targets, routes, exceptions, new_students, include_csv)
+
+
+def verify_year_move(source_year, target_year, targets, routes, csv_sha256, exceptions=None, new_students=None):
+    """Compare current Batch groups to the previously exported plan, never emit another CSV."""
+    _baseline()
+    if not isinstance(csv_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", csv_sha256):
+        return {"status": "blocked", "issues": [{"code": "invalid_csv_sha256"}]}
+    return _run(source_year, target_year, targets, routes, exceptions, new_students, False, csv_sha256)
