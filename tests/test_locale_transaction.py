@@ -18,7 +18,7 @@ from app_update_release import DIRECT, HISTORICAL, identity
 
 
 class LocaleTransaction(unittest.TestCase):
-    def exercise(self, root, action, failure=None, *, foundation=False, prior=None, mode="local"):
+    def exercise(self, root, action, failure=None, *, foundation=False, prior=None, mode="local", storage_route="disk"):
         # If supplied by the offline evidence runner, use the actual downloaded target;
         # otherwise unit-test the orchestration independently of the profile tests.
         dist=os.environ.get("OTK_TEST_PUBLISHED_WHEELS")
@@ -53,11 +53,20 @@ class LocaleTransaction(unittest.TestCase):
         for n,cmd in (("scheduler",["bench","schedule"]),("websocket",["node",cli.BENCH+"/apps/frappe/socketio.js"])):
             rows[n]["Config"]={"Cmd":cmd,"Entrypoint":["/usr/local/bin/entrypoint.sh"]}
         live=(rows,"old:tag",old_id,labels,"sha256:"+"1"*64,"original",dict(versions,otkrytie=old),"sites")
+        choices=[]; attempts=[]
+        def storage(*a,**k):
+            choices.append(k)
+            if storage_route=="disk" or (storage_route=="fallback-recheck" and len(choices)>1):
+                return cli.RestoreStorage(0,False,"synthetic disk")
+            return cli.RestoreStorage(512*1024**2,True,"synthetic RAM")
         @contextmanager
         def warm(*a,**k):
             self.assertIsInstance(k["timings"],dict); calls.append("warm"); self.assertFalse((state/cli.ACTIVE).exists())
+            attempts.append(k["storage"].ram_bytes)
             try:
                 if failure=="setup": raise RuntimeError("synthetic setup failure")
+                if storage_route=="fallback-start" and k["storage"].ram_bytes:
+                    raise cli.ScratchUnavailable("synthetic RAM unavailable")
                 yield "scratch"
             finally:
                 calls.append("cleaned")
@@ -119,7 +128,7 @@ class LocaleTransaction(unittest.TestCase):
                     versions,root,Path(dist) if dist else root),
                 "backup_destination":lambda *a:dest,"verify_candidate":lambda *a:None,"local_space":lambda *a:None,
                 "image":lambda ref: {"Id":old_id if ref=="old:tag" else candidate},"retain":lambda *a:None,
-                "local_pins":lambda *a,**k:None,"isolated_restore":warm,"live":lambda cid: rows[cid],
+                "local_pins":lambda *a,**k:None,"isolated_restore":warm,"restore_storage":storage,"live":lambda cid: rows[cid],
                 "site_identity":lambda *a:"site","volume_identity":lambda *a:"volume","db_volume":lambda *a:"db",
                 "docker":docker,"archive":archive,"archive_images":image_archive,"rehearse":restore,"check_saved_pins":pins,
                 "finish_validated":finish,"fence_validated":lambda *a:calls.append("fenced-after-failure")}.items():
@@ -157,6 +166,13 @@ class LocaleTransaction(unittest.TestCase):
             self.assertEqual(ov.read_bytes(),b"before")
             return
         self.assertLess(calls.index("warm"),calls.index("on"))
+        if storage_route in ("fallback-start","fallback-recheck"):
+            self.assertEqual(attempts,[512*1024**2,0])
+            self.assertEqual(calls[:calls.index("on")].count("warm"),2)
+            self.assertEqual(calls[:calls.index("on")].count("cleaned"),1)
+        elif storage_route=="ram":
+            self.assertEqual(attempts,[512*1024**2])
+            self.assertEqual(choices[-1],{"minimum":512*1024**2})
         self.assertLess(calls.index("on"),calls.index("backup"))
         if failure!="backup": self.assertLess(calls.index("backup"),calls.index("restore"))
         if failure in ("restore","cleanup","backup"):
@@ -201,6 +217,13 @@ class LocaleTransaction(unittest.TestCase):
                 with self.subTest(gate=name):
                     self.exercise(w,"apply",failure=name,foundation=True)
                     self.assertFalse(list((w/"state").glob("receipt-*.json")))
+
+    def test_optional_ram_fallback_only_before_fence(self):
+        for mode in ("local","independent"):
+            for route, failure in (("ram",None),("fallback-start",None),("fallback-recheck",None),
+                                   ("ram","restore"),("ram","cleanup")):
+                with self.subTest(mode=mode,route=route,failure=failure), tempfile.TemporaryDirectory() as w:
+                    self.exercise(Path(w),"apply",failure= failure,foundation=True,mode=mode,storage_route=route)
 
     def test_warm_target_for_all_backup_routes_and_failure_boundaries(self):
         for mode in ("local","independent"):

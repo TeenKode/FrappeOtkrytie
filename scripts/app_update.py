@@ -20,7 +20,8 @@ import time
 from app_release_guard import require
 from app_update_backup import (FINGERPRINT, archive, archive_images, backup_destination, isolated_restore,
     local_space, rehearse, sha, RECOVERY_RUN, IMAGE_ID, SHA256, private_stat, read_private_json,
-    mount_paths, backup_tree, backup_inventory, tree_bytes, sync_directory)
+    mount_paths, backup_tree, backup_inventory, tree_bytes, sync_directory,
+    restore_storage, show_restore_storage, RestoreStorage, ScratchUnavailable)
 from app_update_release import DEV1, HISTORICAL, irreversible_boundaries, relation, select
 from app_update_locale import SOURCE_CHECK, matching_prior_tree, published_profile
 from app_update_health import FRONTEND_CHECK, health, SafeHealthError
@@ -762,6 +763,8 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     if relation(live_versions["otkrytie"], ver, installed=installed_bits, target=(a["source_revision"], h), approved=a) == 0:
         require(labels.get(PREFIX + "wheel-sha256") == h and labels.get("org.opencontainers.image.revision") == a["source_revision"], "Same version but different installed wheel or source")
         print(f"Already current: {ver}. No services, images or data changed.")
+        if plan and "db" in rows:
+            show_restore_storage(restore_storage(docker, rows["db"]["Id"]))
         return
     prior_version = live_versions["otkrytie"]
     known = {
@@ -805,6 +808,8 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     print(f"{s.site}: {live_versions['otkrytie']} -> {ver}; {a['tag']} @ {a['source_revision']}\n"
           f"Base unchanged: {base}\nExisting services: {', '.join(sorted(rows))}; backup ({mode}): {destroot}", flush=True)
     if plan:
+        if "db" in rows:
+            show_restore_storage(restore_storage(docker, rows["db"]["Id"]))
         return
     timings = {}
     built = not docker("image", "ls", "-q", "--filter", "reference=" + tag)
@@ -874,17 +879,44 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     # before fencing. It contains no live data; the fresh native backup will
     # still be taken and restored only after workers and ingress are stopped.
     # This must not change the locale-only/profile or dispatcher-stop policy.
+    storage = restore_storage(docker, rows["db"]["Id"])
+    show_restore_storage(storage)
+    def prepare_restore(selected):
+        return warm.enter_context(isolated_restore(docker, old, rows["db"]["Image"], rows["redis-queue"]["Image"],
+                                                   timings=timings, storage=selected))
+    def disk_fallback(reason):
+        # Any prior optional RAM context has already cleaned up or was closed
+        # successfully. No fallback/retry once the site has been fenced.
+        selected = RestoreStorage(0,False,reason)
+        show_restore_storage(selected)
+        return selected
     with timed("isolated database setup (site online)", timings):
-        prepared = warm.enter_context(isolated_restore(docker, old, rows["db"]["Image"], rows["redis-queue"]["Image"],
-                                                      timings=timings))
+        try:
+            prepared = prepare_restore(storage)
+        except ScratchUnavailable:
+            require(storage.ram_bytes>0, "Unexpected disk restoration setup failure")
+            storage = disk_fallback("optional RAM scratch unavailable; using persistent scratch")
+            prepared = prepare_restore(storage)
     # Recheck after potentially long build, before taking anything offline.
-    again = s.preflight()
-    require(again[1:] == state[1:] and {k:r["Id"] for k,r in again[0].items()} ==
-            {k:r["Id"] for k,r in rows.items()} and s.ov.read_bytes() == before,
-            "Installation changed during preflight/build")
-    capacity()
-    if mode == "local":
-        local_pins(recovery)
+    def recheck():
+        again = s.preflight()
+        require(again[1:] == state[1:] and {k:r["Id"] for k,r in again[0].items()} ==
+                {k:r["Id"] for k,r in rows.items()} and s.ov.read_bytes() == before,
+                "Installation changed during preflight/build")
+        capacity()
+        if mode == "local":
+            local_pins(recovery)
+    recheck()
+    if storage.ram_bytes:
+        reconsidered = restore_storage(docker, rows["db"]["Id"], minimum=storage.ram_bytes)
+        # Conservative: re-evaluate the full RAM budget after warmup. Memory
+        # pressure or growth in the live DB chooses disk before maintenance.
+        if not reconsidered.ram_bytes or reconsidered.ram_bytes>storage.ram_bytes:
+            with timed("isolated disk fallback (site online)",timings):
+                warm.close()
+                storage = disk_fallback("RAM reserve or source size changed during setup")
+                prepared = prepare_restore(storage)
+            recheck()
     volume_stamp = volume_identity(volume)
     db_stamp=db_volume(rows["db"])
     route_stamp = site_identity(s.site,volume,old,rows["backend"]["Id"])

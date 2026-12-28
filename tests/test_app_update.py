@@ -355,6 +355,15 @@ class UpdateTests(unittest.TestCase):
         s=MagicMock()
         cli.transact(s,upstream,state,a,None,None,False)
         self.assertEqual(s.mock_calls,[])
+        # Current app can preview future scratch storage without taking it
+        # offline, starting a container, creating a backup or changing data.
+        plan_state=({"db":{"Id":"existing-db"}},*state[1:])
+        with patch.object(cli,"restore_storage",return_value=cli.RestoreStorage(0,False,"synthetic")) as probe, \
+             patch.object(cli,"docker") as daemon:
+            cli.transact(s,upstream,plan_state,a,None,None,True)
+            probe.assert_called_once_with(daemon,"existing-db")
+            daemon.assert_not_called()
+        self.assertEqual(s.mock_calls,[])
         labels[cli.PREFIX+"wheel-sha256"]="c"*64
         with self.assertRaisesRegex(ValueError,"different"):
             cli.transact(s,upstream,state,a,None,None,False)
