@@ -48,7 +48,7 @@ def context(): pass
 
 def fixture_state(self):
     rev = os.environ["TEST_REV"]; wheel = "a"*64
-    return ({}, "old", "old", {"org.opencontainers.image.revision":rev,PREFIX+"wheel-sha256":wheel}, "base","old",
+    return ({"db":{"Id":"fixture-db"}}, "old", "old", {"org.opencontainers.image.revision":rev,PREFIX+"wheel-sha256":wheel}, "base","old",
             {"frappe":"16","otkrytie":"0.1.0.dev10"}, "sites")
 Stack.preflight = fixture_state
 
@@ -58,6 +58,9 @@ def select(tmp, pin=None, *, channel=None):
     assert (STATE/"config.json").exists()
     return ({"source_revision":"c"*40, "version":"0.1.0.dev10","tag":"app-v0.1.0-dev.10",
              "files":{"otkrytie-0.1.0.dev10-py3-none-any.whl":"a"*64}}, {"frappe":"16"}, None, None)
+def restore_storage(d, cid, **kwargs):
+    assert cid=="fixture-db"
+    return RestoreStorage(0,False,"synthetic host memory unavailable")
 def docker(*args, **kwargs): raise AssertionError("unexpected Docker operation")
 ''')
         shutil.copyfile(ROOT/"scripts/managed_update.py", self.repo/"scripts/managed_update.py")
@@ -118,7 +121,10 @@ os.execv("/usr/bin/git",["git",*a])
         cfg = json.loads(self.cfg.read_bytes()); self.assertEqual(cfg["backup_dir"],"/stored")
         saved = Path(cfg["health_ca"]); self.assertEqual(saved.read_bytes(),self.ca.read_bytes())
         self.ca.unlink(); self.assertEqual(saved.stat().st_mode & 0o777,0o600)
-        self.assertIn("Already current",self.runcli())
+        current=self.runcli()
+        self.assertIn("Already current",current)
+        self.assertNotIn("Isolated restore storage:",current)
+        self.assertIn("Isolated restore storage: disk (synthetic host memory unavailable)",self.runcli("plan"))
         # A subsequent unrelated (app) change needs no new updater manifest.
         (self.repo/"app-release-fixture").write_text("new publication")
         git(self.repo,"add","."); git(self.repo,"commit","-qm","app-only release; same CLI")

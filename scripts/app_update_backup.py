@@ -3,7 +3,8 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 import re
 import secrets
 import shutil
@@ -78,6 +79,135 @@ def space_budget(dest, engine, data_bytes):
         print(f"Local backup space: {p}: need {total:,} bytes incl. reserve; available {free:,}", flush=True)
 
 
+
+MIB = 1024**2
+# This is an optional, temporary restore target only. Durable backup/media
+# requirements (including the existing disk reserve) never depend on RAM.
+RAM_SCRATCH_MAX = GIB
+RAM_DB_OVERHEAD = 512*MIB
+RAM_HOST_RESERVE = GIB
+
+
+class RestoreStorage(NamedTuple):
+    ram_bytes: int
+    swap_limit: bool
+    explanation: str
+
+
+def source_db_size(d, cid):
+    output = d("exec", "-u", "0", cid, "du", "-sb", "--", "/var/lib/mysql")
+    n, sep, path = output.partition("\t")
+    require(sep and n.isdecimal() and int(n)>0 and path == "/var/lib/mysql",
+            "Cannot measure local source size")
+    return int(n)
+
+
+def scratch_bytes(db_bytes):
+    """Twice the current entire datadir plus initialization/growth allowance."""
+    require(type(db_bytes) is int and db_bytes > 0, "Unknown source database size")
+    return ((2*db_bytes + 128*MIB + MIB-1)//MIB)*MIB
+
+
+def cgroup_path(contents, version):
+    paths = []
+    for line in contents.splitlines():
+        _, controllers, path = line.split(":", 2)
+        if (version == "2" and controllers == "") or (version == "1" and "memory" in controllers.split(",")):
+            paths.append(PurePosixPath(path))
+    require(len(paths)==1 and paths[0].is_absolute() and ".." not in paths[0].parts,
+            "Unknown local memory cgroup")
+    return paths[0]
+
+
+def cgroup_headroom(paths, version, mount):
+    """Use every visible ancestor; do not assume a LXC's host RAM is ours."""
+    limits = []
+    seen = set()
+    for path in paths:
+        for p in (path, *path.parents):
+            directory = mount.joinpath(*p.parts[1:])
+            if directory in seen:
+                continue
+            seen.add(directory)
+            limit = directory/("memory.max" if version=="2" else "memory.limit_in_bytes")
+            usage = directory/("memory.current" if version=="2" else "memory.usage_in_bytes")
+            if version=="2" and directory==mount and not limit.exists():
+                # The real v2 hierarchy root has no limit/type control file.
+                # A namespaced non-root cgroup must expose its own limits.
+                require(not (directory/"cgroup.type").exists() and
+                        "memory" in (directory/"cgroup.controllers").read_text().split(),
+                        "Unknown root memory cgroup")
+                continue
+            raw = limit.read_text().strip()
+            used = int(usage.read_text().strip())
+            require(used>=0, "Unknown memory usage")
+            if version=="2" and raw=="max":
+                continue
+            maximum = int(raw)
+            require(maximum>0, "Unknown memory limit")
+            if version=="1" and maximum>=2**60:  # kernel's unlimited sentinel
+                continue
+            limits.append(max(0,maximum-used))
+    return min(limits) if limits else None
+
+
+def host_memory(d, *, proc=Path("/proc"), cgroups=Path("/sys/fs/cgroup"), pid_file=Path("/run/docker.pid")):
+    """Only trust a known local Docker daemon with observable RAM accounting."""
+    # context() already requires a local Unix socket. Check host identity and
+    # the local root daemon as well (a mounted/proxied socket can be misleading).
+    fields = ("Name","MemTotal","MemoryLimit","SwapLimit","CgroupVersion","DockerRootDir")
+    template = "\n".join("{{json ."+name+"}}" for name in fields)
+    values = [json.loads(line) for line in d("info", "--format", template).splitlines()]
+    require(len(values)==len(fields), "Unknown Docker memory capabilities")
+    name,total,limited,swap,version,root = values
+    require(name==os.uname().nodename and type(total) is int and total>0 and limited is True and
+            type(swap) is bool and str(version) in ("1","2") and Path(root).is_dir(),
+            "Docker host or memory accounting unavailable")
+    pid = pid_file.read_text().strip()
+    require(pid.isdecimal() and int(pid)>1 and (proc/pid/"comm").read_text().strip()=="dockerd" and
+            (proc/pid).stat().st_uid==0, "Local root Docker daemon identity unavailable")
+    v = str(version)
+    mount = cgroups if v=="2" else cgroups/"memory"
+    paths = [cgroup_path((proc/x/"cgroup").read_text(),v) for x in ("self",pid)]
+    for identity,path in zip((str(os.getpid()),pid),paths):
+        mapped = mount.joinpath(*path.parts[1:])/"cgroup.procs"
+        require(identity in mapped.read_text().split(), "Cannot map local process memory cgroup")
+    available = re.findall(r"(?m)^MemAvailable:\s+([0-9]+)\s+kB$", (proc/"meminfo").read_text())
+    require(len(available)==1, "Unknown available host RAM")
+    swap_total = re.findall(r"(?m)^SwapTotal:\s+([0-9]+)\s+kB$", (proc/"meminfo").read_text())
+    require(swap or (len(swap_total)==1 and int(swap_total[0])==0),
+            "Temporary DB swap cannot be bounded")
+    room = min(total,int(available[0])*1024)
+    constrained = cgroup_headroom(paths,v,mount)
+    if constrained is not None:
+        room = min(room,constrained)
+    return room,swap
+
+
+def restore_storage(d, live_db, *, minimum=0):
+    """Read-only estimate; any unsupported/ambiguous input chooses disk."""
+    try:
+        available,swap = host_memory(d)
+        size = max(minimum, scratch_bytes(source_db_size(d,live_db)))
+        if size > RAM_SCRATCH_MAX:
+            return RestoreStorage(0,False,f"estimated scratch {size//MIB} MiB exceeds the {RAM_SCRATCH_MAX//MIB} MiB limit")
+        need = size + RAM_DB_OVERHEAD + RAM_HOST_RESERVE
+        if available < need:
+            return RestoreStorage(0,False,f"available RAM {available//MIB} MiB; need {need//MIB} MiB incl. reserve")
+        return RestoreStorage(size,swap,f"tmpfs {size//MIB} MiB, temporary DB RAM cap {(size+RAM_DB_OVERHEAD)//MIB} MiB; "
+                              f"available {available//MIB} MiB, reserve {RAM_HOST_RESERVE//MIB} MiB")
+    except (OSError, RuntimeError, ValueError, TypeError, KeyError):
+        return RestoreStorage(0,False,"RAM accounting or source size unavailable")
+
+
+def show_restore_storage(storage):
+    print("Isolated restore storage:", "RAM" if storage.ram_bytes else "disk",
+          "(" + storage.explanation + ")", flush=True)
+
+
+class ScratchUnavailable(RuntimeError):
+    """Only optional RAM preparation failed; a cleaned-up online retry is possible."""
+
 def local_space(d, dest, rows, site, state):
     engine = Path(d("info", "--format", "{{.DockerRootDir}}")).resolve(strict=True)
     protected = [engine, state, *(Path(m["Source"]) for row in rows.values() for m in row["Mounts"] if m.get("Source"))]
@@ -92,7 +222,7 @@ def local_space(d, dest, rows, site, state):
     # Match exactly this directory; a user attachment named "backups" counts.
     site_path = "sites/" + site
     site_bytes = size("backend", site_path, "--exclude=" + site_path + "/private/backups")
-    db_bytes = size("db", "/var/lib/mysql")
+    db_bytes = source_db_size(d, rows["db"]["Id"])
     print(f"Local estimate: site {site_bytes:,} B + MariaDB directory {db_bytes:,} B; "
           "backup = 2 × data, Docker restore scratch = 4 × data, reserve = 1 GiB per device; "
           "no duplicate Docker image TAR.", flush=True)
@@ -202,11 +332,14 @@ def restore_timed(label, timings=None):
 
 
 @contextmanager
-def isolated_restore(d, old, db_image, redis_image, *, timings=None):
+def isolated_restore(d, old, db_image, redis_image, *, timings=None, storage=None):
     net = "otkrytie-restore-" + secrets.token_hex(12)
     password = secrets.token_hex(24)  # ephemeral isolated MariaDB only
     ids = []
     net_id = None
+    storage = storage or RestoreStorage(0,False,"persistent scratch")
+    require(0<=storage.ram_bytes<=RAM_SCRATCH_MAX and storage.ram_bytes%MIB==0,
+            "Invalid temporary RAM bound")
 
     def box(alias, image, *args):
         cid = d("run", "-d", "--pull", "never", "--network", net, "--network-alias", alias, image, *args)
@@ -216,10 +349,48 @@ def isolated_restore(d, old, db_image, redis_image, *, timings=None):
     try:
         with restore_timed("isolated restore: start DB/Redis and old app", timings):
             net_id = d("network", "create", "--internal", net)
-            db = d("run", "-d", "--pull", "never", "--network", net, "--network-alias", "db", "-e",
-                   f"MARIADB_ROOT_PASSWORD={password}", "-e", "MARIADB_ROOT_HOST=%", db_image,
-                   "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci")
-            ids.append(db)
+            db_args = ("--pull","never","--network",net,"--network-alias","db","-e",
+                       f"MARIADB_ROOT_PASSWORD={password}","-e","MARIADB_ROOT_HOST=%")
+            db_cmd = (db_image,"--character-set-server=utf8mb4","--collation-server=utf8mb4_unicode_ci")
+            if storage.ram_bytes:
+                # No database flags are relaxed. Mount only the newly created
+                # disposable DB's datadir in bounded tmpfs, never a live volume.
+                cap = storage.ram_bytes + RAM_DB_OVERHEAD
+                ram_args = ("--tmpfs", f"/var/lib/mysql:rw,nosuid,nodev,size={storage.ram_bytes}",
+                            "--memory", str(cap))
+                if storage.swap_limit:
+                    ram_args += ("--memory-swap",str(cap))
+                # Split create/start so a failed mount or startup still leaves
+                # an exact container ID to clean. No fallback on cleanup error.
+                name = net + "-db"
+                label = "io.teenkode.otkrytie.restore=" + net
+                def owned_ram_container():
+                    found = d("container","ls","-a","-q","--no-trunc","--filter","name=^/"+name+"$").split()
+                    require(len(found)<=1 and all(re.fullmatch(r"[a-f0-9]{64}",cid) for cid in found),
+                            "Cannot establish temporary RAM database identity")
+                    if found:
+                        row, = json.loads(d("inspect",found[0]))
+                        require(row["Id"]==found[0] and row["Name"]=="/"+name and row["Image"]==db_image and
+                                row["Config"]["Labels"].get("io.teenkode.otkrytie.restore")==net,
+                                "Unexpected temporary RAM database identity")
+                        ids.append(found[0])
+                    return found
+                try:
+                    db = d("container","create","--name",name,"--label",label,*db_args,*ram_args,*db_cmd)
+                except RuntimeError as error:
+                    # Even a failed create may have left a container. Remove
+                    # only one with our exact random identity, or fail closed.
+                    owned_ram_container()
+                    raise ScratchUnavailable("Temporary RAM database creation failed") from error
+                require(re.fullmatch(r"[a-f0-9]{64}",db), "Unknown temporary RAM database ID")
+                ids.append(db)
+                try:
+                    d("start",db)
+                except RuntimeError as error:
+                    raise ScratchUnavailable("Temporary RAM database start failed") from error
+            else:
+                db = d("run","-d",*db_args,*db_cmd)
+                ids.append(db)
             box("redis", redis_image)
             app = box("bench", old, "sleep", "infinity")
             for _ in range(100):
@@ -228,7 +399,29 @@ def isolated_restore(d, old, db_image, redis_image, *, timings=None):
                     break
                 time.sleep(1)
             else:
+                if storage.ram_bytes:
+                    raise ScratchUnavailable("Temporary RAM database did not initialize")
                 raise RuntimeError("Isolated MariaDB did not initialize")
+            if storage.ram_bytes:
+                try:
+                    # Check the actual mount and effective cgroup limit, not
+                    # just requested Docker flags. A normal DB restore needs
+                    # working storage; never proceed with an unknown mount.
+                    kind, blocks, units = d("exec",db,"stat","-f","-c","%T %b %S","--","/var/lib/mysql").split()
+                    actual_limit = d("exec",db,"sh","-ec",
+                        "if test -r /sys/fs/cgroup/memory.max; then cat /sys/fs/cgroup/memory.max; "
+                        "else cat /sys/fs/cgroup/memory/memory.limit_in_bytes; fi")
+                    require(kind=="tmpfs" and int(blocks)*int(units)==storage.ram_bytes and int(actual_limit)==cap,
+                            "Temporary RAM database storage or memory cap differs")
+                    if storage.swap_limit:
+                        d("exec",db,"sh","-ec",
+                            "if test -r /sys/fs/cgroup/memory.swap.max; then "
+                            "test \"$(cat /sys/fs/cgroup/memory.swap.max)\" = 0; "
+                            "else test \"$(cat /sys/fs/cgroup/memory/memory.memsw.limit_in_bytes)\" = \"$1\"; fi",
+                            "sh", str(cap))
+                    print("Verified isolated RAM database mount and memory limits", flush=True)
+                except (RuntimeError,ValueError) as error:
+                    raise ScratchUnavailable("Temporary RAM database limits could not be verified") from error
 
         def exe(*args):
             return d("exec", app, *args)

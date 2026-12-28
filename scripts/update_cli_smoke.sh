@@ -135,6 +135,12 @@ assert_hop() {
     for marker in backup verified migrating validated complete; do
       test "$(grep -Fxc "$marker" "$w/apply.log")" -eq 1
     done
+  elif [[ $route == direct10 ]]; then
+    "${cli[@]}" "$@" | tee "$w/apply.log"
+    if grep -Fq 'Isolated restore storage: RAM (' "$w/apply.log" &&
+       ! grep -Fq 'Isolated restore storage: disk (' "$w/apply.log"; then
+      grep -Fx 'Verified isolated RAM database mount and memory limits' "$w/apply.log"
+    fi
   else
     "${cli[@]}" "$@"
   fi
@@ -219,6 +225,12 @@ p=pathlib.Path("sites",sys.argv[1],"site_config.json");p.write_text(json.dumps(j
   if [[ $purpose == direct ]]; then
     bash "$0" "$upstream" "$pins" "$clone" "$site" "$base" "$old" direct
   else
+    if [[ $route == direct10 ]]; then
+      # Same existing native gate and same backup, no extra migration/image
+      # build. Require actual bounded Docker RAM and constrained disk restore.
+      python3 -IB "$root/tests/native_restore_storage_probe.py" "$be" \
+        "$("${r[@]}" ps -q db)" "$("${r[@]}" ps -q redis-queue)" "$site" "$checkpoint"
+    fi
     echo "Verified rollback to $source_version: same role grants, data and files on separate DB/volume."
   fi
 )
