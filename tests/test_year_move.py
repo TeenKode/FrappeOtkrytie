@@ -99,6 +99,26 @@ class YearMove(unittest.TestCase):
         self.students["001"]["enabled"] = False
         self.blocked("disabled_student")
 
+    def test_mismatched_source_group_must_not_silently_drop_a_student(self):
+        self.old[0]["parent"] = "4а 2026/27"
+        self.blocked("invalid_source_membership")
+
+    def test_target_membership_requires_canonical_student_and_group(self):
+        self.old[0]["student"] = "EDU-001"
+        self.students["EDU-001"] = self.students.pop("001")
+        self.fr.get_all = Mock(return_value=["EDU-001"])
+        for group, sid in (("5В", "edu-001"), ("5В", ""), ("5в", "EDU-001")):
+            with self.subTest(group=group, sid=sid):
+                self.snap = self.snap[:1] + (["5В"], self.old, [row(group, sid, 1)], 1, set(), self.bounds)
+                self.blocked("invalid_target_membership")
+        self.fr.get_all.assert_called_once_with("Student", filters={"name":["in",["edu-001"]]}, pluck="name")
+
+    def test_unrelated_target_memberships_need_one_bulk_lookup(self):
+        self.fr.get_all = Mock(return_value=["008", "009"])
+        self.snap = self.snap[:1] + (["5В"], self.old, [row("5В","008",1), row("5В","009",2)], 1, set(), self.bounds)
+        self.assertEqual(self.plan()["status"], "ready")
+        self.fr.get_all.assert_called_once_with("Student", filters={"name":["in",["008","009"]]}, pluck="name")
+
     def test_existing_new_year_roster_blocks_duplicate(self):
         self.snap = self.snap[:1] + (["5В"], self.old, [row("5В", "001", 1)], 1, set(), self.bounds)
         self.blocked("already_in_target_year")

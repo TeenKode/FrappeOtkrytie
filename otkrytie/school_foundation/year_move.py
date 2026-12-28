@@ -246,15 +246,22 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
     seen_old = set()
     for row in old:
         student, group = row["student"], row["parent"]
-        if not _key(student) or cint(row["idx"]) <= 0:
+        if group not in old_set or not _key(student) or cint(row["idx"]) <= 0:
             _issue(issues, "invalid_source_membership", group=group, row=row["name"])
             continue
         seen_old.add(student)
         by_group[group].append(row)
     existing_by_student = defaultdict(list)
+    # MariaDB may match a different spelling under its collation. Only use
+    # exact stored IDs as Python keys, including pupils outside this plan.
+    next_set = set(next_groups)
+    missing = {r["student"] for r in existing if _key(r["student"])} - students.keys()
+    known = students.keys() | _exact("Student", missing)
     for row in existing:
-        if row["student"]:
-            existing_by_student[row["student"]].append(row["parent"])
+        if row["parent"] not in next_set or not _key(row["student"]) or row["student"] not in known:
+            _issue(issues, "invalid_target_membership", group=row["parent"], row=row["name"])
+            continue
+        existing_by_student[row["student"]].append(row["parent"])
 
     placements = {n: [] for n in dst}
     used = {}
