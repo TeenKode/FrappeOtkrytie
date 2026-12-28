@@ -75,7 +75,7 @@ class LocaleTransaction(unittest.TestCase):
             if a[:2]==("image","ls"): return "candidate"
             if a[0]=="run" and "--network" in a: return "d"*64
             if a[0]=="stop":
-                if set(a[3:])=={"scheduler","websocket"}: self.assertEqual(a[2],"5" if compact else "30")
+                if set(a[3:])=={"scheduler","websocket"}: self.assertEqual(a[2],"5")
                 else: self.assertEqual(a[2],"120")
             return ""
         def dc(self,*a):
@@ -106,8 +106,13 @@ class LocaleTransaction(unittest.TestCase):
             calls.append("restore")
             if failure=="restore": raise RuntimeError("synthetic bad data")
             return ["unchanged"]
-        def image_archive(*args):
-            calls.append("archive-images"); return "synthetic-image-sha"
+        def image_archive(d,folder,images):
+            calls.append("archive-images")
+            image_file=folder/"retained-images.tar"
+            image_file.write_bytes(b"synthetic portable images")
+            return cli.sha(image_file)
+        def local_pins(record,create=False):
+            calls.append("create-pins" if create else "verify-pins")
         def pins(t,*,verify_files):
             self.assertEqual(verify_files,compact); calls.append("checksums")
         def finish(s,t):
@@ -128,7 +133,7 @@ class LocaleTransaction(unittest.TestCase):
                     versions,root,Path(dist) if dist else root),
                 "backup_destination":lambda *a:dest,"verify_candidate":lambda *a:None,"local_space":lambda *a:None,
                 "image":lambda ref: {"Id":old_id if ref=="old:tag" else candidate},"retain":lambda *a:None,
-                "local_pins":lambda *a,**k:None,"isolated_restore":warm,"restore_storage":storage,"live":lambda cid: rows[cid],
+                "local_pins":local_pins,"isolated_restore":warm,"restore_storage":storage,"live":lambda cid: rows[cid],
                 "site_identity":lambda *a:"site","volume_identity":lambda *a:"volume","db_volume":lambda *a:"db",
                 "docker":docker,"archive":archive,"archive_images":image_archive,"rehearse":restore,"check_saved_pins":pins,
                 "finish_validated":finish,"fence_validated":lambda *a:calls.append("fenced-after-failure")}.items():
@@ -139,7 +144,11 @@ class LocaleTransaction(unittest.TestCase):
             inspections=[]
             def inspect(s):
                 inspections.append(True)
-                if failure=="recheck" and len(inspections)>1:
+                if failure=="replaced-archive" and len(inspections)>1:
+                    folder,=dest.iterdir()
+                    (folder/"retained-images.tar").write_bytes(b"unrelated content")
+                    raise RuntimeError("synthetic replaced archive")
+                if failure=="recheck" and len(inspections)>1 or failure=="fallback-recheck" and len(inspections)>2:
                     raise RuntimeError("synthetic changed installation")
                 return live
             patches.enter_context(patch.object(cli.Stack,"preflight",inspect))
@@ -158,13 +167,29 @@ class LocaleTransaction(unittest.TestCase):
             self.assertEqual(calls,["db-check-"+old] if compact else []); self.assertFalse(list(dest.iterdir()))
             self.assertEqual(ov.read_bytes(),b"before"); return
         if mode=="independent": self.assertLess(calls.index("archive-images"),calls.index("warm"))
-        if failure in ("setup","recheck"):
+        if failure in ("setup","recheck","fallback-recheck","replaced-archive"):
             self.assertIn("warm",calls); self.assertIn("cleaned",calls)
+            self.assertNotIn("create-pins",calls)
+            self.assertFalse(list(state.glob("override-*")))
+            if failure=="replaced-archive":
+                folder,=dest.iterdir()
+                self.assertEqual((folder/"retained-images.tar").read_bytes(),b"unrelated content")
+            else:
+                self.assertFalse(list(dest.iterdir()))
+            if failure=="fallback-recheck":
+                self.assertEqual(attempts,[512*1024**2,0])
             for forbidden in ("on","off","backup","restore","migrate"):
                 self.assertNotIn(forbidden,calls)
             self.assertFalse((state/cli.ACTIVE).exists())
             self.assertEqual(ov.read_bytes(),b"before")
             return
+        folder,=dest.iterdir()
+        self.assertTrue((folder/"recovery.json").is_file())
+        if mode=="independent":
+            self.assertEqual((folder/"retained-images.tar").read_bytes(),b"synthetic portable images")
+        else:
+            self.assertLess(calls.index("create-pins"),calls.index("verify-pins"))
+            self.assertLess(calls.index("verify-pins"),calls.index("on"))
         self.assertLess(calls.index("warm"),calls.index("on"))
         if storage_route in ("fallback-start","fallback-recheck"):
             self.assertEqual(attempts,[512*1024**2,0])
@@ -224,6 +249,13 @@ class LocaleTransaction(unittest.TestCase):
                                    ("ram","restore"),("ram","cleanup")):
                 with self.subTest(mode=mode,route=route,failure=failure), tempfile.TemporaryDirectory() as w:
                     self.exercise(Path(w),"apply",failure= failure,foundation=True,mode=mode,storage_route=route)
+
+    def test_preflight_failure_keeps_replaced_archive_and_cleans_after_disk_fallback(self):
+        with tempfile.TemporaryDirectory() as w:
+            self.exercise(Path(w),"apply","replaced-archive",foundation=True,mode="independent")
+        for mode in ("local","independent"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as w:
+                self.exercise(Path(w),"apply","fallback-recheck",foundation=True,mode=mode,storage_route="fallback-recheck")
 
     def test_warm_target_for_all_backup_routes_and_failure_boundaries(self):
         for mode in ("local","independent"):
