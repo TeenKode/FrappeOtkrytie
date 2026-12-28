@@ -10,6 +10,7 @@ import frappe
 from frappe.core.doctype.data_import.data_import import form_start_import, get_preview_from_template
 from frappe.core.doctype.data_import.exporter import Exporter
 
+from otkrytie import __version__
 from otkrytie.school_foundation.education import enable_email_mode
 from otkrytie.school_foundation.family_import import review_guardian_update
 from otkrytie.school_foundation.registry_start import inspect_registry
@@ -83,13 +84,14 @@ def ready_read_only():
         frappe.db.rollback()
 
 
-def run():
-    from otkrytie import __version__
-    assert __version__ == "0.1.0.dev13"
+def check_fixture():
     assert set(frappe.get_installed_apps()) == {"frappe", "erpnext", "education", "hrms", "otkrytie"}
     assert frappe.get_all("Company", pluck="name") == ["Smoke School"]
     assert frappe.conf.developer_mode and frappe.conf.mute_emails
     assert frappe.db.get_single_value("Education Settings", "user_creation_skip")
+
+
+def run():
     before = ready_read_only()
     assert before["status"] in {"review_required", "configuration_checked"}
     if before["student_email"]["mode"] == "not_enabled":
@@ -174,7 +176,7 @@ def run():
     assert updated.success and updated.docname == employee.name
     assert frappe.get_doc("Employee", employee.name).middle_name == "Registry corrected"
 
-    # Existing-family workflow exercises dev12 before the native addition.
+    # Check the existing family before the native addition.
     family = template("Student", {"Student": ["name"], "guardians": ["name", "guardian", "relation"]}, s2.name)
     old_edge = s2.guardians[0].name
     assert len(family) == 2 and family[1] == [s2.name, old_edge, g1, "Mother"]
@@ -194,17 +196,20 @@ def run():
     print("PASS configuration-only read under DB READ ONLY; internal email opt-in")
     print("PASS native CSV Exporter templates, private File attachments, previews and actual Desk form_start_import")
     print("PASS 1 Employee -> 2 Guardian -> 2 Student, shared Guardian, multiple child rows, partial failure and failed-only new draft")
-    print("PASS Employee update by ID, family add with dev12, unchanged old child IDs/order, stale draft blocked")
+    print("PASS Employee update by ID, family add, unchanged old child IDs/order, stale draft blocked")
     print("PASS no new User, Instructor, enrollments or invoices; 2 linked Customers; two SQL NULL emails")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] not in ([SITE], [SITE, "ru-technical"]) or os.environ.get("OTKRYTIE_DISPOSABLE_TEST") != "1":
         raise SystemExit("Run only on the explicit disposable synthetic school site")
+    if not __debug__ or __version__ != os.environ.get("OTKRYTIE_EXPECTED_VERSION"):
+        raise SystemExit("Requires enabled assertions and the exact candidate app version")
     frappe.init(site=SITE, sites_path=os.environ["SITES_PATH"])
     try:
         frappe.connect()
         frappe.set_user("Administrator")
+        check_fixture()
         TECHNICAL = sys.argv[2:] == ["ru-technical"]
         # This changes only the explicitly disposable Administrator fixture.
         from frappe.utils.translations import set_user_lang

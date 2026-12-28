@@ -90,3 +90,20 @@ fi
 
 # Native read-only integrity canary, after all ordinary-user and print smoke checks.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/people_integrity_smoke.py"
+
+# Last on this disposable site: exercise native imports with emails disabled.
+# Frappe v16 runs form_start_import synchronously in developer mode.
+"${dc[@]}" exec -T backend bench --site "$site" set-config --parse mute_emails 1
+"${dc[@]}" exec -T backend bench --site "$site" set-config --parse developer_mode 1
+candidate_version=$(PYTHONPATH="$root/scripts" python3 -c 'from build_app_package import version; print(version())')
+run_import_smoke() {
+  local script=$1
+  shift
+  "${dc[@]}" exec -T -e OTKRYTIE_DISPOSABLE_TEST=1 -e SITES_PATH=sites \
+    -e "OTKRYTIE_EXPECTED_VERSION=$candidate_version" backend \
+    env/bin/python - "$site" "$@" <"$root/scripts/$script"
+}
+# The first case checks native headings in English. The second checks Russian
+# operation with technical headings and enables the internal student email mode.
+run_import_smoke family_import_smoke.py
+run_import_smoke registry_start_smoke.py ru-technical

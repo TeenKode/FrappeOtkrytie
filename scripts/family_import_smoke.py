@@ -7,6 +7,7 @@ import sys
 import frappe
 from frappe.core.doctype.data_import.data_import import start_import
 from frappe.core.doctype.data_import.exporter import Exporter
+from otkrytie import __version__
 from otkrytie.school_foundation.family_import import review_guardian_update
 
 SITE = "school-smoke.localhost"
@@ -29,8 +30,8 @@ def draft(rows):
 
 
 def run():
-    from otkrytie import __version__
-    assert __version__ == "0.1.0.dev12" and review_guardian_update not in frappe.whitelisted
+    assert review_guardian_update not in frappe.whitelisted
+    assert frappe.conf.developer_mode and frappe.conf.mute_emails
     assert set(frappe.get_installed_apps()) == {"frappe", "erpnext", "education", "hrms", "otkrytie"}
     assert frappe.get_all("Company", pluck="name") == ["Smoke School"]
     assert frappe.db.get_single_value("Education Settings", "user_creation_skip")
@@ -92,6 +93,8 @@ def run():
 if __name__ == "__main__":
     if sys.argv[1:] != [SITE] or os.environ.get("OTKRYTIE_DISPOSABLE_TEST") != "1":
         raise SystemExit("Requires explicit disposable clean-site fixture")
+    if not __debug__ or __version__ != os.environ.get("OTKRYTIE_EXPECTED_VERSION"):
+        raise SystemExit("Requires enabled assertions and the exact candidate app version")
     frappe.init(site=SITE, sites_path=os.environ.get("SITES_PATH", "sites"))
     try:
         frappe.connect()
