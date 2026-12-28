@@ -1,0 +1,26 @@
+app	context	source	previous_kind	previous_sha256	russian
+erpnext		(none)	garbled	1539c2b8fbaa7898a82f133873816c01fe0903ec5fc95c4155e3d3502e8b9589	(нет)
+frappe		Email	untranslated	969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621	Электронная почта
+erpnext		Email:	garbled	4a072824c614a429fa71693833502306e676f816a34fceedbd0a84f702c9f771	Электронная почта:
+erpnext		From Date cannot be greater than To Date.	garbled	fae6a231e7ad2f0aca22a0605db33ea5cb37b4d365cfd3decefca1bbc7991727	Дата начала не может быть позже даты окончания.
+erpnext		Item qty can not be updated as raw materials are already processed.	garbled	52c33bc5e3dbf10f413ca18074459f5a3f82e6d624053294da16bea2eaaf76c9	Количество товара нельзя изменить: сырьё уже обработано.
+erpnext		Item {} does not exist.	garbled	541b361e6df015c1114bfa302eab8e69c9701abb5731b05ba545f83352472a91	Товар {} не существует.
+erpnext		Manufacturing Quantity is mandatory	garbled	e534bae63722bcf1ce235a71b2806279236f7cce578fbb0733965f34e6bb2dc6	Укажите количество для производства.
+education		Nationality	untranslated		Национальность
+erpnext		New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast {0}	garbled	90b41e17a0e7a273a0fb513750b9a699072b77ac6f9ac90fdf2b2d99bb72bb93	Новый кредитный лимит меньше текущей задолженности клиента. Минимальный кредитный лимит: {0}.
+erpnext		Once the Work Order is Closed. It can't be resumed.	garbled	5c4c420b1713a537c6b0ebd92e1018119771e5c267459999ee460f29d4126b14	Закрытый производственный заказ нельзя возобновить.
+erpnext		Please enable {} in {} to allow same item in multiple rows	garbled	5a9d16c28c0b3a574732057442c8675d1c33024f0c0261b3196075e4fe0179de	Чтобы разрешить один товар в нескольких строках, включите {} в {}.
+erpnext		Please ensure {} account is a Balance Sheet account.	garbled	beb6fa48d3ad57f469165ec70abc679d9a694a67131c01399466bd9c205ad59d	Убедитесь, что в поле {} указан балансовый счёт.
+erpnext		Please ensure {} account {} is a Receivable account.	garbled	498f2eb8f3350865ee794f0a21c39c3c1fc75d7b806a9db736eae0969010a7a2	Убедитесь, что в поле {} указан счёт {} для учёта дебиторской задолженности.
+erpnext		Posting Date cannot be future date	garbled	7ad4c81e5ebf6ffdc5bd07ebd63cf453798617650038855f745ea7de2da95f8d	Дата проводки не может быть в будущем.
+erpnext		Row {0}# Item {1} not found in 'Raw Materials Supplied' table in {2} {3}	garbled	5e1e466ea55f75c8ccdf257c9d65bbb905bf2ca7d52b7c50196ae0c8e489b416	Строка {0}: товар {1} не найден в таблице «Поставленное сырьё» документа {2} {3}.
+erpnext		Serial No {0} does not exists	garbled	6856dc57af4ec6663046f6b468d87c9f437c6f0ff5aca7658c70b9db40c354e4	Серийный номер {0} не существует.
+erpnext		Target Asset {0} needs to be composite asset	garbled	11ddaf7533da7ab3a008237519d1a0b1da23aff21d9519beb79d79a8fe88a73f	Целевой актив {0} должен быть составным.
+erpnext		Tax Withholding	garbled	7d06d1c0e4159166009a78b3a808aae4c9cd6fdc510bf025e75ac80659e028ce	Удержание налога
+erpnext		amount	garbled	ec05dc11a572af68617ba27d86be9fb2f89e96bebbb46d85a8c0b0c7427619b6	сумма
+erpnext		quantity	garbled	95902bd42e52955c1baa8a760f72ef0c05fb44312ecdab78c9740300e8b6ee22	количество
+frappe		row {0}	garbled	55e70d571a3bcd4120daae264b2088f36be5bdf53cf4ed0402c34a7d65cee65a	строка {0}
+erpnext		transaction	garbled	96643e0d6d274a1d2352fc87c3c404536030e03881a341026721f476ab84754d	операция
+erpnext		transactions	garbled	a01c6fd78a7f2da7ae3d6b8235f56fe6f2c4d958377167b23cc8660bbef0263b	операции
+frappe		value	garbled	4e776cd98d85b5ba83f3c17871cf41c86ed66e10bf50973f05b675d548410f6d	значение
+frappe		{0} is required.	garbled	e6f291d3cf25fd2bdc61ae8033087636fdb39a75d54f2d1421aef83b6099b575	{0} — обязательное поле.

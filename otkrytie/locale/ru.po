@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev15\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev16\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30779,3 +30779,165 @@ msgstr "Образовательные программы"
 #: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
 msgid "Program enrollments"
 msgstr "Зачисления на программы"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:509
+msgid "(none)"
+msgstr "(нет)"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair untranslated native registry label
+#: frappe/locale/ru.po:11768
+msgid "Email"
+msgstr "Электронная почта"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:22169
+msgid "Email:"
+msgstr "Электронная почта:"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:25710
+msgid "From Date cannot be greater than To Date."
+msgstr "Дата начала не может быть позже даты окончания."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:33008
+msgid "Item qty can not be updated as raw materials are already processed."
+msgstr "Количество товара нельзя изменить: сырьё уже обработано."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:33274
+#, python-brace-format
+msgid "Item {} does not exist."
+msgstr "Товар {} не существует."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:35849
+msgid "Manufacturing Quantity is mandatory"
+msgstr "Укажите количество для производства."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair untranslated native registry label
+#: education/education/doctype/student/student.json
+#: education/education/doctype/student_applicant/student_applicant.json
+#: education/education/web_form/student_applicant/student_applicant.json
+msgid "Nationality"
+msgstr "Национальность"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:38357
+#, python-brace-format
+msgid "New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast {0}"
+msgstr "Новый кредитный лимит меньше текущей задолженности клиента. Минимальный кредитный лимит: {0}."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:40069
+msgid "Once the Work Order is Closed. It can't be resumed."
+msgstr "Закрытый производственный заказ нельзя возобновить."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:45655
+#, python-brace-format
+msgid "Please enable {} in {} to allow same item in multiple rows"
+msgstr "Чтобы разрешить один товар в нескольких строках, включите {} в {}."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:45670
+#, python-brace-format
+msgid "Please ensure {} account is a Balance Sheet account."
+msgstr "Убедитесь, что в поле {} указан балансовый счёт."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:45675
+#, python-brace-format
+msgid "Please ensure {} account {} is a Receivable account."
+msgstr "Убедитесь, что в поле {} указан счёт {} для учёта дебиторской задолженности."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:47022
+msgid "Posting Date cannot be future date"
+msgstr "Дата проводки не может быть в будущем."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:56697
+#, python-brace-format
+msgid "Row {0}# Item {1} not found in 'Raw Materials Supplied' table in {2} {3}"
+msgstr "Строка {0}: товар {1} не найден в таблице «Поставленное сырьё» документа {2} {3}."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:60102
+#, python-brace-format
+msgid "Serial No {0} does not exists"
+msgstr "Серийный номер {0} не существует."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:65534
+#, python-brace-format
+msgid "Target Asset {0} needs to be composite asset"
+msgstr "Целевой актив {0} должен быть составным."
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:66061
+msgid "Tax Withholding"
+msgstr "Удержание налога"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:75930
+msgid "amount"
+msgstr "сумма"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:76241
+msgid "quantity"
+msgstr "количество"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: frappe/locale/ru.po:42711
+#, python-brace-format
+msgid "row {0}"
+msgstr "строка {0}"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:76369
+msgid "transaction"
+msgstr "операция"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: erpnext/locale/ru.po:76378
+msgid "transactions"
+msgstr "операции"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: frappe/locale/ru.po:42907
+msgid "value"
+msgstr "значение"
+
+#. Otkrytie dev16 encoding repair
+#. Dev16: repair damaged native UTF-8 text
+#: frappe/locale/ru.po:43897
+#, python-brace-format
+msgid "{0} is required."
+msgstr "{0} — обязательное поле."

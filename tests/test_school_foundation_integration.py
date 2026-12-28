@@ -14,11 +14,19 @@ MARKER = b"\n#. Otkrytie dev9 native school intake\n"
 INTEGRITY_MARKER = b"\n#. Otkrytie dev11 read-only people integrity\n"
 RELATIONSHIPS_MARKER = b"\n#. Otkrytie dev10 internal school relationships\n"
 REGISTRY_NAVIGATION_MARKER = b"\n#. Otkrytie dev14 native registry navigation\n"
+ENCODING_MARKER = b"\n#. Otkrytie dev16 encoding repair\n"
 
 
 class SchoolFoundationIntegration(unittest.TestCase):
     def test_dev8_catalogue_bytes_survive_and_hooks_match(self):
         data = (ROOT / "otkrytie/locale/ru.po").read_bytes()
+        self.assertEqual(data.count(ENCODING_MARKER), 25)
+        data, repair = data.split(ENCODING_MARKER, 1)
+        self.assertEqual(len([line for line in repair.splitlines() if line.startswith(b"msgid ")]), 25)
+        verified_dev15 = data.replace(("Project-Id-Version: Otkrytie "+__version__).encode(),
+                                      b"Project-Id-Version: Otkrytie 0.1.0.dev15", 1)
+        self.assertEqual(hashlib.sha256(verified_dev15).hexdigest(),
+                         "203248bed679ab22dea649ed4344a69558755316e3c25864698d105ec51175be")
         self.assertEqual(data.count(REGISTRY_NAVIGATION_MARKER), 1)
         data, navigation = data.split(REGISTRY_NAVIGATION_MARKER)
         self.assertEqual(len([line for line in navigation.splitlines() if line.startswith(b"msgid ")]), 8)

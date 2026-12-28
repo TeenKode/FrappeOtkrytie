@@ -852,7 +852,7 @@ Student	leaving_certificate_number	label	Leaving Certificate Number	otkrytie	Н�
 Student	middle_name	label	Middle Name	frappe	Отчество
 Student	naming_series	label	Naming Series	frappe	Серия названий
 Student	naming_series	option	EDU-STU-.YYYY.-	code	EDU-STU-.YYYY.-
-Student	nationality	label	Nationality	missing	—
+Student	nationality	label	Nationality	otkrytie	Национальность
 Student	pincode	label	Pincode	otkrytie	Почтовый индекс
 Student	reason_for_leaving	label	Reason For Leaving	otkrytie	Причина выбытия
 Student	relations_tab	label	Relations	otkrytie	Семья
@@ -923,7 +923,7 @@ Student Applicant	last_name	label	Last Name	frappe	Фамилия
 Student Applicant	middle_name	label	Middle Name	frappe	Отчество
 Student Applicant	naming_series	label	Naming Series	frappe	Серия названий
 Student Applicant	naming_series	option	EDU-APP-.YYYY.-	code	EDU-APP-.YYYY.-
-Student Applicant	nationality	label	Nationality	missing	—
+Student Applicant	nationality	label	Nationality	otkrytie	Национальность
 Student Applicant	paid	label	Paid	erpnext	Оплачено
 Student Applicant	personal_details_tab	label	Personal Details	erpnext	Личные данные
 Student Applicant	pincode	label	Pincode	otkrytie	Почтовый индекс
@@ -968,7 +968,7 @@ Student Applicant Web Form	first_name	label	First Name	frappe	Имя
 Student Applicant Web Form	gender	label	Gender	frappe	Пол
 Student Applicant Web Form	last_name	label	Last Name	frappe	Фамилия
 Student Applicant Web Form	middle_name	label	Middle Name	frappe	Отчество
-Student Applicant Web Form	nationality	label	Nationality	missing	—
+Student Applicant Web Form	nationality	label	Nationality	otkrytie	Национальность
 Student Applicant Web Form	paid	label	Paid	erpnext	Оплачено
 Student Applicant Web Form	pincode	label	Pincode	frappe	Пин-код
 Student Applicant Web Form	program	label	Program	otkrytie	Образовательная программа
