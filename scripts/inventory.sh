@@ -29,6 +29,8 @@ docker run --rm -i --network none --read-only --entrypoint python3 "$image" \
   -B - "$sid" "$revision" <"$root/scripts/native_files.py" >"$out/native-files.json"
 bash "$root/scripts/vendor_qt_audit.sh" "$image" "$out/vendor-qt"
 python3 "$root/scripts/source_scope.py" "$out" --out "$out/source-scope" --receipts "$root/deploy/source-receipts.json"
+# Report drift against reviewed Debian descriptors without downloading sources in CI.
+python3 "$root/scripts/debian_sources.py" plan "$out" >"$out/source-scope/debian-plan.json"
 test "$(docker image inspect -f '{{.Id}}' "$image")" = "$sid"
 printf 'Runtime components: %s; Debian binary rows: %s\n' \
   "$(jq -er '.packages | length' "$out/runtime.spdx.json")" \
