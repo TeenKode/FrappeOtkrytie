@@ -69,10 +69,14 @@ endpoint=$( "${dc[@]}" port frontend 8080 )
 "${dc[@]}" exec -T backend env/bin/python - apps --installed \
   <"$root/scripts/education_locale_inventory.py" >"$work/education-locale.tsv"
 cmp "$root/docs/education-locale.tsv" "$work/education-locale.tsv"
+# Only this clean, disposable site opts in. The upgrade fixture stays unmodified.
+"${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode on
+"${dc[@]}" exec -T backend env/bin/python - "$site" enable <"$root/scripts/rooms_smoke.py"
+"${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode off
 for lang in ru en; do
   "${dc[@]}" exec -T backend bench --site "$site" execute frappe.db.set_value --args "[\"User\",\"Administrator\",\"language\",\"$lang\"]"
   "${dc[@]}" exec -T backend bench --site "$site" clear-cache
-  SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
+  SMOKE_ROOM_LINK=1 SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
 done
 # Separate native secretary role and records on this disposable clean site only.
 # The browser's authenticated actor is never Administrator for this workflow.
@@ -94,5 +98,6 @@ fi
 
 # Native read-only integrity canary, after all ordinary-user and print smoke checks.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/people_integrity_smoke.py"
+"${dc[@]}" exec -T backend env/bin/python - "$site" exercise <"$root/scripts/rooms_smoke.py"
 # Last on this disposable bench. The rehearsal enables Education batch validation.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/year_enrollment_smoke.py"

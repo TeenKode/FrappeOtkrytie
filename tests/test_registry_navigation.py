@@ -9,8 +9,8 @@ APP = ROOT / "otkrytie"
 NAME = "Otkrytie Registry"
 TARGETS = (
     "Student", "Guardian", "Employee",
-    "Student Applicant", "Program Enrollment", "Student Group", "Student Attendance",
-    "Academic Year", "Program", "Student Batch Name", "Department",
+    "Student Applicant", "Program Enrollment", "Student Group", "Student Attendance", "Course Schedule",
+    "Academic Year", "Program", "Student Batch Name", "Department", "Room",
 )
 
 
@@ -30,7 +30,7 @@ class RegistryNavigation(unittest.TestCase):
         self.assertEqual(tuple(l["link_to"] for l in links), TARGETS)
         self.assertTrue(all(l["link_type"] == "DocType" for l in links))
         cards = [l for l in w["links"] if l["type"] == "Card Break"]
-        self.assertEqual([l["link_count"] for l in cards], [3, 4, 4])
+        self.assertEqual([l["link_count"] for l in cards], [3, 5, 5])
         content = json.loads(w["content"])
         self.assertEqual([b["type"] for b in content], ["shortcut"] * 4 + ["card"] * 3)
         self.assertEqual([b["data"]["col"] for b in content], [6] * 4 + [4] * 3)

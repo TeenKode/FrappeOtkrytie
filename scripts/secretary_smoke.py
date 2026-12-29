@@ -53,7 +53,9 @@ def verify_registry(page, lang, term):
     for dt, en, ru in (
         ("Student Applicant", "Student applicants", "Поступающие"),
         ("Student Attendance", "Student Attendance", "Посещаемость обучающихся"),
+        ("Course Schedule", "Course Schedule", "Расписание занятий"),
         ("Student Batch Name", "Student batches", "Учебные потоки"),
+        ("Room", "Classrooms", "Кабинеты"),
     ):
         cards.get_by_role("link", name=term(en, ru), exact=True).click()
         page.wait_for_function("""dt => frappe.get_route()[0] === 'List' && frappe.get_route()[1] === dt

@@ -178,7 +178,13 @@ class EducationLocaleTests(unittest.TestCase):
         with (ROOT / "docs/school-foundation/registry-navigation-locale.tsv").open(newline="", encoding="utf8") as f:
             registry_navigation = {(r["context"] or None, r["source"]): r["russian"]
                                    for r in csv.DictReader(f, delimiter="\t")}
-        self.assertEqual(len(registry_navigation), 17)
+        self.assertEqual(len(registry_navigation), 18)
+        with (ROOT / "docs/school-foundation/rooms-locale.tsv").open(newline="", encoding="utf8") as f:
+            rooms = {(r["context"] or None, r["source"]): r["russian"]
+                     for r in csv.DictReader(f, delimiter="\t")}
+        self.assertEqual(len(rooms), 6)
+        self.assertFalse(rooms.keys() & registry_navigation.keys())
+        registry_navigation.update(rooms)
         self.assertFalse(registry_navigation.keys() & (historical | school.keys() | relationships.keys() | integrity.keys()))
         with (ROOT / "docs/localization/ru-repair.tsv").open(newline="", encoding="utf8") as f:
             repair = {(r["context"] or None, r["source"]): r["russian"]

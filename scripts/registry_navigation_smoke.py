@@ -15,13 +15,13 @@ NAME = "Otkrytie Registry"
 ROUTE = "/desk/otkrytie-registry"
 TARGETS = (
     "Student", "Guardian", "Employee",
-    "Student Applicant", "Program Enrollment", "Student Group", "Student Attendance",
-    "Academic Year", "Program", "Student Batch Name", "Department",
+    "Student Applicant", "Program Enrollment", "Student Group", "Student Attendance", "Course Schedule",
+    "Academic Year", "Program", "Student Batch Name", "Department", "Room",
 )
 RU = (
     "Обучающиеся", "Законные представители", "Сотрудники",
-    "Поступающие", "Зачисления на программы", "Учебные группы", "Посещаемость обучающихся",
-    "Учебные годы", "Образовательные программы", "Учебные потоки", "Подразделения",
+    "Поступающие", "Зачисления на программы", "Учебные группы", "Посещаемость обучающихся", "Расписание занятий",
+    "Учебные годы", "Образовательные программы", "Учебные потоки", "Подразделения", "Кабинеты",
 )
 
 

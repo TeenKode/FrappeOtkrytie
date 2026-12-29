@@ -27,12 +27,14 @@ def verify_registry_workspace(page, lang):
             ("Program Enrollment", "Program enrollments", "Зачисления на программы", "Education"),
             ("Student Group", "Class groups", "Учебные группы", "Education"),
             ("Student Attendance", "Student Attendance", "Посещаемость обучающихся", "Education"),
+            ("Course Schedule", "Course Schedule", "Расписание занятий", "Education"),
         ]),
         ("Справочники" if russian else "School reference data", [
             ("Academic Year", "Academic years", "Учебные годы", "Education"),
             ("Program", "Study programs", "Образовательные программы", "Education"),
             ("Student Batch Name", "Student batches", "Учебные потоки", "Education"),
             ("Department", "School departments", "Подразделения", "Setup"),
+            ("Room", "Classrooms", "Кабинеты", "Education"),
         ]),
     ]
     page.goto("/desk/desktop", wait_until="domcontentloaded")
@@ -92,10 +94,13 @@ url, language = sys.argv[1:]
 if urlsplit(url).hostname != "127.0.0.1" or language not in {"en", "ru"}:
     raise SystemExit("Expected a disposable loopback endpoint and en/ru")
 records = [
+    ("Room", "room_number", "Room Number", "Номер кабинета"),
     ("Student", "student_email_id", "Student Email Address", "Электронная почта обучающегося"),
     ("Student", "joining_date", "Joining Date", "Дата зачисления"),
     ("Guardian", "guardian_name", "Guardian Name", "ФИО законного представителя"),
 ]
+if os.environ.get("SMOKE_ROOM_LINK") == "1":
+    records.append(("Location", "custom_otkrytie_room", "Teaching room", "Учебный кабинет"))
 with sync_playwright() as driver:
     # The CI runner supplies stable Chrome. Locally, use Chrome or playwright install chromium.
     browser = driver.chromium.launch(executable_path=shutil.which("google-chrome"))
