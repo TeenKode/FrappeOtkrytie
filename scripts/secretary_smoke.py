@@ -26,7 +26,7 @@ def result(response, key, label):
 def verify_registry(page, lang, term):
     def open_registry():
         page.evaluate("() => frappe.set_route('/desk/otkrytie-registry')")
-        expect(page.locator(".shortcut-widget-box:visible")).to_have_count(3, timeout=30000)
+        expect(page.locator(".shortcut-widget-box:visible")).to_have_count(4, timeout=30000)
 
     def action(english, russian):
         page.get_by_role("link", name=term(english, russian), exact=True).click()
@@ -176,45 +176,13 @@ def verify(browser, url, lang, data, password):
 
         enrollment = submit(create("Program Enrollment", {
             "student": student, "program": data["program"], "academic_year": data["year"],
-            "student_batch_name": data["batch"], "enrollment_date": data["date"],
+            "student_batch_name": case["batch"], "enrollment_date": data["date"],
         }))
         form("Program Enrollment", enrollment["name"])
         label("program", "Program", "Образовательная программа")
         label("enrollment_date", "Enrollment Date", "Дата зачисления на программу")
         assert page.evaluate("() => cur_frm.doc.program") == data["program"]
 
-        # Use the stock group list query: it draws from submitted enrollment
-        # records for this exact program, academic year and batch.
-        eligible = result(request.get(
-            "/api/method/education.education.doctype.student_group.student_group.get_students",
-            params={"academic_year": data["year"], "group_based_on": "Batch",
-                    "program": data["program"], "batch": data["batch"]},
-        ), "message", "Read students eligible for the group")
-        assert any(row["student"] == student for row in eligible)
-        group = create("Student Group", {
-            "student_group_name": case["group"], "academic_year": data["year"],
-            "group_based_on": "Batch", "program": data["program"], "batch": data["batch"],
-            "students": [{"student": student, "active": 1}],
-        })
-        form("Student Group", group["name"])
-        label("group_based_on", "Group Based on", "Принцип формирования группы")
-        choices = control("group_based_on").locator("select")
-        expect(choices.locator('option[value="Batch"]')).to_have_text(term("Batch", "Учебный поток"))
-        expect(choices).to_have_value("Batch")
-        assert group["batch"] == data["batch"] and [row["student"] for row in group["students"]] == [student]
-
-        attendance = create("Student Attendance", {
-            "student": student, "student_group": group["name"], "date": data["date"], "status": "Absent",
-        })
-        form("Student Attendance", attendance["name"])
-        states = control("status").locator("select")
-        expect(states.locator('option[value="Absent"]')).to_have_text(term("Absent", "Отсутствует"))
-        expect(states).to_have_value("Absent")
-        completed = submit(attendance)
-        confirmed = result(request.get(resource("Student Attendance", completed["name"])), "data", "Read attendance")
-        assert (confirmed["status"], confirmed["student"], confirmed["student_group"], confirmed["docstatus"]) == (
-            "Absent", student, group["name"], 1,
-        )
         verify_registry(page, lang, term)
 
         # An approved application has its own native entry point. Education
@@ -234,6 +202,73 @@ def verify(browser, url, lang, data, password):
         child = result(request.get(resource("Student", draft["student"])), "data", "Read admitted student")
         assert child["student_applicant"] == applicant["name"]
         print(f"{lang}: native applicant enrollment created a linked student and a saved draft.", flush=True)
+
+        # Reopen the saved draft from a fresh workspace, with a submitted
+        # enrollment for the same program and year as a negative control.
+        page.goto("/desk/otkrytie-registry", wait_until="domcontentloaded")
+        shortcut = page.get_by_role("link", name=term("Draft enrollments", "Черновики зачислений"), exact=True)
+        expect(shortcut.locator(".widget-control")).to_have_text("1", timeout=20000)
+        shortcut.click()
+        page.wait_for_function("""id => window.cur_list?.doctype === 'Program Enrollment'
+            && cur_list.page?.wrapper?.is(':visible') && cur_list.data?.some(row => row.name === id)""",
+                               arg=draft_name)
+        assert page.evaluate("() => cur_list.data.map(row => row.name)") == [draft_name]
+        rows = page.locator(".list-row-container .list-row:visible")
+        expect(rows).to_have_count(1)
+        rows.locator(".list-subject a:visible").first.click()
+        page.wait_for_function("""id => window.cur_frm?.doctype === 'Program Enrollment' &&
+            cur_frm.doc?.name === id && cur_frm.doc.docstatus === 0""",
+                               arg=draft_name)
+        expect(control("student_batch_name")).to_be_visible()
+        # Match the batch before testing that a draft is still excluded.
+        draft = result(request.put(resource("Program Enrollment", draft_name),
+                                   data={"student_batch_name": case["batch"]}, headers=headers),
+                       "data", "Set draft batch")
+        assert draft["docstatus"] == 0 and draft["student_batch_name"] == case["batch"]
+
+        group = create("Student Group", {
+            "student_group_name": case["group"], "academic_year": data["year"],
+            "group_based_on": "Batch", "program": data["program"], "batch": case["batch"],
+        })
+        form("Student Group", group["name"])
+        label("group_based_on", "Group Based on", "Принцип формирования группы")
+        choices = control("group_based_on").locator("select")
+        expect(choices.locator('option[value="Batch"]')).to_have_text(term("Batch", "Учебный поток"))
+        expect(choices).to_have_value("Batch")
+
+        def fill_group(expected):
+            button = control("get_students").get_by_role("button")
+            expect(button).to_have_text(term("Get Students", "Заполнить список обучающихся"))
+            with page.expect_response("**/api/method/frappe.desk.form.save.savedocs*") as save:
+                button.click()
+            assert save.value.ok
+            page.wait_for_function("""n => !cur_frm.is_dirty() && cur_frm.doc.students.length === n""",
+                                   arg=len(expected))
+            stored = result(request.get(resource("Student Group", group["name"])), "data", "Read roster")
+            assert stored["batch"] == case["batch"]
+            rows = stored["students"]
+            assert [(r["student"], r["active"], r["group_roll_number"]) for r in rows] == [
+                (sid, 1, n) for n, sid in enumerate(expected, 1)]
+            return rows
+
+        first_row, = fill_group([student])
+        submit(draft)
+        retained, added = fill_group([student, child["name"]])
+        assert retained["name"] == first_row["name"] and added["name"] != retained["name"]
+        print(f"{lang}: draft shortcut, batch selection, native auto-save and retained first row verified.", flush=True)
+
+        attendance = create("Student Attendance", {
+            "student": student, "student_group": group["name"], "date": data["date"], "status": "Absent",
+        })
+        form("Student Attendance", attendance["name"])
+        states = control("status").locator("select")
+        expect(states.locator('option[value="Absent"]')).to_have_text(term("Absent", "Отсутствует"))
+        expect(states).to_have_value("Absent")
+        completed = submit(attendance)
+        confirmed = result(request.get(resource("Student Attendance", completed["name"])), "data", "Read attendance")
+        assert (confirmed["status"], confirmed["student"], confirmed["student_group"], confirmed["docstatus"]) == (
+            "Absent", student, group["name"], 1,
+        )
         print(f"{lang}: native Academics User enrolled, grouped and marked attendance; identifiers unchanged and manager-only bulk tools inaccessible.",
               flush=True)
     finally:

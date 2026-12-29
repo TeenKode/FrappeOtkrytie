@@ -16,11 +16,18 @@ RELATIONSHIPS_MARKER = b"\n#. Otkrytie dev10 internal school relationships\n"
 REGISTRY_NAVIGATION_MARKER = b"\n#. Otkrytie dev14 native registry navigation\n"
 ENCODING_MARKER = b"\n#. Otkrytie dev16 encoding repair\n"
 SHORTCUT_MARKER = b"\n#. Otkrytie registry shortcuts\n"
+DRAFT_MARKER = b"\n#. Otkrytie draft enrollments\n"
 
 
 class SchoolFoundationIntegration(unittest.TestCase):
     def test_dev8_catalogue_bytes_survive_and_hooks_match(self):
         data = (ROOT / "otkrytie/locale/ru.po").read_bytes()
+        data, drafts = data.split(DRAFT_MARKER)
+        self.assertEqual(drafts.count(b'msgid "'), 1)
+        verified_dev17 = data.replace(("Project-Id-Version: Otkrytie "+__version__).encode(),
+                                      b"Project-Id-Version: Otkrytie 0.1.0.dev17", 1)
+        self.assertEqual(hashlib.sha256(verified_dev17).hexdigest(),
+                         "1a6687d6fd0815c90d4ec259c19f0a9be3d081a612f8156c6eac212b3aebc3e9")
         data, shortcuts = data.split(SHORTCUT_MARKER)
         self.assertEqual(len([line for line in shortcuts.splitlines() if line.startswith(b"msgid ")]), 8)
         verified_dev16 = data.replace(("Project-Id-Version: Otkrytie "+__version__).encode(),

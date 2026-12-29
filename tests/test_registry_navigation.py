@@ -32,16 +32,21 @@ class RegistryNavigation(unittest.TestCase):
         cards = [l for l in w["links"] if l["type"] == "Card Break"]
         self.assertEqual([l["link_count"] for l in cards], [3, 4, 4])
         content = json.loads(w["content"])
-        self.assertEqual([b["type"] for b in content], ["shortcut"] * 3 + ["card"] * 3)
-        self.assertEqual([b["data"]["col"] for b in content], [4] * 6)
+        self.assertEqual([b["type"] for b in content], ["shortcut"] * 4 + ["card"] * 3)
+        self.assertEqual([b["data"]["col"] for b in content], [6] * 4 + [4] * 3)
         self.assertEqual(len({b["id"] for b in content}), len(content))
-        self.assertEqual([b["data"]["card_name"] for b in content[3:]], [l["label"] for l in cards])
-        self.assertEqual([b["data"]["shortcut_name"] for b in content[:3]],
+        self.assertEqual([b["data"]["card_name"] for b in content[4:]], [l["label"] for l in cards])
+        self.assertEqual([b["data"]["shortcut_name"] for b in content[:4]],
                          [s["label"] for s in w["shortcuts"]])
-        self.assertEqual([s["link_to"] for s in w["shortcuts"]], ["Student", "Guardian", "Program Enrollment"])
-        for action in w["shortcuts"]:
+        *actions, drafts = w["shortcuts"]
+        self.assertEqual([s["link_to"] for s in actions], ["Student", "Guardian", "Program Enrollment"])
+        for action in actions:
             self.assertEqual((action["type"], action["doc_view"]), ("DocType", "New"))
             self.assertNotIn("url", action)
+        self.assertEqual((drafts["type"], drafts["link_to"], drafts["doc_view"], drafts["label"]),
+                         ("DocType", "Program Enrollment", "List", "Draft enrollments"))
+        self.assertEqual(json.loads(drafts["stats_filter"]), [["Program Enrollment", "docstatus", "=", "0"]])
+        self.assertNotIn("url", drafts)
         for key in ("charts", "number_cards", "quick_lists", "custom_blocks"):
             self.assertEqual(w[key], [])
 

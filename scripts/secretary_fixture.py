@@ -32,7 +32,6 @@ def seed(password):
     year = add("Academic Year", academic_year_name="Synthetic Secretary Academic Year",
                year_start_date=start, year_end_date=end)
     program = add("Program", program_name="Synthetic Secretary Program")
-    batch = add("Student Batch Name", batch_name="Synthetic Secretary Cohort")
     holiday = add("Holiday List", holiday_list_name="Synthetic Secretary Calendar",
                   from_date=start, to_date=end)
     frappe.db.set_value("Company", "Smoke School", "default_holiday_list", holiday.name)
@@ -40,6 +39,7 @@ def seed(password):
 
     cases = {}
     for lang in ("ru", "en"):
+        batch = add("Student Batch Name", batch_name=f"Synthetic Secretary Cohort {lang.upper()}")
         # Stock User rejects .invalid during a normal login-capable insert.
         # This reserved synthetic domain still never receives mail.
         user_name = f"secretary-smoke-{lang}@example.test"
@@ -52,11 +52,11 @@ def seed(password):
             raise RuntimeError("Secretary fixture must not receive administrator or Education Manager roles")
         student = add("Student", first_name="Synthetic Student", last_name=lang.upper(),
                       student_email_id=f"secretary-student-{lang}@example.invalid")
-        cases[lang] = {"user": user.name, "student": student.name,
+        cases[lang] = {"user": user.name, "student": student.name, "batch": batch.name,
                        "group": f"Synthetic Secretary Group {lang.upper()}"}
     frappe.db.commit()
     return {"cases": cases, "date": today.isoformat(), "year": year.name,
-            "program": program.name, "batch": batch.name}
+            "program": program.name}
 
 
 def main():

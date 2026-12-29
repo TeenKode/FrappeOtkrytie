@@ -55,6 +55,8 @@ def verify_registry_workspace(page, lang):
         return cards
 
     cards = workspace_ready()
+    draft_label = "Черновики зачислений" if russian else "Draft enrollments"
+    expect(page.get_by_role("link", name=draft_label, exact=True)).to_be_visible()
     for i, (_, items) in enumerate(groups):
         expect(cards.nth(i).locator("a.link-item .link-text")).to_have_text(
             [ru if russian else en for _, en, ru, _ in items])

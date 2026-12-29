@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"otk-add-student\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add a student\",\"col\":4}},{\"id\":\"otk-add-guardian\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add a guardian\",\"col\":4}},{\"id\":\"otk-add-enroll\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Enroll a student\",\"col\":4}},{\"id\":\"otk-reg-core\",\"type\":\"card\",\"data\":{\"card_name\":\"School community\",\"col\":4}},{\"id\":\"otk-reg-study\",\"type\":\"card\",\"data\":{\"card_name\":\"Admissions and classes\",\"col\":4}},{\"id\":\"otk-reg-setup\",\"type\":\"card\",\"data\":{\"card_name\":\"School reference data\",\"col\":4}}]",
+ "content": "[{\"id\":\"otk-add-student\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add a student\",\"col\":6}},{\"id\":\"otk-add-guardian\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add a guardian\",\"col\":6}},{\"id\":\"otk-add-enroll\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Enroll a student\",\"col\":6}},{\"id\":\"otk-enroll-drafts\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Draft enrollments\",\"col\":6}},{\"id\":\"otk-reg-core\",\"type\":\"card\",\"data\":{\"card_name\":\"School community\",\"col\":4}},{\"id\":\"otk-reg-study\",\"type\":\"card\",\"data\":{\"card_name\":\"Admissions and classes\",\"col\":4}},{\"id\":\"otk-reg-setup\",\"type\":\"card\",\"data\":{\"card_name\":\"School reference data\",\"col\":4}}]",
  "creation": "2026-12-26 02:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -138,7 +138,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-29 00:09:00.000000",
+ "modified": "2026-12-29 05:30:00.000000",
  "modified_by": "Administrator",
  "module": "Otkrytie",
  "name": "Otkrytie Registry",
@@ -167,6 +167,13 @@
    "doc_view": "New",
    "label": "Enroll a student",
    "link_to": "Program Enrollment",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Draft enrollments",
+   "link_to": "Program Enrollment",
+   "stats_filter": "[[\"Program Enrollment\",\"docstatus\",\"=\",\"0\"]]",
    "type": "DocType"
   }
  ],
