@@ -5,6 +5,7 @@ import sys
 
 import frappe
 from otkrytie.school_foundation import integrity, relationships
+from otkrytie.school_foundation.year_move_review import verify_year_move
 
 SITE = "school-smoke.localhost"
 COMPANY = "Smoke School"
@@ -33,6 +34,7 @@ def run():
     assert frappe.db.exists("User", ACTOR) and frappe.db.get_single_value("Education Settings", "user_creation_skip")
     assert not frappe.db.exists("Guardian", {"guardian_name": TEST_NAME})
     assert integrity.review_people not in frappe.whitelisted
+    assert verify_year_move not in frappe.whitelisted
 
     g = add("Guardian", guardian_name=TEST_NAME, date_of_birth=BIRTH,
             email_address="integrity-guardian@example.invalid", mobile_number="+12025550174")
@@ -81,6 +83,12 @@ def run():
             pass
         else:
             raise AssertionError("Ordinary native secretary reached the administrator review")
+        try:
+            verify_year_move("Synthetic import", "0" * 64)
+        except frappe.PermissionError:
+            pass
+        else:
+            raise AssertionError("Ordinary native secretary reached the year move review")
     finally:
         frappe.set_user("Administrator")
     assert snapshot() == before
