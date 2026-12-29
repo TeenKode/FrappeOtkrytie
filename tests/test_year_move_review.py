@@ -50,7 +50,8 @@ class YearMoveReview(unittest.TestCase):
                         for group, sid, i in (("5, А", "001", 1), ("5, А", "003", 2), ("4Б", "002", 1))]
         self.tables = {"File": [self.file], "Data Import Log": self.logs,
                        "Student Group": self.groups, "Student Group Student": self.members}
-        self.fr.db = SimpleNamespace(get_value=Mock(return_value=self.doc.name))
+        self.fr.db = SimpleNamespace(get_value=Mock(return_value=self.doc.name), get_single_value=Mock(return_value=0))
+        self.fr.defaults = SimpleNamespace(get_defaults=Mock(return_value={"validate_batch": 0}))
         self.fr.get_doc = Mock(return_value=self.doc)
         self.fr.get_all = Mock(side_effect=lambda dt, **kw: self.tables[dt])
 
@@ -67,13 +68,33 @@ class YearMoveReview(unittest.TestCase):
     def test_exact_csv_with_or_without_bom_and_reordered_logs(self):
         result = self.verify()
         self.assertEqual(result, {"status": "verified", "target_year": "2027/28",
-                                  "groups": 2, "members": 3, "issues": []})
+                                  "groups": 2, "members": 3, "issues": [], "require_enrollments": False})
         self.path.write_bytes(self.content.encode())
         self.assertEqual(self.verify(), result)
         self.assertEqual(self.guard.call_count, 2)
         self.assertEqual(self.fr.get_all.call_args.kwargs["filters"],
                          {"parent": ["in", ["5, А", "4Б"]], "parenttype": "Student Group",
                           "parentfield": "students"})
+
+    def test_recheck_enrollments_after_import_even_if_setting_changed(self):
+        query = Mock(return_value=[{"student": "001"}, {"student": "002"}])
+        with patch.dict(sys.modules, {"education.education.doctype.student_group.student_group":
+                                      SimpleNamespace(get_program_enrollment=query)}):
+            self.fr.db.get_single_value.return_value = 1
+            missing = self.blocked("missing_enrollment")
+            self.assertTrue(missing["require_enrollments"])
+            self.assertEqual(missing["issues"], [dict(code="missing_enrollment", student="003",
+                                                       target="5, А", program="Пятая", batch="А")])
+            self.fr.db.get_single_value.return_value = 0
+            self.assertEqual(self.review.verify_year_move(self.doc.name, self.digest, True), missing)
+            query.return_value.append({"student": "003"})
+            self.assertEqual(self.review.verify_year_move(self.doc.name, self.digest, True)["status"], "verified")
+            query.reset_mock()
+            self.assertEqual(self.review.verify_year_move(self.doc.name, self.digest, "false")["issues"],
+                             [{"code": "invalid_enrollment_option"}])
+            self.digest = "0" * 64
+            self.assertEqual(self.review.verify_year_move(self.doc.name, self.digest, True)["status"], "blocked")
+            query.assert_not_called()
 
     def test_admin_guard_precedes_any_lookup(self):
         self.guard.side_effect = PermissionError
@@ -145,7 +166,8 @@ class YearMoveReview(unittest.TestCase):
 
     def test_exact_group_and_membership_fields(self):
         for key, value in (("program", "Другая"), ("batch", "Б"), ("disabled", 1), ("group_based_on", "Course"),
-                           ("student_group_name", "5, а"), ("academic_year", "other")):
+                           ("student_group_name", "5, а"), ("academic_year", "other"),
+                           ("academic_term", "1"), ("course", "C"), ("student_category", "S")):
             with patch.dict(self.groups[0], {key: value}):
                 self.blocked("group_mismatch")
         for key, value in (("idx", 2), ("active", 0), ("student", "1"), ("group_roll_number", 3)):
