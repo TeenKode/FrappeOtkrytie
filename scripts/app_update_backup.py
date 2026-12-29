@@ -94,6 +94,13 @@ class RestoreStorage(NamedTuple):
     explanation: str
 
 
+class PreparedRestore(NamedTuple):
+    app: str
+    password: str
+    site: str
+    db: str
+
+
 def source_db_size(d, cid):
     output = d("exec", "-u", "0", cid, "du", "-sb", "--", "/var/lib/mysql")
     n, sep, path = output.partition("\t")
@@ -184,18 +191,54 @@ def host_memory(d, *, proc=Path("/proc"), cgroups=Path("/sys/fs/cgroup"), pid_fi
     return room,swap
 
 
-def restore_storage(d, live_db, *, minimum=0):
+def warm_db_bytes(d, db, cap, *, proc=Path("/proc"), cgroups=Path("/sys/fs/cgroup")):
+    """Count only resident anon and shmem of this capped cgroup v2 container."""
+    try:
+        require(re.fullmatch(r"[a-f0-9]{64}", db), "Unknown temporary DB")
+        pid = d("inspect", "--format", "{{.State.Pid}}", db)
+        require(pid.isdecimal() and int(pid)>1, "Temporary DB is not running")
+        path = cgroup_path((proc/pid/"cgroup").read_text(), "2")
+        require(path.name in (db, f"docker-{db}.scope"), "Unexpected temporary DB cgroup")
+        directory = cgroups.joinpath(*path.parts[1:])
+        require(pid in (directory/"cgroup.procs").read_text().split() and
+                int((directory/"memory.max").read_text()) == cap, "Unexpected temporary DB limit")
+        # Ordinary file cache may already be included in MemAvailable.
+        # shmem includes tmpfs and is also part of file, so never add file.
+        rows = (directory/"memory.stat").read_text().splitlines()
+        stats = dict(line.split() for line in rows)
+        require(len(stats)==len(rows), "Duplicate memory counter")
+        anon, shmem = int(stats["anon"]), int(stats["shmem"])
+        current = int((directory/"memory.current").read_text())
+        require(min(anon,shmem)>=0 and anon+shmem<=current<=cap, "Inconsistent temporary DB usage")
+        return anon+shmem
+    except (OSError, RuntimeError, ValueError, TypeError, KeyError):
+        # Unknown hierarchy (including v1): keep the original full requirement.
+        return 0
+
+
+def restore_storage(d, live_db, *, minimum=0, warm_db=None):
     """Read-only estimate; any unsupported/ambiguous input chooses disk."""
     try:
-        available,swap = host_memory(d)
         size = max(minimum, scratch_bytes(source_db_size(d,live_db)))
+        if minimum and size > minimum:
+            return RestoreStorage(0,False,f"source grew: need {size//MIB} MiB tmpfs, prepared {minimum//MIB} MiB")
         if size > RAM_SCRATCH_MAX:
             return RestoreStorage(0,False,f"estimated scratch {size//MIB} MiB exceeds the {RAM_SCRATCH_MAX//MIB} MiB limit")
-        need = size + RAM_DB_OVERHEAD + RAM_HOST_RESERVE
+        cap = size + RAM_DB_OVERHEAD
+        # A running scratch DB has already reduced the available host RAM.
+        # Bound its remaining growth using the smaller sample around the host check.
+        warmed = minimum > 0 and warm_db is not None and warm_db != live_db
+        used = warm_db_bytes(d,warm_db,cap) if warmed else 0
+        available,swap = host_memory(d)
+        if used:
+            used = min(used, warm_db_bytes(d,warm_db,cap))
+        need = cap - used + RAM_HOST_RESERVE
+        detail = f"available {available//MIB} MiB, need {(need+MIB-1)//MIB} MiB incl. {RAM_HOST_RESERVE//MIB} MiB reserve"
+        if warmed:
+            detail += f", temporary DB already accounted for {used//MIB} MiB"
         if available < need:
-            return RestoreStorage(0,False,f"available RAM {available//MIB} MiB; need {need//MIB} MiB incl. reserve")
-        return RestoreStorage(size,swap,f"tmpfs {size//MIB} MiB, temporary DB RAM cap {(size+RAM_DB_OVERHEAD)//MIB} MiB; "
-                              f"available {available//MIB} MiB, reserve {RAM_HOST_RESERVE//MIB} MiB")
+            return RestoreStorage(0,False,detail)
+        return RestoreStorage(size,swap,f"tmpfs {size//MIB} MiB, temporary DB RAM cap {cap//MIB} MiB; {detail}")
     except (OSError, RuntimeError, ValueError, TypeError, KeyError):
         return RestoreStorage(0,False,"RAM accounting or source size unavailable")
 
@@ -440,7 +483,7 @@ def isolated_restore(d, old, db_image, redis_image, *, timings=None, storage=Non
         with restore_timed("isolated restore: seed disposable site directories", timings):
             exe("env/bin/python", "-c", SEED_RESTORE_SITE, testsite)
         print("Isolated old-image restore: temporary DB/Redis ready", flush=True)
-        yield app, password, testsite
+        yield PreparedRestore(app, password, testsite, db)
     finally:
         with restore_timed("isolated restore: clean temporary containers/network", timings):
             stuck = []
@@ -460,7 +503,7 @@ def rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, *
         with isolated_restore(d, old, db_image, redis_image, timings=timings) as ready:
             return rehearse(d, be, old, db_image, redis_image, site, dest, payload, versions, prepared=ready,
                             timings=timings)
-    app, password, testsite = prepared
+    app, password, testsite = prepared.app, prepared.password, prepared.site
     def exe(*args):
         return d("exec", app, *args)
     with restore_timed("isolated restore: fingerprint fenced live source", timings):

@@ -904,9 +904,9 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
     with timed("isolated database setup (site online)", timings):
         try:
             prepared = prepare_restore(storage)
-        except ScratchUnavailable:
+        except ScratchUnavailable as error:
             require(storage.ram_bytes>0, "Unexpected disk restoration setup failure")
-            storage = disk_fallback("optional RAM scratch unavailable; using persistent scratch")
+            storage = disk_fallback(str(error))
             prepared = prepare_restore(storage)
     # Recheck after potentially long build, before taking anything offline.
     def recheck():
@@ -919,15 +919,16 @@ def _transact(s, versions, state, a, src, dist, plan, warm):
             local_pins(recovery)
     recheck()
     if storage.ram_bytes:
-        reconsidered = restore_storage(docker, rows["db"]["Id"], minimum=storage.ram_bytes)
-        # Conservative: re-evaluate the full RAM budget after warmup. Memory
-        # pressure or growth in the live DB chooses disk before maintenance.
-        if not reconsidered.ram_bytes or reconsidered.ram_bytes>storage.ram_bytes:
+        reconsidered = restore_storage(docker, rows["db"]["Id"], minimum=storage.ram_bytes,
+                                       warm_db=prepared.db)
+        if reconsidered.ram_bytes != storage.ram_bytes:
             with timed("isolated disk fallback (site online)",timings):
                 warm.close()
-                storage = disk_fallback("RAM reserve or source size changed during setup")
+                storage = disk_fallback(reconsidered.explanation)
                 prepared = prepare_restore(storage)
             recheck()
+        else:
+            show_restore_storage(reconsidered)
     volume_stamp = volume_identity(volume)
     db_stamp=db_volume(rows["db"])
     route_stamp = site_identity(s.site,volume,old,rows["backend"]["Id"])
