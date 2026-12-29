@@ -96,6 +96,7 @@ class SchoolFoundationIntegration(unittest.TestCase):
             wheel = Path(output) / buildapi.build_wheel(output)
             with ZipFile(wheel) as archive:
                 for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py", "relationships.py",
-                               "integrity.py", "import_csv.py", "family_import.py", "year_move.py", "year_move_review.py", "rooms.py"):
+                               "integrity.py", "import_csv.py", "family_import.py", "year_move.py", "year_move_review.py",
+                               "year_move_history.py", "rooms.py"):
                     path = "otkrytie/school_foundation/" + module
                     self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
