@@ -47,13 +47,13 @@ class YearMove(unittest.TestCase):
         self.bounds = (date(2027, 9, 1), date(2028, 8, 31))
         self.snap = (["4А 2026/27", "4Б 2026/27"], [], self.old, [], 1, set(), self.bounds)
 
-    def plan(self, include_csv=True):
+    def plan(self, include_csv=True, require_enrollments=False):
         dst, routes, overrides, newcomers, issues = self.m._parse(
             "2026/27", "2027/28", self.targets, self.routes, self.overrides, self.new, include_csv)
         if issues:
             return {"status": "blocked", "issues": issues}
         return self.m._plan("2026/27", "2027/28", dst, routes, overrides, newcomers,
-                            self.snap, self.students, issues, include_csv)
+                            self.snap, self.students, issues, include_csv, require_enrollments)
 
     def blocked(self, code):
         report = self.plan()
@@ -160,19 +160,49 @@ class YearMove(unittest.TestCase):
         self.students["005"]["date_of_leaving"] = None
         self.assertEqual(self.plan()["warnings"], [{"code": "joining_date_missing", "student": "005"}])
 
-    def test_batch_validation_and_year_dates_fail_before_membership_reads(self):
-        self.m._year = Mock(side_effect=[(1, 2), (3, 4)])
-        self.fr.db = SimpleNamespace(get_single_value=Mock(return_value=0))
-        self.fr.defaults = SimpleNamespace(get_defaults=Mock(return_value={"validate_batch": 1}))
+    def test_enrollment_option_cannot_disable_native_validation(self):
+        for setting, default, requested, required in ((0, 0, False, False), (0, 0, True, True),
+                                                       ("1", 0, False, True), ("0", "1", False, True)):
+            self.fr.db = SimpleNamespace(get_single_value=Mock(return_value=setting))
+            self.fr.defaults = SimpleNamespace(get_defaults=Mock(return_value={"validate_batch": default}))
+            self.assertIs(self.m._enrollments_required(requested), required)
+        for option in ("false", 1, None):
+            result = self.m.plan_year_move("a", "b", [], [], require_enrollments=option)
+            self.assertEqual(result["issues"], [{"code": "invalid_enrollment_option"}])
+
+    def test_enrollments_follow_final_placements_not_source_or_exits(self):
+        unchecked = self.plan()
+        self.assertFalse(unchecked["require_enrollments"])
+        enrolled = {"Пятая": ["001", "001", "002"], "Четвёртая": []}
+        query = Mock(side_effect=lambda year, program, batch: [{"student": x} for x in enrolled[program]])
+        with patch.dict(sys.modules, {"education.education.doctype.student_group.student_group":
+                                      SimpleNamespace(get_program_enrollment=query)}):
+            for emit in (False, True):
+                result = self.plan(emit, True)
+                self.assertEqual(result["status"], "blocked")
+                self.assertNotIn("csv", result)
+                self.assertNotIn("csv_sha256", result)
+                self.assertEqual(result["issues"], [
+                    dict(code="missing_enrollment", target=self.targets[i]["name"], student=sid,
+                         program=self.targets[i]["program"], batch="А") for i, sid in enumerate(("005", "002"))])
+            enrolled["Пятая"].append("005")
+            enrolled["Четвёртая"].append("002")
+            self.assertEqual(self.plan(True, True), dict(unchecked, require_enrollments=True))
+            for call in query.call_args_list:
+                self.assertEqual(call.args, ("2027/28",))
+                self.assertEqual(call.kwargs["batch"], "А")
+            query.reset_mock()
+            self.targets[1]["program"] = "Пятая"
+            self.assertEqual(self.plan(True, True)["status"], "ready")
+            query.assert_called_once_with("2027/28", program="Пятая", batch="А")
+
+    def test_year_dates_fail_before_membership_reads(self):
         self.m._groups = Mock()
-        issues = []
-        self.assertIsNone(self.m._snapshot("a", "b", {}, issues))
-        self.assertEqual(issues, [{"code": "batch_validation_enabled"}])
-        self.m._groups.assert_not_called()
         self.m._year = Mock(side_effect=[(1, 3), (3, 4)])
         issues = []
         self.assertIsNone(self.m._snapshot("a", "b", {}, issues))
         self.assertEqual(issues, [{"code": "years_missing_or_overlap"}])
+        self.m._groups.assert_not_called()
 
     def test_schema_blocks_omitted_metadata_and_effective_defaults(self):
         class Field(dict):

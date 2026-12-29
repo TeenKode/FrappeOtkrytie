@@ -197,14 +197,33 @@ def _name_collisions(names, issues):
                 seen[weight] = name
 
 
+def _enrollments_required(requested):
+    # Education stores the site option and copies it into the defaults used
+    # by StudentGroup.validate_students. Never let a caller weaken either.
+    return bool(requested or cint(frappe.db.get_single_value("Education Settings", "validate_batch", cache=False))
+                or cint(frappe.defaults.get_defaults().get("validate_batch")))
+
+
+def _check_enrollments(year, targets, placements, issues):
+    from education.education.doctype.student_group.student_group import get_program_enrollment
+
+    # Use the same submitted-enrollment query as StudentGroup.validate_students.
+    # Multiple groups can share a batch, and several terms can qualify one child.
+    by_batch = defaultdict(list)
+    for name, target in targets.items():
+        by_batch[target["program"], target["batch"]].append(name)
+    for (program, batch), names in by_batch.items():
+        enrolled = {row["student"] for row in get_program_enrollment(year, program=program, batch=batch)}
+        for name in names:
+            for student in placements[name]:
+                if student not in enrolled:
+                    _issue(issues, "missing_enrollment", target=name, student=student, program=program, batch=batch)
+
+
 def _snapshot(source_year, target_year, dst, issues):
     start, end = _year(source_year), _year(target_year)
     if start is None or end is None or start[1] >= end[0]:
         _issue(issues, "years_missing_or_overlap")
-        return None
-    if (cint(frappe.db.get_single_value("Education Settings", "validate_batch", cache=False))
-            or cint(frappe.defaults.get_defaults().get("validate_batch"))):
-        _issue(issues, "batch_validation_enabled")
         return None
     if not _schema():
         _issue(issues, "unsupported_form")
@@ -234,7 +253,8 @@ def _snapshot(source_year, target_year, dst, issues):
     return old_groups, next_groups, old, new, len(prev) - len(old_groups), disabled_groups, end
 
 
-def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv):
+def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv,
+          require_enrollments=False):
     old_groups, next_groups, old, existing, other_count, disabled_groups, year_bounds = snap
     old_set = set(old_groups)
     for name in sorted(old_set - routes.keys()):
@@ -360,7 +380,10 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
             _issue(issues, "empty_target", target=name)
         if len(members) != len(set(members)):
             _issue(issues, "duplicate_target_student", target=name)
+    if require_enrollments and not issues:
+        _check_enrollments(target_year, dst, placements, issues)
     report = {
+        "require_enrollments": require_enrollments,
         "status": "blocked" if issues else "ready",
         "issues": issues, "warnings": warnings, "source_year": source_year, "target_year": target_year,
         "source_batch_groups": len(old_groups), "other_source_groups": other_count,
@@ -383,9 +406,12 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
     return report
 
 
-def plan_year_move(source_year, target_year, targets, routes, exceptions=None, new_students=None, include_csv=False):
+def plan_year_move(source_year, target_year, targets, routes, exceptions=None, new_students=None, include_csv=False,
+                   require_enrollments=False):
     """Administrator's read-only batch plan. Pass explicit native IDs in JSON."""
     _baseline()
+    if not isinstance(require_enrollments, bool):
+        return {"status": "blocked", "issues": [{"code": "invalid_enrollment_option"}]}
     dst, routes, overrides, newcomers, issues = _parse(
         source_year, target_year, targets, routes,
         [] if exceptions is None else exceptions, [] if new_students is None else new_students, include_csv)
@@ -400,4 +426,5 @@ def plan_year_move(source_year, target_year, targets, routes, exceptions=None, n
     students = {r["name"]: r for r in frappe.get_all(
         "Student", filters={"name": ["in", sorted(ids)]},
         fields=["name", "enabled", "joining_date", "date_of_leaving"])} if ids else {}
-    return _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv)
+    return _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv,
+                 _enrollments_required(require_enrollments))

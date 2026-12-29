@@ -11,7 +11,9 @@ import frappe
 
 from .education import _baseline
 from .import_csv import ImportBlocked, read_private_csv
-from .year_move import CHILD, GROUP, HEADERS, MAX_GROUPS, MAX_STUDENTS, _issue, _key
+from .year_move import (
+    CHILD, GROUP, HEADERS, MAX_GROUPS, MAX_STUDENTS, _check_enrollments, _enrollments_required, _issue, _key,
+)
 
 # Bound the private file even before parsing the group and student limits.
 MAX_BYTES = 16 * 1024 * 1024
@@ -87,7 +89,7 @@ def _check_groups(year, groups, students, issues):
     # importing this file. Include them to detect a second Batch placement.
     existing = frappe.get_all(GROUP, filters={"academic_year": year},
                               fields=["name", "student_group_name", "academic_year", "group_based_on",
-                                      "program", "batch", "disabled"],
+                                      "program", "batch", "disabled", "academic_term", "student_category", "course"],
                               limit_page_length=MAX_GROUPS + len(groups) + 1)
     if len(existing) > MAX_GROUPS + len(groups):
         raise ImportBlocked("group_limit")
@@ -118,6 +120,8 @@ def _check_groups(year, groups, students, issues):
         expected = {"student_group_name": name, "academic_year": year, "group_based_on": "Batch",
                     "program": plan["program"], "batch": plan["batch"], "disabled": 0}
         changed = [key for key, value in expected.items() if group[key] != value]
+        # Plans describe whole-year Batch groups without additional enrollment filters.
+        changed.extend(key for key in ("academic_term", "student_category", "course") if group.get(key))
         if changed:
             _issue(issues, "group_mismatch", target=name, fields=changed)
         rows = by_group[name]
@@ -129,11 +133,13 @@ def _check_groups(year, groups, students, issues):
                 break  # Only the first difference; an insertion can shift the entire roster.
 
 
-def verify_year_move(data_import, csv_sha256):
+def verify_year_move(data_import, csv_sha256, require_enrollments=False):
     """Administrator-only, read-only Bench command. Never start or retry an import."""
     _baseline()
     issues = []
     try:
+        if not isinstance(require_enrollments, bool):
+            raise ImportBlocked("invalid_enrollment_option")
         if not isinstance(csv_sha256, str) or not re.fullmatch("[0-9a-f]{64}", csv_sha256):
             raise ImportBlocked("invalid_csv_hash")
         if not _key(data_import) or frappe.db.get_value("Data Import", data_import, "name") != data_import:
@@ -151,9 +157,12 @@ def verify_year_move(data_import, csv_sha256):
         year, groups, students = _read_plan(content)
         _check_log(doc, groups, issues)
         _check_groups(year, groups, students, issues)
+        required = _enrollments_required(require_enrollments)
+        if required and not issues:
+            _check_enrollments(year, groups, {name: g["students"] for name, g in groups.items()}, issues)
     except ImportBlocked as exc:
         return {"status": "blocked", "issues": [exc.issue]}
     except (UnicodeDecodeError, csv.Error):
         return {"status": "blocked", "issues": [{"code": "invalid_csv"}]}
     return {"status": "blocked" if issues else "verified", "issues": issues,
-            "target_year": year, "groups": len(groups), "members": len(students)}
+            "target_year": year, "groups": len(groups), "members": len(students), "require_enrollments": required}
