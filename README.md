@@ -27,6 +27,7 @@
 
 - [Памятка секретарю по вводу ученика, представителей и зачисления](docs/school-foundation/REGISTRY_QUICK.md)
 - [Рабочее пространство «Реестр школы»](docs/school-foundation/REGISTRY_NAVIGATION.md)
+- [Кабинеты, расписание и размещение имущества](docs/school-foundation/ROOMS.md)
 - [Годовой перевод учебных групп, подготовка CSV и сверка после импорта](docs/school-foundation/YEAR_MOVE.md)
 - [Первое заполнение реестра: сотрудники, представители, ученики](docs/school-foundation/REGISTRY_START.md)
 - [Цели, требования и архитектура](docs/PROJECT_REQUIREMENTS.md)

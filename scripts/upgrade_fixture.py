@@ -28,7 +28,13 @@ def state():
     roles = sorted(frappe.get_roles(user.name))
     if "Academics User" not in roles or {"System Manager", "Education Manager", "Administrator"} & set(roles):
         raise AssertionError("Synthetic operator permissions changed")
+    room = exactly_one("Room", {"room_name": "Synthetic Upgrade Classroom"})
+    location = exactly_one("Location", {"location_name": "Synthetic Upgrade Location"})
+    if frappe.get_meta("Location").has_field("custom_otkrytie_room"):
+        raise AssertionError("The optional room link must not appear on an ordinary upgrade")
     result = {
+        "room": [room.name, room.room_number, room.seating_capacity],
+        "location": [location.name, location.parent_location],
         "operator": [user.name, user.enabled, user.language, sorted(r.role for r in user.roles), roles],
         "student_id": student.name,
         "guardian_id": guardian.name,
@@ -68,6 +74,9 @@ try:
             "language":"ru","enabled":1,"send_welcome_email":0,"user_type":"System User",
             "roles":[{"role":"Academics User"}],
         }).insert()
+        frappe.get_doc({"doctype": "Room", "room_name": "Synthetic Upgrade Classroom",
+                        "room_number": "101", "seating_capacity": "24"}).insert()
+        frappe.get_doc({"doctype": "Location", "location_name": "Synthetic Upgrade Location"}).insert()
         guardian = frappe.get_doc({
             "doctype": "Guardian", "guardian_name": "Synthetic Upgrade Guardian"
         }).insert()

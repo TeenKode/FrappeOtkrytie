@@ -39,7 +39,8 @@ def enable():
     plan = rooms.enable_rooms("APPLY")
     assert plan == {"location_room": "already_present", "permission_grants": 0, "records_seeded": 0}
     assert rooms.enable_rooms("APPLY") == plan
-    assert frappe.db.get_value("Location", original.name, [rooms.ROOM, "modified"]) == (None, modified)
+    link, updated = frappe.db.get_value("Location", original.name, [rooms.ROOM, "modified"])
+    assert link is None and updated == modified
     frappe.db.commit()
     print("Room link opt-in is repeatable and preserves existing locations.")
 
@@ -66,7 +67,8 @@ def exercise():
     first, second = [add("Room", room_name=f"Synthetic {suffix} 101", room_number="101",
                          seating_capacity="24") for suffix in ("A", "B")]
     assert first.name != second.name
-    booking = dict(naming_series="EDU-CSH-.YYYY.-", course=course.name, schedule_date=getdate(), from_time="09:00:00", to_time="09:45:00")
+    booking = dict(naming_series="EDU-CSH-.YYYY.-", course=course.name, schedule_date=getdate(),
+                   from_time="09:00:00", to_time="09:45:00")
     add("Course Schedule", **booking, room=first.name, student_group="Synthetic Secretary Group RU",
         instructor=teachers[0].name)
     booking.update(student_group="Synthetic Secretary Group EN", instructor=teachers[1].name)
