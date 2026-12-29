@@ -17,17 +17,22 @@ def verify_registry_workspace(page, lang):
     russian = lang == "ru"
     title = "Реестр школы" if russian else name
     groups = [
-        (title, [
+        ("Люди" if russian else "School community", [
             ("Student", "Students", "Обучающиеся", "Education"),
             ("Guardian", "Guardians", "Законные представители", "Education"),
             ("Employee", "Employee records", "Сотрудники", "HR Setup"),
-            ("Student Group", "Class groups", "Учебные группы", "Education"),
         ]),
-        ("Справочники и зачисления" if russian else "Otkrytie Registry Setup", [
-            ("Department", "School departments", "Подразделения", "Setup"),
+        ("Приём и обучение" if russian else "Admissions and classes", [
+            ("Student Applicant", "Student applicants", "Поступающие", "Education"),
+            ("Program Enrollment", "Program enrollments", "Зачисления на программы", "Education"),
+            ("Student Group", "Class groups", "Учебные группы", "Education"),
+            ("Student Attendance", "Student Attendance", "Посещаемость обучающихся", "Education"),
+        ]),
+        ("Справочники" if russian else "School reference data", [
             ("Academic Year", "Academic years", "Учебные годы", "Education"),
             ("Program", "Study programs", "Образовательные программы", "Education"),
-            ("Program Enrollment", "Program enrollments", "Зачисления на программы", "Education"),
+            ("Student Batch Name", "Student batches", "Учебные потоки", "Education"),
+            ("Department", "School departments", "Подразделения", "Setup"),
         ]),
     ]
     page.goto("/desk/desktop", wait_until="domcontentloaded")
@@ -45,7 +50,7 @@ def verify_registry_workspace(page, lang):
                 frappe.workspace?._page?.name === name && frappe.app.sidebar.current_module === name;
         }""", arg=name)
         cards = page.locator(".editor-js-container:visible .links-widget-box:visible")
-        expect(cards).to_have_count(2, timeout=20_000)
+        expect(cards).to_have_count(len(groups), timeout=20_000)
         expect(cards.locator(".widget-title")).to_have_text([group[0] for group in groups])
         return cards
 
@@ -77,7 +82,7 @@ def verify_registry_workspace(page, lang):
             page.evaluate("() => frappe.set_route('/desk/otkrytie-registry')")
     page.goto("/desk/otkrytie-registry", wait_until="domcontentloaded")
     workspace_ready()
-    print(f"{lang}: native Apps tile, both registry cards and eight original list/tree routes verified.",
+    print(f"{lang}: native Apps tile, registry cards and all native list/tree routes verified.",
           flush=True)
 
 

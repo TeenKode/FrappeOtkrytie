@@ -23,6 +23,99 @@ def result(response, key, label):
     return response.json()[key]
 
 
+def verify_registry(page, lang, term):
+    def open_registry():
+        page.evaluate("() => frappe.set_route('/desk/otkrytie-registry')")
+        expect(page.locator(".shortcut-widget-box:visible")).to_have_count(3, timeout=30000)
+
+    def action(english, russian):
+        page.get_by_role("link", name=term(english, russian), exact=True).click()
+
+    def new_form(doctype):
+        page.wait_for_function("""dt => window.cur_frm?.doctype === dt && cur_frm.doc?.__islocal""",
+                               arg=doctype)
+
+    def save_guardian(name):
+        dialog = page.locator(".modal:visible")
+        dialog.locator('input[data-fieldname="guardian_name"]').fill(name)
+        dialog.get_by_role("button", name=term("Save", "Сохранить"), exact=True).click()
+        expect(dialog).to_have_count(0, timeout=20000)
+
+    def guardian_row(name):
+        family.locator(".grid-add-row").click()
+        family.locator('.grid-body .grid-static-col[data-fieldname="guardian"]').last.click()
+        family.locator('input[data-fieldname="guardian"]:visible').fill(name)
+
+    open_registry()
+    cards = page.locator(".links-widget-box:visible")
+    expect(cards).to_have_count(3)
+    expect(cards.get_by_role("link", name=term("Employee records", "Сотрудники"), exact=True)).to_have_count(0)
+    for dt, en, ru in (
+        ("Student Applicant", "Student applicants", "Поступающие"),
+        ("Student Attendance", "Student Attendance", "Посещаемость обучающихся"),
+        ("Student Batch Name", "Student batches", "Учебные потоки"),
+    ):
+        cards.get_by_role("link", name=term(en, ru), exact=True).click()
+        page.wait_for_function("""dt => frappe.get_route()[0] === 'List' && frappe.get_route()[1] === dt
+            && window.cur_list?.doctype === dt && cur_list.page?.wrapper?.is(':visible')""", arg=dt)
+        open_registry()
+
+    action("Enroll a student", "Оформить зачисление")
+    new_form("Program Enrollment")
+    expect(page.locator('.page-container:visible input[data-fieldname="student"]')).to_be_visible()
+
+    open_registry()
+    action("Add a guardian", "Добавить представителя")
+    family_id = f"{lang}-{os.urandom(3).hex()}"
+    first, second = [f"Synthetic Guardian {i} {family_id}" for i in (1, 2)]
+    save_guardian(first)
+
+    # Only the test user acknowledges Education 16.0.1's asynchronous
+    # settings warning. A different dialog must still fail the test.
+    def acknowledge_settings_warning(dialog):
+        expect(dialog.locator(".msgprint")).to_have_text(term(
+            "No permission for Education Settings", "Нет разрешения на Настройки обучения"))
+        print(f"{lang}: WARNING: native Education form requested restricted Education Settings.", flush=True)
+        dialog.locator(".btn-modal-close").click()
+
+    if page.evaluate("() => frappe.boot.versions.education") == "16.0.1":
+        page.add_locator_handler(page.locator(".modal:visible:has(.msgprint)"), acknowledge_settings_warning)
+
+    action("Add a student", "Добавить ученика")
+    new_form("Student")
+    assert page.evaluate("() => !!cur_frm.get_docfield('student_email_id').reqd")
+    page.locator('input[data-fieldname="first_name"]:visible').fill(f"Synthetic Child {family_id}")
+    page.locator('input[data-fieldname="student_email_id"]:visible').fill(f"child-{family_id}@example.test")
+    family = page.locator('.frappe-control[data-fieldname="guardians"]:visible')
+    family_tab = page.get_by_role("tab", name=term("Relations", "Семья"), exact=True)
+    family_tab.click()
+    guardian_row(first)
+    page.get_by_role("option").filter(has_text=first).click()
+    page.wait_for_function("name => cur_frm.doc.guardians[0]?.guardian_name === name", arg=first)
+
+    guardian_row(second)
+    create = page.evaluate('() => __("Create a new {0}", [__("Guardian")])')
+    page.get_by_role("option").filter(has_text=create).click()
+    save_guardian(second)
+    page.wait_for_function("name => cur_frm.doc.guardians[1]?.guardian_name === name", arg=second)
+    page.locator("button.primary-action:visible").click()
+    page.wait_for_function("() => cur_frm.doctype === 'Student' && !cur_frm.doc.__islocal && !cur_frm.doc.__unsaved")
+    name = page.evaluate("() => cur_frm.doc.name")
+    saved = result(page.request.get(resource("Student", name)), "data", "Read student")
+    assert [row["guardian_name"] for row in saved["guardians"]] == [first, second]
+    assert len({row["guardian"] for row in saved["guardians"]}) == 2
+    page.evaluate("() => frappe.after_ajax()")
+    family_tab.click()
+    for guardian in (first, second):
+        expect(family).to_contain_text(guardian)
+    # The native Connections button carries the saved student's ID into a new draft.
+    page.get_by_role("tab", name=term("Connections", "Связи"), exact=True).click()
+    page.locator('.page-container:visible .btn-new[data-doctype="Program Enrollment"]').click()
+    new_form("Program Enrollment")
+    assert page.evaluate("() => cur_frm.doc.student") == name
+    print(f"{lang}: registry lists, saved family and prefilled enrollment verified.", flush=True)
+
+
 def verify(browser, url, lang, data, password):
     def term(english, russian):
         return russian if lang == "ru" else english
@@ -48,12 +141,11 @@ def verify(browser, url, lang, data, password):
         headers = {"X-Frappe-CSRF-Token": page.evaluate("() => frappe.csrf_token")}
 
         # Query the same native permission evaluator the application uses.
-        # A missing bulk role is an expected authorization boundary, not untranslated UI.
-        for bulk in ("Program Enrollment Tool", "Student Group Creation Tool"):
+        for restricted in ("Program Enrollment Tool", "Student Group Creation Tool", "Education Settings"):
             rights = result(request.get("/api/method/frappe.client.has_permission", params={
-                "doctype": bulk, "docname": bulk, "perm_type": "read",
-            }), "message", f"Read permission for {bulk}")
-            assert not rights["has_permission"], (bulk, roles)
+                "doctype": restricted, "docname": restricted, "perm_type": "read",
+            }), "message", f"Read permission for {restricted}")
+            assert not rights["has_permission"], (restricted, roles)
 
         def create(doctype, fields):
             row = result(request.post(resource(doctype), data=fields, headers=headers), "data", f"Create {doctype}")
@@ -123,6 +215,25 @@ def verify(browser, url, lang, data, password):
         assert (confirmed["status"], confirmed["student"], confirmed["student_group"], confirmed["docstatus"]) == (
             "Absent", student, group["name"], 1,
         )
+        verify_registry(page, lang, term)
+
+        # An approved application has its own native entry point. Education
+        # saves a student and a draft enrollment before displaying the form.
+        applicant = create("Student Applicant", {
+            "first_name": f"Synthetic Applicant {lang.upper()}", "application_status": "Approved",
+            "student_email_id": f"applicant-{lang}@example.test",
+            "program": data["program"], "academic_year": data["year"],
+        })
+        form("Student Applicant", applicant["name"])
+        page.get_by_role("button", name=term("Enroll", "Зачислить"), exact=True).click()
+        page.wait_for_function("""() => cur_frm.doctype === 'Program Enrollment'
+            && !cur_frm.doc.__islocal && cur_frm.doc.student && cur_frm.doc.docstatus === 0""")
+        draft_name = page.evaluate("() => cur_frm.doc.name")
+        draft = result(request.get(resource("Program Enrollment", draft_name)), "data", "Read draft")
+        assert (draft["program"], draft["academic_year"], draft["docstatus"]) == (data["program"], data["year"], 0)
+        child = result(request.get(resource("Student", draft["student"])), "data", "Read admitted student")
+        assert child["student_applicant"] == applicant["name"]
+        print(f"{lang}: native applicant enrollment created a linked student and a saved draft.", flush=True)
         print(f"{lang}: native Academics User enrolled, grouped and marked attendance; identifiers unchanged and manager-only bulk tools inaccessible.",
               flush=True)
     finally:

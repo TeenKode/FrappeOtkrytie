@@ -11,7 +11,9 @@ def module():
     path = Path(__file__).resolve().parents[1] / "otkrytie/school_foundation/family_import.py"
     spec = importlib.util.spec_from_file_location("fakefamily.family_import", path)
     m = importlib.util.module_from_spec(spec)
-    with patch.dict(sys.modules, {"frappe": ModuleType("frappe"),
+    package = ModuleType("fakefamily")
+    package.__path__ = [str(path.parent)]
+    with patch.dict(sys.modules, {"frappe": ModuleType("frappe"), "fakefamily": package,
                     "fakefamily.education": SimpleNamespace(_baseline=lambda: None, _skip_enabled=lambda: True)}):
         spec.loader.exec_module(m)
     return m
