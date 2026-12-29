@@ -65,6 +65,10 @@ r=s.get("http://frontend:8080/desk",timeout=30)
 r.raise_for_status()
 assert "text/html" in r.headers["Content-Type"] and "/login" not in r.url'
 endpoint=$( "${dc[@]}" port frontend 8080 )
+# Use the installed package and the exact Education sources in the running image.
+"${dc[@]}" exec -T backend env/bin/python - apps --installed \
+  <"$root/scripts/education_locale_inventory.py" >"$work/education-locale.tsv"
+cmp "$root/docs/education-locale.tsv" "$work/education-locale.tsv"
 for lang in ru en; do
   "${dc[@]}" exec -T backend bench --site "$site" execute frappe.db.set_value --args "[\"User\",\"Administrator\",\"language\",\"$lang\"]"
   "${dc[@]}" exec -T backend bench --site "$site" clear-cache

@@ -64,10 +64,10 @@ UNWRAPPED = {
 }
 
 
-def read_catalogs(apps_dir):
+def read_catalogs(apps_dir, *, installed=False):
     merged = {}
     for app in (*APPS, "otkrytie"):
-        app_dir = ROOT / "otkrytie" if app == "otkrytie" else apps_dir / app / app
+        app_dir = apps_dir / app / app if installed or app != "otkrytie" else ROOT / "otkrytie"
         if not app_dir.is_dir():
             raise ValueError(f"Missing upstream app directory: {app_dir}")
         file = app_dir / "translations/ru.csv"
@@ -78,6 +78,8 @@ def read_catalogs(apps_dir):
                         merged[(row[0], (row[2] or None) if len(row) == 3 else None)] = (
                             app, row[1].strip())
         file = app_dir / "locale/ru.po"
+        if installed and app == "otkrytie" and not file.is_file():
+            raise ValueError("Missing installed otkrytie Russian catalogue")
         if file.is_file():
             with file.open("rb") as f:
                 catalog = pofile.read_po(f, abort_invalid=True)
@@ -189,8 +191,8 @@ def native_sources(education):
                 yield report, module.name, "message", msg, None, None
 
 
-def inventory(apps_dir):
-    merged = read_catalogs(apps_dir)
+def inventory(apps_dir, *, installed=False):
+    merged = read_catalogs(apps_dir, installed=installed)
     rows = []
     for surface, reference, kind, msg, ctx, treatment in native_sources(apps_dir / "education/education"):
         # The pinned Frappe Python translator strips the source text; JS lookup
@@ -214,8 +216,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("apps", type=Path, help="Bench apps/ or equivalent pinned source tree")
     p.add_argument("--check", action="store_true", help="compare with committed inventory")
+    p.add_argument("--installed", action="store_true", help="read otkrytie from the same bench as the other apps")
     args = p.parse_args()
-    rows = inventory(args.apps)
+    rows = inventory(args.apps, installed=args.installed)
     tsv = format_tsv(rows)
     print("Surface / source-reference rows:", dict(sorted(Counter(r[-2] for r in rows).items())),
           file=sys.stderr)

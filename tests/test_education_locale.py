@@ -1,13 +1,15 @@
 import csv
 import gettext
 import io
+from pathlib import Path
 import re
 from string import Formatter
+from tempfile import TemporaryDirectory
 import unittest
 
 from babel.messages import mofile, pofile
 
-from scripts.education_locale_inventory import COLUMNS, DOCTYPES, ROOT, SNAPSHOT, format_tsv
+from scripts.education_locale_inventory import APPS, COLUMNS, DOCTYPES, ROOT, SNAPSHOT, format_tsv, read_catalogs
 from scripts.frappe_admin_locale_inventory import catalog_keys as frappe_admin_keys
 
 
@@ -43,6 +45,17 @@ class EducationLocaleTests(unittest.TestCase):
             if tuple(next(reader)) != COLUMNS:
                 raise AssertionError("Unexpected inventory columns")
             cls.rows = [tuple(row) for row in reader]
+
+    def test_installed_inventory_reads_the_bench_and_never_falls_back_to_checkout(self):
+        with TemporaryDirectory() as directory:
+            apps = Path(directory)
+            for name in (*APPS, "otkrytie"):
+                (apps / name / name / "locale").mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "Missing installed"):
+                read_catalogs(apps, installed=True)
+            (apps / "otkrytie/otkrytie/locale/ru.po").write_text(
+                'msgid "Fixture"\nmsgstr "Пример"\n', encoding="utf-8")
+            self.assertEqual(read_catalogs(apps, installed=True), {("Fixture", None): ("otkrytie", "Пример")})
 
     def test_inventory_round_trip_and_source_coverage(self):
         self.assertEqual(format_tsv(sorted(set(self.rows))), SNAPSHOT.read_text())
