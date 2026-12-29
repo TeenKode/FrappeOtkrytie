@@ -93,6 +93,38 @@ class FinalizeTests(unittest.TestCase):
             rows["frontend"]["State"]["Status"]="exited"; rows["db"]["Id"]="different-db"
             with self.assertRaisesRegex(ValueError,"infrastructure"):cli.assert_resume_identity(s,t)
 
+    def test_normal_start_batches_only_previous_internal_services(self):
+        for failed in (False, True):
+            with self.subTest(failed=failed), tempfile.TemporaryDirectory() as td, patch.object(cli,"STATE",Path(td)):
+                previous = ("backend", "websocket", "frontend", "queue-short", "scheduler")
+                rows = {n:row(n,"new") for n in (*cli.INFRA,*previous)}
+                checked = {"otkrytie":"0.1.0.dev16"}
+                t = dict(run="test",phase="validated",dest=td,previous={n:n for n in previous},
+                         policies={n:"unless-stopped" for n in previous},candidate="new",
+                         validation=dict(versions=checked,infra={n:n for n in cli.INFRA},volume="sites",probe={}))
+                s = Mock(site="school.test")
+                s.running.return_value = rows
+                s.bench.return_value = json.dumps({"versions":checked})
+                calls = []
+                def dc(*args):
+                    self.assertEqual(args[:7],("up","-d","--no-deps","--no-build","--pull","never","--force-recreate"))
+                    calls.append(args[7:])
+                    if failed and "scheduler" in args:
+                        raise RuntimeError("partial group")
+                s.dc.side_effect = dc
+                with patch.object(cli,"health") as health:
+                    if failed:
+                        with self.assertRaisesRegex(RuntimeError,"partial group"):
+                            cli.finish_validated(s,t)
+                        self.assertEqual(t["phase"],"validated")
+                        health.assert_not_called()
+                        self.assertFalse(any(c.args[-1]=="off" for c in s.bench.call_args_list))
+                    else:
+                        cli.finish_validated(s,t)
+                        self.assertEqual(t["phase"],"complete")
+                self.assertEqual(calls,[("backend",),("websocket","queue-short","scheduler")] +
+                                 ([] if failed else [("frontend",)]))
+
     def test_validate_then_resume_only_exact_previous_set_order_policies(self):
         with tempfile.TemporaryDirectory() as td,ExitStack() as mocks:
             previous=("backend","frontend","websocket","cron")

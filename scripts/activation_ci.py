@@ -49,7 +49,14 @@ def route(event, event_name):
     base, head = commit(pr["base"]["sha"]), commit(pr["head"]["sha"])
     require(git("rev-parse", "HEAD").decode().strip() == head, "Checkout is not the event head")
     common = git("merge-base", base, head).decode().strip()
-    if diff(common, head) != {MANIFEST}:
+    changed = diff(common, head)
+    # Only Markdown under docs/ is outside the distributed package. README
+    # is package metadata. Never infer scope from GitHub's truncated file list.
+    if MANIFEST not in changed and changed and (
+        pr["draft"] is True or all(p.startswith("docs/") and p.endswith(".md") for p in changed)
+    ):
+        return "quick"
+    if changed != {MANIFEST}:
         return "full"
     require(common == base and pr["base"]["ref"] == "main" and pr["draft"] is False and
             all(pr[k]["repo"]["full_name"] == REPO for k in ("base","head")), "Unverified activation PR base/head or draft")

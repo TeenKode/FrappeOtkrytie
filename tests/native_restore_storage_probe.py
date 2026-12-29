@@ -50,12 +50,16 @@ def main(be,live_db,redis,site,checkpoint):
                     db=result
             return result
         with backup.isolated_restore(docker,old,db_image,redis_image,storage=storage) as prepared:
-            assert db is not None and db!=live_db
+            assert db is not None and db!=live_db and prepared.db==db
+            if storage.ram_bytes and Path("/sys/fs/cgroup/cgroup.controllers").exists():
+                used=backup.warm_db_bytes(docker,db,storage.ram_bytes+backup.RAM_DB_OVERHEAD)
+                assert used>0, "Expected resident pages in the capped temporary DB cgroup"
+                print("Verified isolated DB resident MiB:",used//backup.MIB,flush=True)
             # Only the test database created above, never the real source.
             kind=cli.docker("exec",db,"stat","-f","-c","%T","--","/var/lib/mysql")
             assert (kind=="tmpfs")==bool(storage.ram_bytes), (label,kind)
             durability=dict(line.split("\t",1) for line in cli.docker(
-                "exec",db,"mariadb","--batch","--skip-column-names","-uroot","-p"+prepared[1],"-e",
+                "exec",db,"mariadb","--batch","--skip-column-names","-uroot","-p"+prepared.password,"-e",
                 "SHOW GLOBAL VARIABLES WHERE Variable_name IN "
                 "('innodb_flush_log_at_trx_commit','innodb_doublewrite','debug_no_sync')").splitlines())
             assert durability["innodb_flush_log_at_trx_commit"]=="1", durability
@@ -64,7 +68,7 @@ def main(be,live_db,redis,site,checkpoint):
             assert not any("no-sync" in arg or "innodb-flush" in arg for arg in cli.live(db)["Args"])
             def fsyncs():
                 return int(cli.docker("exec",db,"mariadb","--batch","--skip-column-names","-uroot",
-                                      "-p"+prepared[1],"-e","SHOW GLOBAL STATUS LIKE 'Innodb_data_fsyncs'").split()[-1])
+                                      "-p"+prepared.password,"-e","SHOW GLOBAL STATUS LIKE 'Innodb_data_fsyncs'").split()[-1])
             initial_fsyncs=fsyncs()
             assert backup.rehearse(docker,be,old,db_image,redis_image,site,checkpoint,checkpoint/"backup",versions,
                                    prepared=prepared)==before

@@ -78,6 +78,24 @@ class GitRoute(unittest.TestCase):
         with self.assertRaises(ValueError):
             ci.verify_git(self.base,p["head"]["sha"])
 
+    def test_quick_route_is_not_release_evidence(self):
+        for path, draft, expected in (
+            ("docs/guide.md", False, "quick"), ("docs/guide.tsv", False, "full"),
+            ("README.md", False, "full"), ("scripts/cli.py", True, "quick"),
+            ("scripts/cli.py", False, "full"), ("tests/test_cli.py", False, "full"),
+        ):
+            with self.subTest(path=path,draft=draft):
+                self.git("checkout","--quiet","--detach",self.base)
+                self.put(path,"example")
+                p=copy.deepcopy(self.pr)
+                p["draft"]=draft
+                p["head"]["sha"]=self.snap()
+                self.assertEqual(ci.route({"pull_request":p},"pull_request"),expected)
+                self.put("otkrytie/change.py","changed")
+                p["draft"]=False
+                p["head"]["sha"]=self.snap()
+                self.assertEqual(ci.route({"pull_request":p},"pull_request"),"full")
+
     def test_git_ancestry_tree_regular_file_and_strict_version(self):
         wrong_tree=self.git("commit-tree",self.first+"^{tree}","-p",self.audited,"-m","wrong tree")
         for name,rec in (("not ancestor",dict(self.rec,source_revision=wrong_tree)),

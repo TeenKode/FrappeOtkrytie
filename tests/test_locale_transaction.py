@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 import sys
 import tempfile
 import unittest
@@ -67,7 +68,7 @@ class LocaleTransaction(unittest.TestCase):
                 if failure=="setup": raise RuntimeError("synthetic setup failure")
                 if storage_route=="fallback-start" and k["storage"].ram_bytes:
                     raise cli.ScratchUnavailable("synthetic RAM unavailable")
-                yield "scratch"
+                yield SimpleNamespace(db="scratch")
             finally:
                 calls.append("cleaned")
                 if failure=="cleanup": raise RuntimeError("synthetic cleanup failure")
@@ -75,7 +76,7 @@ class LocaleTransaction(unittest.TestCase):
             if a[:2]==("image","ls"): return "candidate"
             if a[0]=="run" and "--network" in a: return "d"*64
             if a[0]=="stop":
-                if set(a[3:])=={"scheduler","websocket"}: self.assertEqual(a[2],"5" if compact else "30")
+                if set(a[3:])=={"scheduler","websocket"}: self.assertEqual(a[2],"5")
                 else: self.assertEqual(a[2],"120")
             return ""
         def dc(self,*a):
@@ -101,7 +102,7 @@ class LocaleTransaction(unittest.TestCase):
             if failure=="backup": raise RuntimeError("synthetic native backup failure")
             (dest/"checksums.json").write_text("{}"); return dest,{}
         def restore(*a,**k):
-            self.assertEqual(k["prepared"],"scratch")
+            self.assertEqual(k["prepared"].db,"scratch")
             self.assertIsInstance(k["timings"],dict)
             calls.append("restore")
             if failure=="restore": raise RuntimeError("synthetic bad data")
@@ -149,7 +150,7 @@ class LocaleTransaction(unittest.TestCase):
             # main() changes module-level STATE and default umask as the real shell command does.
             patches.enter_context(patch.object(cli,"STATE",state))
             mask=os.umask(0o077); patches.callback(os.umask,mask)
-            with redirect_stdout(io.StringIO()):
+            with redirect_stdout(io.StringIO()) as output:
                 if failure:
                     with self.assertRaisesRegex((RuntimeError,ValueError),"synthetic|assigned roles|Candidate app files"):
                         cli.main([action,"--state-dir",str(state),"--tag",tag])
@@ -167,12 +168,14 @@ class LocaleTransaction(unittest.TestCase):
             return
         self.assertLess(calls.index("warm"),calls.index("on"))
         if storage_route in ("fallback-start","fallback-recheck"):
+            self.assertIn("synthetic RAM unavailable" if storage_route=="fallback-start" else
+                          "synthetic disk",output.getvalue())
             self.assertEqual(attempts,[512*1024**2,0])
             self.assertEqual(calls[:calls.index("on")].count("warm"),2)
             self.assertEqual(calls[:calls.index("on")].count("cleaned"),1)
         elif storage_route=="ram":
             self.assertEqual(attempts,[512*1024**2])
-            self.assertEqual(choices[-1],{"minimum":512*1024**2})
+            self.assertEqual(choices[-1],{"minimum":512*1024**2,"warm_db":"scratch"})
         self.assertLess(calls.index("on"),calls.index("backup"))
         if failure!="backup": self.assertLess(calls.index("backup"),calls.index("restore"))
         if failure in ("restore","cleanup","backup"):

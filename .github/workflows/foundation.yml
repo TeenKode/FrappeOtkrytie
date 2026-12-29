@@ -1,6 +1,7 @@
 name: Frappe foundation
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
     inputs:
       source_reference:
@@ -23,6 +24,7 @@ concurrency:
 
 jobs:
   clean-site:
+    name: ${{ github.event.pull_request.draft && 'draft-checks' || 'clean-site' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     steps:
@@ -35,7 +37,7 @@ jobs:
         id: route
         run: |
           scope=$(python3 scripts/activation_ci.py route "$GITHUB_EVENT_PATH" "$GITHUB_EVENT_NAME")
-          [[ "$scope" == "full" || "$scope" == "activation" ]]
+          [[ "$scope" == "full" || "$scope" == "activation" || "$scope" == "quick" ]]
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
       - name: Verify exact previously tested application release for manifest-only PR
         if: ${{ steps.route.outputs.scope == 'activation' }}
@@ -56,11 +58,16 @@ jobs:
           path: .upstream
           persist-credentials: false
       - name: Install test-only dependencies in a temporary environment
-        if: ${{ steps.route.outputs.scope == 'full' }}
+        if: ${{ steps.route.outputs.scope != 'activation' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/quality-venv"
           "$RUNNER_TEMP/quality-venv/bin/pip" install Babel==2.18.0 flit_core==3.12.0 playwright==1.56.0
           echo "$RUNNER_TEMP/quality-venv/bin" >> "$GITHUB_PATH"
+      - name: Check drafts and documentation without Docker or release artifacts
+        if: ${{ steps.route.outputs.scope == 'quick' }}
+        run: |
+          python -m unittest discover -s tests -v
+          for script in scripts/*.sh; do bash -n "$script"; done
       - name: Validate package, catalogue and build recipe
         if: ${{ steps.route.outputs.scope == 'full' }}
         run: |

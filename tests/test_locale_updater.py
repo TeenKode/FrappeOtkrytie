@@ -122,13 +122,13 @@ class LocaleUpdater(unittest.TestCase):
         rows={n: {"Config":{"Entrypoint":ep,"Cmd":cmd}} for n,cmd in (
             ("scheduler",["bench","schedule"]),("websocket",["node",cli.BENCH+"/apps/frappe/socketio.js"]),
             ("backend",["bench","schedule"]))}
-        self.assertEqual(cli.stop_grace(["scheduler","websocket"],rows,True,True),"5")
-        self.assertEqual(cli.stop_grace(["scheduler"],rows,True,False),"30")
-        self.assertEqual(cli.stop_grace(["backend"],rows,False,True),"120")
+        self.assertEqual(cli.stop_grace(["scheduler","websocket"],rows,True),"5")
+        self.assertEqual(cli.stop_grace(["scheduler"],rows,False),"120")
+        self.assertEqual(cli.stop_grace(["backend"],rows,False),"120")
         rows["websocket"]["ExecIDs"]=["in-flight"]
-        self.assertEqual(cli.stop_grace(["scheduler","websocket"],rows,True,True),"30")
+        self.assertEqual(cli.stop_grace(["scheduler","websocket"],rows,True),"30")
         rows["scheduler"]["Config"]["Cmd"]=["other"]
-        self.assertEqual(cli.stop_grace(["scheduler"],rows,True,True),"30")
+        self.assertEqual(cli.stop_grace(["scheduler"],rows,True),"30")
 
     def test_isolated_seed_and_cleanup_after_error(self):
         calls=[]; timings={}

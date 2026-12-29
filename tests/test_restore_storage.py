@@ -16,6 +16,63 @@ G=backup.GIB
 
 
 class RestoreStorageTests(unittest.TestCase):
+    def test_warm_db_uses_only_resident_pages_of_the_exact_capped_container(self):
+        cid = "a"*64
+        cap = 1395*M
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proc = root/"proc"/"42"
+            proc.mkdir(parents=True)
+            docker = Mock(return_value="42")
+            def sample():
+                return backup.warm_db_bytes(docker, cid, cap, proc=root/"proc", cgroups=root/"cg")
+            for name in (cid, f"docker-{cid}.scope"):
+                directory = root/"cg"/"system.slice"/name
+                directory.mkdir(parents=True)
+                (proc/"cgroup").write_text(f"0::/system.slice/{name}\n")
+                files = {"cgroup.procs":"42\n43\n", "memory.max":str(cap), "memory.current":str(510*M),
+                         "memory.stat":f"file {210*M}\nshmem {100*M}\nother 1\nanon {260*M}\n"}
+                for key, text in files.items():
+                    (directory/key).write_text(text)
+                self.assertEqual(sample(), 360*M)
+                docker.assert_called_with("inspect", "--format", "{{.State.Pid}}", cid)
+                for key, bad in (("cgroup.procs","142"), ("memory.max","max"), ("memory.max",str(cap+1)),
+                                 ("memory.current",str(cap+1)), ("memory.current","1"),
+                                 ("memory.stat","anon 2"), ("memory.stat","anon 1\nshmem -1"),
+                                 ("memory.stat","anon 1\nshmem 1\nshmem 2")):
+                    with self.subTest(key=key, bad=bad):
+                        (directory/key).write_text(bad)
+                        self.assertEqual(sample(), 0)
+                        (directory/key).write_text(files[key])
+                for unknown in ("0::/system.slice", "1:memory:/docker/"+cid, "0::/../"+cid):
+                    (proc/"cgroup").write_text(unknown)
+                    self.assertEqual(sample(), 0)
+            docker.side_effect = RuntimeError("no container")
+            self.assertEqual(sample(), 0)
+
+    def test_recheck_counts_warm_db_once_and_keeps_full_host_reserve(self):
+        ram = 883*M
+        command = Mock(return_value="395625842\t/var/lib/mysql")
+        for used,available,expected in (
+            ((320*M,330*M),2099*M,ram), ((330*M,320*M),2099*M-1,0),
+            ((320*M,0),2099*M,0), ((0,0),2419*M,ram), ((0,0),2419*M-1,0),
+        ):
+            with self.subTest(used=used,available=available), \
+                    patch.object(backup,"host_memory",return_value=(available,True)), \
+                    patch.object(backup,"warm_db_bytes",side_effect=used):
+                result = backup.restore_storage(command,"live",minimum=ram,warm_db="d"*64)
+                self.assertEqual(result.ram_bytes,expected)
+                self.assertIn("1024 MiB reserve",result.explanation)
+                self.assertIn(f"already accounted for {min(used)//M} MiB",result.explanation)
+        with patch.object(backup,"host_memory",return_value=(2300*M,True)), \
+                patch.object(backup,"warm_db_bytes") as usage:
+            self.assertFalse(backup.restore_storage(command,"live",minimum=ram,warm_db="live").ram_bytes)
+            command.return_value = f"{400*M}\t/var/lib/mysql"
+            result = backup.restore_storage(command,"live",minimum=ram,warm_db="d"*64)
+            self.assertEqual(result.ram_bytes,0)
+            self.assertIn("need 928 MiB tmpfs, prepared 883 MiB",result.explanation)
+            usage.assert_not_called()
+
     def test_size_budget_and_all_unknown_or_insufficient_inputs_use_disk(self):
         # Approximate the real 395.6 MB DB, with room for native DDL and files.
         db=395606066
