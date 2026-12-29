@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev16\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev17\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30941,3 +30941,36 @@ msgstr "значение"
 #, python-brace-format
 msgid "{0} is required."
 msgstr "{0} — обязательное поле."
+
+#. Otkrytie registry shortcuts
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Add a student"
+msgstr "Добавить ученика"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Add a guardian"
+msgstr "Добавить представителя"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Enroll a student"
+msgstr "Оформить зачисление"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "School community"
+msgstr "Люди"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Admissions and classes"
+msgstr "Приём и обучение"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "School reference data"
+msgstr "Справочники"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Student applicants"
+msgstr "Поступающие"
+
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Student batches"
+msgstr "Учебные потоки"

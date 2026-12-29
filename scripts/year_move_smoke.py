@@ -6,6 +6,7 @@ from frappe.core.doctype.data_import.data_import import form_start_import,get_pr
 from frappe.utils import cint
 from otkrytie.school_foundation.education import email_plan
 from otkrytie.school_foundation.year_move import plan_year_move
+from otkrytie.school_foundation.year_move_review import verify_year_move
 SITE="school-smoke.localhost"
 if sys.argv[1:] != [SITE] or os.environ.get("OTKRYTIE_DISPOSABLE_TEST") != "1":
  raise SystemExit("Run only on the explicit disposable synthetic school site")
@@ -110,6 +111,7 @@ try:
  imp=import_draft(csv_bytes)
  assert imp.payload_count==4,imp.payload_count
  start=time.monotonic();assert form_start_import(imp.name);imp.reload()
+ import_seconds=time.monotonic()-start
  assert imp.status=="Success",imp.status
  log=frappe.get_all("Data Import Log",filters={"data_import":imp.name},fields=["success","docname","row_indexes"],order_by="log_index asc")
  assert len(log)==4 and all(x.success for x in log)
@@ -124,8 +126,32 @@ try:
  assert all(after[k]==pre[k] for k in after if k!="Student Group")
  assert after["Student Group"]-pre["Student Group"]==4
  assert config==settings()
+ # Independent read-only verification of the imported CSV against the planned hash.
+ frappe.db.commit()
+ frappe.db.sql("START TRANSACTION READ ONLY")
+ try:
+  review=verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])
+  assert review["status"]=="verified" and review["issues"]==[],review
+  assert review["groups"]==4 and review["members"]==120,review
+  assert verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])==review
+  bad=verify_year_move(data_import=imp.name,csv_sha256="0"*64)
+  assert bad["status"]=="blocked" and any(x["code"]=="csv_hash_mismatch" for x in bad["issues"]),bad
+  assert count()==after and config==settings()
+ finally:
+  frappe.db.rollback()
+ # A successful log alone must not pass after a subsequent roster edit.
+ try:
+  changed=frappe.get_doc("Student Group",destinations[0]["name"])
+  changed.students[0].active=0
+  changed.save()
+  drift=verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])
+  assert drift["status"]=="blocked" and {"code":"member_mismatch","target":changed.name,"row":2} in drift["issues"],drift
+ finally:
+  frappe.db.rollback()
+ assert verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])==review
+ print("PASS read-only year move review: 4 groups, 120 memberships, repeatable, wrong SHA256 and changed roster blocked",flush=True)
  print("PASS one native CSV: 120 memberships, 4 groups, 120 old students, 3 newcomers, 3 departures excluded, 2 repeats, 2 deliberate redistribution; old 3 group IDs and 120 row IDs/order and 123 Student dates/modified unchanged. No enrollment/course/payment/account or person creation during transfer.",flush=True)
- print("IMPORT_SECONDS",round(time.monotonic()-start,2),"CSV_BYTES",len(csv_bytes),"CSV_HEADERS",headings,flush=True)
+ print("IMPORT_SECONDS",round(import_seconds,2),"CSV_BYTES",len(csv_bytes),"CSV_HEADERS",headings,flush=True)
  # Re-run *planning*, not unsafe full import. Name existence catches accidental replay
  # without relying on a native duplicate error. Verify using stored imported docnames.
  assert all(frappe.db.exists("Student Group",n) for n,_,_,_ in targets)
