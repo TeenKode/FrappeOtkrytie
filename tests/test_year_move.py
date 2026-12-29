@@ -53,7 +53,7 @@ class YearMove(unittest.TestCase):
         if issues:
             return {"status": "blocked", "issues": issues}
         return self.m._plan("2026/27", "2027/28", dst, routes, overrides, newcomers,
-                            self.snap, self.students, issues, include_csv, require_enrollments)
+                            self.snap, self.students, issues, include_csv, require_enrollments)[0]
 
     def blocked(self, code):
         report = self.plan()
@@ -78,6 +78,26 @@ class YearMove(unittest.TestCase):
             ["", "", "", "", "", "", "005", "1"],
             ["", "4А 2027/28", "2027/28", "Batch", "Четвёртая", "А", "002", "1"],
         ])
+
+    def test_individual_route_never_treats_an_omitted_decision_as_graduation(self):
+        self.routes[0].update(target=None, reason="Комплектование по заявлениям", individual=True)
+        self.blocked("individual_decision_required")
+        self.overrides.append(dict(student="001", target="5А 2027/28", reason="Зачислен"))
+        result = self.plan()
+        self.assertEqual(result["status"], "ready")
+        self.assertTrue(result["routes"][0]["individual"])
+        self.assertEqual([row["student"] for row in result["excluded"]], ["004", "003"])
+        self.routes[0]["ignore"] = True
+        self.blocked("invalid_decision")
+        self.routes[0].update(ignore=False, target="5А 2027/28")
+        self.blocked("invalid_decision")
+        self.routes[0].update(target=None, individual="true")
+        self.blocked("invalid_decision")
+
+    def test_order_option_rejects_non_booleans(self):
+        for option in ("true", 1, None):
+            result = self.m.plan_year_move("a", "b", [], [], require_orders=option)
+            self.assertEqual(result["issues"], [{"code": "invalid_order_option"}])
 
     def test_missing_and_unknown_source_mapping_rejected(self):
         self.routes.pop()

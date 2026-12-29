@@ -130,10 +130,10 @@ try:
  frappe.db.commit()
  frappe.db.sql("START TRANSACTION READ ONLY")
  try:
-  review=verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])
+  review=verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"],history=plan["history"])
   assert review["status"]=="verified" and review["issues"]==[],review
-  assert review["groups"]==4 and review["members"]==120,review
-  assert verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])==review
+  assert review["groups"]==4 and review["members"]==120 and review["history_verified"],review
+  assert verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"],history=plan["history"])==review
   bad=verify_year_move(data_import=imp.name,csv_sha256="0"*64)
   assert bad["status"]=="blocked" and any(x["code"]=="csv_hash_mismatch" for x in bad["issues"]),bad
   assert count()==after and config==settings()
@@ -144,11 +144,11 @@ try:
   changed=frappe.get_doc("Student Group",destinations[0]["name"])
   changed.students[0].active=0
   changed.save()
-  drift=verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])
+  drift=verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"],history=plan["history"])
   assert drift["status"]=="blocked" and {"code":"member_mismatch","target":changed.name,"row":2} in drift["issues"],drift
  finally:
   frappe.db.rollback()
- assert verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"])==review
+ assert verify_year_move(data_import=imp.name,csv_sha256=plan["csv_sha256"],history=plan["history"])==review
  print("PASS read-only year move review: 4 groups, 120 memberships, repeatable, wrong SHA256 and changed roster blocked",flush=True)
  print("PASS one native CSV: 120 memberships, 4 groups, 120 old students, 3 newcomers, 3 departures excluded, 2 repeats, 2 deliberate redistribution; old 3 group IDs and 120 row IDs/order and 123 Student dates/modified unchanged. No enrollment/course/payment/account or person creation during transfer.",flush=True)
  print("IMPORT_SECONDS",round(import_seconds,2),"CSV_BYTES",len(csv_bytes),"CSV_HEADERS",headings,flush=True)

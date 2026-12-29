@@ -133,7 +133,7 @@ def _check_groups(year, groups, students, issues):
                 break  # Only the first difference; an insertion can shift the entire roster.
 
 
-def verify_year_move(data_import, csv_sha256, require_enrollments=False):
+def verify_year_move(data_import, csv_sha256, require_enrollments=False, history=None):
     """Administrator-only, read-only Bench command. Never start or retry an import."""
     _baseline()
     issues = []
@@ -142,6 +142,11 @@ def verify_year_move(data_import, csv_sha256, require_enrollments=False):
             raise ImportBlocked("invalid_enrollment_option")
         if not isinstance(csv_sha256, str) or not re.fullmatch("[0-9a-f]{64}", csv_sha256):
             raise ImportBlocked("invalid_csv_hash")
+        if history is not None:
+            from .year_move_history import compare, validate
+
+            validate(history, csv_sha256)
+            require_enrollments = require_enrollments or history["require_enrollments"]
         if not _key(data_import) or frappe.db.get_value("Data Import", data_import, "name") != data_import:
             raise ImportBlocked("unknown_import")
         doc = frappe.get_doc("Data Import", data_import)
@@ -158,11 +163,18 @@ def verify_year_move(data_import, csv_sha256, require_enrollments=False):
         _check_log(doc, groups, issues)
         _check_groups(year, groups, students, issues)
         required = _enrollments_required(require_enrollments)
+        placements = {name: g["students"] for name, g in groups.items()}
         if required and not issues:
-            _check_enrollments(year, groups, {name: g["students"] for name, g in groups.items()}, issues)
+            _check_enrollments(year, groups, placements, issues)
+        if history is not None and not issues:
+            compare(history, year, groups, placements, issues)
     except ImportBlocked as exc:
         return {"status": "blocked", "issues": [exc.issue]}
     except (UnicodeDecodeError, csv.Error):
         return {"status": "blocked", "issues": [{"code": "invalid_csv"}]}
-    return {"status": "blocked" if issues else "verified", "issues": issues,
-            "target_year": year, "groups": len(groups), "members": len(students), "require_enrollments": required}
+    report = {"status": "blocked" if issues else "verified", "issues": issues,
+              "target_year": year, "groups": len(groups), "members": len(students),
+              "require_enrollments": required}
+    if history is not None:
+        report.update(history_verified=not issues, require_orders=history["require_orders"])
+    return report

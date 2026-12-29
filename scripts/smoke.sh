@@ -72,6 +72,7 @@ cmp "$root/docs/education-locale.tsv" "$work/education-locale.tsv"
 # Only this clean, disposable site opts in. The upgrade fixture stays unmodified.
 "${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode on
 "${dc[@]}" exec -T backend env/bin/python - "$site" enable <"$root/scripts/rooms_smoke.py"
+"${dc[@]}" exec -T backend bench --site "$site" execute otkrytie.school_foundation.education_restricted.enable_registers --kwargs '{"confirm":"APPLY"}'
 "${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode off
 for lang in ru en; do
   "${dc[@]}" exec -T backend bench --site "$site" execute frappe.db.set_value --args "[\"User\",\"Administrator\",\"language\",\"$lang\"]"
@@ -99,5 +100,6 @@ fi
 # Native read-only integrity canary, after all ordinary-user and print smoke checks.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/people_integrity_smoke.py"
 "${dc[@]}" exec -T backend env/bin/python - "$site" exercise <"$root/scripts/rooms_smoke.py"
+"${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/native_class_move_smoke.py"
 # Last on this disposable bench. The rehearsal enables Education batch validation.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/year_enrollment_smoke.py"

@@ -81,11 +81,13 @@ def _parse(source_year, target_year, targets, routes, exceptions, new_students, 
             target = row["target"]
             ignore = row.get("ignore", False)
             archived = row.get("include_disabled", False)
+            individual = row.get("individual", False)
             reason_required = section == "exceptions" or target is None or archived
             if (not _key(key) or (target is not None and not _key(target))
                     or (reason_required and not _reason(row.get("reason")))
                     or ("reason" in row and not _reason(row["reason"]))
                     or not isinstance(ignore, bool) or not isinstance(archived, bool)
+                    or not isinstance(individual, bool) or (individual and (ignore or target is not None))
                     or (ignore and (target is not None or archived))
                     or (section == "new_students" and target is None)):
                 _issue(issues, "invalid_decision", section=section, row=num)
@@ -98,7 +100,8 @@ def _parse(source_year, target_year, targets, routes, exceptions, new_students, 
             parsed[key] = row
         return parsed
 
-    route_map = decisions(routes, "routes", "source", {"source", "target"}, {"reason", "ignore", "include_disabled"}, MAX_GROUPS)
+    route_map = decisions(routes, "routes", "source", {"source", "target"},
+                          {"reason", "ignore", "include_disabled", "individual"}, MAX_GROUPS)
     overrides = decisions(exceptions, "exceptions", "student", {"student", "target", "reason"}, set(), MAX_STUDENTS)
     newcomers = decisions(new_students, "new_students", "student", {"student", "target"}, set(), MAX_STUDENTS)
     return dst, route_map, overrides, newcomers, issues
@@ -159,8 +162,8 @@ def _members(names):
     if not names:
         return []
     return frappe.get_all(CHILD, filters={"parent": ["in", names], "parenttype": GROUP, "parentfield": "students"},
-                          fields=["name", "parent", "student", "idx", "active"],
-                          order_by="parent asc, idx asc", limit_page_length=MAX_STUDENTS + 1)
+                          fields=["name", "parent", "student", "idx", "active", "group_roll_number"],
+                          order_by="parent asc, idx asc, name asc", limit_page_length=MAX_STUDENTS + 1)
 
 
 def _exact(dt, ids):
@@ -327,6 +330,9 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
                 continue
             used[sid] = group
             override = overrides.get(sid)
+            if route.get("individual") and not override:
+                _issue(issues, "individual_decision_required", group=group, student=sid)
+                continue
             target = override["target"] if override else route["target"]
             if override:
                 applied.add(sid)
@@ -356,6 +362,7 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
             placements[target].append(sid)
             counts["moved" if target == route["target"] else "redirected"] += 1
         stats.append({"source": group, "target": route["target"], "members": len(rows),
+                      "individual": bool(route.get("individual")),
                       "ignored": bool(route.get("ignore")), "disabled_source": archived, "reason": route.get("reason", ""),
                       **{k: counts[k] for k in ("moved", "redirected", "excluded")},
                       "ignored_members": counts["ignored"]})
@@ -393,7 +400,7 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
         "existing_target_year_batch_groups": len(next_groups),
     }
     if issues or not include_csv:
-        return report
+        return report, placements
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, lineterminator="\r\n")
     writer.writerow(HEADERS)
@@ -403,15 +410,17 @@ def _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, stu
             writer.writerow((*main, sid, 1))
     content = stream.getvalue()
     report.update(csv=content, csv_sha256=sha256(content.encode("utf-8")).hexdigest())
-    return report
+    return report, placements
 
 
 def plan_year_move(source_year, target_year, targets, routes, exceptions=None, new_students=None, include_csv=False,
-                   require_enrollments=False):
+                   require_enrollments=False, require_orders=False):
     """Administrator's read-only batch plan. Pass explicit native IDs in JSON."""
     _baseline()
     if not isinstance(require_enrollments, bool):
         return {"status": "blocked", "issues": [{"code": "invalid_enrollment_option"}]}
+    if not isinstance(require_orders, bool):
+        return {"status": "blocked", "issues": [{"code": "invalid_order_option"}]}
     dst, routes, overrides, newcomers, issues = _parse(
         source_year, target_year, targets, routes,
         [] if exceptions is None else exceptions, [] if new_students is None else new_students, include_csv)
@@ -426,5 +435,23 @@ def plan_year_move(source_year, target_year, targets, routes, exceptions=None, n
     students = {r["name"]: r for r in frappe.get_all(
         "Student", filters={"name": ["in", sorted(ids)]},
         fields=["name", "enabled", "joining_date", "date_of_leaving"])} if ids else {}
-    return _plan(source_year, target_year, dst, routes, overrides, newcomers, snap, students, issues, include_csv,
-                 _enrollments_required(require_enrollments))
+    required = _enrollments_required(require_enrollments or require_orders)
+    report, placements = _plan(source_year, target_year, dst, routes, overrides, newcomers, snap,
+                               students, issues, include_csv, required)
+    report["require_orders"] = require_orders
+    if not issues and (include_csv or require_orders):
+        from .import_csv import ImportBlocked
+        from .year_move_history import capture
+
+        try:
+            history = capture(source_year, target_year, dst, placements, report.get("csv_sha256"),
+                              required, require_orders, issues)
+        except ImportBlocked as exc:
+            issues.append(exc.issue)
+        if issues:
+            report["status"] = "blocked"
+            report.pop("csv", None)
+            report.pop("csv_sha256", None)
+        elif include_csv:
+            report["history"] = history
+    return report

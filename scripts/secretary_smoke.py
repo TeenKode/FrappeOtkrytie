@@ -50,6 +50,9 @@ def verify_registry(page, lang, term):
     cards = page.locator(".links-widget-box:visible")
     expect(cards).to_have_count(3)
     expect(cards.get_by_role("link", name=term("Employee records", "Сотрудники"), exact=True)).to_have_count(0)
+    for en, ru in (("Program Enrollment Tool", "Массовое зачисление"),
+                   ("Student Group Creation Tool", "Создание учебных групп")):
+        expect(cards.get_by_role("link", name=term(en, ru), exact=True)).to_have_count(0)
     for dt, en, ru in (
         ("Student Applicant", "Student applicants", "Поступающие"),
         ("Student Attendance", "Student Attendance", "Посещаемость обучающихся"),
