@@ -59,19 +59,22 @@ def verify(lang):
     result = get_desktop_page(json.dumps(page))
     links = [link for card in result["cards"]["items"] for link in card["links"]]
     assert tuple(r["link_to"] for r in links) == TARGETS
-    shortcuts = result["shortcuts"]["items"]
+    *shortcuts, drafts = result["shortcuts"]["items"]
     assert tuple(r["link_to"] for r in shortcuts) == ("Student", "Guardian", "Program Enrollment")
     assert all(r["type"] == "DocType" and r["doc_view"] == "New" for r in shortcuts)
     assert [r["label"] for r in shortcuts] == (
         ["Добавить ученика", "Добавить представителя", "Оформить зачисление"] if lang == "ru"
         else ["Add a student", "Add a guardian", "Enroll a student"])
+    assert drafts["label"] == ("Черновики зачислений" if lang == "ru" else "Draft enrollments")
+    assert (drafts["type"], drafts["link_to"], drafts["doc_view"]) == ("DocType", "Program Enrollment", "List")
+    assert json.loads(drafts["stats_filter"]) == [["Program Enrollment", "docstatus", "=", "0"]]
     assert not any(v["items"] for k, v in result.items() if k not in ("cards", "shortcuts"))
     if lang == "ru":
         catalog = get_all_translations("ru")
         assert catalog[NAME] == "Реестр школы"
         assert tuple(r["label"] for r in links) == RU
         assert [x["label"] for x in result["cards"]["items"]] == ["Люди", "Приём и обучение", "Справочники"]
-    print(f"PASS {lang}: native Apps entry, dock, Home, {len(links)} lists and three native create actions")
+    print(f"PASS {lang}: Apps, dock, Home, {len(links)} lists, enrollment drafts and three create actions")
 
 
 if __name__ == "__main__":

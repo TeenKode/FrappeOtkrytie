@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev17\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev18\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30974,3 +30974,8 @@ msgstr "Поступающие"
 #: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
 msgid "Student batches"
 msgstr "Учебные потоки"
+
+#. Otkrytie draft enrollments
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Draft enrollments"
+msgstr "Черновики зачислений"
