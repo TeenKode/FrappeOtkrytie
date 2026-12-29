@@ -8,8 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "otkrytie"
 NAME = "Otkrytie Registry"
 TARGETS = (
-    "Student", "Guardian", "Employee", "Student Group",
-    "Department", "Academic Year", "Program", "Program Enrollment",
+    "Student", "Guardian", "Employee",
+    "Student Applicant", "Program Enrollment", "Student Group", "Student Attendance",
+    "Academic Year", "Program", "Student Batch Name", "Department",
 )
 
 
@@ -18,7 +19,7 @@ def fixture(relative):
 
 
 class RegistryNavigation(unittest.TestCase):
-    def test_workspace_native_links_without_widgets_or_optional_targets(self):
+    def test_workspace_native_lists_and_create_actions(self):
         w = fixture("otkrytie/workspace/otkrytie_registry/otkrytie_registry.json")
         self.assertEqual((w["doctype"], w["name"], w["module"], w["standard"]),
                          ("Workspace", NAME, "Otkrytie", 1))
@@ -29,11 +30,19 @@ class RegistryNavigation(unittest.TestCase):
         self.assertEqual(tuple(l["link_to"] for l in links), TARGETS)
         self.assertTrue(all(l["link_type"] == "DocType" for l in links))
         cards = [l for l in w["links"] if l["type"] == "Card Break"]
-        self.assertEqual([l["link_count"] for l in cards], [4, 4])
+        self.assertEqual([l["link_count"] for l in cards], [3, 4, 4])
         content = json.loads(w["content"])
-        self.assertEqual([b["type"] for b in content], ["card", "card"])
-        self.assertEqual([b["data"]["card_name"] for b in content], [l["label"] for l in cards])
-        for key in ("charts", "shortcuts", "number_cards", "quick_lists", "custom_blocks"):
+        self.assertEqual([b["type"] for b in content], ["shortcut"] * 3 + ["card"] * 3)
+        self.assertEqual([b["data"]["col"] for b in content], [4] * 6)
+        self.assertEqual(len({b["id"] for b in content}), len(content))
+        self.assertEqual([b["data"]["card_name"] for b in content[3:]], [l["label"] for l in cards])
+        self.assertEqual([b["data"]["shortcut_name"] for b in content[:3]],
+                         [s["label"] for s in w["shortcuts"]])
+        self.assertEqual([s["link_to"] for s in w["shortcuts"]], ["Student", "Guardian", "Program Enrollment"])
+        for action in w["shortcuts"]:
+            self.assertEqual((action["type"], action["doc_view"]), ("DocType", "New"))
+            self.assertNotIn("url", action)
+        for key in ("charts", "number_cards", "quick_lists", "custom_blocks"):
             self.assertEqual(w[key], [])
 
     def test_sidebar_keeps_native_module_assignment_and_dock_is_own(self):
@@ -53,6 +62,9 @@ class RegistryNavigation(unittest.TestCase):
 
     def test_only_declarative_own_app_launcher(self):
         hooks = runpy.run_path(str(APP / "hooks.py"))
+        for target in TARGETS:
+            self.assertNotIn(target, hooks.get("doctype_js", {}))
+            self.assertNotIn(target, hooks.get("override_doctype_class", {}))
         self.assertEqual(hooks["add_to_apps_screen"],
                          [{"name": "otkrytie", "title": NAME,
                            "route": "/desk/otkrytie-registry", "logo": None}])

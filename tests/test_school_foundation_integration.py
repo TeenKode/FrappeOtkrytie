@@ -15,11 +15,18 @@ INTEGRITY_MARKER = b"\n#. Otkrytie dev11 read-only people integrity\n"
 RELATIONSHIPS_MARKER = b"\n#. Otkrytie dev10 internal school relationships\n"
 REGISTRY_NAVIGATION_MARKER = b"\n#. Otkrytie dev14 native registry navigation\n"
 ENCODING_MARKER = b"\n#. Otkrytie dev16 encoding repair\n"
+SHORTCUT_MARKER = b"\n#. Otkrytie registry shortcuts\n"
 
 
 class SchoolFoundationIntegration(unittest.TestCase):
     def test_dev8_catalogue_bytes_survive_and_hooks_match(self):
         data = (ROOT / "otkrytie/locale/ru.po").read_bytes()
+        data, shortcuts = data.split(SHORTCUT_MARKER)
+        self.assertEqual(len([line for line in shortcuts.splitlines() if line.startswith(b"msgid ")]), 8)
+        verified_dev16 = data.replace(("Project-Id-Version: Otkrytie "+__version__).encode(),
+                                      b"Project-Id-Version: Otkrytie 0.1.0.dev16", 1)
+        self.assertEqual(hashlib.sha256(verified_dev16).hexdigest(),
+                         "6bb573385915b8e78958189845347ef144425bdfbd3a2d4885a082c389913ef6")
         self.assertEqual(data.count(ENCODING_MARKER), 25)
         data, repair = data.split(ENCODING_MARKER, 1)
         self.assertEqual(len([line for line in repair.splitlines() if line.startswith(b"msgid ")]), 25)
@@ -69,6 +76,7 @@ class SchoolFoundationIntegration(unittest.TestCase):
         with TemporaryDirectory() as output:
             wheel = Path(output) / buildapi.build_wheel(output)
             with ZipFile(wheel) as archive:
-                for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py", "relationships.py", "integrity.py"):
+                for module in ("__init__.py", "staff.py", "education.py", "education_restricted.py", "relationships.py",
+                               "integrity.py", "import_csv.py", "family_import.py", "year_move.py", "year_move_review.py"):
                     path = "otkrytie/school_foundation/" + module
                     self.assertEqual(archive.read(path), (ROOT / path).read_bytes())

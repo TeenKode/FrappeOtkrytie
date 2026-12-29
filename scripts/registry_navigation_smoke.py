@@ -13,10 +13,16 @@ from frappe.translate import get_all_translations
 SITE = "school-smoke.localhost"
 NAME = "Otkrytie Registry"
 ROUTE = "/desk/otkrytie-registry"
-TARGETS = ("Student", "Guardian", "Employee", "Student Group",
-           "Department", "Academic Year", "Program", "Program Enrollment")
-RU = ("Обучающиеся", "Законные представители", "Сотрудники", "Учебные группы",
-      "Подразделения", "Учебные годы", "Образовательные программы", "Зачисления на программы")
+TARGETS = (
+    "Student", "Guardian", "Employee",
+    "Student Applicant", "Program Enrollment", "Student Group", "Student Attendance",
+    "Academic Year", "Program", "Student Batch Name", "Department",
+)
+RU = (
+    "Обучающиеся", "Законные представители", "Сотрудники",
+    "Поступающие", "Зачисления на программы", "Учебные группы", "Посещаемость обучающихся",
+    "Учебные годы", "Образовательные программы", "Учебные потоки", "Подразделения",
+)
 
 
 def connect(lang):
@@ -53,13 +59,19 @@ def verify(lang):
     result = get_desktop_page(json.dumps(page))
     links = [link for card in result["cards"]["items"] for link in card["links"]]
     assert tuple(r["link_to"] for r in links) == TARGETS
-    assert not any(v["items"] for k, v in result.items() if k != "cards")
+    shortcuts = result["shortcuts"]["items"]
+    assert tuple(r["link_to"] for r in shortcuts) == ("Student", "Guardian", "Program Enrollment")
+    assert all(r["type"] == "DocType" and r["doc_view"] == "New" for r in shortcuts)
+    assert [r["label"] for r in shortcuts] == (
+        ["Добавить ученика", "Добавить представителя", "Оформить зачисление"] if lang == "ru"
+        else ["Add a student", "Add a guardian", "Enroll a student"])
+    assert not any(v["items"] for k, v in result.items() if k not in ("cards", "shortcuts"))
     if lang == "ru":
         catalog = get_all_translations("ru")
         assert catalog[NAME] == "Реестр школы"
         assert tuple(r["label"] for r in links) == RU
-        assert [x["label"] for x in result["cards"]["items"]] == ["Реестр школы", "Справочники и зачисления"]
-    print(f"PASS {lang}: native Apps entry, dock, Home and eight existing list links; no other widgets")
+        assert [x["label"] for x in result["cards"]["items"]] == ["Люди", "Приём и обучение", "Справочники"]
+    print(f"PASS {lang}: native Apps entry, dock, Home, {len(links)} lists and three native create actions")
 
 
 if __name__ == "__main__":

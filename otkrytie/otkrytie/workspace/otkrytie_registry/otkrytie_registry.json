@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"otk-reg-core\",\"type\":\"card\",\"data\":{\"card_name\":\"Otkrytie Registry\",\"col\":6}},{\"id\":\"otk-reg-setup\",\"type\":\"card\",\"data\":{\"card_name\":\"Otkrytie Registry Setup\",\"col\":6}}]",
+ "content": "[{\"id\":\"otk-add-student\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add a student\",\"col\":4}},{\"id\":\"otk-add-guardian\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add a guardian\",\"col\":4}},{\"id\":\"otk-add-enroll\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Enroll a student\",\"col\":4}},{\"id\":\"otk-reg-core\",\"type\":\"card\",\"data\":{\"card_name\":\"School community\",\"col\":4}},{\"id\":\"otk-reg-study\",\"type\":\"card\",\"data\":{\"card_name\":\"Admissions and classes\",\"col\":4}},{\"id\":\"otk-reg-setup\",\"type\":\"card\",\"data\":{\"card_name\":\"School reference data\",\"col\":4}}]",
  "creation": "2026-12-26 02:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -13,8 +13,8 @@
  "label": "Otkrytie Registry",
  "links": [
   {
-   "label": "Otkrytie Registry",
-   "link_count": 4,
+   "label": "School community",
+   "link_count": 3,
    "type": "Card Break"
   },
   {
@@ -48,6 +48,31 @@
    "type": "Link"
   },
   {
+   "label": "Admissions and classes",
+   "link_count": 4,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student applicants",
+   "link_count": 0,
+   "link_to": "Student Applicant",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Program enrollments",
+   "link_count": 0,
+   "link_to": "Program Enrollment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
    "hidden": 0,
    "is_query_report": 0,
    "label": "Class groups",
@@ -58,19 +83,19 @@
    "type": "Link"
   },
   {
-   "label": "Otkrytie Registry Setup",
-   "link_count": 4,
-   "type": "Card Break"
-  },
-  {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "School departments",
+   "label": "Student Attendance",
    "link_count": 0,
-   "link_to": "Department",
+   "link_to": "Student Attendance",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "label": "School reference data",
+   "link_count": 4,
+   "type": "Card Break"
   },
   {
    "hidden": 0,
@@ -95,15 +120,25 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Program enrollments",
+   "label": "Student batches",
    "link_count": 0,
-   "link_to": "Program Enrollment",
+   "link_to": "Student Batch Name",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "School departments",
+   "link_count": 0,
+   "link_to": "Department",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2026-12-26 02:30:00.000000",
+ "modified": "2026-12-29 00:09:00.000000",
  "modified_by": "Administrator",
  "module": "Otkrytie",
  "name": "Otkrytie Registry",
@@ -115,7 +150,26 @@
  "restrict_to_domain": "",
  "roles": [],
  "sequence_id": 1,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "doc_view": "New",
+   "label": "Add a student",
+   "link_to": "Student",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "Add a guardian",
+   "link_to": "Guardian",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "Enroll a student",
+   "link_to": "Program Enrollment",
+   "type": "DocType"
+  }
+ ],
  "standard": 1,
  "title": "Otkrytie Registry",
  "type": "Workspace"
