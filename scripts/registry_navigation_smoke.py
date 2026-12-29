@@ -16,11 +16,13 @@ ROUTE = "/desk/otkrytie-registry"
 TARGETS = (
     "Student", "Guardian", "Employee",
     "Student Applicant", "Program Enrollment", "Student Group", "Student Attendance", "Course Schedule",
+    "Program Enrollment Tool", "Student Group Creation Tool",
     "Academic Year", "Program", "Student Batch Name", "Department", "Room",
 )
 RU = (
     "Обучающиеся", "Законные представители", "Сотрудники",
     "Поступающие", "Зачисления на программы", "Учебные группы", "Посещаемость обучающихся", "Расписание занятий",
+    "Массовое зачисление", "Создание учебных групп",
     "Учебные годы", "Образовательные программы", "Учебные потоки", "Подразделения", "Кабинеты",
 )
 
@@ -74,7 +76,7 @@ def verify(lang):
         assert catalog[NAME] == "Реестр школы"
         assert tuple(r["label"] for r in links) == RU
         assert [x["label"] for x in result["cards"]["items"]] == ["Люди", "Приём и обучение", "Справочники"]
-    print(f"PASS {lang}: Apps, dock, Home, {len(links)} lists, enrollment drafts and three create actions")
+    print(f"PASS {lang}: Apps, dock, Home, {len(links)} native links, enrollment drafts and three create actions")
 
 
 if __name__ == "__main__":

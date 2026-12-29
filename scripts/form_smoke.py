@@ -12,7 +12,7 @@ from form_smoke_readiness import exact_label, open_document, ready_list
 from locale_encoding_audit import assert_effective_catalogue, expected_repairs
 
 def verify_registry_workspace(page, lang):
-    """Follow the actual native app tile and only our workspace's list links."""
+    """Follow the actual native app tile and only our workspace's native links."""
     name = "Otkrytie Registry"
     russian = lang == "ru"
     title = "Реестр школы" if russian else name
@@ -28,6 +28,8 @@ def verify_registry_workspace(page, lang):
             ("Student Group", "Class groups", "Учебные группы", "Education"),
             ("Student Attendance", "Student Attendance", "Посещаемость обучающихся", "Education"),
             ("Course Schedule", "Course Schedule", "Расписание занятий", "Education"),
+            ("Program Enrollment Tool", "Program Enrollment Tool", "Массовое зачисление", "Education"),
+            ("Student Group Creation Tool", "Student Group Creation Tool", "Создание учебных групп", "Education"),
         ]),
         ("Справочники" if russian else "School reference data", [
             ("Academic Year", "Academic years", "Учебные годы", "Education"),
@@ -74,6 +76,9 @@ def verify_registry_workspace(page, lang):
                 const route = window.frappe?.get_route?.() || [];
                 if (route[1] !== dt || frappe.app.sidebar.current_module !== shell ||
                     frappe.boot.canonical_shell?.DocType?.[dt] !== shell) return false;
+                if (frappe.model.is_single(dt)) return route[0] === "Form" &&
+                    window.cur_frm?.doctype === dt && cur_frm.doc?.name === dt &&
+                    !!cur_frm.$wrapper?.is(":visible");
                 if (route[0] === "List") return window.cur_list?.doctype === dt &&
                     !!cur_list.page?.wrapper?.is(":visible");
                 if (route[0] === "Tree") {
@@ -86,7 +91,7 @@ def verify_registry_workspace(page, lang):
             page.evaluate("() => frappe.set_route('/desk/otkrytie-registry')")
     page.goto("/desk/otkrytie-registry", wait_until="domcontentloaded")
     workspace_ready()
-    print(f"{lang}: native Apps tile, registry cards and all native list/tree routes verified.",
+    print(f"{lang}: native Apps tile, registry cards and all native list/tree/tool routes verified.",
           flush=True)
 
 

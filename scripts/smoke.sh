@@ -100,5 +100,6 @@ fi
 # Native read-only integrity canary, after all ordinary-user and print smoke checks.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/people_integrity_smoke.py"
 "${dc[@]}" exec -T backend env/bin/python - "$site" exercise <"$root/scripts/rooms_smoke.py"
+"${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/native_class_move_smoke.py"
 # Last on this disposable bench. The rehearsal enables Education batch validation.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/year_enrollment_smoke.py"
