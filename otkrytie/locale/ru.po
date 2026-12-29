@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev19\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev20\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -30979,3 +30979,32 @@ msgstr "Учебные потоки"
 #: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
 msgid "Draft enrollments"
 msgstr "Черновики зачислений"
+
+#. Otkrytie school rooms
+#: otkrytie/otkrytie/workspace/otkrytie_registry/otkrytie_registry.json
+msgid "Classrooms"
+msgstr "Кабинеты"
+
+#: otkrytie/school_foundation/rooms.py
+msgid "Teaching room"
+msgstr "Учебный кабинет"
+
+#: otkrytie/school_foundation/rooms.py
+msgid "Review the existing room and location configuration before enabling this link."
+msgstr "Перед включением связи проверьте настройки кабинетов и мест размещения."
+
+#: otkrytie/school_foundation/rooms.py
+msgid "Changing a teaching room requires read access to that room."
+msgstr "Для изменения связи нужен доступ на чтение соответствующего кабинета."
+
+#: otkrytie/school_foundation/rooms.py
+msgid "Select a teaching room only for an individual location."
+msgstr "Кабинет можно указать только для отдельного помещения."
+
+#: otkrytie/school_foundation/rooms.py
+msgid "Preserve the links between locations and teaching rooms before uninstalling."
+msgstr "Перед удалением приложения сохраните связи помещений с учебными кабинетами."
+
+#: otkrytie/school_foundation/rooms.py
+msgid "Clear the teaching room link before deleting or merging this location."
+msgstr "Перед удалением или объединением места размещения снимите связь с учебным кабинетом."

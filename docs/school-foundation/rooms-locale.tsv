@@ -1,0 +1,7 @@
+context	source	russian
+	Teaching room	Учебный кабинет
+	Review the existing room and location configuration before enabling this link.	Перед включением связи проверьте настройки кабинетов и мест размещения.
+	Changing a teaching room requires read access to that room.	Для изменения связи нужен доступ на чтение соответствующего кабинета.
+	Select a teaching room only for an individual location.	Кабинет можно указать только для отдельного помещения.
+	Preserve the links between locations and teaching rooms before uninstalling.	Перед удалением приложения сохраните связи помещений с учебными кабинетами.
+	Clear the teaching room link before deleting or merging this location.	Перед удалением или объединением места размещения снимите связь с учебным кабинетом.
