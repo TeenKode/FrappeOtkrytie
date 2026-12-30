@@ -23,7 +23,7 @@ def result(response, key, label):
     return response.json()[key]
 
 
-def verify_registry(page, lang, term):
+def verify_registry(page, lang, term, internal, headers):
     def open_registry():
         page.evaluate("() => frappe.set_route('/desk/otkrytie-registry')")
         expect(page.locator(".shortcut-widget-box:visible")).to_have_count(4, timeout=30000)
@@ -88,9 +88,13 @@ def verify_registry(page, lang, term):
 
     action("Add a student", "Добавить ученика")
     new_form("Student")
-    assert page.evaluate("() => !!cur_frm.get_docfield('student_email_id').reqd")
+    assert page.evaluate("() => !!cur_frm.get_docfield('student_email_id').reqd") == (not internal)
     page.locator('input[data-fieldname="first_name"]:visible').fill(f"Synthetic Child {family_id}")
-    page.locator('input[data-fieldname="student_email_id"]:visible').fill(f"child-{family_id}@example.test")
+    email = page.locator('input[data-fieldname="student_email_id"]:visible')
+    if internal:
+        expect(email).to_have_value("")
+    else:
+        email.fill(f"child-{family_id}@example.test")
     family = page.locator('.frappe-control[data-fieldname="guardians"]:visible')
     family_tab = page.get_by_role("tab", name=term("Relations", "Семья"), exact=True)
     family_tab.click()
@@ -109,6 +113,24 @@ def verify_registry(page, lang, term):
     saved = result(page.request.get(resource("Student", name)), "data", "Read student")
     assert [row["guardian_name"] for row in saved["guardians"]] == [first, second]
     assert len({row["guardian"] for row in saved["guardians"]}) == 2
+    if internal:
+        assert not saved.get("student_email_id") and not saved.get("user")
+        adult = saved["guardians"][1]["guardian"]
+        address = f"adult-{family_id}@example.test"
+        result(page.request.put(resource("Guardian", adult), data={"email_address": address},
+                                headers=headers), "data", "Save guardian email")
+        rejected = page.request.put(resource("Student", name),
+                                    data={"student_email_id": address.upper()}, headers=headers)
+        assert rejected.status == 417 and rejected.json()["exc_type"] == "ValidationError"
+        messages = [json.loads(m)["message"] for m in json.loads(rejected.json()["_server_messages"])]
+        assert term("This is a guardian's email. Enter the student's own address or leave it blank.",
+                    "Это адрес представителя. Укажите личную почту ребёнка или оставьте поле пустым.") in messages
+        edited = result(page.request.put(resource("Student", name), data={"last_name": "Internal"},
+                                         headers=headers), "data", "Edit student without email")
+        assert edited["name"] == name and not edited.get("student_email_id") and not edited.get("user")
+        assert [r["guardian"] for r in edited["guardians"]] == [r["guardian"] for r in saved["guardians"]]
+        page.evaluate("() => cur_frm.reload_doc()")
+        page.wait_for_function("() => cur_frm.doc.last_name === 'Internal'")
     page.evaluate("() => frappe.after_ajax()")
     family_tab.click()
     for guardian in (first, second):
@@ -121,7 +143,7 @@ def verify_registry(page, lang, term):
     print(f"{lang}: registry lists, saved family and prefilled enrollment verified.", flush=True)
 
 
-def verify(browser, url, lang, data, password):
+def verify(browser, url, lang, data, password, internal):
     def term(english, russian):
         return russian if lang == "ru" else english
 
@@ -179,22 +201,23 @@ def verify(browser, url, lang, data, password):
             expect(caption).to_be_visible()
             expect(caption).to_have_text(term(english, russian))
 
-        enrollment = submit(create("Program Enrollment", {
-            "student": student, "program": data["program"], "academic_year": data["year"],
-            "student_batch_name": case["batch"], "enrollment_date": data["date"],
-        }))
-        form("Program Enrollment", enrollment["name"])
-        label("program", "Program", "Образовательная программа")
-        label("enrollment_date", "Enrollment Date", "Дата зачисления на программу")
-        assert page.evaluate("() => cur_frm.doc.program") == data["program"]
+        if not internal:
+            enrollment = submit(create("Program Enrollment", {
+                "student": student, "program": data["program"], "academic_year": data["year"],
+                "student_batch_name": case["batch"], "enrollment_date": data["date"],
+            }))
+            form("Program Enrollment", enrollment["name"])
+            label("program", "Program", "Образовательная программа")
+            label("enrollment_date", "Enrollment Date", "Дата зачисления на программу")
+            assert page.evaluate("() => cur_frm.doc.program") == data["program"]
 
-        verify_registry(page, lang, term)
+        verify_registry(page, lang, term, internal, headers)
 
         # An approved application has its own native entry point. Education
         # saves a student and a draft enrollment before displaying the form.
         applicant = create("Student Applicant", {
-            "first_name": f"Synthetic Applicant {lang.upper()}", "application_status": "Approved",
-            "student_email_id": f"applicant-{lang}@example.test",
+            "first_name": f"Synthetic {'Internal' if internal else 'Applicant'} {lang.upper()}", "application_status": "Approved",
+            "student_email_id": None if internal else f"applicant-{lang}@example.test",
             "program": data["program"], "academic_year": data["year"],
         })
         form("Student Applicant", applicant["name"])
@@ -206,6 +229,12 @@ def verify(browser, url, lang, data, password):
         assert (draft["program"], draft["academic_year"], draft["docstatus"]) == (data["program"], data["year"], 0)
         child = result(request.get(resource("Student", draft["student"])), "data", "Read admitted student")
         assert child["student_applicant"] == applicant["name"]
+        if internal:
+            assert not child.get("student_email_id") and not child.get("user")
+            submit(draft)
+            print(f"{lang}: saved student and enrolled applicant without email, guardian address rejected "
+                  "and saved family reloaded.", flush=True)
+            return
         print(f"{lang}: native applicant enrollment created a linked student and a saved draft.", flush=True)
 
         # Reopen the saved draft from a fresh workspace, with a submitted
@@ -297,7 +326,8 @@ def main():
         browser = driver.chromium.launch(executable_path=shutil.which("google-chrome"))
         try:
             for lang in ("ru", "en"):
-                verify(browser, url, lang, data, os.environ["SMOKE_SECRETARY_PASSWORD"])
+                verify(browser, url, lang, data, os.environ["SMOKE_SECRETARY_PASSWORD"],
+                       os.environ.get("SMOKE_INTERNAL_EMAIL") == "1")
         finally:
             browser.close()
 

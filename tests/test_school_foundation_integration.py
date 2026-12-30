@@ -22,6 +22,12 @@ DRAFT_MARKER = b"\n#. Otkrytie draft enrollments\n"
 class SchoolFoundationIntegration(unittest.TestCase):
     def test_dev8_catalogue_bytes_survive_and_hooks_match(self):
         data = (ROOT / "otkrytie/locale/ru.po").read_bytes()
+        data, email = data.split(b"\n#. Otkrytie student email\n")
+        self.assertEqual(email.count(b'msgid "'), 1)
+        verified_dev21 = data.replace(("Project-Id-Version: Otkrytie "+__version__).encode(),
+                                      b"Project-Id-Version: Otkrytie 0.1.0.dev21", 1)
+        self.assertEqual(hashlib.sha256(verified_dev21).hexdigest(),
+                         "dbdb5775575518723395a3e8822c63ef9db58f6d5d34f745d12e817fe39fef8d")
         data, rooms = data.split(b"\n#. Otkrytie school rooms\n")
         self.assertEqual(rooms.count(b'msgid "'), 7)
         verified_dev19 = data.replace(("Project-Id-Version: Otkrytie "+__version__).encode(),

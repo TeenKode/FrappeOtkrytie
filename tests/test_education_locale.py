@@ -162,7 +162,7 @@ class EducationLocaleTests(unittest.TestCase):
         historical = represented | ADMIN_CONTEXT_KEYS | scoped | business | operations | common | staff | messages | next_keys | core_keys | optional | accepted | desk | expansion | printstock | newcore | navflow | viewkeys | studiokeys | tailkeys | portalkeys | {(None, "day")}
         with (ROOT / "docs/school-foundation/education-locale.tsv").open(newline="",encoding="utf8") as f:
             school = {(r["context"] or None,r["source"]):r["russian"] for r in csv.DictReader(f,delimiter="\t")}
-        self.assertEqual(len(school),31)
+        self.assertEqual(len(school),32)
         self.assertFalse(school.keys() & historical)
         with (ROOT / "docs/school-foundation/relationship-locale.tsv").open(newline="", encoding="utf8") as f:
             relationships = {(r["context"] or None, r["source"]): r["russian"]

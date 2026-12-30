@@ -142,6 +142,11 @@ relationship_fixture_at() {
 }
 relationship_before=
 relationship_after=
+email_fixture_at() {
+  "$1" exec -T backend env/bin/python - "$2" "$3" <"$root/scripts/internal_email_smoke.py" |
+    sed -n 's/^OTKRYTIE_EMAIL //p'
+}
+email_before=
 prepare_stock_site() {
   local compose_fn=$1 fixture_site=$2
   local args='[{"language":"English","country":"United States","currency":"USD","timezone":"UTC","company_name":"Synthetic Upgrade School","company_abbr":"SUS","chart_of_accounts":"Standard","fy_start_date":"2026-01-01","fy_end_date":"2026-12-31","enable_telemetry":0}]'
@@ -185,6 +190,10 @@ if [[ -n $installed_overlay ]]; then
   if [[ $installed_version == 0.1.0.dev9 && $app_version == 0.1.0.dev10 ]]; then
     relationship_before=$(relationship_fixture_at dc "$site" seed)
     [[ $relationship_before =~ ^[0-9a-f]{64}$ ]]
+  fi
+  if [[ $installed_version == 0.1.0.dev21 && $app_version == 0.1.0.dev22 ]]; then
+    email_before=$(email_fixture_at dc "$site" seed)
+    [[ $email_before =~ ^[0-9a-f]{64}$ ]]
   fi
 fi
 # Frappe's backup retention treats directories within private/backups as expired files.
@@ -256,6 +265,10 @@ for i in 1 2; do
   bench execute otkrytie.checks.verify_site
   assert_registered_version dc "$site" "$app_version"
   test "$(fixture updated)" = "$before"
+  if [[ -n $email_before ]]; then
+    test "$(email_fixture_at dc "$site" verify)" = "$email_before"
+    echo "Internal student, guardian, customer and account state preserved after migration $i."
+  fi
   if [[ -n $relationship_before ]]; then
     if [[ $i == 1 ]]; then
       relationship_after=$(relationship_fixture_at dc "$site" activate)
@@ -332,6 +345,10 @@ if [[ -n $installed_overlay ]]; then
   assert_runtime_version rc "$installed_version"
   assert_registered_version rc "$restore" "$installed_version"
   test "$(rc exec -T backend sha256sum sites/assets/locale/ru/LC_MESSAGES/otkrytie.mo | cut -d' ' -f1)" = "$old_mo"
+  if [[ -n $email_before ]]; then
+    test "$(email_fixture_at rc "$restore" verify)" = "$email_before"
+    echo "Internal student and account state restored under dev21."
+  fi
   if [[ -n $relationship_before ]]; then
     test "$(relationship_fixture_at rc "$restore" rollback)" = "$relationship_before"
     echo "Relationship fixture restored under original dev9; new schemas and links absent."

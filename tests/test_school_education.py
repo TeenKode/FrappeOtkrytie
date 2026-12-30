@@ -157,6 +157,32 @@ class TestEducation(unittest.TestCase):
             with self.assertRaises(Rejected) as err: self.e.check_student(doc)
             self.assertNotIn(value,str(err.exception))
 
+    def test_personal_email_compared_only_with_selected_visible_guardians(self):
+        lookup = self.f.get_list = MagicMock(return_value=[
+            Row(email_address=None), Row(email_address=" Family@Example.test "),
+        ])
+        doc = Row(student_email_id="family@example.test", guardians=[
+            Row(guardian="g2"), Row(guardian="g1"), Row(guardian="g1"), Row(guardian=None),
+        ])
+        self.e.check_student(doc)
+        self.e.enable_email_mode("APPLY")
+        lookup.assert_not_called()
+        with self.assertRaisesRegex(Rejected, "guardian's email") as error:
+            self.e.check_student(doc)
+        self.assertNotIn("example.test", str(error.exception).lower())
+        lookup.assert_called_once_with("Guardian", filters={"name": ["in", ["g1", "g2"]]},
+                                       fields=["email_address"], limit=2)
+        doc["student_email_id"] = " child@example.test "
+        self.e.check_student(doc)
+        self.assertEqual(doc.student_email_id, "child@example.test")
+        lookup.reset_mock()
+        doc["student_email_id"] = " "
+        self.e.check_student(doc)
+        self.assertIsNone(doc.student_email_id)
+        doc.update(student_email_id="family@example.test", guardians=[])
+        self.e.check_student(doc)
+        lookup.assert_not_called()
+
     def test_skip_drift_blocks_before_upstream_validation(self):
         self.e.enable_email_mode("APPLY")
         with self.assertRaises(Rejected): self.e.check_settings(Row(user_creation_skip=0))
