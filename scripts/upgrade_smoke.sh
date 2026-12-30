@@ -312,10 +312,15 @@ if [[ $mode == --app-overlay ]]; then
     if [[ $attempt == 45 ]]; then exit 1; fi
     sleep 2
   done
+  # Only the installed-upgrade fixture with a verified pre-migration
+  # fingerprint opted into optional Student email before the backup.
+  internal_email=0
+  if [[ -n $email_before ]]; then internal_email=1; fi
   for lang in ru en; do
     bench execute frappe.db.set_value --args "[\"User\",\"Administrator\",\"language\",\"$lang\"]"
     bench clear-cache
-    SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
+    SMOKE_INTERNAL_EMAIL="$internal_email" SMOKE_ADMIN_PASSWORD="$admin" \
+      python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
   done
 fi
 

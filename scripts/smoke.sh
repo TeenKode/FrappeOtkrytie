@@ -77,7 +77,8 @@ cmp "$root/docs/education-locale.tsv" "$work/education-locale.tsv"
 for lang in ru en; do
   "${dc[@]}" exec -T backend bench --site "$site" execute frappe.db.set_value --args "[\"User\",\"Administrator\",\"language\",\"$lang\"]"
   "${dc[@]}" exec -T backend bench --site "$site" clear-cache
-  SMOKE_ROOM_LINK=1 SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
+  SMOKE_INTERNAL_EMAIL=0 SMOKE_ROOM_LINK=1 SMOKE_ADMIN_PASSWORD="$admin" \
+    python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
 done
 # Separate native secretary role and records on this disposable clean site only.
 # The browser's authenticated actor is never Administrator for this workflow.
