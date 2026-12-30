@@ -30,3 +30,4 @@ context	source	russian
 	An existing register differs from the admin-only school definition. No change made.	Существующий реестр отличается от закрытого профиля. Изменения не внесены.
 	An old register table remains. Do not recreate the register under this name.	В базе осталась старая таблица. Не создавайте реестр с тем же именем.
 	A school register has records. Preserve them before removing this application.	В школьном реестре уже есть записи. Сохраните их перед удалением приложения.
+	This is a guardian's email. Enter the student's own address or leave it blank.	Это адрес представителя. Укажите личную почту ребёнка или оставьте поле пустым.

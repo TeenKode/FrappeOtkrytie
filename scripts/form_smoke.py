@@ -137,7 +137,7 @@ with sync_playwright() as driver:
                 expected = russian if language == "ru" else english
                 exact_label(page, dt, name, field, english, russian, language)
                 print(f"{language}: {dt}.{field} = {expected}", flush=True)
-        verify_native_education(page, language)
+        verify_native_education(page, language, internal_email=os.environ.get("SMOKE_INTERNAL_EMAIL") == "1")
         verify_native_admin(page, language)
         verify_registry_workspace(page, language)
     finally:

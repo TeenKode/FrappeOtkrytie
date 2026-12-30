@@ -98,6 +98,14 @@ def check_student(doc, method=None):
     value = value.strip()
     if any(c.isspace() or c in ",;<>" for c in value) or validate_email_address(value) != value:
         _stop("Enter one personal student email address or leave it blank.")
+    # Education also looks up students by login email. Only compare contacts
+    # visible to this operator, including unsaved changes to the family table.
+    guardians = {row.get("guardian") for row in doc.get("guardians") or [] if row.get("guardian")}
+    if guardians:
+        contacts = frappe.get_list("Guardian", filters={"name": ["in", sorted(guardians)]},
+                                   fields=["email_address"], limit=len(guardians))
+        if any((row.get("email_address") or "").strip().casefold() == value.casefold() for row in contacts):
+            _stop("This is a guardian's email. Enter the student's own address or leave it blank.")
     doc.set(EMAIL, value)
 
 

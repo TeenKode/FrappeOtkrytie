@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Otkrytie 0.1.0.dev21\n"
+"Project-Id-Version: Otkrytie 0.1.0.dev22\n"
 "POT-Creation-Date: 2026-12-23 08:34+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -31008,3 +31008,8 @@ msgstr "Перед удалением приложения сохраните с
 #: otkrytie/school_foundation/rooms.py
 msgid "Clear the teaching room link before deleting or merging this location."
 msgstr "Перед удалением или объединением места размещения снимите связь с учебным кабинетом."
+
+#. Otkrytie student email
+#: otkrytie/school_foundation/education.py
+msgid "This is a guardian's email. Enter the student's own address or leave it blank."
+msgstr "Это адрес представителя. Укажите личную почту ребёнка или оставьте поле пустым."

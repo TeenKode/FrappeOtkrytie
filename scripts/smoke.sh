@@ -77,7 +77,8 @@ cmp "$root/docs/education-locale.tsv" "$work/education-locale.tsv"
 for lang in ru en; do
   "${dc[@]}" exec -T backend bench --site "$site" execute frappe.db.set_value --args "[\"User\",\"Administrator\",\"language\",\"$lang\"]"
   "${dc[@]}" exec -T backend bench --site "$site" clear-cache
-  SMOKE_ROOM_LINK=1 SMOKE_ADMIN_PASSWORD="$admin" python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
+  SMOKE_INTERNAL_EMAIL=0 SMOKE_ROOM_LINK=1 SMOKE_ADMIN_PASSWORD="$admin" \
+    python3 "$root/scripts/form_smoke.py" "http://$endpoint" "$lang"
 done
 # Separate native secretary role and records on this disposable clean site only.
 # The browser's authenticated actor is never Administrator for this workflow.
@@ -101,5 +102,21 @@ fi
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/people_integrity_smoke.py"
 "${dc[@]}" exec -T backend env/bin/python - "$site" exercise <"$root/scripts/rooms_smoke.py"
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/native_class_move_smoke.py"
+# Run before the annual move rehearsal changes batch validation.
+email_probe() {
+  "${dc[@]}" exec -T backend env/bin/python - "$site" "$1" <"$root/scripts/internal_email_smoke.py" |
+    sed -n 's/^OTKRYTIE_EMAIL //p'
+}
+"${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode on
+accounts_before=$(email_probe enable)
+[[ $accounts_before =~ ^[0-9a-f]{64}$ ]]
+"${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode off
+"${dc[@]}" exec -T backend bench --site "$site" clear-cache
+SMOKE_INTERNAL_EMAIL=1 SMOKE_SECRETARY_FIXTURE="$secretary_fixture" SMOKE_SECRETARY_PASSWORD="$secretary_password" \
+  python3 "$root/scripts/secretary_smoke.py" "http://$endpoint"
+"${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode on
+test "$(email_probe check)" = "$accounts_before"
+"${dc[@]}" exec -T backend bench --site "$site" set-maintenance-mode off
+echo "Four students with NULL email, separate Customers, unchanged users and mail queue. Both mode guards passed."
 # Last on this disposable bench. The rehearsal enables Education batch validation.
 "${dc[@]}" exec -T backend env/bin/python - "$site" <"$root/scripts/year_enrollment_smoke.py"
